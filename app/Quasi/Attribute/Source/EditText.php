@@ -1,0 +1,15 @@
+<?php
+/**
+ * @author      Guidance Magento Team <magento@guidance.com>
+ * @category    Daddies
+ * @package     CustomProduct
+ * @copyright   Copyright (c) 2020 Guidance Solutions (http://www.guidance.com)
+ */
+class Daddies_CustomProduct_Model_Quasi_Attribute_Source_EditText
+    extends Daddies_CustomProduct_Model_Quasi_Attribute_Source
+{
+    public function __construct()
+    {
+        $this->addFilterByType(Daddies_CustomProduct_Model_Quasi_EditText::TYPE_CODE);
+    }
+}
