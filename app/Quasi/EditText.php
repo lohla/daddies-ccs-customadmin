@@ -1,11 +1,11 @@
 <?php
 /**
  * @author      Guidance Magento Team <magento@guidance.com>
- * @copyright   Copyright (c) 2020 Guidance Solutions (http://www.guidance.com)
+ * @copyright   Copyright (c) 2021 Guidance Solutions (http://www.guidance.com)
  */
 namespace App\Quasi;
 
-class EditText extends \App\Quasi
+class EditText extends \App\Quasi\Image
 {
     const TYPE_CODE = 'text';
     const FONT = 'font';

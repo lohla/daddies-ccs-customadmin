@@ -1,11 +1,14 @@
 <?php
 /**
  * @author      Guidance Magento Team <magento@guidance.com>
- * @category    Daddies
- * @package     CustomProduct
- * @copyright   Copyright (c) 2020 Guidance Solutions (http://www.guidance.com)
+ * @copyright   Copyright (c) 2021 Guidance Solutions (http://www.guidance.com)
  */
-class Daddies_CustomProduct_Model_Quasi_ImageLibrary extends Daddies_CustomProduct_Model_Quasi
+namespace App\Quasi;
+
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
+
+class ImageLibrary extends \App\Quasi
 {
     const TYPE_CODE = 'imglib';
     const NAME = 'name';
@@ -19,29 +22,19 @@ class Daddies_CustomProduct_Model_Quasi_ImageLibrary extends Daddies_CustomProdu
      * Adds images to the library
      *
      * @param string $name
-     * @param SplFileInfo $file
+     * @param UploadedFile $file
      * @param int|null $sortOrder
-     * @throws LogicException If tool is not saved
+     * @param string|null $artist
+     * @throws \LogicException If tool is not saved
      */
-    public function importImage(string $name, SplFileInfo $file, int $sortOrder = 0, string $artist = null)
+    public function importImage(string $name, UploadedFile $file, int $sortOrder = 0, ?string $artist = null)
     {
-        $baseMedia = Mage::getBaseDir('media');
-        $mediaPath = $this->getMediaPath();
-        $mediaDir =  "$baseMedia/$mediaPath";
-
-        if (!is_dir($mediaDir)) {
-            $this->removeImages();
-        }
-        $fileName = uniqid('img', true) . '.' . $file->getExtension();
-        copy($file->getRealPath(), "$mediaDir/$fileName");
-
-        $this->_data[self::CONFIG][] = [
+        $this->config[] = [
             self::NAME => $name,
-            self::PATH => "$mediaPath/$fileName",
+            self::PATH => $file->store($this->getMediaPath()),
             self::SORT => $sortOrder,
             self::ARTIST => $artist,
         ];
-        $this->_hasDataChanges = true;
     }
 
     /**
@@ -49,45 +42,38 @@ class Daddies_CustomProduct_Model_Quasi_ImageLibrary extends Daddies_CustomProdu
      */
     public function removeImages()
     {
-        $this->_data[self::CONFIG] = [];
-        $this->_hasDataChanges = true;
+        $this->config = [];
         $this->initMediaDirectory();
     }
 
     public function removeImage(int $index)
     {
-        if (!isset($this->_data[self::CONFIG][$index])) {
-            throw new OutOfBoundsException('Invalid index');
+        if (!isset($this->config[$index])) {
+            throw new \OutOfBoundsException('Invalid index');
         }
-        $filePath = Mage::getBaseDir('media') . '/' . $this->_data[self::CONFIG][$index][self::PATH];
-
-        if (file_exists($filePath)) {
-            unlink($filePath);
-        }
-        unset($this->_data[self::CONFIG][$index]);
-        $this->_hasDataChanges = true;
+        Storage::delete($this->config[$index][self::PATH]);
+        unset($this->config[$index]);
     }
 
     public function updateImage(int $index, string $name = null, int $sortOrder = null, string $artist = null)
     {
-        if (!isset($this->_data[self::CONFIG][$index])) {
-            throw new OutOfBoundsException('Invalid index');
+        if (!isset($this->config[$index])) {
+            throw new \OutOfBoundsException('Invalid index');
         }
         if (null !== $name) {
-            $this->_data[self::CONFIG][$index][self::NAME] = $name;
+            $this->config[$index][self::NAME] = $name;
         }
         if (null !== $sortOrder) {
-            $this->_data[self::CONFIG][$index][self::SORT] = $sortOrder;
+            $this->config[$index][self::SORT] = $sortOrder;
         }
         if (null !== $artist) {
-            $this->_data[self::CONFIG][$index][self::ARTIST] = $artist;
+            $this->config[$index][self::ARTIST] = $artist;
         }
-        $this->_hasDataChanges = true;
     }
 
     public function getToolConfig()
     {
-        if (empty($this->_data[self::CONFIG])) {
+        if (empty($this->config)) {
             return parent::getToolConfig();
         }
         $config = [
@@ -100,7 +86,7 @@ class Daddies_CustomProduct_Model_Quasi_ImageLibrary extends Daddies_CustomProdu
         foreach ($this->getSortedImages() as $image) {
             $config['items'][] = [
                 'title' => $image[self::NAME],
-                'content' => '/media/' . $image[self::PATH],
+                'content' => asset($image[self::PATH]),
                 'description' => $image[self::ARTIST] ?? '',
             ];
         }
@@ -110,34 +96,34 @@ class Daddies_CustomProduct_Model_Quasi_ImageLibrary extends Daddies_CustomProdu
 
     public function getItemsPerRow()
     {
-        return $this->_data[self::CONFIG][self::ITEMS_PER_ROW] ?? 1;
+        return $this->config[self::ITEMS_PER_ROW] ?? 1;
     }
 
-    public function setItemsPerRow(int $numberOfItems = null)
+    public function setItemsPerRow(?int $numberOfItems = null)
     {
         if (null !== $numberOfItems && $numberOfItems < 1) {
-            throw new InvalidArgumentException('Number of items should be positive integer or null');
+            throw new \InvalidArgumentException('Number of items should be positive integer or null');
         }
-        $this->_data[self::CONFIG][self::ITEMS_PER_ROW] = $numberOfItems;
+        $this->config[self::ITEMS_PER_ROW] = $numberOfItems;
 
         return $this;
     }
 
     public function shouldShowInfo(): bool
     {
-        return $this->_data[self::CONFIG][self::SHOW_INFO] ?? false;
+        return $this->config[self::SHOW_INFO] ?? false;
     }
 
     public function setShouldShowInfo(bool $showInfo)
     {
-        $this->_data[self::CONFIG][self::SHOW_INFO] = $showInfo;
+        $this->config[self::SHOW_INFO] = $showInfo;
 
         return $this;
     }
 
-    public function getImages(): Daddies_CustomProduct_Model_Quasi_ImageLibrary_ImagesIterator
+    public function getImages(): ImageLibrary\ImagesIterator
     {
-        return new Daddies_CustomProduct_Model_Quasi_ImageLibrary_ImagesIterator(new ArrayIterator($this->_data[self::CONFIG]));
+        return new ImageLibrary\ImagesIterator(new \ArrayIterator($this->config));
     }
 
     public function getSortedImages(): array

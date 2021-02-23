@@ -1,11 +1,11 @@
 <?php
 /**
  * @author      Guidance Magento Team <magento@guidance.com>
- * @category    Daddies
- * @package     CustomProduct
- * @copyright   Copyright (c) 2020 Guidance Solutions (http://www.guidance.com)
+ * @copyright   Copyright (c) 2021 Guidance Solutions (http://www.guidance.com)
  */
-class Daddies_CustomProduct_Model_Quasi_ImageLibrary_ImagesIterator extends FilterIterator
+namespace App\Quasi\ImageLibrary;
+
+class ImagesIterator extends \FilterIterator
 {
     public function accept()
     {

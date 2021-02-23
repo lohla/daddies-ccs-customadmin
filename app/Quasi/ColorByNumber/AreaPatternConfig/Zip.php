@@ -3,12 +3,11 @@
  * Area & patterns configuration in ZIP format
  *
  * @author      Guidance Magento Team <magento@guidance.com>
- * @category    Daddies
- * @package     CustomProduct
- * @copyright   Copyright (c) 2020 Guidance Solutions (http://www.guidance.com)
+ * @copyright   Copyright (c) 2021 Guidance Solutions (http://www.guidance.com)
  */
-class Daddies_CustomProduct_Model_Quasi_ColorByNumber_AreaPatternConfig_Zip
-    implements Daddies_CustomProduct_Model_Quasi_ColorByNumber_AreaPatternConfig_Interface
+namespace App\Quasi\ColorByNumber\AreaPatternConfig;
+
+class Zip implements AreaPatternConfigInterface
 {
     protected $contentDir;
     protected $rootDir; // Directory within $contentDir that contains base image, patterns/ and samples/
@@ -19,23 +18,23 @@ class Daddies_CustomProduct_Model_Quasi_ColorByNumber_AreaPatternConfig_Zip
      *
      * @param string $fileName
      * @return string Temp dir path
-     * @throws Mage_Core_Exception
-     * @throws DomainException If unable to create temp dir
+     * @throws \Exception
+     * @throws \DomainException If unable to create temp dir
      */
     public function __construct(string $fileName)
     {
-        $zip = new ZipArchive;
+        $zip = new \ZipArchive;
 
         if (true !== $zip->open($fileName)) {
-            throw new Mage_Core_Exception('Unable to unpack configuration file. Please re-pack it and try again.');
+            throw new \Exception('Unable to unpack configuration file. Please re-pack it and try again.');
         }
         $this->contentDir = sys_get_temp_dir() . '/' . uniqid('DAPC', true);
 
         if (!mkdir($this->contentDir)) {
-            throw new DomainException('Unable to create temporary dir');
+            throw new \DomainException('Unable to create temporary dir');
         }
         if (!$zip->extractTo($this->contentDir)) {
-            throw new Mage_Core_Exception('Unable to unpack configuration file. Please re-pack it and try again.');
+            throw new \Exception('Unable to unpack configuration file. Please re-pack it and try again.');
         }
         $this->rootDir = $this->findRoot();
 
@@ -57,8 +56,8 @@ class Daddies_CustomProduct_Model_Quasi_ColorByNumber_AreaPatternConfig_Zip
     public function __destruct()
     {
         try {
-            foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($this->contentDir, RecursiveDirectoryIterator::SKIP_DOTS), RecursiveIteratorIterator::CHILD_FIRST) as $item) {
-                /* @var $item SplFileInfo */
+            foreach (new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($this->contentDir, \RecursiveDirectoryIterator::SKIP_DOTS), \RecursiveIteratorIterator::CHILD_FIRST) as $item) {
+                /* @var $item \SplFileInfo */
                 if ($item->isFile()) {
                     unlink($item->getPathname());
                 } else if ($item->isDir()) {
@@ -66,44 +65,44 @@ class Daddies_CustomProduct_Model_Quasi_ColorByNumber_AreaPatternConfig_Zip
                 }
             }
             rmdir($this->contentDir);
-        } catch (Exception $e) {
-            Mage::logException($e);
+        } catch (\Exception $e) {
+            // Ignore error.
         }
     }
 
-    public function getBaseImage(): SplFileInfo
+    public function getBaseImage(): \SplFileInfo
     {
         foreach ($this->allowedExtensions as $extension) {
-            $file = new SplFileInfo("$this->rootDir/base.$extension");
+            $file = new \SplFileInfo("$this->rootDir/base.$extension");
 
             if ($file->isReadable()) {
                 return $file;
             }
         }
-        throw new Mage_Core_Exception('Unable to find base image in the configuration file.');
+        throw new \Exception('Unable to find base image in the configuration file.');
     }
 
-    public function getAreas(): Iterator
+    public function getAreas(): \Iterator
     {
-        return new Daddies_CustomProduct_Model_Quasi_ColorByNumber_AreaPatternConfig_Zip_ImageFilter(
-            new FilesystemIterator($this->rootDir . '/areas', FilesystemIterator::SKIP_DOTS),
+        return new Zip\ImageFilter(
+            new \FilesystemIterator($this->rootDir . '/areas', \FilesystemIterator::SKIP_DOTS),
             $this->allowedExtensions
         );
     }
 
-    public function getPatterns(string $areaName = null): Iterator
+    public function getPatterns(string $areaName = null): \Iterator
     {
         try {
-            return new Daddies_CustomProduct_Model_Quasi_ColorByNumber_AreaPatternConfig_Zip_ImageFilter(
-                new FilesystemIterator(
+            return new Zip\ImageFilter(
+                new \FilesystemIterator(
                     ($this->rootDir . '/' . ((null === $areaName) ? 'patterns' : 'samples/' . $areaName)),
-                    FilesystemIterator::SKIP_DOTS
+                    \FilesystemIterator::SKIP_DOTS
                 ),
                 $this->allowedExtensions
             );
-        } catch (UnexpectedValueException $e) {
+        } catch (\UnexpectedValueException $e) {
             if (null !== $areaName) {
-                throw new Mage_Core_Exception("Samples for $areaName have not been found. Please check configuration file.");
+                throw new \Exception("Samples for $areaName have not been found. Please check configuration file.");
             }
             throw $e;
         }
@@ -113,18 +112,18 @@ class Daddies_CustomProduct_Model_Quasi_ColorByNumber_AreaPatternConfig_Zip
      * Finds configuration root
      *
      * @return string
-     * @throws Mage_Core_Exception
+     * @throws \Exception
      */
     protected function findRoot(): string
     {
-        foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($this->contentDir), RecursiveIteratorIterator::SELF_FIRST) as $item) {
-            /* @var $item SplFileInfo */
+        foreach (new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($this->contentDir), \RecursiveIteratorIterator::SELF_FIRST) as $item) {
+            /* @var $item \SplFileInfo */
             foreach ($this->allowedExtensions as $extension) {
-                if ($item->getFilename() == "base.$extension") {
+                if (strtolower($item->getFilename()) == "base.$extension") {
                     return $item->getPath();
                 }
             }
         }
-        throw new Mage_Core_Exception('Unable to find base image in the configuration file.');
+        throw new \Exception('Unable to find base image in the configuration file.');
     }
 }
