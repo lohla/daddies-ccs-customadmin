@@ -2,6 +2,7 @@
 
 namespace App;
 
+use App\Quasi\Type;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Storage;
 
@@ -10,23 +11,15 @@ class Quasi extends Model
     const TYPE_CODE = null;
 
     protected $table = 'quasi';
+    protected $type;
+    protected $guarded = [];
 
     public function __construct(array $attributes = [])
     {
+        $this->type = new Type;
         $this->config = [];
 
         parent::__construct($attributes);
-    }
-
-    /**
-     * Overriding Eloquent builder to be able to select different subtypes of Quasi
-     *
-     * @param \Illuminate\Database\Query\Builder $query
-     * @return Quasi\Builder
-     */
-    public function newEloquentBuilder($query)
-    {
-        return new Quasi\Builder($query);
     }
 
     /**
@@ -70,5 +63,34 @@ class Quasi extends Model
             Storage::deleteDirectory($mediaPath);
         }
         Storage::makeDirectory($mediaPath);
+    }
+
+    /**
+     * Create a new model instance that is existing.
+     *
+     * @param  array  $attributes
+     * @param  string|null  $connection
+     * @return static
+     */
+    public function newFromBuilder($attributes = [], $connection = null)
+    {
+        try {
+            if (!isset($attributes->type)) {
+                throw new \InvalidArgumentException('Create base model');
+            }
+            $class = $this->type->getClassNameByCode($attributes->type);
+            $model = new $class((array)$attributes);
+            $model->exists = true;
+            $model->setConnection($this->getConnectionName());
+            $model->setTable($this->getTable());
+            $model->mergeCasts($this->casts);
+        } catch (\InvalidArgumentException $e) {
+            $model = $this->newInstance([], true);
+        }
+        $model->setRawAttributes((array) $attributes, true);
+        $model->setConnection($connection ?: $this->getConnectionName());
+        $model->fireModelEvent('retrieved', false);
+
+        return $model;
     }
 }

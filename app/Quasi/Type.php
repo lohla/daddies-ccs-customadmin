@@ -3,69 +3,71 @@
  * @author      Guidance Magento Team <magento@guidance.com>
  * @category    Daddies
  * @package     CustomProduct
- * @copyright   Copyright (c) 2020 Guidance Solutions (http://www.guidance.com)
+ * @copyright   Copyright (c) 2021 Guidance Solutions (http://www.guidance.com)
  */
-class Daddies_CustomProduct_Model_Quasi_Type
+namespace App\Quasi;
+
+class Type
 {
     protected $map = [
-        Daddies_CustomProduct_Model_Quasi_ChangeImage::TYPE_CODE => [
+        ChangeImage::TYPE_CODE => [
             'Change Image',                     // Name
-            'customproduct/quasi_changeImage',  // Model
+            ChangeImage::class,                 // Class
             'customProduct_changeImage',        // Controller
         ],
-        Daddies_CustomProduct_Model_Quasi_EditText::TYPE_CODE => [
+        EditText::TYPE_CODE => [
             'Change Text',
-            'customproduct/quasi_editText',
+            EditText::class,
             'customProduct_editText',
         ],
-        Daddies_CustomProduct_Model_Quasi_ColorByNumber::TYPE_CODE => [
+        ColorByNumber::TYPE_CODE => [
             'Color by Number',
-            'customproduct/quasi_colorByNumber',
+            ColorByNumber::class,
             'customProduct_colorByNumber',
         ],
-        Daddies_CustomProduct_Model_Quasi_ImageLibrary::TYPE_CODE => [
+        ImageLibrary::TYPE_CODE => [
             'Image Library',
-            'customproduct/quasi_imageLibrary',
+            ImageLibrary::class,
             'customProduct_imageLibrary',
         ],
-        Daddies_CustomProduct_Model_Quasi_SpecialCollab::TYPE_CODE => [
+        SpecialCollab::TYPE_CODE => [
             'Special Collaboration',
-            'customproduct/quasi_specialCollab',
+            SpecialCollab::class,
             'customProduct_specialCollab',
         ],
     ];
 
-    public function toOptionHash()
-    {
-        $options = [];
+//    public function toOptionHash()
+//    {
+//        $options = [];
+//
+//        foreach ($this->map as $code => list ($label, $model)) {
+//            $options[$code] = Mage::helper('customproduct')->__($label);
+//        }
+//
+//        return $options;
+//    }
 
-        foreach ($this->map as $code => list ($label, $model)) {
-            $options[$code] = Mage::helper('customproduct')->__($label);
-        }
-
-        return $options;
-    }
-
-    public function toOptionArray()
-    {
-        $options = [];
-
-        foreach ($this->map as $code => list ($label, $model)) {
-            $options[] = [
-                'value' => $code,
-                'label' => Mage::helper('customproduct')->__($label),
-            ];
-        }
-
-        return $options;
-    }
+//    public function toOptionArray()
+//    {
+//        $options = [];
+//
+//        foreach ($this->map as $code => list ($label, $model)) {
+//            $options[] = [
+//                'value' => $code,
+//                'label' => Mage::helper('customproduct')->__($label),
+//            ];
+//        }
+//
+//        return $options;
+//    }
 
     /**
      * Returns type name by code
      *
      * @param string $code Code
      * @return string Model name
-     * @throws InvalidArgumentException On invalid type code
+     * @throws \InvalidArgumentException On invalid type code
      */
     public function getNameByCode(string $code): string
     {
@@ -77,9 +79,9 @@ class Daddies_CustomProduct_Model_Quasi_Type
      *
      * @param string $code Code
      * @return string Model name
-     * @throws InvalidArgumentException On invalid type code
+     * @throws \InvalidArgumentException On invalid type code
      */
-    public function getModelNameByCode(string $code): string
+    public function getClassNameByCode(string $code): string
     {
         return $this->mapByIndex($code, 1);
     }
@@ -89,7 +91,7 @@ class Daddies_CustomProduct_Model_Quasi_Type
      *
      * @param string $code Code
      * @return string Controller path (for example adminhtml/customProduct_changeImage)
-     * @throws InvalidArgumentException On invalid type code
+     * @throws \InvalidArgumentException On invalid type code
      */
     public function getControllerPathByCode(string $code): string
     {
@@ -100,7 +102,7 @@ class Daddies_CustomProduct_Model_Quasi_Type
     {
 
         if (!isset($this->map[$code][$index])) {
-            throw new InvalidArgumentException('Invalid type code');
+            throw new \InvalidArgumentException('Invalid type code');
         }
 
         return $this->map[$code][$index];

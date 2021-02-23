@@ -30,16 +30,18 @@ class EditText extends \App\Quasi\Image
 
     public function resetConfig()
     {
-        $this->config[self::FONT] = [
-            self::COLOR => null,
-            self::FAMILY => null,
-            self::SIZE => null,
-            self::BOLD => null,
-            self::ITALIC => null,
-            self::UNDERLINE => null,
+        $this->config = [
+            self::FONT => [
+                self::COLOR => null,
+                self::FAMILY => null,
+                self::SIZE => null,
+                self::BOLD => null,
+                self::ITALIC => null,
+                self::UNDERLINE => null,
+            ],
+            self::ITEMS => [],
+            self::IMAGE_POSITION => ['x' => null, 'y' => null, 'w' => null, 'h' => null],
         ];
-        $this->config[self::ITEMS] = [];
-        $this->config[self::IMAGE_POSITION] = ['x' => null, 'y' => null, 'w' => null, 'h' => null];
 
         return $this;
     }
