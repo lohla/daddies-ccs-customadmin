@@ -34,9 +34,9 @@ pipeline {
         slack_channel = ""
         team_domain = "guidance-chat"
 
-        registryURL = "https://dockerhub.guidevops.com:5043"
-        registryPath = "dockerhub.guidevops.com:5043/"
-        registryCredentialsId = 'credentials-for-dockerhub.guidevops.com'
+        registryURL = "https://233502929942.dkr.ecr.us-west-2.amazonaws.com"
+        registryPath = "233502929942.dkr.ecr.us-west-2.amazonaws.com/guidance/"
+        registryCredentialsId = 'ecr:us-west-2:jenkins-ecr-233502929942'
         repoCredentialsId = 'guidance-automaton-dbsshop'
         builderKeyCredentialsId = 'Daddies-Builder-SSH-Private-Key'
 	}
@@ -60,8 +60,8 @@ pipeline {
                             subject: "Job '${env.JOB_NAME}' has finished",
                             body: message);
 
-                        message = "${env.JOB_NAME} #${env.BUILD_NUMBER}, commit ${env.GIT_COMMIT}, status: 'SUCCESS' (<${env.BUILD_URL}|Open>)"
-                        slackSend message: message, color: 'good', channel: slack_channel , teamDomain: team_domain, token: slack_token
+                        // message = "${env.JOB_NAME} #${env.BUILD_NUMBER}, commit ${env.GIT_COMMIT}, status: 'SUCCESS' (<${env.BUILD_URL}|Open>)"
+                        // slackSend message: message, color: 'good', channel: slack_channel , teamDomain: team_domain, token: slack_token
                     }
                 }
                 failure {
@@ -71,8 +71,8 @@ pipeline {
                             subject: "Job '${env.JOB_NAME}' has finished",
                             body: message);
 
-                        message = "${env.JOB_NAME} #${env.BUILD_NUMBER}, commit ${env.GIT_COMMIT}, status: 'FAILURE' (<${env.BUILD_URL}|Open>)"
-                        slackSend message: message, color: 'danger', channel: slack_channel , teamDomain: team_domain, token: slack_token
+                        // message = "${env.JOB_NAME} #${env.BUILD_NUMBER}, commit ${env.GIT_COMMIT}, status: 'FAILURE' (<${env.BUILD_URL}|Open>)"
+                        // slackSend message: message, color: 'danger', channel: slack_channel , teamDomain: team_domain, token: slack_token
                     }
                 }
             }
