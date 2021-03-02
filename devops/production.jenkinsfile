@@ -22,7 +22,7 @@ pipeline {
 		tmp_dir = "/tmp"
 		custom_permission_folders = " "
 
-        stage = "development"
+        stage = "production"
         project = "dbsshop"
 
 		github_token = credentials('guidance-automaton-dbsshop')
@@ -30,7 +30,7 @@ pipeline {
 
         email_to = "wwrig@guidance.com"
 
-		slack_token = credentials('')
+		slack_token = ""
         slack_channel = ""
         team_domain = "guidance-chat"
 
@@ -43,7 +43,7 @@ pipeline {
 	stages {
 		stage('Deployment') {
 			steps {
-                script{
+                script {
                     docker.withRegistry(registryURL, registryCredentialsId) {
                         sh "/usr/bin/docker pull ${env.registryPath}capistrano:${env.project}"
                     }
@@ -73,28 +73,6 @@ pipeline {
 
                         message = "${env.JOB_NAME} #${env.BUILD_NUMBER}, commit ${env.GIT_COMMIT}, status: 'FAILURE' (<${env.BUILD_URL}|Open>)"
                         slackSend message: message, color: 'danger', channel: slack_channel , teamDomain: team_domain, token: slack_token
-                    }
-                }
-            }
-        }
-
-        stage('Post Deployment') {
-            parallel {
-                stage('Di Compile') {
-                    when {
-                        not {
-                            environment name: 'stage', value: 'production'
-                        }
-                    }
-                    steps {
-                        script{
-                            docker.withRegistry(registryURL, registryCredentialsId) {
-                                sh "/usr/bin/docker pull ${env.registryPath}capistrano:${env.project}"
-                            }
-                        }
-                        withCredentials([sshUserPrivateKey(credentialsId: builderKeyCredentialsId, keyFileVariable: 'builderkey', passphraseVariable: 'password', usernameVariable: 'username')]) {
-                            runTask('magento2:di_compile', builderkey)
-                        }
                     }
                 }
             }
