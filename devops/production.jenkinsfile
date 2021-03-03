@@ -6,7 +6,7 @@ pipeline {
         disableConcurrentBuilds()
     }
 	parameters {
-	    string(name: 'branch', defaultValue: 'develop', description: '')
+	    string(name: 'branch', defaultValue: 'master', description: '')
 	    booleanParam(name: 'perform_near_zero_deployment', defaultValue: false, description: '')
 	}
 	environment {
@@ -21,6 +21,8 @@ pipeline {
 		keep_releases = "5"
 		tmp_dir = "/tmp"
 		custom_permission_folders = " "
+		magento_cache_flush = "false"
+		magento_cache_skip_storage = "true"
 
         stage = "production"
         project = "dbsshop"
