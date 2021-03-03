@@ -16,7 +16,7 @@ pipeline {
          */
         application = "com.ccs.customs"
 		deploy_to = "/var/www/com.ccs.customs"
-		linked_files = ""
+		linked_files = " "
 		linked_dirs = " "
 		keep_releases = "5"
 		tmp_dir = "/tmp"
@@ -30,8 +30,8 @@ pipeline {
 
         email_to = "wwrig@guidance.com"
 
-		slack_token = ""
-        slack_channel = ""
+		slack_token = " "
+        slack_channel = " "
         team_domain = "guidance-chat"
 
         registryURL = "https://233502929942.dkr.ecr.us-west-2.amazonaws.com"
