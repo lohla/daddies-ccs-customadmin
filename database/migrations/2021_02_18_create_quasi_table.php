@@ -11,7 +11,7 @@ class QuasiTable extends \Illuminate\Database\Migrations\Migration
     public function up()
     {
         Schema::create('quasi', function (\Illuminate\Database\Schema\Blueprint $table) {
-            $table->id('quasi_id');
+            $table->id();
             $table->string('title', 255);
             $table->string('type', 32);
             $table->text('config');

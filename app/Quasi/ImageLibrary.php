@@ -27,7 +27,7 @@ class ImageLibrary extends \App\Quasi
      * @param string|null $artist
      * @throws \LogicException If tool is not saved
      */
-    public function importImage(string $name, UploadedFile $file, int $sortOrder = 0, ?string $artist = null)
+    public function importImage(string $name, \SplFileInfo $file, int $sortOrder = 0, ?string $artist = null)
     {
         $this->config[] = [
             self::NAME => $name,

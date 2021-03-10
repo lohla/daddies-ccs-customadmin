@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-
+use App\Http\Controllers\Edit\ChangeImageController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -13,23 +13,11 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', function () {
-    return view('welcome');
-});
-
-Auth::routes();
-
 Route::get('/home', 'HomeController@index')->name('home');
-Auth::routes();
-
-Route::get('/home', 'HomeController@index')->name('home');
-
-Route::resource('quasi', 'QuasiController', ['except' => ['show']]);
-
-Route::group(['middleware' => 'auth'], function () {
-//	Route::resource('user', 'UserController', ['except' => ['show']]);
-	Route::get('profile', ['as' => 'profile.edit', 'uses' => 'ProfileController@edit']);
-	Route::put('profile', ['as' => 'profile.update', 'uses' => 'ProfileController@update']);
-	Route::put('profile/password', ['as' => 'profile.password', 'uses' => 'ProfileController@password']);
-});
-
+Route::get('/', 'IndexController@index')->name('grid');
+Route::get('/change-image/create', [ChangeImageController::class, 'create'])->name('change_image.create'); //
+Route::get('/change-text/create', [ChangeImageController::class, 'create'])->name('text.create'); //
+Route::get('/color-by-number/create', [ChangeImageController::class, 'create'])->name('cbn.create');
+Route::get('/image-library/create', [ChangeImageController::class, 'create'])->name('imglib.create'); //
+Route::get('/special-collab/create', [ChangeImageController::class, 'create'])->name('collab.create');
+Route::get('/{id}/edit', [ChangeImageController::class, 'edit'])->name('edit');

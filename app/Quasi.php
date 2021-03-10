@@ -40,11 +40,11 @@ class Quasi extends Model
      */
     protected function getMediaPath(): string
     {
-        if (!$this->quasi_id) {
+        if (!$this->id) {
             throw new \LogicException('The tool should be saved');
         }
 
-        return 'customproduct/quasi/' . $this->quasi_id;
+        return 'customproduct/quasi/' . $this->id;
     }
 
     /**
@@ -92,5 +92,12 @@ class Quasi extends Model
         $model->fireModelEvent('retrieved', false);
 
         return $model;
+    }
+
+    public function setTitle(string $title)
+    {
+        $this->title = $title;
+
+        return $this;
     }
 }

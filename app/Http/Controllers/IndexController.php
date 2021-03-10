@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Quasi;
 
-class QuasiController extends Controller
+class IndexController extends Controller
 {
     /**
      * Display a listing of the users

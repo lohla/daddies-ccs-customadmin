@@ -17,7 +17,7 @@
     <link type="text/css" href="{{ asset('argon') }}/css/argon.css?v=1.0.0" rel="stylesheet">
 </head>
 <body class="clickup-chrome-ext_installed">
-    <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
+    <form id="logout-form" action="" method="POST" style="display: none;">
         @csrf
     </form>
         <nav class="navbar navbar-vertical fixed-left navbar-expand-md navbar-light bg-white" id="sidenav-main">
@@ -44,7 +44,7 @@
                 <div class=" dropdown-header noti-title">
                     <h6 class="text-overflow m-0">Welcome!</h6>
                 </div>
-                <a href=href="{{ route('profile.edit') }}" class="dropdown-item">
+                <a href=href="" class="dropdown-item">
                     <i class="ni ni-single-02"></i>
                     <span>My profile</span>
                 </a>
@@ -61,7 +61,7 @@
                     <span>Support</span>
                 </a>
                 <div class="dropdown-divider"></div>
-                <a href="{{ route('logout') }}" class="dropdown-item" onclick="event.preventDefault();
+                <a href="" class="dropdown-item" onclick="event.preventDefault();
                 document.getElementById('logout-form').submit();">
                     <i class="ni ni-user-run"></i>
                     <span>Logout</span>
@@ -114,12 +114,12 @@
                 <div class="collapse show" id="navbar-examples">
                     <ul class="nav nav-sm flex-column">
                         <li class="nav-item">
-                            <a class="nav-link" href="{{ route('profile.edit') }}">
+                            <a class="nav-link" href="">
                                 User profile
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="{{ route('quasi.index') }}">
+                            <a class="nav-link" href="{{ route('home') }}">
                                 User Management
                             </a>
                         </li>
@@ -200,8 +200,12 @@
                         <div class="col-8">
                             <h3 class="mb-0">Product customization tools</h3>
                         </div>
-                        <div class="col-4 text-right">
-                            <a href="" class="btn btn-sm btn-primary">Add tool</a>
+                        <div class="col-xl-8 text-right">
+                            <a href="{{ route('change_image.create') }}" class="btn btn-sm btn-primary">Add Change Image</a>
+                            <a href="{{ route('text.create') }}" class="btn btn-sm btn-primary">Add Change Text</a>
+                            <a href="{{ route('cbn.create') }}" class="btn btn-sm btn-primary">Add Color by Number</a>
+                            <a href="{{ route('imglib.create') }}" class="btn btn-sm btn-primary">Add Image Library</a>
+                            <a href="{{ route('collab.create') }}" class="btn btn-sm btn-primary">Add Special Collaboration</a>
                         </div>
                     </div>
                 </div>
@@ -224,7 +228,7 @@
                         <tbody>
                             @foreach ($quasi as $q)
                             <tr>
-                                <td>{{ $q->quasi_id }}</td>
+                                <td>{{ $q->id }}</td>
                                 <td>{{ $q->title }}</td>
                                 <td>{{ $q->type }}</td>
                                 <td>{{ $q->created_at }}</td>
@@ -235,7 +239,7 @@
                                             <i class="fas fa-ellipsis-v"></i>
                                         </a>
                                         <div class="dropdown-menu dropdown-menu-right dropdown-menu-arrow">
-                                            <a class="dropdown-item" href="">Edit</a>
+                                            <a class="dropdown-item" href="{{ route('edit', ['id' => $q->id]) }}">Edit</a>
                                         </div>
                                     </div>
                                 </td>
