@@ -26,7 +26,9 @@ class ColorByNumber extends \App\Quasi
 
     public function resetColorConfig()
     {
-        $this->config[self::COLORS] = [];
+        $c = $this->config;
+        $c[self::COLORS] = [];
+        $this->config = $c;
 
         return $this;
     }

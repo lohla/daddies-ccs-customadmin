@@ -11,13 +11,18 @@ class Quasi extends Model
     const TYPE_CODE = null;
 
     protected $table = 'quasi';
-    protected $type;
+    protected $typeModel;
     protected $guarded = [];
+
+    protected $casts = [
+        'config' => 'array',
+    ];
 
     public function __construct(array $attributes = [])
     {
-        $this->type = new Type;
+        $this->typeModel = new Type;
         $this->config = [];
+        $this->type = $this::TYPE_CODE;
 
         parent::__construct($attributes);
     }
@@ -78,7 +83,7 @@ class Quasi extends Model
             if (!isset($attributes->type)) {
                 throw new \InvalidArgumentException('Create base model');
             }
-            $class = $this->type->getClassNameByCode($attributes->type);
+            $class = $this->typeModel->getClassNameByCode($attributes->type);
             $model = new $class((array)$attributes);
             $model->exists = true;
             $model->setConnection($this->getConnectionName());

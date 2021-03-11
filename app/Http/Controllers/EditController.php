@@ -57,7 +57,7 @@ abstract class EditController extends Controller
         return view($this->type->getTemplateByCode($model::TYPE_CODE), ['model' => $model]);
     }
 
-    public function update(Request $request, $id)
+    public function update(Request $request, $id = null)
     {
         if (!$id) {
             $model = $this->createQuasiModel();
@@ -70,17 +70,17 @@ abstract class EditController extends Controller
 //                    );
             return redirect()->back();
         }
-        try {
+//        try {
             $this->updateQuasiModel($model, $request);
             $model->save();
 //                $this->_getSession()->addSuccess(
 //                    Mage::helper('customproduct')->__('The product customization has been saved.')
 //                );
             $redirectBack = true;
-        } catch (\Exception $e) {
-//                $this->_getSession()->addError(Mage::helper('customproduct')->__('Unable to save the product customization.'));
-            $redirectBack = true;
-        }
+//        } catch (\Exception $e) {
+////                $this->_getSession()->addError(Mage::helper('customproduct')->__('Unable to save the product customization.'));
+//            $redirectBack = true;
+//        }
 
         if ($redirectBack) {
             return redirect()->back();

@@ -22,7 +22,7 @@ class ColorByNumberController extends EditController
         if (!$model instanceof Quasi\ColorByNumber) {
             throw new \InvalidArgumentException('Invalid model type');
         }
-        $defaultPalette = '/config/examples/default_palette.csv';
+        $defaultPalette = base_path('resources/examples/default_palette.csv');
         $model->importPalette(new \SplFileObject($defaultPalette));
     }
 
