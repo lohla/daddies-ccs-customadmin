@@ -66,8 +66,8 @@ class ImageLibraryController extends EditController
         $result = [];
 
         try {
-            $target = $request->file('file')->store(self::TEMP_UPLOAD_PATH);
-            $result['url'] = Storage::url(self::TEMP_UPLOAD_PATH . '/' . $result['file']);
+            $result['file'] = $request->file('file')->store(self::TEMP_UPLOAD_PATH);
+            $result['url'] = asset($result['file']);
         } catch (\Exception $e) {
             $result = ['error' => $e->getMessage(), 'errorcode' => $e->getCode()];
         }
