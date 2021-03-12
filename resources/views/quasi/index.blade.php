@@ -199,6 +199,12 @@
                     <div class="row align-items-center">
                         <div class="col-8">
                             <h3 class="mb-0">Product customization tools</h3>
+                            @if (Session::has('error'))
+                                <p>{{ Session::get('error') }}</p>
+                            @endif
+                            @if (Session::has('success'))
+                                <p>{{ Session::get('success') }}</p>
+                            @endif
                         </div>
                         <div class="col-xl-8 text-right">
                             <a href="{{ route('change_image.create') }}" class="btn btn-sm btn-primary">Add Change Image</a>

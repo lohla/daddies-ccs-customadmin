@@ -7,10 +7,12 @@ namespace App\Http\Controllers;
 
 use App\Quasi;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Session;
+use Psr\Log\LoggerInterface;
 
 abstract class EditController extends Controller
 {
-
+    protected $logger;
     protected $type;
     /**
      * Defines supported quasi type code of controller
@@ -29,9 +31,10 @@ abstract class EditController extends Controller
     protected function initQuasiModel(Quasi $model)
     {}
 
-    public function __construct(Quasi\Type $type)
+    public function __construct(Quasi\Type $type, LoggerInterface $logger)
     {
         $this->type = $type;
+        $this->logger = $logger;
     }
 
     public function create()
@@ -47,46 +50,43 @@ abstract class EditController extends Controller
         $model = Quasi::find($id);
 
         if (!$model) {
-//                $this->_getSession()->addError(
-//                    Mage::helper('customproduct')->__('This product customization no longer exists.')
-            return redirect()->route('grid');
+            return redirect()
+                ->route('grid')
+                ->with('error', 'This product customization no longer exists.');
         }
 
-//        Mage::register('current_model', $model);
-
-        return view($this->type->getTemplateByCode($model::TYPE_CODE), ['model' => $model]);
+        return view(
+            $this->type->getTemplateByCode($model::TYPE_CODE),
+            ['model' => $model, 'config' => $model->getToolConfig()]
+        );
     }
 
-    public function update(Request $request, $id = null)
+    public function update(Request $request)
     {
-        if (!$id) {
+        if (!$request->id) {
             $model = $this->createQuasiModel();
         } else {
-            $model = Quasi::find($id);
+            $model = Quasi::find($request->id);
         }
         if (!$model) {
-//                    $this->_getSession()->addError(
-//                        Mage::helper('customproduct')->__('This product customization no longer exists.')
-//                    );
-            return redirect()->back();
+            return redirect()
+                ->back()
+                ->with('error', 'This product customization no longer exists.');
         }
-//        try {
+        try {
             $this->updateQuasiModel($model, $request);
             $model->save();
-//                $this->_getSession()->addSuccess(
-//                    Mage::helper('customproduct')->__('The product customization has been saved.')
-//                );
-            $redirectBack = true;
-//        } catch (\Exception $e) {
-////                $this->_getSession()->addError(Mage::helper('customproduct')->__('Unable to save the product customization.'));
-//            $redirectBack = true;
-//        }
+        } catch (\Exception $e) {
+            $this->logger->error($e);
 
-        if ($redirectBack) {
-            return redirect()->back();
+            return redirect()
+                ->back()
+                ->with('error', 'Unable to save the product customization.');
         }
 
-        return redirect()->route('grid');
+        return redirect()
+            ->route('grid')
+            ->with('success', 'The customization has been successfully saved');
     }
 
     protected function createQuasiModel(): Quasi

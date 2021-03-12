@@ -105,4 +105,11 @@ class Quasi extends Model
 
         return $this;
     }
+
+    public function setConfig(string $key, $value)
+    {
+        $config = $this->config;
+        $config[$key] = $value;
+        $this->config = $config;
+    }
 }

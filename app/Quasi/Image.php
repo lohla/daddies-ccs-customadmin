@@ -36,7 +36,7 @@ class Image extends \App\Quasi
         } else {
             throw new \InvalidArgumentException('Invalid image; should be a string or uploaded file');
         }
-        $this->config[$name] = "$mediaPath/$fileName";
+        $this->setConfig($name, "$mediaPath/$fileName");
 
         return $this;
     }
@@ -45,7 +45,7 @@ class Image extends \App\Quasi
     {
         $path = $this->getImagePath($name);
 
-        return $path ? asset($path) : false;
+        return $path ? asset('storage/' . $path) : false;
     }
 
     protected function getImagePath(string $name)

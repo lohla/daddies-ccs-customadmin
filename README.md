@@ -11,4 +11,4 @@
 7. Run `php artisan storage:link` to make link to storage in `public/` directory.
 8. Set web server document root to `public/` directory.
 
-Grid with quasi tools will be accessible by http://you.dmain/quasi/ URL.
+Grid with quasi tools will be accessible by http://you.domain/ URL.
