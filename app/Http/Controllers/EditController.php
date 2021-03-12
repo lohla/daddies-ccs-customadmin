@@ -81,7 +81,7 @@ abstract class EditController extends Controller
 
             return redirect()
                 ->back()
-                ->with('error', 'Unable to save the product customization.');
+                ->with('error', $e->getMessage());
         }
 
         return redirect()

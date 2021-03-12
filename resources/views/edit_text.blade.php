@@ -19,14 +19,32 @@
                     <div class="card-body">
                         <form method="post" action="{{ route('text.put') }}" autocomplete="off">
                             @csrf
-                            @method('put')
 
-                            <h6 class="heading-small text-muted mb-4">{{ __('Configuration') }}</h6>
+                            @if ($model->id)
+                                @method('post')
+                                <input type="hidden" name="id" value="{{ $model->id }}">
+                            @else
+                                @method('put')
+                            @endif
+
+                            <h6 class="heading-small text-muted mb-4">
+                                {{ __('Configuration') }}
+
+                                @if (Session::has('error'))
+                                    <p>{{ Session::get('error') }}</p>
+                                @endif
+                                @if (Session::has('success'))
+                                    <p>{{ Session::get('success') }}</p>
+                                @endif
+                            </h6>
 
                             <div class="pl-lg-4">
                                 <div class="form-group{{ $errors->has('title') ? ' has-danger' : '' }}">
                                     <label class="form-control-label" for="input-title">{{ __('Title') }}</label>
-                                    <input type="text" name="title" id="input-title" class="form-control form-control-alternative{{ $errors->has('title') ? ' is-invalid' : '' }}" placeholder="{{ __('Title') }}" value="{{ old('name', 'Title') }}" required autofocus>
+                                    <input type="text" name="title" id="input-title"
+                                           class="form-control form-control-alternative{{ $errors->has('title') ? ' is-invalid' : '' }}"
+                                           placeholder="Title" value="{{ old('title', $model->title) }}"
+                                           required autofocus>
 
                                     @if ($errors->has('title'))
                                         <span class="invalid-feedback" role="alert">
@@ -36,7 +54,12 @@
                                 </div>
                                 <div class="form-group{{ $errors->has('Image') ? ' has-danger' : '' }}">
                                     <label class="form-control-label" for="input-image">{{ __('Image') }}</label>
-                                    <input type="file" name="image" id="input-main-image" class="form-control form-control-alternative{{ $errors->has('image') ? ' is-invalid' : '' }}" value="{{ old('image', 'image') }}" required>
+                                    <input type="file" name="image" id="input-main-image"
+                                           class="form-control form-control-alternative{{ $errors->has('image') ? ' is-invalid' : '' }}">
+
+                                    @if (!empty($config['image']))
+                                        <img src="{{ $config['image'] }}" alt="preview" width="30" height="30"/>
+                                    @endif
 
                                     @if ($errors->has('image'))
                                         <span class="invalid-feedback" role="alert">

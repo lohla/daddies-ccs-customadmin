@@ -27,12 +27,23 @@
                                 @method('put')
                             @endif
 
-                            <h6 class="heading-small text-muted mb-4">{{ __('Configuration') }}</h6>
+                            <h6 class="heading-small text-muted mb-4">{{ __('Configuration') }}
+                                @if (Session::has('error'))
+                                    <p>{{ Session::get('error') }}</p>
+                                @endif
+                                @if (Session::has('success'))
+                                    <p>{{ Session::get('success') }}</p>
+                                @endif
+                            </h6>
 
                             <div class="pl-lg-4">
                                 <div class="form-group{{ $errors->has('title') ? ' has-danger' : '' }}">
                                     <label class="form-control-label" for="input-title">{{ __('Title') }}</label>
-                                    <input type="text" name="title" id="input-title" class="form-control form-control-alternative{{ $errors->has('title') ? ' is-invalid' : '' }}" value="{{ old('title', $model->title) }}" required autofocus>
+                                    <input type="text" name="title" id="input-title"
+                                           class="form-control form-control-alternative{{ $errors->has('title') ? ' is-invalid' : '' }}"
+                                           value="{{ old('title', $model->title) }}"
+                                           placeholder="Title"
+                                           required autofocus>
 
                                     @if ($errors->has('title'))
                                         <span class="invalid-feedback" role="alert">
