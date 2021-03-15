@@ -7,7 +7,6 @@ namespace App\Http\Controllers;
 
 use App\Quasi;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Session;
 use Psr\Log\LoggerInterface;
 
 abstract class EditController extends Controller

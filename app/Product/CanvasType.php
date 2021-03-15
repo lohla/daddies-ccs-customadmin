@@ -1,11 +1,11 @@
 <?php
 /**
  * @author      Guidance Magento Team <magento@guidance.com>
- * @category    Daddies
- * @package     CustomProduct
  * @copyright   Copyright (c) 2021 Guidance Solutions (http://www.guidance.com)
  */
-class Daddies_CustomProduct_Model_Quasi_Attribute_Source_CanvasType extends Mage_Eav_Model_Entity_Attribute_Source_Abstract
+namespace App\Product;
+
+class CanvasType
 {
     const T_SHIRT = 'T-SHIRT';
     const SKATEBOARD = 'SKATEBOARD';
@@ -15,7 +15,6 @@ class Daddies_CustomProduct_Model_Quasi_Attribute_Source_CanvasType extends Mage
     public function getAllOptions()
     {
         return [
-            ['value' => '', 'label' => ''],
             ['value' => self::SKATEBOARD, 'label' => 'Skateboard'],
             ['value' => self::T_SHIRT,    'label' => 'T-Shirt'],
             ['value' => self::GRIPTAPE,   'label' => 'Griptape'],

@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Edit;
+use App\Http\Controllers\ProductController;
 
 
 /*
@@ -39,3 +40,10 @@ Route::put('/special-collab', [Edit\SpecialCollabController::class, 'update'])->
 Route::post('/special-collab', [Edit\SpecialCollabController::class, 'update'])->name('collab.post');
 
 Route::get('/{id}/edit', [Edit\ChangeImageController::class, 'edit'])->name('edit');
+
+Route::get('/products/create', [ProductController::class, 'edit'])->name('product.create');
+Route::get('/products/{sku}', [ProductController::class, 'get'])->name('product.config');
+Route::get('/products', [ProductController::class, 'list'])->name('product.list');
+Route::put('/products', [ProductController::class, 'update'])->name('product.put');
+Route::post('/products', [ProductController::class, 'update'])->name('product.post');
+Route::get('/products/{id}/edit', [ProductController::class, 'edit'])->name('product.edit');
