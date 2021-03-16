@@ -26,23 +26,23 @@ class Product extends Model
     public function getToolOptions(): array
     {
         $options = [];
-        $options['type'] = $this->getCanvasType();
-        $options['direction'] = $this->getInitDirect();
-        $options['background'] = $this->getInitBackColor();
+        $options['type'] = $this->canvas_type;
+        $options['direction'] = $this->init_direct;
+        $options['background'] = $this->init_back_color;
         $options['exportWithBackground'] = true;
 
-        $options['preview'] = ($this->getShowPreviewImage() && $this->getPreviewImage())
-            ? asset($this->getPreviewImage())
+        $options['preview'] = ($this->show_preview_image && $this->preview_image)
+            ? asset($this->preview_image)
             : false;
 
         $options['tools'] = [
             'artboardDirection' => true,
-            'layersList' => (bool)$this->getShowLayersList(),
-            'backgroundSelector' => $this->getEnableBackground() ? ['type' => 'simple', 'label' => null] : false,
-            'addImage' => (bool)$this->getEnableAddImage(),
-            'addText' => (bool)$this->getEnableAddText(),
-            'itemsLibrary' => $this->getToolConfig($this->getImageLibrary()),
-            'collabConfig' => $this->getToolConfig($this->getSpecialCollab()),
+            'layersList' => (bool)$this->show_layers_list,
+            'backgroundSelector' => $this->enable_background ? ['type' => 'simple', 'label' => null] : false,
+            'addImage' => (bool)$this->enable_add_image,
+            'addText' => (bool)$this->enable_add_text,
+            'itemsLibrary' => $this->getToolConfig($this->image_library),
+            'collabConfig' => $this->getToolConfig($this->special_collab),
             'customImageChange' => $this->getChangeImageConfig(),
             'customText' => $this->getEditTextConfig(),
         ];
@@ -77,7 +77,7 @@ class Product extends Model
                 $options['direction'] = Direction::VERTICAL;
                 $options['tools']['artboardDirection'] = false;
 
-                if ($this->getEnableBackground()) {
+                if ($this->enable_background) {
                     $options['tools']['backgroundSelector'] = ['type' => 'custom', 'label' => __('T-Shirt Color')];
                 }
                 break;
@@ -90,7 +90,7 @@ class Product extends Model
                 $options['tools']['artboardDirection'] = false;
                 $options['tools']['artistSeries'] = false;
 
-                if ($this->getEnableBackground()) {
+                if ($this->enable_background) {
                     $options['tools']['backgroundSelector'] = ['type' => 'custom', 'label' => __('Pants Color')];
                 }
                 $options['tabs'] = [
@@ -100,7 +100,7 @@ class Product extends Model
                         "title" => __("Front of leg"),
                         "groupTitle" => __("Left Leg"),
                         "fullTitle" => __("Front of left leg"),
-                        "image" => asset('images/customization-tool/cuff-left-back.png'),
+                        "image" => $this->getSkinUrl('images/customization-tool/cuff-left-back.png'),
                         "preview" => null
                     ],
                     [
@@ -144,9 +144,9 @@ class Product extends Model
         $options['exportWithBackground'] = true;
 
         $options['tools'] = [
-            'addImage' => (bool)$this->getCustomAddImage(),
-            'addText' => (bool)$this->getCustomAddText(),
-            'itemsLibrary' => $this->isCustomTopToolEnabled() ? $this->getToolConfig($this->getCustomTop()) : false,
+            'addImage' => (bool)$this->custom_add_image,
+            'addText' => (bool)$this->custom_add_text,
+            'itemsLibrary' => $this->isCustomTopToolEnabled() ? $this->getToolConfig($this->custom_top) : false,
             'artistSeries' => false,
             'artboardDirection' => false,
             'backgroundSelector' => false,
@@ -161,12 +161,12 @@ class Product extends Model
 
     public function isCustomTopToolEnabled(): bool
     {
-        return $this->getCustomTopEnabled() && $this->getCustomTop();
+        return $this->custom_top_enabled && $this->custom_top;
     }
 
     protected function getColorByNumberConfig()
     {
-        $cbn = $this->getColorByNumber();
+        $cbn = $this->color_by_number;
 
         if (is_array($cbn) && isset($cbn['type'], $cbn['w'], $cbn['h'], $cbn['x'], $cbn['y'])) {
             $config = $this->getToolConfig($cbn);
@@ -202,7 +202,7 @@ class Product extends Model
 
     protected function getChangeImageConfig()
     {
-        $img = $this->getChangeImage();
+        $img = $this->change_image;
 
         if (is_array($img) && isset($img['type'], $img['fw'], $img['fh'], $img['fx'], $img['fy'], $img['ix'], $img['iy'], $img['iw'], $img['ih'])) {
             $config = $this->getToolConfig($img);
@@ -225,7 +225,7 @@ class Product extends Model
 
     protected function getEditTextConfig()
     {
-        $opts = $this->getEditText();
+        $opts = $this->edit_text;
 
         if (is_array($opts) && isset($opts['type'], $opts['scale'], $opts['x'], $opts['y'])) {
             $config = $this->getToolConfig($opts);

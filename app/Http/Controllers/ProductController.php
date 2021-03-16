@@ -19,7 +19,7 @@ class ProductController extends Controller
             if (!$product) {
                 return response()->json('Product not found', 404);
             }
-            return response()->json($product->getToolConfig());
+            return response()->json($product->getToolOptions());
         } catch (\Throwable $e) {
             $logger->error($e);
 
