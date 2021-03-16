@@ -12,13 +12,14 @@ class CanvasType
     const GRIPTAPE = 'GRIPTAPE';
     const PANTS = 'PANTS';
 
-    public function getAllOptions()
+    static public function getAllOptions()
     {
         return [
-            ['value' => self::SKATEBOARD, 'label' => 'Skateboard'],
-            ['value' => self::T_SHIRT,    'label' => 'T-Shirt'],
-            ['value' => self::GRIPTAPE,   'label' => 'Griptape'],
-            ['value' => self::PANTS,      'label' => 'Cuff (Pants)']
+            '' => '',
+            self::SKATEBOARD => 'Skateboard',
+            self::T_SHIRT => 'T-Shirt',
+            self::GRIPTAPE => 'Griptape',
+            self::PANTS => 'Cuff (Pants)',
         ];
     }
 }

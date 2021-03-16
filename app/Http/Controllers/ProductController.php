@@ -6,7 +6,6 @@
 namespace App\Http\Controllers;
 
 use App\Product;
-use App\Quasi;
 use Illuminate\Http\Request;
 use Psr\Log\LoggerInterface;
 
@@ -43,30 +42,27 @@ class ProductController extends Controller
                     ->route('product.list')
                     ->with('error', 'This product no longer exists.');
             }
-            return view('product.edit', compact($product));
+            return view('product.edit', ['product' => $product]);
         }
         return view('product.edit');
     }
 
     public function update(LoggerInterface $logger, Request $request)
     {
-        if ($request->id) {
-            $product = Product::find($request->id);
-
-            if (!$product) {
-                return redirect()
-                    ->back()
-                    ->with('error', 'This product no longer exists.');
-            }
-        }
         try {
-            Product::updateOrCreate(
-                [
-                    'sku' => $request->sku,
+            if (!$request->id) {
+                $product = Product::create($request->all());
+            } else {
+                $product = Product::find($request->id);
 
-                ],
-                ['id' => $request->id]
-            );
+                if (!$product) {
+                    return redirect()
+                        ->back()
+                        ->with('error', 'This product no longer exists.');
+                }
+                $product->update($request->all());
+            }
+            $product->save();
         } catch (\Exception $e) {
             $logger->error($e);
 

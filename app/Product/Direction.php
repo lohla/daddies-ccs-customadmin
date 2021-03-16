@@ -10,11 +10,12 @@ class Direction
     const HORIZONTAL = 'horizontal';
     const VERTICAL = 'vertical';
 
-    public function getAllOptions()
+    static public function getAllOptions()
     {
         return [
-            ['value' => self::HORIZONTAL, 'label' => 'Horizontal'],
-            ['value' => self::VERTICAL,   'label' => 'Vertical'],
+            '' => '',
+            self::HORIZONTAL => 'Horizontal',
+            self::VERTICAL => 'Vertical',
         ];
     }
 }

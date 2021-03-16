@@ -32,9 +32,9 @@
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link nav-link-icon" href="">
+                    <a class="nav-link nav-link-icon" href="{{ route('product.list') }}">
                         <i class="ni ni-circle-08"></i>
-                        <span class="nav-link-inner--text">{{ __('Register') }}</span>
+                        <span class="nav-link-inner--text">{{ __('Products') }}</span>
                     </a>
                 </li>
                 <li class="nav-item">
