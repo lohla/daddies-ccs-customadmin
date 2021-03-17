@@ -9,16 +9,22 @@
                         </div>
                     </div>
                     <div class="card-body">
-                        <form method="post" action="{{ route('collab.put') }}" autocomplete="off">
+                        <form method="post" action="{{ route('collab.put') }}" autocomplete="off" enctype="multipart/form-data">
                             @csrf
-                            @method('put')
+
+                            @if ($model->id)
+                                @method('post')
+                                <input type="hidden" name="id" value="{{ $model->id }}">
+                            @else
+                                @method('put')
+                            @endif
 
                             <h6 class="heading-small text-muted mb-4">{{ __('Configuration') }}</h6>
 
                             <div class="pl-lg-4">
                                 <div class="form-group{{ $errors->has('title') ? ' has-danger' : '' }}">
                                     <label class="form-control-label" for="input-title">{{ __('Title') }}</label>
-                                    <input type="text" name="title" id="input-title" class="form-control form-control-alternative{{ $errors->has('title') ? ' is-invalid' : '' }}" placeholder="{{ __('Title') }}" value="{{ old('name', 'Title') }}" required autofocus>
+                                    <input type="text" name="title" id="input-title" class="form-control form-control-alternative{{ $errors->has('title') ? ' is-invalid' : '' }}" placeholder="{{ __('Title') }}" value="{{ old('title', $model->title) }}" required autofocus>
 
                                     @if ($errors->has('title'))
                                         <span class="invalid-feedback" role="alert">
@@ -28,31 +34,37 @@
                                 </div>
                                 <div class="form-group{{ $errors->has('artboard') ? ' has-danger' : '' }}">
                                     <label class="form-control-label" for="input-artboard">{{ __('Artboard Background Image') }}</label>
-                                    <input type="file" name="artboard" id="input-artboard" class="form-control form-control-alternative{{ $errors->has('artboard') ? ' is-invalid' : '' }}" value="{{ old('image', 'artboard') }}" required>
-
+                                    <input type="file" name="artboard" id="input-artboard" class="form-control form-control-alternative{{ $errors->has('artboard') ? ' is-invalid' : '' }}"/>
+                                    @if (!empty($config['artboardImage']))
+                                        <img src="{{ $config['artboardImage'] }}" alt="preview" width="30" height="30"/>
+                                    @endif
                                     @if ($errors->has('artboard'))
                                         <span class="invalid-feedback" role="alert">
-                                            <strong>{{ $errors->first('image') }}</strong>
+                                            <strong>{{ $errors->first('artboard') }}</strong>
                                         </span>
                                     @endif
                                 </div>
                                 <div class="form-group{{ $errors->has('skin') ? ' has-danger' : '' }}">
                                     <label class="form-control-label" for="input-skin">{{ __('Sidebar Background Image') }}</label>
-                                    <input type="file" name="skin" id="input-skin" class="form-control form-control-alternative{{ $errors->has('skin') ? ' is-invalid' : '' }}" value="{{ old('image', 'artboard') }}" required>
-
-                                    @if ($errors->has('artboard'))
+                                    <input type="file" name="skin" id="input-skin" class="form-control form-control-alternative{{ $errors->has('skin') ? ' is-invalid' : '' }}"/>
+                                    @if (!empty($config['skinImage']['main']))
+                                        <img src="{{ $config['skinImage']['main'] }}" alt="preview" width="30" height="30"/>
+                                    @endif
+                                    @if ($errors->has('skin'))
                                         <span class="invalid-feedback" role="alert">
-                                            <strong>{{ $errors->first('image') }}</strong>
+                                            <strong>{{ $errors->first('skin') }}</strong>
                                         </span>
                                     @endif
                                 </div>
                                 <div class="form-group{{ $errors->has('skin_mobile') ? ' has-danger' : '' }}">
                                     <label class="form-control-label" for="input-skin_mobile">{{ __('Sidebar Background Image (Mobile)') }}</label>
-                                    <input type="file" name="image" id="input-skin_mobile" class="form-control form-control-alternative{{ $errors->has('skin_mobile') ? ' is-invalid' : '' }}" value="{{ old('image', 'artboard') }}" required>
-
-                                    @if ($errors->has('artboard'))
+                                    <input type="file" name="skin_mobile" id="input-skin_mobile" class="form-control form-control-alternative{{ $errors->has('skin_mobile') ? ' is-invalid' : '' }}"/>
+                                    @if (!empty($config['skinImage']['mobile']))
+                                        <img src="{{ $config['skinImage']['mobile'] }}" alt="preview" width="30" height="30"/>
+                                    @endif
+                                    @if ($errors->has('skin_mobile'))
                                         <span class="invalid-feedback" role="alert">
-                                            <strong>{{ $errors->first('image') }}</strong>
+                                            <strong>{{ $errors->first('skin_mobile') }}</strong>
                                         </span>
                                     @endif
                                 </div>
