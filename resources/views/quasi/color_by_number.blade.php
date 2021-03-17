@@ -1,23 +1,14 @@
-@extends('layouts.app', ['title' => __('User Profile')])
-
-@section('content')
-    @include('quasi.partials.header', [
-        'title' => __('Special Collaboration') ,
-        'description' => __('Special collaboration tool blah-blah...'),
-        'class' => 'col-lg-7'
-    ])
-
-    <div class="container-fluid mt--7">
+@include('header', ['page_name' => 'Customization Tools — Color by Number'])
         <div class="row">
             <div class="col-xl-8 order-xl-1">
                 <div class="card bg-secondary shadow">
                     <div class="card-header bg-white border-0">
                         <div class="row align-items-center">
-                            <h3 class="col-12 mb-0">{{ __('Special Collaboration Tool') }}</h3>
+                            <h3 class="col-12 mb-0">{{ __('Color by Number Tool') }}</h3>
                         </div>
                     </div>
                     <div class="card-body">
-                        <form method="post" action="{{ route('collab.put') }}" autocomplete="off">
+                        <form method="post" action="{{ route('cbn.put') }}" autocomplete="off">
                             @csrf
                             @method('put')
 
@@ -34,39 +25,43 @@
                                         </span>
                                     @endif
                                 </div>
-                                <div class="form-group{{ $errors->has('artboard') ? ' has-danger' : '' }}">
-                                    <label class="form-control-label" for="input-artboard">{{ __('Artboard Background Image') }}</label>
-                                    <input type="file" name="artboard" id="input-artboard" class="form-control form-control-alternative{{ $errors->has('artboard') ? ' is-invalid' : '' }}" value="{{ old('image', 'artboard') }}" required>
+                                <div class="form-group{{ $errors->has('view') ? ' has-danger' : '' }}">
+                                    <label class="form-control-label" for="input-title">{{ __('View') }}</label>
+                                    <select name="view" id="input-select" class="form-control form-control-alternative{{ $errors->has('view') ? ' is-invalid' : '' }}">
+                                        <option value="number" selected="selected">Color by Number</option>
+                                        <option value="area">Color by Area</option>
+                                    </select>
+                                    @if ($errors->has('view'))
+                                        <span class="invalid-feedback" role="alert">
+                                            <strong>{{ $errors->first('view') }}</strong>
+                                        </span>
+                                    @endif
+                                </div>
+                                <div class="form-group{{ $errors->has('areas') ? ' has-danger' : '' }}">
+                                    <label class="form-control-label" for="input-areas">{{ __('Areas') }}</label>
+                                    <input type="file" name="areas" id="input-areas" class="form-control form-control-alternative{{ $errors->has('areas') ? ' is-invalid' : '' }}" value="{{ old('areas', 'areas') }}" >
 
-                                    @if ($errors->has('artboard'))
+                                    @if ($errors->has('areas'))
+                                        <span class="invalid-feedback" role="alert">
+                                            <strong>{{ $errors->first('areas') }}</strong>
+                                        </span>
+                                    @endif
+                                </div>
+                                <div class="form-group{{ $errors->has('palette') ? ' has-danger' : '' }}">
+                                    <label class="form-control-label" for="input-palette">{{ __('Palette') }}</label>
+                                    <input type="file" name="palette" id="input-palette" class="form-control form-control-alternative{{ $errors->has('palette') ? ' is-invalid' : '' }}" value="{{ old('palette', 'palette') }}">
+
+                                    @if ($errors->has('image'))
                                         <span class="invalid-feedback" role="alert">
                                             <strong>{{ $errors->first('image') }}</strong>
                                         </span>
                                     @endif
                                 </div>
-                                <div class="form-group{{ $errors->has('skin') ? ' has-danger' : '' }}">
-                                    <label class="form-control-label" for="input-skin">{{ __('Sidebar Background Image') }}</label>
-                                    <input type="file" name="skin" id="input-skin" class="form-control form-control-alternative{{ $errors->has('skin') ? ' is-invalid' : '' }}" value="{{ old('image', 'artboard') }}" required>
-
-                                    @if ($errors->has('artboard'))
-                                        <span class="invalid-feedback" role="alert">
-                                            <strong>{{ $errors->first('image') }}</strong>
-                                        </span>
-                                    @endif
-                                </div>
-                                <div class="form-group{{ $errors->has('skin_mobile') ? ' has-danger' : '' }}">
-                                    <label class="form-control-label" for="input-skin_mobile">{{ __('Sidebar Background Image (Mobile)') }}</label>
-                                    <input type="file" name="image" id="input-skin_mobile" class="form-control form-control-alternative{{ $errors->has('skin_mobile') ? ' is-invalid' : '' }}" value="{{ old('image', 'artboard') }}" required>
-
-                                    @if ($errors->has('artboard'))
-                                        <span class="invalid-feedback" role="alert">
-                                            <strong>{{ $errors->first('image') }}</strong>
-                                        </span>
-                                    @endif
-                                </div>
-
                                 <div class="text-center">
                                     <button type="submit" class="btn btn-success mt-4">{{ __('Save') }}</button>
+                                    @if (($model->id ?? false))
+                                        <a href="{{ route('delete', $model->id) }}" class="btn btn-link mt-4">{{ __('Delete') }}</a>
+                                    @endif
                                 </div>
                             </div>
                         </form>
@@ -75,6 +70,4 @@
             </div>
         </div>
 
-        @include('layouts.footers.auth')
-    </div>
-@endsection
+@include('footer')

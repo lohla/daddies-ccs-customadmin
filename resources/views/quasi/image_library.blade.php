@@ -1,13 +1,5 @@
-@extends('layouts.app', ['title' => __('User Profile')])
+@include('header', ['page_name' => 'Customization Tools — Image Library'])
 
-@section('content')
-    @include('quasi.partials.header', [
-        'title' => __('Image Library') ,
-        'description' => __('Image library tool blah-blah...'),
-        'class' => 'col-lg-7'
-    ])
-
-    <div class="container-fluid mt--7">
         <div class="row">
             <div class="col-xl-8 order-xl-1">
                 <div class="card bg-secondary shadow">
@@ -54,6 +46,9 @@
                                 </div>
                                 <div class="text-center">
                                     <button type="submit" class="btn btn-success mt-4">{{ __('Save') }}</button>
+                                    @if (($model->id ?? false))
+                                        <a href="{{ route('delete', $model->id) }}" class="btn btn-link mt-4">{{ __('Delete') }}</a>
+                                    @endif
                                 </div>
                             </div>
                         </form>
@@ -62,6 +57,4 @@
             </div>
         </div>
 
-        @include('layouts.footers.auth')
-    </div>
-@endsection
+@include('footer')

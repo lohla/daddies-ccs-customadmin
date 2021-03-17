@@ -13,27 +13,27 @@ class Type
         ChangeImage::TYPE_CODE => [
             'Change Image',        // Name
             ChangeImage::class,    // Class
-            'change_image',        // Template
+            'quasi.change_image',        // Template
         ],
         EditText::TYPE_CODE => [
             'Change Text',
             EditText::class,
-            'edit_text',
+            'quasi.edit_text',
         ],
         ColorByNumber::TYPE_CODE => [
             'Color by Number',
             ColorByNumber::class,
-            'color_by_number',
+            'quasi.color_by_number',
         ],
         ImageLibrary::TYPE_CODE => [
             'Image Library',
             ImageLibrary::class,
-            'image_library',
+            'quasi.image_library',
         ],
         SpecialCollab::TYPE_CODE => [
             'Special Collaboration',
             SpecialCollab::class,
-            'special_collab',
+            'quasi.special_collab',
         ],
     ];
 

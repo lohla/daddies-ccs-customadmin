@@ -27,10 +27,6 @@ class ProductController extends Controller
         }
     }
 
-    public function list()
-    {
-        return view('product.list', ['products' => Product::all()]);
-    }
 
     public function edit(?int $id = null)
     {
@@ -39,7 +35,7 @@ class ProductController extends Controller
 
             if (!$product) {
                 return redirect()
-                    ->route('product.list')
+                    ->route('products')
                     ->with('error', 'This product no longer exists.');
             }
             return view('product.edit', ['product' => $product]);
@@ -66,13 +62,34 @@ class ProductController extends Controller
         } catch (\Exception $e) {
             $logger->error($e);
 
+            $message =  ($e->getCode() == 23000)
+                ? __('Product with such SKU already exists.')
+                : $e->getMessage();
+
             return redirect()
                 ->back()
+                ->with('error', $message);
+        }
+
+        return redirect()
+            ->route('products')
+            ->with('success', 'The product has been successfully saved.');
+    }
+
+    public function delete(LoggerInterface $logger, int $id)
+    {
+        try {
+            Product::destroy($id);
+        } catch (\Throwable $e) {
+            $logger->error($e);
+
+            return redirect()
+                ->route('products')
                 ->with('error', $e->getMessage());
         }
 
         return redirect()
-            ->route('product.list')
-            ->with('success', 'The product has been successfully saved.');
+            ->route('products')
+            ->with('success', 'The product has been deleted.');
     }
 }

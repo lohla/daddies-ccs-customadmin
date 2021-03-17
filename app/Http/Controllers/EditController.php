@@ -5,6 +5,7 @@
  */
 namespace App\Http\Controllers;
 
+use App\Product;
 use App\Quasi;
 use Illuminate\Http\Request;
 use Psr\Log\LoggerInterface;
@@ -84,8 +85,25 @@ abstract class EditController extends Controller
         }
 
         return redirect()
-            ->route('grid')
+            ->route('quasi')
             ->with('success', 'The customization has been successfully saved');
+    }
+
+    public function delete(int $id)
+    {
+        try {
+            Quasi::destroy($id);
+        } catch (\Throwable $e) {
+            $this->logger->error($e);
+
+            return redirect()
+                ->route('quasi')
+                ->with('error', $e->getMessage());
+        }
+
+        return redirect()
+            ->route('quasi')
+            ->with('success', 'The product has been deleted.');
     }
 
     protected function createQuasiModel(): Quasi

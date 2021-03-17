@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Edit;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\IndexController;
 
 
 /*
@@ -16,8 +17,8 @@ use App\Http\Controllers\ProductController;
 |
 */
 
-Route::get('/home', 'HomeController@index')->name('home');
-Route::get('/', 'IndexController@index')->name('grid');
+Route::get('/',  [IndexController::class, 'quasi'])->name('quasi');
+Route::get('/products', [IndexController::class, 'products'])->name('products');
 
 Route::get('/change-image/create', [Edit\ChangeImageController::class, 'create'])->name('change_image.create');
 Route::put('/change-image', [Edit\ChangeImageController::class, 'update'])->name('change_image.put');
@@ -40,10 +41,11 @@ Route::put('/special-collab', [Edit\SpecialCollabController::class, 'update'])->
 Route::post('/special-collab', [Edit\SpecialCollabController::class, 'update'])->name('collab.post');
 
 Route::get('/{id}/edit', [Edit\ChangeImageController::class, 'edit'])->name('edit');
+Route::get('/{id}/delete', [Edit\ChangeImageController::class, 'delete'])->name('delete');
 
+Route::get('/tool-config/{sku}', [ProductController::class, 'get'])->name('product.config');
 Route::get('/products/create', [ProductController::class, 'edit'])->name('product.create');
-Route::get('/products/{sku}', [ProductController::class, 'get'])->name('product.config');
-Route::get('/products', [ProductController::class, 'list'])->name('product.list');
 Route::put('/products', [ProductController::class, 'update'])->name('product.put');
 Route::post('/products', [ProductController::class, 'update'])->name('product.post');
 Route::get('/products/{id}/edit', [ProductController::class, 'edit'])->name('product.edit');
+Route::get('/products/{id}/delete', [ProductController::class, 'delete'])->name('product.delete');
