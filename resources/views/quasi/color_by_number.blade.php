@@ -8,9 +8,15 @@
                         </div>
                     </div>
                     <div class="card-body">
-                        <form method="post" action="{{ route('cbn.put') }}" autocomplete="off">
+                        <form method="post" action="{{ route('cbn.put') }}" autocomplete="off" enctype="multipart/form-data">
                             @csrf
-                            @method('put')
+
+                            @if ($model->id)
+                                @method('post')
+                                <input type="hidden" name="id" value="{{ $model->id }}">
+                            @else
+                                @method('put')
+                            @endif
 
                             <h6 class="heading-small text-muted mb-4">{{ __('Configuration') }}</h6>
 
