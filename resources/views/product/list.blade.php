@@ -46,6 +46,7 @@
                                     </a>
                                     <div class="dropdown-menu dropdown-menu-right dropdown-menu-arrow">
                                         <a class="dropdown-item" href="{{ route('product.edit', ['id' => $p->id]) }}">Edit</a>
+                                        <a class="dropdown-item" target="_blank" href="{{ route('product.config', ['sku' => $p->sku]) }}">Get Configuration</a>
                                     </div>
                                 </div>
                             </td>
