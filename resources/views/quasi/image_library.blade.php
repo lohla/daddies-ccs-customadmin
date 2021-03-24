@@ -1,5 +1,8 @@
-@include('header', ['page_name' => 'Customization Tools — Image Library'])
+@extends('layouts.app')
 
+@section('title', 'Customization Tools — Image Library')
+
+@section('content')
         <div class="row">
             <div class="col-xl-8 order-xl-1">
                 <div class="card bg-secondary shadow">
@@ -62,5 +65,4 @@
                 </div>
             </div>
         </div>
-
-@include('footer')
+@endsection

@@ -1,4 +1,8 @@
-@include('header', ['page_name' => 'Customization Tools — Color by Number'])
+@extends('layouts.app')
+
+@section('title', 'Customization Tools — Color by Number')
+
+@section('content')
         <div class="row">
             <div class="col-xl-8 order-xl-1">
                 <div class="card bg-secondary shadow">
@@ -75,5 +79,4 @@
                 </div>
             </div>
         </div>
-
-@include('footer')
+@endsection

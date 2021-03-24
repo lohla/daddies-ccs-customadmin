@@ -1,5 +1,8 @@
-@include('header', ['page_name' => 'Products'])
+@extends('layouts.app')
 
+@section('title', empty($product) ? 'Add Product' : 'Edit Product')
+
+@section('content')
 <div class="row">
             <div class="col-xl-8 order-xl-1">
                 <div class="card bg-secondary shadow">
@@ -324,5 +327,4 @@
                 </div>
             </div>
         </div>
-
-@include('footer')
+@endsection

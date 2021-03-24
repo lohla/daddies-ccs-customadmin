@@ -36,6 +36,19 @@
                     </header>
 
                     <div class="page-content col-12">
+                        @if (Session::has('error'))
+                            <div class="alert alert-danger text-center" role="alert">{{ Session::get('error') }}</div>
+                        @endif
+                        @if (Session::has('warning'))
+                            <div class="alert alert-warning text-center" role="alert">{{ Session::get('warning') }}</div>
+                        @endif
+                        @if (Session::has('success'))
+                            <div class="alert alert-success text-center" role="alert">{{ Session::get('success') }}</div>
+                        @endif
+                        @if (Session::has('info'))
+                            <div class="alert alert-info text-center" role="alert">{{ Session::get('info') }}</div>
+                        @endif
+
                         @yield('content')
                     </div>
 
