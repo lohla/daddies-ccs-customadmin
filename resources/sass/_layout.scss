@@ -1,0 +1,115 @@
+// Default page layout
+.main-wrapper {
+    .main-sidebar {
+        background: $sidebar-background;
+        @include box-shadow($sidebar-box-shadow-bottom);
+
+        .navbar {
+            .navbar-brand {
+                padding: 0;
+            }
+
+            .navbar-brand-img,
+            .navbar-brand > img {
+                max-width: 100%;
+                max-height: 2.5rem;
+            }
+
+            @include media-breakpoint-down($layout-breakpoint-mobile) {
+                .navbar-brand {
+                    margin: 0 0 0 auto;
+                }
+
+                .container,
+                .container-fluid {
+                    padding-left: $grid-gutter-width/2;
+                    padding-right: $grid-gutter-width/2;
+                }
+
+                .navbar-collapse {
+                    position: absolute;
+                    top: 100%;
+                    left: 0;
+                    right: 0;
+                    padding: $grid-gutter-width/2;
+                    border-top: 1px solid $secondary;
+                    background: $dropdown-bg;
+                    @include box-shadow($dropdown-box-shadow);
+                }
+            }
+
+            @include media-breakpoint-up($layout-breakpoint-desktop) {
+                .navbar-brand {
+                    margin: 0 1.5rem 0  0;
+                }
+
+                .navbar-nav {
+                    flex-grow: 1;
+                    justify-content: center;
+                    margin-right: 6.5rem;   // space from the right side for correct alignment
+
+                    .nav-link {
+                        font-weight: $font-weight-medium;
+                    }
+                }
+            }
+        }
+    }
+
+    .page-header {
+        background: $dark-gray;
+        padding-top: 1.5rem;
+        padding-bottom: 1.5rem;
+
+        h1 {
+            margin: 0;
+            color: transparent;
+            -webkit-text-stroke-width: 1px;
+            -webkit-text-stroke-color: $white;
+            font-size: 2rem;
+            text-transform: uppercase;
+            text-align: center;
+
+            @include media-breakpoint-up($layout-breakpoint-desktop) {
+                margin: 0.5rem 0;
+                font-size: 2.5rem;
+            }
+        }
+
+        & + .page-content {
+            padding-top: 1.5rem;
+            padding-bottom: 1.5rem;
+        }
+    }
+
+    .page-content,
+    .page-footer {
+        max-width: 1440px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+// 2 columns page layout
+.page-layout-2cols {
+    .main-wrapper {
+        @include media-breakpoint-up($layout-breakpoint-desktop) {
+            display: flex;
+            flex-direction: row;
+            align-items: stretch;
+
+            .main-sidebar {
+                width: 250px;
+                @include box-shadow($sidebar-box-shadow-right);
+            }
+
+            .main-content {
+                flex-grow: 1;
+            }
+        }
+    }
+}
+
+// Main sidebar navigation
+
+
