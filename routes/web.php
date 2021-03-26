@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Edit;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\IndexController;
+use App\Http\Controllers\ImageController;
 
 
 /*
@@ -19,6 +20,7 @@ use App\Http\Controllers\IndexController;
 
 Route::get('/',  [IndexController::class, 'quasi'])->name('quasi');
 Route::get('/products', [IndexController::class, 'products'])->name('products');
+Route::post('/image/upload', [ImageController::class, 'upload'])->name('image.upload');
 
 Route::get('/change-image/create', [Edit\ChangeImageController::class, 'create'])->name('change_image.create');
 Route::put('/change-image', [Edit\ChangeImageController::class, 'update'])->name('change_image.put');
@@ -35,6 +37,7 @@ Route::post('/color-by-number', [Edit\ColorByNumberController::class, 'update'])
 Route::get('/image-library/create', [Edit\ImageLibraryController::class, 'create'])->name('imglib.create');
 Route::put('/image-library', [Edit\ImageLibraryController::class, 'update'])->name('imglib.put');
 Route::post('/image-library', [Edit\ImageLibraryController::class, 'update'])->name('imglib.post');
+Route::post('/image-library/upload', [Edit\ImageLibraryController::class, 'upload'])->name('imglib.upload');
 
 Route::get('/special-collab/create', [Edit\SpecialCollabController::class, 'create'])->name('collab.create');
 Route::put('/special-collab', [Edit\SpecialCollabController::class, 'update'])->name('collab.put');
