@@ -51,7 +51,7 @@ abstract class EditController extends Controller
 
         if (!$model) {
             return redirect()
-                ->route('grid')
+                ->route('quasi')
                 ->with('error', 'This product customization no longer exists.');
         }
 
@@ -85,7 +85,7 @@ abstract class EditController extends Controller
         }
 
         return redirect()
-            ->route('quasi')
+            ->back()
             ->with('success', 'The customization has been successfully saved');
     }
 

@@ -22,34 +22,33 @@ class EditTextController extends EditController
         if (!$model instanceof EditText) {
             throw new \InvalidArgumentException('Invalid model type');
         }
-        $opt = $request->get('product')['options'][1] ?? null;
+        $inputs = $request->all();
 
-        if (!isset($opt['font_family'], $opt['font_size'], $opt['color'], $opt['title'])) {
+        if (!isset($inputs['font_family'], $inputs['font_size'], $inputs['color'], $inputs['title'])) {
             throw new \Exception("Required field hasn't been set");
         }
-        if ($opt) {
-            $model->setTitle($opt['title'] ?? null)
+        if ($inputs) {
+            $model->setTitle($inputs['title'])
                 ->resetConfig()
-                ->setMainImagePosition((int)$opt['x'] ?? 0, (int)$opt['y'] ?? 0)
-                ->setMainImageSize((int)$opt['w'] ?? 0, (int)$opt['h'] ?? 0)
+                ->setMainImageProps((int)$inputs['x'] ?? 0, (int)$inputs['y'] ?? 0,(int)$inputs['w'] ?? 0, (int)$inputs['h'] ?? 0)
                 ->setFontStyle(
-                    $opt['font_family'],
-                    $opt['color'],
-                    $opt['font_size'],
-                    $opt['bold'] ?? false,
-                    $opt['italic'] ?? false,
-                    $opt['underline'] ?? false
+                    $inputs['font_family'],
+                    $inputs['color'],
+                    $inputs['font_size'],
+                    $inputs['bold'] ?? false,
+                    $inputs['italic'] ?? false,
+                    $inputs['underline'] ?? false
                 );
 
-            if (isset($opt['values']) && is_array($opt['values'])) {
-                foreach ($opt['values'] as $text) {
+            if (isset($inputs['items']) && is_array($inputs['items'])) {
+                foreach ($inputs['items'] as $text) {
                     if (isset($text['title'], $text['x'], $text['y']) && (!isset($text['is_delete']) || !$text['is_delete'])) {
                         $model->addText($text['title'], $text['x'], $text['y']);
                     }
                 }
             }
-            if (isset($opt['preview_image']) && !empty($opt['preview_image'])) {
-                $package = explode(',', $opt['preview_image'], 2);
+            if (isset($inputs['preview_image']) && !empty($inputs['preview_image'])) {
+                $package = explode(',', $inputs['preview_image'], 2);
 
                 if (count($package) != 2) {
                     throw new \InvalidArgumentException('Unable to save preview.');
@@ -63,11 +62,11 @@ class EditTextController extends EditController
                 $model->importPreviewImage($image);
             }
         }
-        $uploadedImage = $_FILES['product']['tmp_name']['options'][1]['main_image'] ?? null;
 
-        if ($uploadedImage) {
+        $mainImage = $request->file('main_image');
+        if ($mainImage) {
             $model->save();
-            $model->importMainImage(new \SplFileInfo($uploadedImage));
+            $model->importMainImage($mainImage);
         }
     }
 }

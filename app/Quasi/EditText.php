@@ -5,6 +5,8 @@
  */
 namespace App\Quasi;
 
+use Illuminate\Http\UploadedFile;
+
 class EditText extends \App\Quasi\Image
 {
     const TYPE_CODE = 'text';
@@ -48,30 +50,32 @@ class EditText extends \App\Quasi\Image
 
     public function setFontStyle(string $family, string $color, int $size, bool $bold, bool $italic, bool $underline)
     {
-        $this->config[self::FONT] = [
+        $this->setConfig(self::FONT, [
             self::COLOR => $color,
             self::FAMILY => $family,
             self::SIZE => $size,
             self::BOLD => $bold,
             self::ITALIC => $italic,
             self::UNDERLINE => $underline,
-        ];
+        ]);
 
         return $this;
     }
 
     public function addText(string $title, int $x, int $y)
     {
-        $this->config[self::ITEMS][] = [
+        $confItems = $this->config[self::ITEMS];
+        $confItems[] = [
             self::TITLE => $title,
             'x' => $x,
             'y' => $y,
         ];
+        $this->setConfig(self::ITEMS, $confItems);
 
         return $this;
     }
 
-    public function importMainImage(\SplFileInfo $image)
+    public function importMainImage(UploadedFile $image)
     {
         $this->importImage(self::IMAGE_NAME, $image);
 
@@ -85,18 +89,14 @@ class EditText extends \App\Quasi\Image
         return $this;
     }
 
-    public function setMainImagePosition(int $x, int $y)
+    public function setMainImageProps(int $x, int $y, int $w, int $h)
     {
-        $this->config[self::IMAGE_POSITION]['x'] = $x;
-        $this->config[self::IMAGE_POSITION]['y'] = $y;
-
-        return $this;
-    }
-
-    public function setMainImageSize(int $w, int $h)
-    {
-        $this->config[self::IMAGE_POSITION]['w'] = $w;
-        $this->config[self::IMAGE_POSITION]['h'] = $h;
+        $this->setConfig(self::IMAGE_POSITION, [
+            'x' => $x,
+            'y' => $y,
+            'w' => $w,
+            'h' => $h
+        ]);
 
         return $this;
     }
