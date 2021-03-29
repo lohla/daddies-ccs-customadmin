@@ -12,6 +12,7 @@ See source: https://github.com/debrouchee/dynamicrows
             row                   : 'tr', /* Selector of a line */
             minRows               : 1, /* Minimum visible lines */
             addNewBtn             : '[data-add]:not(.disabled)', /* Selector for "Add Row" button */
+            focusAfterAdd         : true, /* Focus input element after inserting new row */
             removeBtn             : '[data-remove]:not(.disabled)', /* Selector for "Remove Row" button */
             startIndex            : 0, /* Start index of the table elements */
             copyRow               : null, /* Index of the line to be copied; e.g. 2 */
@@ -103,6 +104,10 @@ See source: https://github.com/debrouchee/dynamicrows
 
             if (!settings.preventRenaming) {
                 updateFormNames();
+            }
+
+            if (settings.focusAfterAdd) {
+                $(':input', $rowNew).first().focus();
             }
 
             if (settings.afterAdd) {

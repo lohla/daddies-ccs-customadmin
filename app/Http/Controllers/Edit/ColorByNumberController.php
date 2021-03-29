@@ -22,7 +22,7 @@ class ColorByNumberController extends EditController
         if (!$model instanceof Quasi\ColorByNumber) {
             throw new \InvalidArgumentException('Invalid model type');
         }
-        $defaultPalette = base_path('resources/examples/default_palette.csv');
+        $defaultPalette = base_path('resources/assets/examples/default_palette.csv');
         $model->importPalette(new \SplFileObject($defaultPalette));
     }
 
@@ -31,28 +31,39 @@ class ColorByNumberController extends EditController
         if (!$model instanceof Quasi\ColorByNumber) {
             throw new \InvalidArgumentException('Invalid model type');
         }
-        $option = $requestData['product']['options'][1] ?? null;
 
-        if ($option) {
-            $model->setTitle($option['title'] ?? null)
-                ->setView($option['view'] ?? Quasi\ColorByNumber::VIEW_NUMBER)
+        $request->validate([
+            'title' => 'required',
+            'view' => 'required',
+            'areas_file' => $model->id ? '' : 'required'
+        ], [
+            'title.required' => 'Title is required',
+            'view.required' => 'View is required',
+            'areas_file.required' => 'Please select "Areas" zip-archive'
+        ]);
+
+        $inputs = $request->all();
+
+        if ($inputs) {
+            $model->setTitle($inputs['title'])
+                ->setView($inputs['view'])
                 ->resetColorConfig();
 
-            if (isset($option['values']) && is_array($option['values'])) {
-                usort($option['values'], function ($a, $b) {
+            if (isset($inputs['colors']) && is_array($inputs['colors'])) {
+                usort($inputs['colors'], function ($a, $b) {
                     $sortA = empty($a['sort_order']) ? 1000000 : (int)$a['sort_order'];
                     $sortB = empty($b['sort_order']) ? 1000000 : (int)$b['sort_order'];
 
                     return $sortA - $sortB;
                 });
-                foreach ($option['values'] as $color) {
-                    if (isset($color['title'], $color['color']) && (!isset($color['is_delete']) || !$color['is_delete'])) {
-                        $model->addColor($color['title'], $color['color']);
+                foreach ($inputs['colors'] as $color) {
+                    if (isset($color['title'], $color['code']) && (!isset($color['is_delete']) || !$color['is_delete'])) {
+                        $model->addColor($color['title'], $color['code']);
                     }
                 }
             }
         }
-        $areas = $requestData['areas'] ?? null;
+        $areas = $inputs['areas'] ?? null;
 
         if (is_array($areas)) {
             foreach ($areas as $name => $area) {
@@ -60,13 +71,13 @@ class ColorByNumberController extends EditController
                     ->setAreaDefaultColor($name, $area['default_color'] ?? '');
             }
         }
-        $paletteCsv = $_FILES['product']['tmp_name']['options'][1]['palette'] ?? null;
 
+        $paletteCsv = $request->file('palette_file');
         if ($paletteCsv) {
             $model->importPalette(new \SplFileObject($paletteCsv));
         }
-        $uploadedConfig = $_FILES['product']['tmp_name']['options'][1]['areas'] ?? null;
 
+        $uploadedConfig = $request->file('areas_file');
         if ($uploadedConfig) {
             $config = new ColorByNumber\AreaPatternConfig\Zip('customproduct/quasi_colorByNumber_areaPatternConfig_zip');
             $model->save();
@@ -74,9 +85,9 @@ class ColorByNumberController extends EditController
         }
     }
 
-    public function exampleAction()
+    public function exampleAction(Request $request)
     {
-        switch ($this->getRequest()->getParam('type')) {
+        switch ($request->input('type')) {
             case 'areas':
                 $fileName = 'color_by_number_areas.zip';
                 break;
@@ -91,7 +102,7 @@ class ColorByNumberController extends EditController
 
         $this->_prepareDownloadResponse(
             $fileName,
-            file_get_contents(Mage::getModuleDir('', 'Daddies_CustomProduct') . "/examples/$fileName")
+            file_get_contents(base_path('resources/assets/examples/' . $fileName))
         );
     }
 }

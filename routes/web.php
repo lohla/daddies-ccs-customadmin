@@ -33,6 +33,7 @@ Route::post('/change-text', [Edit\EditTextController::class, 'update'])->name('t
 Route::get('/color-by-number/create', [Edit\ColorByNumberController::class, 'create'])->name('cbn.create');
 Route::put('/color-by-number', [Edit\ColorByNumberController::class, 'update'])->name('cbn.put');
 Route::post('/color-by-number', [Edit\ColorByNumberController::class, 'update'])->name('cbn.post');
+Route::get('/color-by-number/example', [Edit\ColorByNumberController::class, 'exampleAction'])->name('cbn.example');
 
 Route::get('/image-library/create', [Edit\ImageLibraryController::class, 'create'])->name('imglib.create');
 Route::put('/image-library', [Edit\ImageLibraryController::class, 'update'])->name('imglib.put');

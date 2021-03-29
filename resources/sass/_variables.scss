@@ -55,6 +55,8 @@ $input-btn-padding-y-sm: 0.3rem;
 $input-box-shadow: none;
 $input-focus-border-color: lighten($primary, 75%);
 $input-focus-box-shadow: 0 0 3px rgba($black, 0.5);
+$custom-select-box-shadow: $input-box-shadow;
+$custom-select-focus-box-shadow: $input-focus-box-shadow;
 
 // Alerts
 $alert-bg-level: -11.5;
