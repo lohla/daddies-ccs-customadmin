@@ -14,7 +14,7 @@
         <link rel="preconnect" href="https://fonts.gstatic.com" />
         <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700" rel="stylesheet" />
         <!-- App CSS -->
-        <link type="text/css" href="{{ mix('/css/app.css') }}" rel="stylesheet">
+        <link type="text/css" href="{{ mix('/css/app.css') }}" rel="stylesheet" />
     </head>
     <body class="{{ $class ?? '' }}">
         @auth()
@@ -59,10 +59,7 @@
             </div>
         </div>
 
-        <script src="{{ mix('/js/manifest.js') }}"></script>
-        <script src="{{ mix('/js/vendor.js') }}"></script>
         <script src="{{ mix('/js/app.js') }}"></script>
-
         @stack('js')
     </body>
 </html>

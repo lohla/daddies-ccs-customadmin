@@ -18,7 +18,6 @@ mix.js('resources/js/app.js', 'public/js')
     .sass('resources/sass/app.scss', 'public/css')
     .copyDirectory('resources/assets/images', 'public/images')
     .copyDirectory('resources/assets/quasi-tool', 'public/js/customization_tool');
-    .extract(['vue']);
 
 if (mix.inProduction()) {
     mix.version();
