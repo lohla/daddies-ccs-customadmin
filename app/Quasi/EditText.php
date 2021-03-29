@@ -146,25 +146,20 @@ class EditText extends \App\Quasi\Image
                 'y'     => $item['y'],
             ];
         }
+
         $mainImageUrl = $this->getMainImageUrl();
+        $toolConfig['image'] = [
+            'path' => $mainImageUrl ?? null,
+            'width' => $cfg[self::IMAGE_POSITION]['w'],
+            'height' => $cfg[self::IMAGE_POSITION]['h'],
+            'x' => $cfg[self::IMAGE_POSITION]['x'],
+            'y' => $cfg[self::IMAGE_POSITION]['y']
+        ];
 
-        if ($mainImageUrl) {
-            $toolConfig['image'] = [
-                'path' => $mainImageUrl,
-                'size' => [
-                    'width' => $cfg[self::IMAGE_POSITION]['w'],
-                    'height' => $cfg[self::IMAGE_POSITION]['h'],
-                ],
-                'position' => [
-                    'x' => $cfg[self::IMAGE_POSITION]['x'],
-                    'y' => $cfg[self::IMAGE_POSITION]['y'],
-                ],
-            ];
-        }
         $previewImageUrl = $this->getPreviewImageUrl();
-
+        $toolConfig['preview'] = $previewImageUrl ?? null;
         if ($previewImageUrl) {
-            $toolConfig['params']['preview'] = $previewImageUrl;
+
         }
 
         return $toolConfig;

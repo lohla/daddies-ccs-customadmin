@@ -22,11 +22,23 @@ class EditTextController extends EditController
         if (!$model instanceof EditText) {
             throw new \InvalidArgumentException('Invalid model type');
         }
+
+        $request->validate([
+            'title' => 'required',
+            'font_family' => 'required',
+            'font_size' => 'required',
+            'color' => 'required',
+            'items' => 'array|min:1'
+        ], [
+            'title.required' => 'Title is required',
+            'font_family.required' => 'Please click "Configure" button to setup tool',
+            'font_size.required' => 'Please click "Configure" button to setup tool',
+            'color' => 'Please click "Configure" button to setup tool',
+            'items' => 'Please add at least one letter'
+        ]);
+
         $inputs = $request->all();
 
-        if (!isset($inputs['font_family'], $inputs['font_size'], $inputs['color'], $inputs['title'])) {
-            throw new \Exception("Required field hasn't been set");
-        }
         if ($inputs) {
             $model->setTitle($inputs['title'])
                 ->resetConfig()

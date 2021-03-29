@@ -8,6 +8,7 @@ namespace App\Http\Controllers;
 use App\Product;
 use App\Quasi;
 use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
 use Psr\Log\LoggerInterface;
 
 abstract class EditController extends Controller
@@ -42,7 +43,10 @@ abstract class EditController extends Controller
         $model = $this->createQuasiModel();
         $this->initQuasiModel($model);
 
-        return view($this->type->getTemplateByCode($model::TYPE_CODE), ['model' => $model]);
+        return view(
+            $this->type->getTemplateByCode($model::TYPE_CODE),
+            ['model' => $model, 'config' => $model->getToolConfig()]
+        );
     }
 
     public function edit($id)
@@ -76,6 +80,11 @@ abstract class EditController extends Controller
         try {
             $this->updateQuasiModel($model, $request);
             $model->save();
+        } catch (ValidationException $e) {
+            return redirect()
+                ->back()
+                ->with('error', 'Please enter all required fields')
+                ->withErrors($e->errors());
         } catch (\Exception $e) {
             $this->logger->error($e);
 
@@ -84,9 +93,8 @@ abstract class EditController extends Controller
                 ->with('error', $e->getMessage());
         }
 
-        return redirect()
-            ->back()
-            ->with('success', 'The customization has been successfully saved');
+        return ($request->id ? redirect()->back() : redirect()->route('quasi'))
+                ->with('success', 'The customization has been successfully saved');
     }
 
     public function delete(int $id)
