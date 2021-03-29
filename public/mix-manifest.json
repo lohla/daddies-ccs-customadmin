@@ -1,6 +1,7 @@
 {
     "/js/app.js": "/js/app.js",
     "/css/app.css": "/css/app.css",
-    "/js/manifest.js": "/js/manifest.js",
-    "/js/vendor.js": "/js/vendor.js"
+    "/js/components/admin-data-table.js": "/js/components/admin-data-table.js",
+    "/js/components/admin-quasi-tool.js": "/js/components/admin-quasi-tool.js",
+    "/js/pages/change-text.js": "/js/pages/change-text.js"
 }
