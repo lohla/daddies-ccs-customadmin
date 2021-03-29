@@ -51,10 +51,18 @@ $btn-focus-width: 0;
 $btn-focus-box-shadow: 0 0 0.2rem rgba($black, 0.25);
 $input-btn-padding-y-sm: 0.3rem;
 
+// Forms
+$input-box-shadow: none;
+$input-focus-border-color: lighten($primary, 75%);
+$input-focus-box-shadow: 0 0 3px rgba($black, 0.5);
+
 // Alerts
 $alert-bg-level: -11.5;
 $alert-border-level: 2;
 $alert-color-level: 4;
+
+// Horizontal rules
+$hr-margin-y: 0.5rem;
 
 // Sidebar & Navigation
 $sidebar-background: $white !default;
