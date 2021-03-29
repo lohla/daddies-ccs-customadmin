@@ -115,6 +115,9 @@ See source: https://github.com/debrouchee/dynamicrows
       addNewBtn: '[data-add]:not(.disabled)',
 
       /* Selector for "Add Row" button */
+      focusAfterAdd: true,
+
+      /* Focus input element after inserting new row */
       removeBtn: '[data-remove]:not(.disabled)',
 
       /* Selector for "Remove Row" button */
@@ -228,6 +231,10 @@ See source: https://github.com/debrouchee/dynamicrows
 
       if (!settings.preventRenaming) {
         updateFormNames();
+      }
+
+      if (settings.focusAfterAdd) {
+        $(':input', $rowNew).first().focus();
       }
 
       if (settings.afterAdd) {
