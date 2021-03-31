@@ -12,7 +12,7 @@ class ImageController extends Controller
 {
     public function upload(Request $request, LoggerInterface $logger)
     {
-        if ($request->expectsJson()) {
+//        if ($request->expectsJson()) {
             try {
                 return response()->json([
                     'success' => true,
@@ -28,6 +28,11 @@ class ImageController extends Controller
                     'uploaded_filename' => '',
                 ]);
             }
-        }
+//        }
+    }
+
+    public function form()
+    {
+        return view('imagetest');
     }
 }
