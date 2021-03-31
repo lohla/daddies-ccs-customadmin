@@ -27,7 +27,7 @@
                             <div class="pl-lg-4">
                                 <div class="form-group{{ $errors->has('title') ? ' has-danger' : '' }}">
                                     <label class="form-control-label" for="input-title">{{ __('Title') }}</label>
-                                    <input type="text" name="title" id="input-title" class="form-control form-control-alternative{{ $errors->has('title') ? ' is-invalid' : '' }}" placeholder="{{ __('Title') }}" value="{{ old('name', 'Title') }}" required autofocus>
+                                    <input type="text" name="title" id="input-title" class="form-control form-control-alternative{{ $errors->has('title') ? ' is-invalid' : '' }}" placeholder="{{ __('Title') }}" value="{{ old('name', $model->title) }}" required autofocus>
 
                                     @if ($errors->has('title'))
                                         <span class="invalid-feedback" role="alert">
@@ -37,16 +37,16 @@
                                 </div>
                                 <div class="form-group{{ $errors->has('items_per_row') ? ' has-danger' : '' }}">
                                     <label class="form-control-label" for="input-items_per_row">{{ __('Items per Row') }}</label>
-                                    <input type="text" name="items_per_row" id="input-items_per_row" class="form-control form-control-alternative{{ $errors->has('items_per_row') ? ' is-invalid' : '' }}" placeholder="{{ __('1') }}" value="{{ old('name', '1') }}">
+                                    <input type="text" name="items_per_row" id="input-items_per_row" class="form-control form-control-alternative{{ $errors->has('items_per_row') ? ' is-invalid' : '' }}" value="{{ old('name', $config['sidebar']['columnsNum'] ?? '') }}">
                                     @if ($errors->has('items_per_row'))
                                         <span class="invalid-feedback" role="alert">
                                             <strong>{{ $errors->first('items_per_row') }}</strong>
                                         </span>
                                     @endif
                                 </div>
-                                <div class="form-group{{ $errors->has('show_image_info') ? ' has-danger' : '' }}">
-                                    <label class="form-control-label" for="input-show_image_info">{{ __('Show Image Info') }}</label>
-                                    <input type="checkbox" name="show_image_info" id="input-show_image_info" class="form-control form-control-alternative{{ $errors->has('show_image_info') ? ' is-invalid' : '' }}" placeholder="{{ __('0') }}" value="{{ old('name', '0') }}" >
+                                <div class="form-group{{ $errors->has('show_info') ? ' has-danger' : '' }}">
+                                    <label class="form-control-label" for="input-show_info">{{ __('Show Image Info') }}</label>
+                                    <input type="checkbox" name="show_info" id="input-show_info" class="form-control form-control-alternative{{ $errors->has('show_info') ? ' is-invalid' : '' }}" value="1" @if (old('name', $config['sidebar']['showInfo'] ?? false )) checked="checked" @endif) >
                                     @if ($errors->has('items_per_row'))
                                         <span class="invalid-feedback" role="alert">
                                             <strong>{{ $errors->first('items_per_row') }}</strong>
