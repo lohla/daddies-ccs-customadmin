@@ -203,30 +203,29 @@ See source: https://github.com/debrouchee/dynamicrows
     } // Add new row
 
 
-    function addRow(handle) {
-      var $row = $rows.find(settings.row).last();
-
-      if (settings.beforeAdd) {
-        var result = settings.beforeAdd($row);
-        if (result === false) return false;
-      }
-
-      var $rowNew = settings.copyRow ? $(handle).closest(settings.rows).children(settings.row + ':nth-child(' + settings.copyRow + ')').clone(true) : $row.clone(true);
+    function addRow() {
+      var $rowToCopy = settings.copyRow ? $rows.find(settings.copyRow).first() : $rows.find(settings.row).last();
+      var $rowNew = $rowToCopy.clone(true);
 
       if (!$rowNew.length) {
         return false;
       }
 
+      if (settings.beforeAdd) {
+        var result = settings.beforeAdd($rowNew);
+        if (result === false) return false;
+      }
+
       cleanFormElems($rowNew, true);
 
       if (settings.copyWithValues) {
-        copyFormElemsValues($row, $rowNew);
+        copyFormElemsValues($rowToCopy, $rowNew);
       }
 
       if (settings.animation == 'fade') {
-        $rowNew.hide().insertAfter($row).fadeIn(settings.animationSpeed);
+        $rowNew.hide().appendTo($rows).fadeIn(settings.animationSpeed);
       } else {
-        $rowNew.insertAfter($row);
+        $rowNew.appendTo($rows);
       }
 
       if (!settings.preventRenaming) {
@@ -240,6 +239,8 @@ See source: https://github.com/debrouchee/dynamicrows
       if (settings.afterAdd) {
         settings.afterAdd($rowNew);
       }
+
+      return $rowNew;
     } // Delete row
 
 
@@ -381,6 +382,8 @@ See source: https://github.com/debrouchee/dynamicrows
       separator = typeof separator === 'undefined' ? '_' : separator;
       return str.replace(/([a-z\d])([A-Z])/g, '$1' + separator + '$2').replace(/([A-Z]+)([A-Z][a-z\d]+)/g, '$1' + separator + '$2').toLowerCase();
     }
+
+    return $obj.data('dynamicRows');
   };
 })(jQuery);
 

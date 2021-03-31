@@ -4,5 +4,6 @@
     "/js/components/admin-data-table.js": "/js/components/admin-data-table.js",
     "/js/components/admin-quasi-tool.js": "/js/components/admin-quasi-tool.js",
     "/js/pages/change-text.js": "/js/pages/change-text.js",
-    "/js/pages/color-by-number.js": "/js/pages/color-by-number.js"
+    "/js/pages/color-by-number.js": "/js/pages/color-by-number.js",
+    "/js/pages/image-library.js": "/js/pages/image-library.js"
 }
