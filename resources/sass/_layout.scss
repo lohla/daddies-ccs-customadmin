@@ -132,6 +132,30 @@
     }
 }
 
+// File Uploader
+.fileup-input {
+    &.custom-file-input {
+        position: absolute;
+        height: 0;
+    }
+}
+.fileup-dropzone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 75px;
+    background: $nearest-white;
+    border: 1px dashed $secondary;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.fileup-list {
+    .fileup-progress {
+        height: 10px;
+        transition: width 0.3s linear;
+    }
+}
+
 //  Swatches
 .preview-swatches {
     margin: 0 -5px 0 0;
