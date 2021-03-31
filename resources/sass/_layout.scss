@@ -195,6 +195,20 @@
             }
         }
     }
+
+    &.preview_cart_sm {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 200px;
+        background: $nearest-white;
+
+        & > img {
+            max-width: 100%;
+            max-height: 100%;
+            margin: auto;
+        }
+    }
 }
 
 

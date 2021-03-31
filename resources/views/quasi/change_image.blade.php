@@ -41,12 +41,10 @@
                             <div class="invalid-feedback" role="alert">{{ $errors->first('image') }}</div>
                         </div>
                     </div>
-                    <div class="preview_image_container bg-light border p-2 mt-2">
+                    <div class="preview_image_container preview_cart_sm border p-2 mt-2">
                         <img id="main-image-preview"
                              src="{{ !empty($config['image']) ? $config['image'] : asset('images/no-preview.svg') }}"
-                             class="mv-100"
-                             alt="{{ __('Image Preview') }}"
-                             height="180" />
+                             alt="{{ __('Image Preview') }}" />
                     </div>
                 </div>
                 <div class="form-group col-12 col-md-6 pl-md-4">
@@ -60,12 +58,10 @@
                             <div class="invalid-feedback" role="alert">{{ $errors->first('frame') }}</div>
                         </div>
                     </div>
-                    <div class="preview_image_container bg-light border p-2 mt-2">
+                    <div class="preview_image_container preview_cart_sm border p-2 mt-2">
                         <img id="frame-image-preview"
                              src="{{ !empty($config['framePath']) ? $config['framePath'] : asset('images/no-preview.svg') }}"
-                             class="mv-100"
-                             alt="{{ __('Frame Preview') }}"
-                             height="180" />
+                             alt="{{ __('Frame Preview') }}" />
                     </div>
                 </div>
             </div>
