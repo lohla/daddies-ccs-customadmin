@@ -21,7 +21,6 @@ use App\Http\Controllers\ImageController;
 Route::get('/',  [IndexController::class, 'quasi'])->name('quasi');
 Route::get('/products', [IndexController::class, 'products'])->name('products');
 Route::post('/image/upload', [ImageController::class, 'upload'])->name('image.upload');
-Route::get('/image', [ImageController::class, 'form'])->name('image.form');
 
 Route::get('/change-image/create', [Edit\ChangeImageController::class, 'create'])->name('change_image.create');
 Route::put('/change-image', [Edit\ChangeImageController::class, 'update'])->name('change_image.put');
