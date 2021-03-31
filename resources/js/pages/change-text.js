@@ -32,22 +32,16 @@ class ChangeTextPage extends adminQuasiTool {
     }
 
     initChangeTextForm() {
-        this.formFields.imgInp.on('change', function (evt) {
-            const inp = this.formFields.imgInp.data('src', null);
+        this.formFields.imgInp.on('change', (evt) => {
+            this.formFields.imgInp.data('src', null);
             this.formFields.imgPosX.val('');
             this.formFields.imgPosY.val('');
             this.formFields.imgSizeW.val('');
             this.formFields.imgSizeH.val('');
-            if (evt.target.files && evt.target.files[0]) {
-                const reader = new FileReader();
-
-                reader.onload = function(e) {
-                    inp.data('src', e.target.result);
-                    inp.closest('.input-group').find('img').attr('src', e.target.result);
-                };
-                reader.readAsDataURL(evt.target.files[0]); // convert to base64 string
-            }
-        }.bind(this));
+        });
+        this.formFields.imgInp.on('file.imageLoaded', (e, data) => {
+            this.formFields.imgInp.data('src', data.image);
+        });
 
         this.formFields.editLink.on('click', function (e) {
             e.preventDefault();
@@ -147,9 +141,9 @@ class ChangeTextPage extends adminQuasiTool {
             this.formFields.color.val(model.style.color);
             this.formFields.fontFamily.val(model.style.fontFamily);
             this.formFields.fontSize.val(model.style.fontSize);
-            this.formFields.styleBold.val(model.style.bold ? 1 : 0);
-            this.formFields.styleItalic.val(model.style.italic ? 1 : 0);
-            this.formFields.styleUnderline.val(model.style.underline ? 1 : 0);
+            this.formFields.styleBold.val(model.style.bold ? 1 : '');
+            this.formFields.styleItalic.val(model.style.italic ? 1 : '');
+            this.formFields.styleUnderline.val(model.style.underline ? 1 : '');
 
             var letterRows = this.formFields.lettersGrid.find('tbody > tr:visible');
             model.items.forEach((letter, i) => {

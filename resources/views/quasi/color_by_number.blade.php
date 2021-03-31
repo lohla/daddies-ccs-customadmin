@@ -53,11 +53,12 @@
                             <div class="custom-file">
                                 <input type="file"
                                        name="areas_file"
+                                       id="areas_file_inp"
                                        value="{{ old('areas') }}"
                                        class="custom-file-input{{ $errors->has('areas') ? ' is-invalid' : '' }}"
                                        accept="zip,application/octet-stream,application/zip,application/x-zip,application/x-zip-compressed"
                                        {{$model->id ? '' : 'required'}} />
-                                <label class="custom-file-label" for="customFile">{{ __('Choose file') }}</label>
+                                <label class="custom-file-label" for="areas_file_inp">{{ __('Choose file') }}</label>
                                 <small id="passwordHelpBlock" class="form-text text-muted">
                                     {{ __('ZIP archive with PNG/SVG files that defines image and areas to color.') }}
                                     <br /><a href="{{route('cbn.example', ['type' => 'areas'])}}" target="_blank">{{ __('Example') }}</a>
@@ -70,10 +71,11 @@
                             <div class="custom-file">
                                 <input type="file"
                                        name="palette_file"
+                                       id="palette_file_inp"
                                        value="{{ old('palette') }}"
                                        class="custom-file-input{{ $errors->has('palette') ? ' is-invalid' : '' }}"
                                        accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel" />
-                                <label class="custom-file-label" for="customFile">{{ __('Choose file') }}</label>
+                                <label class="custom-file-label" for="palette_file_inp">{{ __('Choose file') }}</label>
                                 <small id="passwordHelpBlock" class="form-text text-muted">
                                     {{ __('Uploaded palette will replace colors that\'s listed below.') }}
                                     <br /><a href="{{route('cbn.example', ['type' => 'palette'])}}" target="_blank">{{ __('Example') }}</a>
