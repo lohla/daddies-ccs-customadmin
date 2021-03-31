@@ -43,7 +43,7 @@
                         <div class="invalid-feedback" role="alert">{{ $errors->first('items_per_row') }}</div>
                     </div>
                     <div class="custom-control custom-checkbox">
-                        <input type="checkbox" name="show_info" id="show-info-check" class="custom-control-input" value="1" {{ $config['sidebar']['showInfo'] ? 'checked="checked"': ''}}} />
+                        <input type="checkbox" name="show_info" id="show-info-check" class="custom-control-input" value="1" @if (old('show_info', $config['sidebar']['showInfo'] ?? false )) checked="checked" @endif />
                         <label class="custom-control-label" for="show-info-check">{{ __('Show Image Info') }}</label>
                     </div>
                 </fieldset>
@@ -71,7 +71,7 @@
                                             <input type="hidden" name="remove[old][{{$loop->index}}]" class="remove-item-flag" value="" />
                                         </td>
                                         <td class="p-1 align-middle">
-                                            <input type="text" name="label[old][{{$loop->index}}]" value="{{$item['title']}}" class="form-control form-control-sm" required />
+                                            <input type="text" name="label[old][{{$loop->index}}]" value="{{$item['title']}}" class="form-control form-control-sm" />
                                         </td>
                                         <td class="py-1 align-middle">
                                             <input type="text" name="artist[old][{{$loop->index}}]" value="{{$item['description']}}" class="form-control form-control-sm" />
@@ -92,7 +92,7 @@
                                     <input type="hidden" name="remove[new][0]" class="remove-item-flag" value="" disabled />
                                 </td>
                                 <td class="p-1 align-middle">
-                                    <input type="text" name="label[new][0]" value="" class="form-control form-control-sm" disabled required />
+                                    <input type="text" name="label[new][0]" value="" class="form-control form-control-sm" disabled />
                                 </td>
                                 <td class="py-1 align-middle">
                                     <input type="text" name="artist[new][0]" value="" class="form-control form-control-sm" disabled />

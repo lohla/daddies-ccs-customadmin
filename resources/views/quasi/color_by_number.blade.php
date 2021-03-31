@@ -35,10 +35,16 @@
                             <div class="invalid-feedback" role="alert">{{ $errors->first('title') }}</div>
                         </div>
                         <div class="form-group col-md-6 mt-2">
-                            <label class="form-control-label h6">{{ __('View') }}<aterix class="text-danger">*</aterix></label>
+                            <label class="form-control-label h6">{{ __('View') }} <aterix class="text-danger">*</aterix></label>
                             <select name="view" class="custom-select{{ $errors->has('view') ? ' is-invalid' : '' }}" required>
-                                <option value="number" selected="selected">Color by Number</option>
-                                <option value="area">Color by Area</option>
+                                <option value="number"
+                                        @if (old('view', $config['view'] ?? '') == 'number') selected="selected" @endif>
+                                    Color by Number
+                                </option>
+                                <option value="area"
+                                        @if (old('view', $config['view'] ?? '')) selected="selected" @endif>
+                                    Color by Area
+                                </option>
                             </select>
                             <div class="invalid-feedback" role="alert">{{ $errors->first('view') }}</div>
                         </div>
@@ -117,7 +123,7 @@
                         </table>
                     </div>
                 </fieldset>
-                
+
                 <fieldset class="col-12 col-lg-4 col-xl-5 pl-lg-3 pl-xl-5">
                     <div class="form-group mt-2">
                         <label class="form-control-label h6 d-block">{{ __('Preview') }}</label>

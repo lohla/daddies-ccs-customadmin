@@ -36,7 +36,7 @@ class ImageLibraryController extends EditController
 
         $model->setTitle($request->get('title'))
             ->setItemsPerRow($request->get('items_per_row'))
-            ->setShouldShowInfo($request->get('show_info'))
+            ->setShouldShowInfo($request->get('show_info', false))
             ->save();
 
         if (isset($request->get('image')['old']) && is_array($request->get('image')['old'])) {

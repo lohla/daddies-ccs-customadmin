@@ -29,12 +29,15 @@ class ImageLibrary extends \App\Quasi
      */
     public function importImage(string $name, \SplFileInfo $file, int $sortOrder = 0, ?string $artist = null)
     {
-        $this->config[] = [
+        $config = $this->config;
+
+        $config[] = [
             self::NAME => $name,
             self::PATH => $file->store($this->getMediaPath()),
             self::SORT => $sortOrder,
             self::ARTIST => $artist,
         ];
+        $this->config = $config;
     }
 
     /**
@@ -52,7 +55,9 @@ class ImageLibrary extends \App\Quasi
             throw new \OutOfBoundsException('Invalid index');
         }
         Storage::delete($this->config[$index][self::PATH]);
-        unset($this->config[$index]);
+        $config = $this->config;
+        unset($config[$index]);
+        $this->config = $config;
     }
 
     public function updateImage(int $index, string $name = null, int $sortOrder = null, string $artist = null)
@@ -60,15 +65,18 @@ class ImageLibrary extends \App\Quasi
         if (!isset($this->config[$index])) {
             throw new \OutOfBoundsException('Invalid index');
         }
+        $config = $this->config;
+
         if (null !== $name) {
-            $this->config[$index][self::NAME] = $name;
+            $config[$index][self::NAME] = $name;
         }
         if (null !== $sortOrder) {
-            $this->config[$index][self::SORT] = $sortOrder;
+            $config[$index][self::SORT] = $sortOrder;
         }
         if (null !== $artist) {
-            $this->config[$index][self::ARTIST] = $artist;
+            $config[$index][self::ARTIST] = $artist;
         }
+        $this->config = $config;
     }
 
     public function getToolConfig()
@@ -104,7 +112,7 @@ class ImageLibrary extends \App\Quasi
         if (null !== $numberOfItems && $numberOfItems < 1) {
             throw new \InvalidArgumentException('Number of items should be positive integer or null');
         }
-        $this->config[self::ITEMS_PER_ROW] = $numberOfItems;
+        $this->setConfig(self::ITEMS_PER_ROW, $numberOfItems);
 
         return $this;
     }
@@ -116,7 +124,7 @@ class ImageLibrary extends \App\Quasi
 
     public function setShouldShowInfo(bool $showInfo)
     {
-        $this->config[self::SHOW_INFO] = $showInfo;
+        $this->setConfig(self::SHOW_INFO, $showInfo);
 
         return $this;
     }
