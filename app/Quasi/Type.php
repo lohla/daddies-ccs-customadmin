@@ -18,7 +18,7 @@ class Type
         EditText::TYPE_CODE => [
             'Change Text',
             EditText::class,
-            'quasi.edit_text',
+            'quasi.change_text',
         ],
         ColorByNumber::TYPE_CODE => [
             'Color by Number',
