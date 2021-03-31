@@ -37293,7 +37293,63 @@ module.exports = function(module) {
  */
 __webpack_require__(/*! ./bootstrap */ "./resources/js/bootstrap.js");
 
-__webpack_require__(/*! jquery */ "./node_modules/jquery/dist/jquery.js");
+__webpack_require__(/*! jquery */ "./node_modules/jquery/dist/jquery.js"); //
+// Bootstrap Custom File input
+//
+
+
+'use strict';
+
+var CustomFileInput = function () {
+  // Variables
+  var $fileWrap = $('.custom-file'); // Methods
+
+  function init($wrap) {
+    var $input = $('input[type="file"]', $wrap);
+    if (!$input.length) return;
+    var $label = $('label[for="' + $input.attr('id') + '"]', $wrap);
+    var $previewElem = $input.data('preview-elem') ? $($input.data('preview-elem')) : $();
+    $input.on('change', function (evt) {
+      if (evt.target.files && evt.target.files.length) {
+        var names = $.map(evt.target.files, function (file) {
+          return file.name;
+        });
+        $label.text(names.join(', '));
+
+        if ($previewElem.length && $previewElem.is('img')) {
+          $.each(evt.target.files, function (i, file) {
+            if (file.type.indexOf('image/') === 0) {
+              readImage(file, function (sourceFile, imageSrc) {
+                $previewElem.attr('src', imageSrc);
+                $input.trigger('file.imageLoaded', {
+                  file: sourceFile,
+                  image: imageSrc
+                });
+              });
+            }
+          });
+        }
+      }
+    });
+  }
+
+  function readImage(file, callback) {
+    var reader = new FileReader();
+
+    reader.onload = function (e) {
+      callback(file, e.target.result);
+    };
+
+    reader.readAsDataURL(file); // convert to base64 string
+  } // Events
+
+
+  if ($fileWrap.length) {
+    $fileWrap.each(function () {
+      init($(this));
+    });
+  }
+}();
 
 /***/ }),
 

@@ -12,8 +12,6 @@ const mix = require('laravel-mix');
  */
 
 mix.js('resources/js/app.js', 'public/js')
-    .js('resources/js/components/admin-data-table.js', 'public/js/components')
-    .js('resources/js/components/admin-quasi-tool.js', 'public/js/components')
     .js('resources/js/pages/change-text.js', 'public/js/pages')
     .js('resources/js/pages/color-by-number.js', 'public/js/pages')
     .js('resources/js/pages/image-library.js', 'public/js/pages')

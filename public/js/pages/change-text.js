@@ -81,7 +81,7 @@
 /******/
 /******/
 /******/ 	// Load entry module and return exports
-/******/ 	return __webpack_require__(__webpack_require__.s = 3);
+/******/ 	return __webpack_require__(__webpack_require__.s = 1);
 /******/ })
 /************************************************************************/
 /******/ ({
@@ -650,24 +650,22 @@ var ChangeTextPage = /*#__PURE__*/function (_adminQuasiTool) {
   }, {
     key: "initChangeTextForm",
     value: function initChangeTextForm() {
+      var _this2 = this;
+
       this.formFields.imgInp.on('change', function (evt) {
-        var inp = this.formFields.imgInp.data('src', null);
-        this.formFields.imgPosX.val('');
-        this.formFields.imgPosY.val('');
-        this.formFields.imgSizeW.val('');
-        this.formFields.imgSizeH.val('');
+        _this2.formFields.imgInp.data('src', null);
 
-        if (evt.target.files && evt.target.files[0]) {
-          var reader = new FileReader();
+        _this2.formFields.imgPosX.val('');
 
-          reader.onload = function (e) {
-            inp.data('src', e.target.result);
-            inp.closest('.input-group').find('img').attr('src', e.target.result);
-          };
+        _this2.formFields.imgPosY.val('');
 
-          reader.readAsDataURL(evt.target.files[0]); // convert to base64 string
-        }
-      }.bind(this));
+        _this2.formFields.imgSizeW.val('');
+
+        _this2.formFields.imgSizeH.val('');
+      });
+      this.formFields.imgInp.on('file.imageLoaded', function (e, data) {
+        _this2.formFields.imgInp.data('src', data.image);
+      });
       this.formFields.editLink.on('click', function (e) {
         e.preventDefault();
 
@@ -763,19 +761,19 @@ var ChangeTextPage = /*#__PURE__*/function (_adminQuasiTool) {
   }, {
     key: "_exportChangeTextData",
     value: function _exportChangeTextData(dataArr, toolCallback) {
-      var _this2 = this;
+      var _this3 = this;
 
       var model = dataArr[0].model.items.find(function (i) {
-        return i.type === _this2.quasiTool.BaseEnums.TOOL_TYPE.CUSTOM_TEXT;
+        return i.type === _this3.quasiTool.BaseEnums.TOOL_TYPE.CUSTOM_TEXT;
       });
 
       if (model) {
         this.formFields.color.val(model.style.color);
         this.formFields.fontFamily.val(model.style.fontFamily);
         this.formFields.fontSize.val(model.style.fontSize);
-        this.formFields.styleBold.val(model.style.bold ? 1 : 0);
-        this.formFields.styleItalic.val(model.style.italic ? 1 : 0);
-        this.formFields.styleUnderline.val(model.style.underline ? 1 : 0);
+        this.formFields.styleBold.val(model.style.bold ? 1 : '');
+        this.formFields.styleItalic.val(model.style.italic ? 1 : '');
+        this.formFields.styleUnderline.val(model.style.underline ? 1 : '');
         var letterRows = this.formFields.lettersGrid.find('tbody > tr:visible');
         model.items.forEach(function (letter, i) {
           var row = letterRows.eq(i);
@@ -786,7 +784,7 @@ var ChangeTextPage = /*#__PURE__*/function (_adminQuasiTool) {
       }
 
       var imgModel = dataArr[0].model.items.find(function (i) {
-        return i.type === _this2.quasiTool.BaseEnums.TOOL_TYPE.IMAGE;
+        return i.type === _this3.quasiTool.BaseEnums.TOOL_TYPE.IMAGE;
       });
 
       if (imgModel) {
@@ -814,7 +812,7 @@ var ChangeTextPage = /*#__PURE__*/function (_adminQuasiTool) {
 
 /***/ }),
 
-/***/ 3:
+/***/ 1:
 /*!*************************************************!*\
   !*** multi ./resources/js/pages/change-text.js ***!
   \*************************************************/

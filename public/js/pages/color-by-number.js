@@ -81,7 +81,7 @@
 /******/
 /******/
 /******/ 	// Load entry module and return exports
-/******/ 	return __webpack_require__(__webpack_require__.s = 4);
+/******/ 	return __webpack_require__(__webpack_require__.s = 2);
 /******/ })
 /************************************************************************/
 /******/ ({
@@ -412,7 +412,7 @@ var ColorByNumberPage = /*#__PURE__*/function () {
     this.formFields = {
       colorsGrid: $('#colors-table', form),
       areasGrid: $('#areas-table', form),
-      areasPreview: $('.preview_image_cbn > .area_img', form)
+      areasPreview: $('.preview_image_container > .area_img', form)
     };
     this.initColorsTable();
     this.initAreasTable();
@@ -462,7 +462,7 @@ var ColorByNumberPage = /*#__PURE__*/function () {
 
 /***/ }),
 
-/***/ 4:
+/***/ 2:
 /*!*****************************************************!*\
   !*** multi ./resources/js/pages/color-by-number.js ***!
   \*****************************************************/
