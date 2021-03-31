@@ -59,7 +59,9 @@ class ColorByNumber extends \App\Quasi
 
     public function removeColor(string $title)
     {
-        unset($this->config[self::COLORS][$title]);
+        $config = $this->config;
+        unset($config[self::COLORS][$title]);
+        $this->config = $config;
 
         return $this;
     }
@@ -84,17 +86,18 @@ class ColorByNumber extends \App\Quasi
         $mediaDir = storage_path('app/public');
         $mediaBase = $this->getMediaPath();
         $this->initMediaDirectory(true);
-        $this->config[self::PATTERNS] = [];
-        $this->config[self::AREAS] = [];
-        $patterns =& $this->config[self::PATTERNS];
-        $areas =& $this->config[self::AREAS];
+        $cfg = $this->config;
+        $cfg[self::PATTERNS] = [];
+        $cfg[self::AREAS] = [];
+        $patterns =& $cfg[self::PATTERNS];
+        $areas =& $cfg[self::AREAS];
         $baseImagePath = "$mediaBase/{$config->getBaseImage()->getFilename()}";
 
         copy(
             $config->getBaseImage()->getRealPath(),
             "$mediaDir/$baseImagePath"
         );
-        $this->config[self::BASE] = [
+        $cfg[self::BASE] = [
             self::PATH => "/media/$baseImagePath",
         ];
         foreach ($config->getPatterns() as $pattern) {
@@ -119,11 +122,12 @@ class ColorByNumber extends \App\Quasi
                 $areas[$areaName][self::PATTERNS][$sampleName] = "/media/$samplePath";
             }
         }
-        $this->_hasDataChanges = true;
+        $this->config = $cfg;
     }
 
     public function getToolConfig()
     {
+
         if (empty($this->getColors()) || !isset($this->config[self::BASE])) {
             return parent::getToolConfig();
         }
@@ -207,7 +211,7 @@ class ColorByNumber extends \App\Quasi
         if (!in_array($view, [self::VIEW_AREA, self::VIEW_NUMBER])) {
             throw new \InvalidArgumentException('Invalid view');
         }
-        $this->config[self::VIEW] = $view;
+        $this->setConfig(self::VIEW, $view);
 
         return $this;
     }
@@ -232,7 +236,9 @@ class ColorByNumber extends \App\Quasi
         if (!isset($this->config[self::AREAS][$name])) {
             throw new \OutOfBoundsException("Area $name is undefined");
         }
-        $this->config[self::AREAS][$name][$field] = $value;
+        $config = $this->config;
+        $config[self::AREAS][$name][$field] = $value;
+        $this->config = $config;
 
         return $this;
     }

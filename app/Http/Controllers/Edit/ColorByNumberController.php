@@ -71,15 +71,15 @@ class ColorByNumberController extends EditController
                     ->setAreaDefaultColor($name, $area['default_color'] ?? '');
             }
         }
-
         $paletteCsv = $request->file('palette_file');
+
         if ($paletteCsv) {
             $model->importPalette(new \SplFileObject($paletteCsv));
         }
-
         $uploadedConfig = $request->file('areas_file');
+
         if ($uploadedConfig) {
-            $config = new ColorByNumber\AreaPatternConfig\Zip('customproduct/quasi_colorByNumber_areaPatternConfig_zip');
+            $config = new ColorByNumber\AreaPatternConfig\Zip($uploadedConfig->getPathname());
             $model->save();
             $model->importAreaPatternConfig($config);
         }
@@ -97,7 +97,7 @@ class ColorByNumberController extends EditController
                 break;
 
             default:
-                throw new InvalidArgumentException('Invalid example type');
+                throw new \InvalidArgumentException('Invalid example type');
         }
 
         $this->_prepareDownloadResponse(
