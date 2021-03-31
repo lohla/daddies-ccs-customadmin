@@ -37,13 +37,11 @@
                         <div class="form-group col-md-6 mt-2">
                             <label class="form-control-label h6">{{ __('View') }} <aterix class="text-danger">*</aterix></label>
                             <select name="view" class="custom-select{{ $errors->has('view') ? ' is-invalid' : '' }}" required>
-                                <option value="number"
-                                        @if (old('view', $config['view'] ?? '') == 'number') selected="selected" @endif>
-                                    Color by Number
+                                <option value="number" @if (old('view', $config['view'] ?? '') == 'number') selected="selected" @endif>
+                                    {{ __('Color by Number') }}
                                 </option>
-                                <option value="area"
-                                        @if (old('view', $config['view'] ?? '')) selected="selected" @endif>
-                                    Color by Area
+                                <option value="area" @if (old('view', $config['view'] ?? '') == 'area') selected="selected" @endif>
+                                    {{ __('Color by Area') }}
                                 </option>
                             </select>
                             <div class="invalid-feedback" role="alert">{{ $errors->first('view') }}</div>
@@ -92,34 +90,42 @@
                                 <th scope="col">{{ __('Title') }}</th>
                                 <th scope="col" width="25%">{{ __('Color Code') }}</th>
                                 <th scope="col" width="15%">{{ __('Sort Order') }}</th>
-                                <th scope="col" width="60" class="text-center align-middle py-0">
-                                    <a href="#" data-add title="{{ __('Add Row') }}"><i class="fa fa-plus-circle fa-2x text-muted"></i></a>
+                                <th scope="col" class="py-0 text-center align-middle" width="60" class="text-center align-middle py-0">
+                                    <a href="#" data-add title="{{ __('Add Color') }}"><i class="fa fa-plus-circle fa-2x text-muted"></i></a>
                                 </th>
                             </tr>
                             </thead>
-                            <tbody class="border-bottom">
+                            <tbody class="table-sm border-bottom">
                             @if (is_array($config['swatches']) && count($config['swatches']))
                                 @foreach ($config['swatches'] as $color)
                                     @if ($color['type'] == 'pattern')
                                         @continue
                                     @endif
                                     <tr>
-                                        <td class="p-1">
+                                        <td>
                                             <input type="text" name="colors[{{$loop->index}}][title]" value="{{$color['title']}}" class="form-control form-control-sm" required />
                                         </td>
-                                        <td class="py-1">
+                                        <td>
                                             <input type="text" name="colors[{{$loop->index}}][code]" value="{{$color['value']}}" class="form-control form-control-sm" maxlength="7" required />
                                         </td>
-                                        <td class="py-1">
-                                            <input type="number" name="colors[{{$loop->index}}][sort_order]" value="{{($loop->index + 1) * 10}}" class="form-control form-control-sm" required />
+                                        <td>
+                                            <input type="number" name="colors[{{$loop->index}}][sort_order]" value="{{($loop->index + 1) * 10}}" class="form-control form-control-sm" />
                                         </td>
-                                        <td class="action py-1 text-center align-middle">
+                                        <td class="action text-center align-middle">
                                             <a href="#" data-remove title="{{ __('Remove') }}"><i class="fas fa-times fa-lg text-muted"></i></a>
                                         </td>
                                     </tr>
                                 @endforeach
                             @endif
                             </tbody>
+                            <tfoot class="bg-light border-bottom">
+                                <tr>
+                                    <th colspan="2" class="py-2"></th>
+                                    <th colspan="2" class="py-2 text-right">
+                                        <a href="#" data-add class="btn btn-outline-dark text-nowrap">{{ __('Add Color') }}</a>
+                                    </th>
+                                </tr>
+                            </tfoot>
                         </table>
                     </div>
                 </fieldset>
@@ -129,22 +135,22 @@
                         <label class="form-control-label h6 d-block">{{ __('Preview') }}</label>
 
                         @if ($model->id && is_array($config['swatches']) && count($config['swatches']))
-                        <div class="preview-swatches d-flex flex-wrap">
+                        <div class="swatches-list d-flex flex-wrap">
                             @foreach ($config['swatches'] as $swatch)
                                 @if ($swatch['type'] == 'pattern')
-                                    <img src="{{$swatch['value']}}" class="swatch-item border rounded-circle" title="{{$swatch['title']}}" />
+                                    <img src="{{$swatch['value']}}" class="swatch-item border rounded-circle" alt="" title="{{$swatch['title']}}" />
                                 @else
-                                    <span style="background-color: {{$swatch['value']}}" class="swatch-item border" title="{{$swatch['title']}}"></span>
+                                    <span style="background-color: {{$swatch['value']}}" class="swatch-item border" alt="" title="{{$swatch['title']}}"></span>
                                 @endif
                             @endforeach
                         </div>
                         @endif
 
-                        <div class="preview_image_cbn d-block border mt-2">
+                        <div class="preview_image_container border mt-2">
                             @if (!empty($config['data']) && !empty($config['data']['baseImage']))
                                 <img src="{{ $config['data']['baseImage']['path'] }}" class="base_img" alt="" />
                             @else
-                                <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/PjxzdmcgaGVpZ2h0PSIzMnB4IiB2ZXJzaW9uPSIxLjEiIHZpZXdCb3g9IjAgMCAzMiAzMiIgd2lkdGg9IjMycHgiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6c2tldGNoPSJodHRwOi8vd3d3LmJvaGVtaWFuY29kaW5nLmNvbS9za2V0Y2gvbnMiIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIj48dGl0bGUvPjxkZXNjLz48ZGVmcy8+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBpZD0iUGFnZS0xIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMSI+PGcgZmlsbD0iIzkyOTI5MiIgaWQ9Imljb24tMjEtZXllLWhpZGRlbiI+PHBhdGggZD0iTTguMTA4Njk4OTEsMjAuODkxMzAxMSBDNC42MTcyMDgxNiwxOC44MzAxMTQ3IDMsMTYgMywxNiBDMywxNiA3LDkgMTYsOSBDMTcuMzA0NTEwNyw5IDE4LjUwMzk3NTIsOS4xNDcwNjQ2NiAxOS42MDE0Mzg4LDkuMzk4NTYxMjIgTDE4Ljc1MTkwMTcsMTAuMjQ4MDk4MyBDMTcuODk3MTQ4NCwxMC4wOTAwNTQ2IDE2Ljk4MDA5MjksMTAgMTYsMTAgQzgsMTAgNC4xOTk5NTExNywxNiA0LjE5OTk1MTE3LDE2IEM0LjE5OTk1MTE3LDE2IDUuNzE0NzI4MDgsMTguMzkxNzIyNSA4Ljg0NDkyNzEzLDIwLjE1NTA3MjkgTDguMTA4Njk4OTEsMjAuODkxMzAxMSBMOC4xMDg2OTg5MSwyMC44OTEzMDExIEw4LjEwODY5ODkxLDIwLjg5MTMwMTEgWiBNMTIuMzk4NTYxLDIyLjYwMTQzOSBDMTMuNDk2MDI0NiwyMi44NTI5MzU2IDE0LjY5NTQ4OTIsMjMuMDAwMDAwMSAxNiwyMyBDMjUsMjIuOTk5OTk5IDI5LDE2IDI5LDE2IEMyOSwxNiAyNy4zODI3OTE4LDEzLjE2OTg4NTYgMjMuODkxMzAwOCwxMS4xMDg2OTkyIEwyMy4xNTUwNzI3LDExLjg0NDkyNzMgQzI2LjI4NTI3MTksMTMuNjA4Mjc3NiAyNy44MDAwNDg4LDE2IDI3LjgwMDA0ODgsMTYgQzI3LjgwMDA0ODgsMTYgMjQsMjEuOTk5OTk5IDE2LDIyIEMxNS4wMTk5MDcsMjIuMDAwMDAwMSAxNC4xMDI4NTE1LDIxLjkwOTk0NTUgMTMuMjQ4MDk4MSwyMS43NTE5MDE5IEwxMi4zOTg1NjEsMjIuNjAxNDM5IEwxMi4zOTg1NjEsMjIuNjAxNDM5IEwxMi4zOTg1NjEsMjIuNjAxNDM5IFogTTE5Ljg5ODY1MzEsMTUuMTAxMzQ2OSBDMTkuOTY0OTY1OCwxNS4zOTAyMTE1IDIwLDE1LjY5MTAxNDQgMjAsMTYgQzIwLDE4LjIwOTEzOTEgMTguMjA5MTM5MSwyMCAxNiwyMCBDMTUuNjkxMDE0NCwyMCAxNS4zOTAyMTE1LDE5Ljk2NDk2NTggMTUuMTAxMzQ2OSwxOS44OTg2NTMxIEwxNiwxOSBDMTYuNzY3NzY2OSwxOS4wMDAwMDAxIDE3LjUzNTUzMzksMTguNzA3MTA2OCAxOC4xMjEzMjAzLDE4LjEyMTMyMDMgQzE4LjcwNzEwNjgsMTcuNTM1NTMzOSAxOS4wMDAwMDAxLDE2Ljc2Nzc2NjkgMTksMTYgTDE5Ljg5ODY1MzEsMTUuMTAxMzQ2OSBMMTkuODk4NjUzMSwxNS4xMDEzNDY5IEwxOS44OTg2NTMxLDE1LjEwMTM0NjkgWiBNMTYuODk4NjUzMSwxMi4xMDEzNDY5IEMxNi42MDk3ODg1LDEyLjAzNTAzNDIgMTYuMzA4OTg1NiwxMiAxNiwxMiBDMTMuNzkwODYwOSwxMiAxMiwxMy43OTA4NjA5IDEyLDE2IEMxMiwxNi4zMDg5ODU2IDEyLjAzNTAzNDIsMTYuNjA5Nzg4NSAxMi4xMDEzNDY5LDE2Ljg5ODY1MzEgTDEzLDE2IEMxMi45OTk5OTk5LDE1LjIzMjIzMzEgMTMuMjkyODkzMiwxNC40NjQ0NjYxIDEzLjg3ODY3OTcsMTMuODc4Njc5NyBDMTQuNDY0NDY2MSwxMy4yOTI4OTMyIDE1LjIzMjIzMzEsMTIuOTk5OTk5OSAxNiwxMyBMMTYuODk4NjUzMSwxMi4xMDEzNDY5IEwxNi44OTg2NTMxLDEyLjEwMTM0NjkgTDE2Ljg5ODY1MzEsMTIuMTAxMzQ2OSBaIE0yNCw3IEw3LDI0IEw4LDI1IEwyNSw4IEwyNCw3IEwyNCw3IFoiIGlkPSJleWUtaGlkZGVuIi8+PC9nPjwvZz48L3N2Zz4=" width="100%" />
+                                <img src="{{ asset('images/no-preview.svg') }}" width="100%" alt="" />
                             @endif
                             @if (!empty($config['data']) && !empty($config['data']['areas']))
                                 @foreach ($config['data']['areas'] as $area)
@@ -155,24 +161,24 @@
 
                         @if (!empty($config['data']) && !empty($config['data']['areas']))
                         <label class="form-control-label h6 d-block mt-2">{{ __('Areas') }}</label>
-                        <table id="areas-table" class="table">
+                        <table id="areas-table" class="table table-sm">
                             <thead class="thead-light">
                                 <tr>
-                                    <th scope="col" class="h6 py-1 align-middle">{{ __('Title') }}</th>
-                                    <th scope="col" class="h6 py-1 align-middle">{{ __('Default Color') }}</th>
-                                    <th scope="col" class="py-1"></th>
+                                    <th scope="col" class="h6 align-middle">{{ __('Title') }}</th>
+                                    <th scope="col" class="h6 align-middle">{{ __('Default Color') }}</th>
+                                    <th scope="col"></th>
                                 </tr>
                             </thead>
                             <tbody class="border-bottom">
                             @foreach ($config['data']['areas'] as $area)
                                 <tr data-area="{{ $area['id'] }}">
-                                    <td class="p-1">
+                                    <td>
                                         <input type="text" name="areas[{{ $area['id'] }}][title]" value="{{$area['title']}}" class="form-control form-control-sm" />
                                     </td>
-                                    <td class="py-1">
+                                    <td>
                                         <input type="text" name="areas[{{ $area['id'] }}][default_color]" value="{{$area['defaultFill']}}" class="form-control form-control-sm" maxlength="7" />
                                     </td>
-                                    <td class="action py-1 text-center text-nowrap align-middle">
+                                    <td class="action text-center text-nowrap align-middle">
                                         <a href="#" class="show-area-btn"><small>{{ __('Preview Area') }}</small></a>
                                     </td>
                                 </tr>
@@ -181,13 +187,6 @@
                         </table>
                         @endif
                     </div>
-
-                    @if (!empty($config['base']))
-                        <div class="form-group mt-2">
-
-                            <label class="form-control-label h6 d-block">{{ __('Areas') }}</label>
-                        </div>
-                    @endif
                 </fieldset>
             </div>
         </div>

@@ -149,6 +149,10 @@
     border-radius: 5px;
     cursor: pointer;
 }
+.fileup-list-wrap {
+    max-height: 55vh;
+    overflow: auto;
+}
 .fileup-list {
     .fileup-progress {
         height: 10px;
@@ -157,7 +161,7 @@
 }
 
 //  Swatches
-.preview-swatches {
+.swatches-list {
     margin: 0 -5px 0 0;
 
     & > .swatch-item {
@@ -168,8 +172,8 @@
     }
 }
 
-// Preview Areas
-.preview_image_cbn {
+// Preview Image block
+.preview_image_container {
     position: relative;
     text-align: center;
 

@@ -61,56 +61,55 @@
                                     <th scope="col" width="60" class="text-center align-middle py-0"></th>
                                 </tr>
                             </thead>
-                            <tbody>
+                            <tbody class="table-sm">
                             @if (is_array($config['items']) && count($config['items']))
                                 @foreach ($config['items'] as $item)
                                     <tr>
-                                        <td class="py-1 align-middle">
+                                        <td class="align-middle">
                                             <img src="{{$item['content']}}" class="img-thumbnail w-100" alt="" />
                                             <input type="hidden" name="image[old][{{$loop->index}}]" value="" />
                                             <input type="hidden" name="remove[old][{{$loop->index}}]" class="remove-item-flag" value="" />
                                         </td>
-                                        <td class="p-1 align-middle">
+                                        <td class="align-middle">
                                             <input type="text" name="label[old][{{$loop->index}}]" value="{{$item['title']}}" class="form-control form-control-sm" />
                                         </td>
-                                        <td class="py-1 align-middle">
+                                        <td class="align-middle">
                                             <input type="text" name="artist[old][{{$loop->index}}]" value="{{$item['description']}}" class="form-control form-control-sm" />
                                         </td>
-                                        <td class="py-1 align-middle">
+                                        <td class="align-middle">
                                             <input type="number" name="sort[old][{{$loop->index}}]" value="{{($loop->index + 1)}}" class="form-control form-control-sm" required />
                                         </td>
-                                        <td class="action py-1 text-center align-middle">
+                                        <td class="action text-center align-middle">
                                             <a href="#" data-remove title="{{ __('Remove') }}"><i class="fas fa-times fa-lg text-muted"></i></a>
                                         </td>
                                     </tr>
                                 @endforeach
                             @endif
                             <tr class="new-item-row d-none">
-                                <td class="py-1 align-middle">
+                                <td class="align-middle">
                                     <img src="" class="new-item-img img-thumbnail w-100" alt="" />
                                     <input type="hidden" name="image[new][0]" class="new-item-value" value="" disabled />
                                     <input type="hidden" name="remove[new][0]" class="remove-item-flag" value="" disabled />
                                 </td>
-                                <td class="p-1 align-middle">
+                                <td class="align-middle">
                                     <input type="text" name="label[new][0]" value="" class="form-control form-control-sm" disabled />
                                 </td>
-                                <td class="py-1 align-middle">
+                                <td class="align-middle">
                                     <input type="text" name="artist[new][0]" value="" class="form-control form-control-sm" disabled />
                                 </td>
-                                <td class="py-1 align-middle">
+                                <td class="align-middle">
                                     <input type="number" name="sort[new][0]" value="" class="form-control form-control-sm" disabled />
                                 </td>
-                                <td class="action py-1 text-center align-middle">
+                                <td class="action text-center align-middle">
                                     <a href="#" data-remove title="{{ __('Remove') }}"><i class="fas fa-times fa-lg text-muted"></i></a>
                                 </td>
                             </tr>
                             </tbody>
                             <tfoot class="bg-light border-bottom">
                                 <tr>
-                                    <th colspan="2" class="py-2">
-                                    </th>
+                                    <th colspan="2" class="py-2"></th>
                                     <th colspan="3" class="py-2 text-right">
-                                        <a href="#" class="btn btn-dark text-nowrap" data-toggle="modal" data-target="#addItemsModal">{{ __('Add Items') }}</a>
+                                        <a href="#" class="btn btn-outline-dark text-nowrap" data-toggle="modal" data-target="#addItemsModal">{{ __('Add Items') }}</a>
                                     </th>
                                 </tr>
                             </tfoot>
@@ -141,9 +140,11 @@
                 <input type="file" id="new-items-inp" class="custom-file-input fileup-input" multiple accept="image/*" />
                 <div class="fileup-dropzone mb-3">{{ __('Drop files here or click to upload.')  }}</div>
 
-                <table class="table table-sm">
-                    <tbody id="new-items-queue" class="fileup-list"></tbody>
-                </table>
+                <div class="fileup-list-wrap">
+                    <table class="table table-sm">
+                        <tbody id="new-items-queue" class="fileup-list"></tbody>
+                    </table>
+                </div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" id="upload-items-btn">{{ __('Upload') }}</button>

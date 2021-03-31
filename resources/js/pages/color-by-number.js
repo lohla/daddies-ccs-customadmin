@@ -6,7 +6,7 @@ class ColorByNumberPage {
         this.formFields = {
             colorsGrid: $('#colors-table', form),
             areasGrid: $('#areas-table', form),
-            areasPreview: $('.preview_image_cbn > .area_img', form)
+            areasPreview: $('.preview_image_container > .area_img', form)
         };
 
         this.initColorsTable();
