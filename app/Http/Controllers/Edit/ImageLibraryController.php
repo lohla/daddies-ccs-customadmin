@@ -25,6 +25,15 @@ class ImageLibraryController extends EditController
         if (!$model instanceof ImageLibrary) {
             throw new \InvalidArgumentException('Invalid model');
         }
+
+        $request->validate([
+            'title' => 'required',
+            'items_per_row' => 'required'
+        ], [
+            'title.required' => 'Title is required',
+            'items_per_row.required' => 'Items per Row is required'
+        ]);
+
         $model->setTitle($request->get('title'))
             ->setItemsPerRow($request->get('items_per_row'))
             ->setShouldShowInfo($request->get('show_info'))

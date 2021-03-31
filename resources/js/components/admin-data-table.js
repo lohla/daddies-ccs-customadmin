@@ -71,35 +71,34 @@ See source: https://github.com/debrouchee/dynamicrows
         }
 
         // Add new row
-        function addRow(handle) {
-            const $row = $rows.find(settings.row).last();
+        function addRow() {
+            const $rowToCopy = settings.copyRow ?
+                $rows.find(settings.copyRow).first() :
+                $rows.find(settings.row).last();
 
-            if (settings.beforeAdd) {
-                const result = settings.beforeAdd($row);
-                if (result === false)
-                    return false;
-            }
-
-            const $rowNew = settings.copyRow ?
-                $(handle).closest(settings.rows).children(settings.row + ':nth-child(' + settings.copyRow + ')').clone(true) :
-                $row.clone(true);
-
+            const $rowNew = $rowToCopy.clone(true);
             if (!$rowNew.length) {
                 return false;
+            }
+
+            if (settings.beforeAdd) {
+                const result = settings.beforeAdd($rowNew);
+                if (result === false)
+                    return false;
             }
 
             cleanFormElems($rowNew, true);
 
             if (settings.copyWithValues) {
-                copyFormElemsValues($row, $rowNew);
+                copyFormElemsValues($rowToCopy, $rowNew);
             }
 
             if (settings.animation == 'fade') {
                 $rowNew.hide()
-                    .insertAfter($row)
+                    .appendTo($rows)
                     .fadeIn(settings.animationSpeed);
             } else {
-                $rowNew.insertAfter($row);
+                $rowNew.appendTo($rows);
             }
 
             if (!settings.preventRenaming) {
@@ -113,6 +112,8 @@ See source: https://github.com/debrouchee/dynamicrows
             if (settings.afterAdd) {
                 settings.afterAdd($rowNew);
             }
+
+            return $rowNew;
         }
 
         // Delete row
@@ -254,6 +255,7 @@ See source: https://github.com/debrouchee/dynamicrows
                 .toLowerCase();
         }
 
+        return $obj.data('dynamicRows');
     };
 
 }(jQuery));
