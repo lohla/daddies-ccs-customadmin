@@ -1,86 +1,81 @@
 @extends('layouts.app')
 
-@section('title', 'Customization Tools — Change Image')
+@section('title', __($model->id ? 'Edit Change Image' : 'Add Change Image'))
 
 @section('content')
-        <div class="row">
-            <div class="col-xl-8 order-xl-1">
-                <div class="card bg-secondary shadow">
-                    <div class="card-header bg-white border-0">
-                        <div class="row align-items-center">
-                            <h3 class="col-12 mb-0">{{ __('Change Image Tool') }}</h3>
+<form method="post" action="{{ route('change_image.put') }}" autocomplete="off" enctype="multipart/form-data">
+    @csrf
+
+    @if ($model->id)
+        @method('post')
+        <input type="hidden" name="id" value="{{ $model->id }}">
+    @else
+        @method('put')
+    @endif
+
+    <div class="card shadow">
+        <div class="card-header border-0 d-flex justify-content-between">
+            <h4 class="mb-0">{{ __('Change Image Tool') }}</h4>
+            <a href="{{ route('quasi') }}">&laquo; Back</a>
+        </div>
+        <div class="card-body container-md">
+            <div class="form-row">
+                <div class="form-group col-12">
+                    <label class="form-control-label" for="input-title">{{ __('Title') }}<aterix class="text-danger">*</aterix></label>
+                    <input type="text" name="title" id="input-title"
+                           class="form-control {{ $errors->has('title') ? ' is-invalid' : '' }}"
+                           value="{{ old('title', $model->title) }}"
+                           placeholder="{{ __('Title') }}"
+                           required
+                           autofocus />
+                    <div class="invalid-feedback" role="alert">{{ $errors->first('title') }}</div>
+                </div>
+                <div class="form-group col-12 col-md-6 pr-md-4">
+                    <label class="form-control-label h6">{{ __('Image') }}<aterix class="text-danger">*</aterix></label>
+                    <div class="input-group">
+                        <div class="custom-file">
+                            <input type="file" name="main" id="input-main-image"
+                                   class="custom-file-input{{ $errors->has('image') ? ' is-invalid' : '' }}"
+                                   data-preview-elem="#main-image-preview" />
+                            <label class="custom-file-label" for="input-main-image">{{ __('Choose file') }}</label>
+                            <div class="invalid-feedback" role="alert">{{ $errors->first('image') }}</div>
                         </div>
                     </div>
-                    <div class="card-body">
-                        <form method="post" action="{{ route('change_image.put') }}" autocomplete="off" enctype="multipart/form-data">
-                            @csrf
-
-                            @if ($model->id)
-                                @method('post')
-                                <input type="hidden" name="id" value="{{ $model->id }}">
-                            @else
-                                @method('put')
-                            @endif
-
-                            <h6 class="heading-small text-muted mb-4">{{ __('Configuration') }}
-                                @if (Session::has('error'))
-                                    <p>{{ Session::get('error') }}</p>
-                                @endif
-                                @if (Session::has('success'))
-                                    <p>{{ Session::get('success') }}</p>
-                                @endif
-                            </h6>
-
-                            <div class="pl-lg-4">
-                                <div class="form-group{{ $errors->has('title') ? ' has-danger' : '' }}">
-                                    <label class="form-control-label" for="input-title">{{ __('Title') }}</label>
-                                    <input type="text" name="title" id="input-title"
-                                           class="form-control form-control-alternative{{ $errors->has('title') ? ' is-invalid' : '' }}"
-                                           value="{{ old('title', $model->title) }}"
-                                           placeholder="Title"
-                                           required autofocus>
-
-                                    @if ($errors->has('title'))
-                                        <span class="invalid-feedback" role="alert">
-                                            <strong>{{ $errors->first('title') }}</strong>
-                                        </span>
-                                    @endif
-                                </div>
-                                <div class="form-group{{ $errors->has('Image') ? ' has-danger' : '' }}">
-                                    <label class="form-control-label" for="input-main">{{ __('Image') }}</label>
-                                    <input type="file" name="main" id="input-main" class="form-control form-control-alternative{{ $errors->has('image') ? ' is-invalid' : '' }}">
-                                    @if (!empty($config['image']))
-                                        <img src="{{ $config['image'] }}" alt="preview" width="30" height="30"/>
-                                    @endif
-                                    @if ($errors->has('image'))
-                                        <span class="invalid-feedback" role="alert">
-                                            <strong>{{ $errors->first('image') }}</strong>
-                                        </span>
-                                    @endif
-                                </div>
-                                <div class="form-group{{ $errors->has('frame') ? ' has-danger' : '' }}">
-                                    <label class="form-control-label" for="input-frame">{{ __('Frame Image') }}</label>
-                                    <input type="file" name="frame" id="input-frame" class="form-control form-control-alternative{{ $errors->has('frame') ? ' is-invalid' : '' }}" value="{{ old('frame', 'frame') }}">
-                                    @if (!empty($config['framePath']))
-                                        <img src="{{ $config['framePath'] }}" alt="preview" width="30" height="30"/>
-                                    @endif
-                                    @if ($errors->has('image'))
-                                        <span class="invalid-feedback" role="alert">
-                                            <strong>{{ $errors->first('image') }}</strong>
-                                        </span>
-                                    @endif
-                                </div>
-
-                                <div class="text-center">
-                                    <button type="submit" class="btn btn-success mt-4">{{ __('Save') }}</button>
-                                    @if (($model->id ?? false))
-                                        <a href="{{ route('delete', $model->id) }}" class="btn btn-link mt-4">{{ __('Delete') }}</a>
-                                    @endif
-                                </div>
-                            </div>
-                        </form>
+                    <div class="preview_image_container bg-light border p-2 mt-2">
+                        <img id="main-image-preview"
+                             src="{{ !empty($config['image']) ? $config['image'] : asset('images/no-preview.svg') }}"
+                             class="mv-100"
+                             alt="{{ __('Image Preview') }}"
+                             height="180" />
+                    </div>
+                </div>
+                <div class="form-group col-12 col-md-6 pl-md-4">
+                    <label class="form-control-label h6">{{ __('Frame Image') }}<aterix class="text-danger">*</aterix></label>
+                    <div class="input-group">
+                        <div class="custom-file">
+                            <input type="file" name="frame" id="input-frame-image"
+                                   class="custom-file-input{{ $errors->has('frame') ? ' is-invalid' : '' }}"
+                                   data-preview-elem="#frame-image-preview" />
+                            <label class="custom-file-label" for="input-frame-image">{{ __('Choose file') }}</label>
+                            <div class="invalid-feedback" role="alert">{{ $errors->first('frame') }}</div>
+                        </div>
+                    </div>
+                    <div class="preview_image_container bg-light border p-2 mt-2">
+                        <img id="frame-image-preview"
+                             src="{{ !empty($config['framePath']) ? $config['framePath'] : asset('images/no-preview.svg') }}"
+                             class="mv-100"
+                             alt="{{ __('Frame Preview') }}"
+                             height="180" />
                     </div>
                 </div>
             </div>
         </div>
+        <div class="card-footer border-0 text-center">
+            <button type="submit" class="btn btn-primary">{{ __('Save') }}</button>
+            @if (($model->id ?? false))
+                <a href="{{ route('delete', $model->id) }}" class="btn btn-link">{{ __('Delete') }}</a>
+            @endif
+        </div>
+    </div>
+</form>
 @endsection
