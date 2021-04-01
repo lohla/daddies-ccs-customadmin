@@ -34,7 +34,7 @@
                     <label class="form-control-label h6">{{ __('Image') }}<aterix class="text-danger">*</aterix></label>
                     <div class="input-group">
                         <div class="custom-file">
-                            <input type="file" name="main" id="input-main-image"
+                            <input type="file" name="main" id="input-main-image" accept="image/*"
                                    class="custom-file-input{{ $errors->has('image') ? ' is-invalid' : '' }}"
                                    data-preview-elem="#main-image-preview" />
                             <label class="custom-file-label" for="input-main-image">{{ __('Choose file') }}</label>
@@ -51,7 +51,7 @@
                     <label class="form-control-label h6">{{ __('Frame Image') }}<aterix class="text-danger">*</aterix></label>
                     <div class="input-group">
                         <div class="custom-file">
-                            <input type="file" name="frame" id="input-frame-image"
+                            <input type="file" name="frame" id="input-frame-image" accept="image/*"
                                    class="custom-file-input{{ $errors->has('frame') ? ' is-invalid' : '' }}"
                                    data-preview-elem="#frame-image-preview" />
                             <label class="custom-file-label" for="input-frame-image">{{ __('Choose file') }}</label>

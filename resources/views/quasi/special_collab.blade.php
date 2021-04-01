@@ -34,7 +34,7 @@
                     <label class="form-control-label h6">{{ __('Artboard Background Image') }}</label>
                     <div class="input-group">
                         <div class="custom-file">
-                            <input type="file" name="artboard" id="input-artboard"
+                            <input type="file" name="artboard" id="input-artboard" accept="image/*"
                                    class="custom-file-input{{ $errors->has('artboard') ? ' is-invalid' : '' }}"
                                    data-preview-elem="#artboard-preview" />
                             <label class="custom-file-label" for="input-artboard">{{ __('Choose file') }}</label>
@@ -51,7 +51,7 @@
                     <label class="form-control-label h6">{{ __('Sidebar Background Image') }}</label>
                     <div class="input-group">
                         <div class="custom-file">
-                            <input type="file" name="skin" id="input-skin"
+                            <input type="file" name="skin" id="input-skin" accept="image/*"
                                    class="custom-file-input{{ $errors->has('skin') ? ' is-invalid' : '' }}"
                                    data-preview-elem="#skin-preview" />
                             <label class="custom-file-label" for="input-skin">{{ __('Choose file') }}</label>
@@ -68,7 +68,7 @@
                     <label class="form-control-label h6">{{ __('Sidebar Background Image (Mobile)') }}</label>
                     <div class="input-group">
                         <div class="custom-file">
-                            <input type="file" name="skin_mobile" id="input-skin-mobile"
+                            <input type="file" name="skin_mobile" id="input-skin-mobile" accept="image/*"
                                    class="custom-file-input{{ $errors->has('skin_mobile') ? ' is-invalid' : '' }}"
                                    data-preview-elem="#skin-mobile-preview" />
                             <label class="custom-file-label" for="input-skin-mobile">{{ __('Choose file') }}</label>
