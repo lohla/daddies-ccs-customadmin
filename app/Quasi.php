@@ -24,6 +24,10 @@ class Quasi extends Model
         $this->config = [];
         $this->type = $this::TYPE_CODE;
 
+        if (isset($attributes['config'])) {
+            $attributes['config'] = json_decode($attributes['config'], true) ?: [];
+        }
+
         parent::__construct($attributes);
     }
 
@@ -35,6 +39,16 @@ class Quasi extends Model
     public function getToolConfig()
     {
         return false;
+    }
+
+    public static function destroy($ids)
+    {
+        if ($ids instanceof self) {
+            Storage::deleteDirectory($ids->getMediaPath());
+            $ids = $ids->id;
+        }
+
+        return parent::destroy($ids);
     }
 
     /**

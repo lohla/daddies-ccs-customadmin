@@ -128,7 +128,7 @@ class ColorByNumber extends \App\Quasi
     public function getToolConfig()
     {
 
-        if (empty($this->getColors()) || !isset($this->config[self::BASE])) {
+        if (empty($this->getColors())) {
             return parent::getToolConfig();
         }
         $config = [

@@ -55,32 +55,32 @@ class ImageLibraryController extends EditController
         }
         if (isset($request->get('image')['new']) && is_array($request->get('image')['new'])) {
             foreach ($request->get('image')['new'] as $index => $fileName) {
-                $mediaPath = Storage::get(self::TEMP_UPLOAD_PATH . '/' . $fileName);
-
                 if (!isset($request->get('remove')['new'][$index])) {
                     $model->importImage(
                         $request->get('label')['new'][$index] ?? '',
-                        new \SplFileInfo($mediaPath),
+                        $fileName,
                         (int)$request->get('sort')['new'][$index] ?? 0,
                         (int)$request->get('artist')['new'][$index] ?? 0
                     );
                 }
-                unlink($mediaPath);
+                Storage::delete($fileName);
             }
         }
     }
 
     public function upload(Request $request)
     {
-        $result = [];
+        if ($request->expectsJson()) {
+            $result = [];
 
-        try {
-            $result['file'] = $request->file('file')->store(self::TEMP_UPLOAD_PATH);
-            $result['url'] = asset($result['file']);
-        } catch (\Exception $e) {
-            $result = ['error' => $e->getMessage(), 'errorcode' => $e->getCode()];
+            try {
+                $result['file'] = $request->file('file')->store(self::TEMP_UPLOAD_PATH);
+                $result['url'] = url('storage/' . $result['file']);
+            } catch (\Throwable $e) {
+                $result = ['error' => $e->getMessage(), 'errorcode' => $e->getCode()];
+            }
+
+            return response()->json($result);
         }
-
-        return response()->json($result);
     }
 }

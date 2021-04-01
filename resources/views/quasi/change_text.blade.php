@@ -77,13 +77,13 @@
                                 @foreach ($config['items'] as $item)
                                     <tr>
                                         <td>
-                                            <input type="text" name="items[{{$loop->index}}][title]" value="{{$item['text']}}" class="form-control form-control-sm" maxlength="1" required />
+                                            <input type="text" name="items[{{$loop->index}}][title]" value="{{ old("items.$loop->index.title", $item['text']) }}" class="form-control form-control-sm" maxlength="1" required />
                                         </td>
                                         <td>
-                                            <input type="number" name="items[{{$loop->index}}][x]" value="{{$item['x']}}" class="form-control-plaintext form-control-sm" readonly required />
+                                            <input type="number" name="items[{{$loop->index}}][x]" value="{{ old("items.$loop->index.x", $item['x']) }}" class="form-control-plaintext form-control-sm" readonly required />
                                         </td>
                                         <td>
-                                            <input type="number" name="items[{{$loop->index}}][y]" value="{{$item['y']}}" class="form-control-plaintext form-control-sm" readonly required />
+                                            <input type="number" name="items[{{$loop->index}}][y]" value="{{ old("items.$loop->index.y", $item['y']) }}" class="form-control-plaintext form-control-sm" readonly required />
                                         </td>
                                         <td class="action text-center align-middle">
                                             <a href="#" data-remove title="{{ __('Remove') }}"><i class="fas fa-times fa-lg text-muted"></i></a>
@@ -93,13 +93,13 @@
                             @else
                                 <tr>
                                     <td>
-                                        <input type="text" name="items[0][title]" value="" class="form-control form-control-sm" maxlength="1" required />
+                                        <input type="text" name="items[0][title]" value="{{ old('items.0.title') }}" class="form-control form-control-sm" maxlength="1" required />
                                     </td>
                                     <td>
-                                        <input type="number" name="items[0][x]" value="" class="form-control-plaintext form-control-sm" readonly required />
+                                        <input type="number" name="items[0][x]" value="{{ old('items.0.x') }}" class="form-control-plaintext form-control-sm" readonly required />
                                     </td>
                                     <td>
-                                        <input type="number" name="items[0][y]" value="" class="form-control-plaintext form-control-sm" readonly required />
+                                        <input type="number" name="items[0][y]" value="{{ old('items.0.y') }}" class="form-control-plaintext form-control-sm" readonly required />
                                     </td>
                                     <td class="action text-center align-middle">
                                         <a href="#" data-remove title="{{ __('Remove') }}"><i class="fas fa-times fa-lg text-muted"></i></a>

@@ -27,13 +27,18 @@ class ImageLibrary extends \App\Quasi
      * @param string|null $artist
      * @throws \LogicException If tool is not saved
      */
-    public function importImage(string $name, \SplFileInfo $file, int $sortOrder = 0, ?string $artist = null)
+    public function importImage(string $name, string $fileName, int $sortOrder = 0, ?string $artist = null)
     {
+        $destination = $this->getMediaPath() . '/' . basename($fileName);
+
+        if (!Storage::copy($fileName, $destination)) {
+            throw new \InvalidArgumentException('Unable to import image file');
+        }
         $config = $this->config;
 
         $config[] = [
             self::NAME => $name,
-            self::PATH => $file->store($this->getMediaPath()),
+            self::PATH => $destination,
             self::SORT => $sortOrder,
             self::ARTIST => $artist,
         ];
@@ -94,7 +99,7 @@ class ImageLibrary extends \App\Quasi
         foreach ($this->getSortedImages() as $image) {
             $config['items'][] = [
                 'title' => $image[self::NAME],
-                'content' => asset($image[self::PATH]),
+                'content' => url('storage/' . $image[self::PATH]),
                 'description' => $image[self::ARTIST] ?? '',
             ];
         }

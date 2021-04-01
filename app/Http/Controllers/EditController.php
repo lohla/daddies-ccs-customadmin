@@ -5,7 +5,6 @@
  */
 namespace App\Http\Controllers;
 
-use App\Product;
 use App\Quasi;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
@@ -67,6 +66,8 @@ abstract class EditController extends Controller
 
     public function update(Request $request)
     {
+        $request->flash();
+
         if (!$request->id) {
             $model = $this->createQuasiModel();
         } else {
@@ -83,7 +84,7 @@ abstract class EditController extends Controller
         } catch (ValidationException $e) {
             return redirect()
                 ->back()
-                ->with('error', 'Please enter all required fields')
+                ->with('error', 'Please enter all required fields.')
                 ->withErrors($e->errors());
         } catch (\Exception $e) {
             $this->logger->error($e);
@@ -93,14 +94,14 @@ abstract class EditController extends Controller
                 ->with('error', $e->getMessage());
         }
 
-        return ($request->id ? redirect()->back() : redirect()->route('quasi'))
-                ->with('success', 'The customization has been successfully saved');
+        return ($model->id ? redirect()->route('edit', ['id' => $model->id]) : redirect()->route('quasi'))
+                ->with('success', 'The customization has been successfully saved.');
     }
 
     public function delete(int $id)
     {
         try {
-            Quasi::destroy($id);
+            Quasi::destroy(Quasi::find($id));
         } catch (\Throwable $e) {
             $this->logger->error($e);
 
