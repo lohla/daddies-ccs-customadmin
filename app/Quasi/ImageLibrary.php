@@ -36,7 +36,7 @@ class ImageLibrary extends \App\Quasi
         }
         $config = $this->config;
 
-        $config[] = [
+        $config[uniqid('G', true)] = [
             self::NAME => $name,
             self::PATH => $destination,
             self::SORT => $sortOrder,
@@ -54,7 +54,7 @@ class ImageLibrary extends \App\Quasi
         $this->initMediaDirectory();
     }
 
-    public function removeImage(int $index)
+    public function removeImage(string $index)
     {
         if (!isset($this->config[$index])) {
             throw new \OutOfBoundsException('Invalid index');
@@ -65,7 +65,7 @@ class ImageLibrary extends \App\Quasi
         $this->config = $config;
     }
 
-    public function updateImage(int $index, string $name = null, int $sortOrder = null, string $artist = null)
+    public function updateImage(string $index, string $name = null, int $sortOrder = null, string $artist = null)
     {
         if (!isset($this->config[$index])) {
             throw new \OutOfBoundsException('Invalid index');
@@ -96,11 +96,12 @@ class ImageLibrary extends \App\Quasi
             ],
             'items' => [],
         ];
-        foreach ($this->getSortedImages() as $image) {
+        foreach ($this->getSortedImages() as $key => $image) {
             $config['items'][] = [
                 'title' => $image[self::NAME],
                 'content' => url('storage/' . $image[self::PATH]),
                 'description' => $image[self::ARTIST] ?? '',
+                'index' => $key,
             ];
         }
 
@@ -143,10 +144,10 @@ class ImageLibrary extends \App\Quasi
     {
         $images = [];
 
-        foreach ($this->getImages() as $image) {
-            $images[] = $image;
+        foreach ($this->getImages() as $key => $image) {
+            $images[$key] = $image;
         }
-        usort($images, function ($a, $b) {
+        uasort($images, function ($a, $b) {
             return $a[self::SORT] - $b[self::SORT];
         });
 

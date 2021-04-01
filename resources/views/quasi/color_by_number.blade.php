@@ -54,7 +54,6 @@
                                 <input type="file"
                                        name="areas_file"
                                        id="areas_file_inp"
-                                       value="{{ old('areas') }}"
                                        class="custom-file-input{{ $errors->has('areas') ? ' is-invalid' : '' }}"
                                        accept="zip,application/octet-stream,application/zip,application/x-zip,application/x-zip-compressed"
                                        {{$model->id ? '' : 'required'}} />
@@ -72,7 +71,6 @@
                                 <input type="file"
                                        name="palette_file"
                                        id="palette_file_inp"
-                                       value="{{ old('palette') }}"
                                        class="custom-file-input{{ $errors->has('palette') ? ' is-invalid' : '' }}"
                                        accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel" />
                                 <label class="custom-file-label" for="palette_file_inp">{{ __('Choose file') }}</label>

@@ -112,7 +112,7 @@ abstract class EditController extends Controller
 
         return redirect()
             ->route('quasi')
-            ->with('success', 'The product has been deleted.');
+            ->with('success', 'The tool has been deleted.');
     }
 
     protected function createQuasiModel(): Quasi

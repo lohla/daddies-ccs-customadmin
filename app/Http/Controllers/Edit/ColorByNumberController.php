@@ -19,7 +19,7 @@ class ColorByNumberController extends EditController
 
     protected function initQuasiModel(Quasi $model)
     {
-        if (!$model instanceof Quasi\ColorByNumber) {
+        if (!$model instanceof ColorByNumber) {
             throw new \InvalidArgumentException('Invalid model type');
         }
         $defaultPalette = base_path('resources/assets/examples/default_palette.csv');
@@ -28,7 +28,7 @@ class ColorByNumberController extends EditController
 
     protected function updateQuasiModel(Quasi $model, Request $request)
     {
-        if (!$model instanceof Quasi\ColorByNumber) {
+        if (!$model instanceof ColorByNumber) {
             throw new \InvalidArgumentException('Invalid model type');
         }
 
@@ -100,9 +100,6 @@ class ColorByNumberController extends EditController
                 throw new \InvalidArgumentException('Invalid example type');
         }
 
-        $this->_prepareDownloadResponse(
-            $fileName,
-            file_get_contents(base_path('resources/assets/examples/' . $fileName))
-        );
+        return response()->download(resource_path('assets/examples/' . $fileName));
     }
 }

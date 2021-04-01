@@ -60,7 +60,7 @@ class ImageLibraryController extends EditController
                         $request->get('label')['new'][$index] ?? '',
                         $fileName,
                         (int)$request->get('sort')['new'][$index] ?? 0,
-                        (int)$request->get('artist')['new'][$index] ?? 0
+                        $request->get('artist')['new'][$index] ?? ''
                     );
                 }
                 Storage::delete($fileName);

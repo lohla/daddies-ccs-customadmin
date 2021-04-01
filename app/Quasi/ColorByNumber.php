@@ -98,19 +98,19 @@ class ColorByNumber extends \App\Quasi
             "$mediaDir/$baseImagePath"
         );
         $cfg[self::BASE] = [
-            self::PATH => "/media/$baseImagePath",
+            self::PATH => "/storage/$baseImagePath",
         ];
         foreach ($config->getPatterns() as $pattern) {
             $patternName = pathinfo($pattern->getBasename(), PATHINFO_FILENAME);
             $mediaPath = "$mediaBase/patterns/{$pattern->getFilename()}";
             copy($pattern->getRealPath(), "$mediaDir/$mediaPath");
-            $patterns[$patternName] = "/media/$mediaPath";
+            $patterns[$patternName] = "/storage/$mediaPath";
         }
         foreach ($config->getAreas() as $area) {
             $areaName = pathinfo($area->getBasename(), PATHINFO_FILENAME);
             $mediaPath = "$mediaBase/areas/{$area->getFilename()}";
             copy($area->getRealPath(), "$mediaDir/$mediaPath");
-            $areas[$areaName][self::AREA] = "/media/$mediaPath";
+            $areas[$areaName][self::AREA] = "/storage/$mediaPath";
             $areas[$areaName][self::PATTERNS] = [];
             $areaSamplesPath  = "$mediaBase/samples/$areaName";
             mkdir("$mediaDir/$areaSamplesPath");
@@ -119,7 +119,7 @@ class ColorByNumber extends \App\Quasi
                 $sampleName = pathinfo($sample->getBasename(), PATHINFO_FILENAME);
                 $samplePath = "$areaSamplesPath/{$sample->getFilename()}";
                 copy($sample->getRealPath(), "$mediaDir/$samplePath");
-                $areas[$areaName][self::PATTERNS][$sampleName] = "/media/$samplePath";
+                $areas[$areaName][self::PATTERNS][$sampleName] = "/storage/$samplePath";
             }
         }
         $this->config = $cfg;

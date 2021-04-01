@@ -9,6 +9,6 @@ class ImagesIterator extends \FilterIterator
 {
     public function accept()
     {
-        return is_numeric($this->getInnerIterator()->key());
+        return $this->getInnerIterator()->key()[0] == 'G';
     }
 }
