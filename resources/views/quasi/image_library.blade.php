@@ -77,7 +77,7 @@
                                             <input type="text" name="artist[old][{{ $item['index'] }}]" value="{{ $item['description'] }}" class="form-control form-control-sm" />
                                         </td>
                                         <td class="align-middle">
-                                            <input type="number" name="sort[old][{{ $item['index'] }}]" value="{{ $loop->index + 1 }}" class="form-control form-control-sm" required />
+                                            <input type="number" name="sort[old][{{ $item['index'] }}]" value="{{ 10 * ($loop->index + 1) }}" class="form-control form-control-sm" required />
                                         </td>
                                         <td class="action text-center align-middle">
                                             <a href="#" data-remove title="{{ __('Remove') }}"><i class="fas fa-times fa-lg text-muted"></i></a>
