@@ -15,12 +15,12 @@ class Product extends Model
     protected $guarded = [];
 
     protected $casts = [
-        'color_by_number' => 'integer',
-        'image_library' => 'integer',
-        'special_collab' => 'integer',
-        'change_image' => 'integer',
-        'edit_text' => 'integer',
-        'custom_top' => 'integer',
+        'color_by_number' => 'array',
+        'image_library' => 'array',
+        'special_collab' => 'array',
+        'change_image' => 'array',
+        'edit_text' => 'array',
+        'custom_top' => 'array',
     ];
 
     public function getToolOptions(): array

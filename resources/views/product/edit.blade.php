@@ -126,13 +126,13 @@
                     </div>
                     <div class="form-group">
                         <label class="form-control-label h6 mb-1" for="quasi_color_by_number">{{ __('Color by Number Tool') }}</label>
-                        <select name="color_by_number" id="quasi_color_by_number"
+                        <select name="color_by_number[type]" id="quasi_color_by_number"
                                 class="custom-select{{ $errors->has('color_by_number') ? ' is-invalid' : '' }}">
-                            <option value="" @if (!old('color_by_number', $product->color_by_number ?? '')) selected @endif>{{ __('Disabled') }}</option>
+                            <option value="" @if (!old('color_by_number', $product->color_by_number['type'] ?? '')) selected @endif>{{ __('Disabled') }}</option>
 
                             @foreach(\App\Quasi::where('type', \App\Quasi\ColorByNumber::TYPE_CODE)->orderBy('id')->get() as $q)
 
-                                <option value="{{ $q->id }}" @if ($q->id == old('color_by_number', $product->color_by_number ?? '')) selected @endif data-base-img="{{ $q->data }}">
+                                <option value="{{ $q->id }}" @if ($q->id == old('color_by_number[type]', $product->color_by_number['type'] ?? '')) selected @endif data-base-img="{{ $q->data }}">
                                     {{ $q->title }}
                                 </option>
                             @endforeach
@@ -140,44 +140,44 @@
 
                         <div class="quasi-tool-config d-flex flex-wrap justify-content-between align-items-end visually-hidden">
                             <div class="custom-control custom-checkbox mt-1">
-                                <input type="checkbox" name="color_by_number_config[open]" id="color_by_number_config_open"
+                                <input type="checkbox" name="color_by_number[open]" id="color_by_number_open"
                                        class="custom-control-input"
-                                       value="1" @if (old('color_by_number_config[open]', $product->color_by_number_config['open'] ?? false )) checked="checked" @endif />
-                                <label class="custom-control-label" for="color_by_number_config_open">{{ __('Open by Default') }}</label>
+                                       value="1" @if (old('color_by_number[open]', $product->color_by_number['open'] ?? false )) checked="checked" @endif />
+                                <label class="custom-control-label" for="color_by_number_open">{{ __('Open by Default') }}</label>
                             </div>
                             <a href="#" class="configure-link text-info"><u>{{ __('Configure Color By Number') }}</u></a>
                             <div class="input-group visually-hidden">
                                 <input type="number"
-                                       id="color_by_number_config_x"
-                                       name="color_by_number_config[x]"
-                                       value="{{ old('color_by_number_config[x]', $product->color_by_number_config['x'] ?? '' ) }}"
+                                       id="color_by_number_x"
+                                       name="color_by_number[x]"
+                                       value="{{ old('color_by_number[x]', $product->color_by_number['x'] ?? '' ) }}"
                                        tabindex="-1" />
                                 <input type="number"
-                                       id="color_by_number_config_y"
-                                       name="color_by_number_config[y]"
-                                       value="{{ old('color_by_number_config[y]', $product->color_by_number_config['y'] ?? '' ) }}"
+                                       id="color_by_number_y"
+                                       name="color_by_number[y]"
+                                       value="{{ old('color_by_number[y]', $product->color_by_number['y'] ?? '' ) }}"
                                        tabindex="-1" />
                                 <input type="number"
-                                       id="color_by_number_config_w"
-                                       name="color_by_number_config[w]"
-                                       value="{{ old('color_by_number_config[w]', $product->color_by_number_config['w'] ?? '' ) }}"
+                                       id="color_by_number_w"
+                                       name="color_by_number[w]"
+                                       value="{{ old('color_by_number[w]', $product->color_by_number['w'] ?? '' ) }}"
                                        tabindex="-1" />
                                 <input type="number"
-                                       id="color_by_number_config_h"
-                                       name="color_by_number_config[h]"
-                                       value="{{ old('color_by_number_config[h]', $product->color_by_number_config['h'] ?? '' ) }}"
+                                       id="color_by_number_h"
+                                       name="color_by_number[h]"
+                                       value="{{ old('color_by_number[h]', $product->color_by_number['h'] ?? '' ) }}"
                                        tabindex="-1" />
                             </div>
                             <div class="custom-control custom-checkbox w-100 visually-hidden">
                                 <input type="checkbox" name="quasi_show_preview_image_check" id="quasi_show_preview_image_check"
                                        class="custom-control-input"
-                                       value="1" @if (old('quasi_show_preview_image_check', $product->quasi_show_preview_image_check ?? false )) checked="checked" @endif />
+                                       value="1" @if (old('show_preview_image_check', $product->show_preview_image_check ?? false )) checked="checked" @endif />
                                 <label class="custom-control-label" for="quasi_show_preview_image_check">{{ __('Use as Initial Preview Image') }}</label>
 
                                 <input type="hidden"
                                        id="quasi_preview_image"
-                                       name="quasi_preview_image"
-                                       value="{{ old('quasi_preview_image', $product->quasi_preview_image ?? '' ) }}" />
+                                       name="preview_image"
+                                       value="{{ old('preview_image', $product->preview_image ?? '' ) }}" />
                             </div>
                         </div>
 
@@ -185,13 +185,13 @@
                     </div>
                     <div class="form-group">
                         <label class="form-control-label h6 mb-1" for="quasi_image_library">{{ __('Image Library Tool') }}</label>
-                        <select name="image_library" id="quasi_image_library"
+                        <select name="image_library[type]" id="quasi_image_library"
                                 class="custom-select{{ $errors->has('image_library') ? ' is-invalid' : '' }}">
-                            <option value="" @if (!old('image_library', $product->image_library ?? '')) selected @endif>{{ __('Disabled') }}</option>
+                            <option value="" @if (!old('image_library[type]', $product->image_library['type'] ?? '')) selected @endif>{{ __('Disabled') }}</option>
 
                             @foreach(\App\Quasi::where('type', \App\Quasi\ImageLibrary::TYPE_CODE)->orderBy('title')->get() as $q)
 
-                                <option value="{{ $q->id }}" @if ($q->id == old('image_library', $product->image_library ?? ''))) selected @endif>
+                                <option value="{{ $q->id }}" @if ($q->id == old('image_library[type]', $product->image_library['type'] ?? ''))) selected @endif>
                                     {{ $q->title }}
                                 </option>
                             @endforeach
@@ -199,10 +199,10 @@
 
                         <div class="quasi-tool-config d-flex flex-wrap justify-content-between align-items-end visually-hidden">
                             <div class="custom-control custom-checkbox mt-1">
-                                <input type="checkbox" name="image_library_config[open]" id="image_library_config_open"
+                                <input type="checkbox" name="image_library[open]" id="image_library_open"
                                        class="custom-control-input"
-                                       value="1" @if (old('image_library_config[open]', $product->image_library_config['open'] ?? false )) checked="checked" @endif />
-                                <label class="custom-control-label" for="image_library_config_open">{{ __('Open by Default') }}</label>
+                                       value="1" @if (old('image_library[open]', $product->image_library['open'] ?? false )) checked="checked" @endif />
+                                <label class="custom-control-label" for="image_library_open">{{ __('Open by Default') }}</label>
                             </div>
                         </div>
 
@@ -210,11 +210,11 @@
                     </div>
                     <div class="form-group">
                         <label class="form-control-label h6 mb-1" for="quasi_special_collab">{{ __('Special Collaboration Tool') }}</label>
-                        <select name="special_collab" id="quasi_special_collab"
+                        <select name="special_collab[type]" id="quasi_special_collab"
                                 class="custom-select{{ $errors->has('special_collab') ? ' is-invalid' : '' }}">
-                            <option value="" @if (!old('special_collab', $product->special_collab ?? '')) selected @endif>{{ __('Disabled') }}</option>
+                            <option value="" @if (!old('special_collab[type]', $product->special_collab['type'] ?? '')) selected @endif>{{ __('Disabled') }}</option>
                             @foreach(\App\Quasi::where('type', \App\Quasi\SpecialCollab::TYPE_CODE)->orderBy('title')->get() as $q)
-                                <option value="{{ $q->id }}" @if ($q->id == old('special_collab', $product->special_collab ?? '')) selected @endif>
+                                <option value="{{ $q->id }}" @if ($q->id == old('special_collab[type]', $product->special_collab['type'] ?? '')) selected @endif>
                                     {{ $q->title }}
                                 </option>
                             @endforeach
@@ -222,10 +222,10 @@
 
                         <div class="quasi-tool-config d-flex flex-wrap justify-content-between align-items-end visually-hidden">
                             <div class="custom-control custom-checkbox mt-1">
-                                <input type="checkbox" name="special_collab_config[open]" id="special_collab_config_open"
+                                <input type="checkbox" name="special_collab[open]" id="special_collab_open"
                                        class="custom-control-input"
-                                       value="1" @if (old('special_collab_config[open]', $product->special_collab_config['open'] ?? false )) checked="checked" @endif />
-                                <label class="custom-control-label" for="special_collab_config_open">{{ __('Open by Default') }}</label>
+                                       value="1" @if (old('special_collab[open]', $product->special_collab['open'] ?? false )) checked="checked" @endif />
+                                <label class="custom-control-label" for="special_collab_open">{{ __('Open by Default') }}</label>
                             </div>
                         </div>
 
@@ -233,11 +233,11 @@
                     </div>
                     <div class="form-group">
                         <label class="form-control-label h6 mb-1" for="quasi_change_text">{{ __('Change Text Tool') }}</label>
-                        <select name="edit_text" id="quasi_change_text"
+                        <select name="edit_text[type]" id="quasi_change_text"
                                 class="custom-select{{ $errors->has('edit_text') ? ' is-invalid' : '' }}">
-                            <option value="" @if (!old('edit_text', $product->edit_text ?? '')) selected @endif>{{ __('Disabled') }}</option>
+                            <option value="" @if (!old('edit_text[type]', $product->edit_text['type'] ?? '')) selected @endif>{{ __('Disabled') }}</option>
                             @foreach(\App\Quasi::where('type', \App\Quasi\EditText::TYPE_CODE)->orderBy('title')->get() as $q)
-                                <option value="{{ $q->id }}" @if ($q->id == old('edit_text', $product->edit_text ?? '')) selected @endif>
+                                <option value="{{ $q->id }}" @if ($q->id == old('edit_text[type]', $product->edit_text['type'] ?? '')) selected @endif>
                                     {{ $q->title }}
                                 </option>
                             @endforeach
@@ -248,18 +248,18 @@
                             <div class="input-group visually-hidden">
                                 <input type="number"
                                        id="change_text_config_x"
-                                       name="edit_text_config[x]"
-                                       value="{{ old('edit_text_config[x]', $product->edit_text_config['x'] ?? '' ) }}"
+                                       name="edit_text[x]"
+                                       value="{{ old('edit_text[x]', $product->edit_text['x'] ?? '' ) }}"
                                        tabindex="-1" />
                                 <input type="number"
                                        id="change_text_config_y"
-                                       name="edit_text_config[y]"
-                                       value="{{ old('edit_text_config[y]', $product->edit_text_config['y'] ?? '' ) }}"
+                                       name="edit_text[y]"
+                                       value="{{ old('edit_text[y]', $product->edit_text['y'] ?? '' ) }}"
                                        tabindex="-1" />
                                 <input type="text"
                                        id="change_text_config_scale"
-                                       name="edit_text_config[scale]"
-                                       value="{{ old('edit_text_config[scale]', $product->edit_text_config['scale'] ?? '' ) }}"
+                                       name="edit_text[scale]"
+                                       value="{{ old('edit_text[scale]', $product->edit_text['scale'] ?? '' ) }}"
                                        tabindex="-1" />
                             </div>
                         </div>
@@ -268,11 +268,11 @@
                     </div>
                     <div class="form-group">
                         <label class="form-control-label h6 mb-1" for="quasi_change_image">{{ __('Change Image Tool') }}</label>
-                        <select name="change_image" id="quasi_change_image"
+                        <select name="change_image[type]" id="quasi_change_image"
                                 class="custom-select{{ $errors->has('change_image') ? ' is-invalid' : '' }}">
-                            <option value="" @if (!old('change_image', $product->change_image ?? '')) selected @endif>{{ __('Disabled') }}</option>
+                            <option value="" @if (!old('change_image[type]', $product->change_image['type'] ?? '')) selected @endif>{{ __('Disabled') }}</option>
                             @foreach(\App\Quasi::where('type', \App\Quasi\ChangeImage::TYPE_CODE)->orderBy('title')->get() as $q)
-                                <option value="{{ $q->id }}" @if ($q->id == old('change_image', $product->change_image ?? '')) selected @endif>
+                                <option value="{{ $q->id }}" @if ($q->id == old('change_image[type]', $product->change_image['type'] ?? '')) selected @endif>
                                     {{ $q->title }}
                                 </option>
                             @endforeach
@@ -280,52 +280,52 @@
 
                         <div class="quasi-tool-config d-flex flex-wrap justify-content-between align-items-end visually-hidden">
                             <div class="custom-control custom-checkbox mt-1">
-                                <input type="checkbox" name="change_image_config[open]" id="change_image_config_open"
+                                <input type="checkbox" name="change_image[open]" id="change_image_open"
                                        class="custom-control-input"
-                                       value="1" @if (old('change_image_config[open]', $product->change_image_config['open'] ?? false )) checked="checked" @endif />
-                                <label class="custom-control-label" for="change_image_config_open">{{ __('Open by Default') }}</label>
+                                       value="1" @if (old('change_image[open]', $product->change_image['open'] ?? false )) checked="checked" @endif />
+                                <label class="custom-control-label" for="change_image_open">{{ __('Open by Default') }}</label>
                             </div>
                             <a href="#" class="configure-link text-info"><u>{{ __('Configure Change Image') }}</u></a>
                             <div class="input-group visually-hidden">
                                 <input type="number"
-                                       id="change_image_config_fx"
-                                       name="change_image_config[fx]"
-                                       value="{{ old('change_image_config[fx]', $product->change_image_config['fx'] ?? '' ) }}"
+                                       id="change_image_fx"
+                                       name="change_image[fx]"
+                                       value="{{ old('change_image[fx]', $product->change_image['fx'] ?? '' ) }}"
                                        tabindex="-1" />
                                 <input type="number"
-                                       id="change_image_config_fy"
-                                       name="change_image_config[fy]"
-                                       value="{{ old('change_image_config[fy]', $product->change_image_config['fy'] ?? '' ) }}"
+                                       id="change_image_fy"
+                                       name="change_image[fy]"
+                                       value="{{ old('change_image[fy]', $product->change_image['fy'] ?? '' ) }}"
                                        tabindex="-1" />
                                 <input type="number"
-                                       id="change_image_config_fw"
-                                       name="change_image_config[fw]"
-                                       value="{{ old('change_image_config[fw]', $product->change_image_config['fw'] ?? '' ) }}"
+                                       id="change_image_fw"
+                                       name="change_image[fw]"
+                                       value="{{ old('change_image[fw]', $product->change_image['fw'] ?? '' ) }}"
                                        tabindex="-1" />
                                 <input type="number"
-                                       id="change_image_config_fh"
-                                       name="change_image_config[fh]"
-                                       value="{{ old('change_image_config[fh]', $product->change_image_config['fh'] ?? '' ) }}"
+                                       id="change_image_fh"
+                                       name="change_image[fh]"
+                                       value="{{ old('change_image[fh]', $product->change_image['fh'] ?? '' ) }}"
                                        tabindex="-1" />
                                 <input type="number"
-                                       id="change_image_config_ix"
-                                       name="change_image_config[ix]"
-                                       value="{{ old('change_image_config[ix]', $product->change_image_config['ix'] ?? '' ) }}"
+                                       id="change_image_ix"
+                                       name="change_image[ix]"
+                                       value="{{ old('change_image[ix]', $product->change_image['ix'] ?? '' ) }}"
                                        tabindex="-1" />
                                 <input type="number"
-                                       id="change_image_config_iy"
-                                       name="change_image_config[iy]"
-                                       value="{{ old('change_image_config[iy]', $product->change_image_config['iy'] ?? '' ) }}"
+                                       id="change_image_iy"
+                                       name="change_image[iy]"
+                                       value="{{ old('change_image[iy]', $product->change_image['iy'] ?? '' ) }}"
                                        tabindex="-1" />
                                 <input type="number"
-                                       id="change_image_config_iw"
-                                       name="change_image_config[iw]"
-                                       value="{{ old('change_image_config[iw]', $product->change_image_config['iw'] ?? '' ) }}"
+                                       id="change_image_iw"
+                                       name="change_image[iw]"
+                                       value="{{ old('change_image[iw]', $product->change_image['iw'] ?? '' ) }}"
                                        tabindex="-1" />
                                 <input type="number"
-                                       id="change_image_config_ih"
-                                       name="change_image_config[ih]"
-                                       value="{{ old('change_image_config[ih]', $product->change_image_config['ih'] ?? '' ) }}"
+                                       id="change_image_ih"
+                                       name="change_image[ih]"
+                                       value="{{ old('change_image[ih]', $product->change_image['ih'] ?? '' ) }}"
                                        tabindex="-1" />
                             </div>
                         </div>
@@ -382,11 +382,11 @@
                     </div>
                     <div class="form-group">
                         <label class="form-control-label h6 mb-1" for="quasi_top_image_library">{{ __('Image Library Tool') }}</label>
-                        <select name="custom_top" id="quasi_top_image_library"
+                        <select name="custom_top[type]" id="quasi_top_image_library"
                                 class="custom-select{{ $errors->has('custom_top') ? ' is-invalid' : '' }}">
-                            <option value="" @if (!old('custom_top', $product->custom_top ?? '')) selected @endif>{{ __('Disabled') }}</option>
+                            <option value="" @if (!old('custom_top[type]', $product->custom_top['type'] ?? '')) selected @endif>{{ __('Disabled') }}</option>
                             @foreach(\App\Quasi::where('type', \App\Quasi\ImageLibrary::TYPE_CODE)->orderBy('title')->get() as $q)
-                                <option value="{{ $q->id }}" @if ($q->id == old('custom_top', $product->custom_top ?? '')) selected @endif>
+                                <option value="{{ $q->id }}" @if ($q->id == old('custom_top[type]', $product->custom_top['type'] ?? '')) selected @endif>
                                     {{ $q->title }}
                                 </option>
                             @endforeach
@@ -394,10 +394,10 @@
 
                         <div class="quasi-tool-config d-flex flex-wrap justify-content-between align-items-end visually-hidden">
                             <div class="custom-control custom-checkbox mt-1">
-                                <input type="checkbox" name="custom_top_config[open]" id="custom_top_config_open"
+                                <input type="checkbox" name="custom_top[open]" id="custom_top_open"
                                        class="custom-control-input"
-                                       value="1" @if (old('custom_top_config[open]', $product->custom_top_config['open'] ?? false )) checked="checked" @endif />
-                                <label class="custom-control-label" for="custom_top_config_open">{{ __('Open by Default') }}</label>
+                                       value="1" @if (old('custom_top[open]', $product->custom_top['open'] ?? false )) checked="checked" @endif />
+                                <label class="custom-control-label" for="custom_top_open">{{ __('Open by Default') }}</label>
                             </div>
                         </div>
 
