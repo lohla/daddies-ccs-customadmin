@@ -87,18 +87,18 @@
                 switch (event) {
                     case 'files_limit':
                         var message = settings.i18n.errorFilesLimit;
-                        alert(message.replace(/%filesLimit%/g, settings.filesLimit));
+                        window.messageModal('alert', { message: message.replace(/%filesLimit%/g, settings.filesLimit) });
                         break;
                     case 'size_limit':
                         var size = formatHuman(settings.sizeLimit);
                         var message = settings.i18n.errorSizeLimit;
                         message = message.replace(/%sizeLimit%/g, size);
                         message = message.replace(/%fileName%/g, file.name);
-                        alert(message);
+                        window.messageModal('alert', { message: message });
                         break;
                     case 'file_type':
                         var message = settings.i18n.errorFileType;
-                        alert(message.replace(/%fileName%/g, file.name));
+                        window.messageModal('alert', { message: message.replace(/%fileName%/g, file.name) });
                         break;
                     case 'bad_status':
                     case 'error_load':
@@ -110,7 +110,7 @@
                                 + '</span>');
                         break;
                     case 'old_browser':
-                        alert(settings.i18n.errorOldBrowser);
+                        window.messageModal('alert', { message: settings.i18n.errorOldBrowser });
                         break;
                 }
             },

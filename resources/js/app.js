@@ -8,6 +8,11 @@ require('./bootstrap');
 require('jquery');
 
 //
+// Bootstrap Message modal
+//
+require('./utils/bootstrap-message');
+
+//
 // Bootstrap Confirm modal
 //
 require('./utils/bootstrap-confirm');
@@ -66,3 +71,4 @@ const CustomFileInput = (function() {
         });
     }
 })();
+

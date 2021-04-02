@@ -69,7 +69,7 @@ class ChangeTextPage extends adminQuasiTool {
         });
 
         if (!letters.length) {
-            alert('Please add at least one letter');
+            window.messageModal('alert', { message: 'Please add at least one letter' });
             return null;
         }
 

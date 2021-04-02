@@ -139,7 +139,7 @@ class ProductConfigPage extends adminQuasiTool {
 
         if (!val) {
             const label = $('label[for="' + fieldID + '"]', this.form).text().trim();//field.closest('tr').find('td.label').text().trim();
-            alert('Please select ' + label + ' first');
+            window.messageModal('alert', { message: 'Please select ' + label + ' first' });
             return false;
         }
 
@@ -207,7 +207,7 @@ class ProductConfigPage extends adminQuasiTool {
         }
 
         if (!baseImg) {
-            alert('Config for selected Color by Number Tool is invalid');
+            window.messageModal('alert', { message: 'Config for selected Color by Number Tool is invalid'});
             return null;
         }
 
@@ -301,7 +301,7 @@ class ProductConfigPage extends adminQuasiTool {
         }
 
         if (!previewImg) {
-            alert('Config for selected Change Text Tool is invalid');
+            window.messageModal('alert', { message: 'Config for selected Change Text Tool is invalid' });
             return null;
         }
 
@@ -394,7 +394,7 @@ class ProductConfigPage extends adminQuasiTool {
         }
 
         if (!frameImg || !image) {
-            alert('Config for selected Change Image Tool is invalid');
+            window.messageModal('alert', { message: 'Config for selected Change Image Tool is invalid' });
             return null;
         }
 
