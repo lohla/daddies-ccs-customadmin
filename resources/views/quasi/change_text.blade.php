@@ -152,7 +152,12 @@
         <div class="card-footer border-0 text-center">
             <button type="submit" class="btn btn-primary">{{ __('Save') }}</button>
             @if (($model->id ?? false))
-                <a href="{{ route('delete', $model->id) }}" class="btn btn-link">{{ __('Delete') }}</a>
+                <a href="{{ route('delete', $model->id) }}" class="btn btn-link"
+                   data-confirm
+                   data-confirm-title="{{ __('Delete Change Text?') }}"
+                   data-confirm-message="{{ __('Are you sure you want to delete "' . $model->title . '"? This action cannot be undone and all data will be lost.') }}">
+                    {{ __('Delete') }}
+                </a>
             @endif
         </div>
     </div>

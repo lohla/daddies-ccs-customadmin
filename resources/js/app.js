@@ -8,6 +8,14 @@ require('./bootstrap');
 require('jquery');
 
 //
+// Bootstrap Confirm modal
+//
+require('./utils/bootstrap-confirm');
+(function() {
+    $('a[data-confirm]').confirmModal();
+})();
+
+//
 // Bootstrap Custom File input
 //
 'use strict';
