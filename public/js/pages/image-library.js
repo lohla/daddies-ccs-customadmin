@@ -198,7 +198,10 @@ See source: https://github.com/debrouchee/dynamicrows
 
       $obj.data('dynamicRows', {
         addRow: addRow,
-        removeRow: removeRow
+        removeRow: removeRow,
+        getRows: function getRows() {
+          return $rows.find(settings.row);
+        }
       });
     } // Add new row
 
@@ -462,7 +465,9 @@ function _typeof(obj) { "@babel/helpers - typeof"; if (typeof Symbol === "functi
         switch (event) {
           case 'files_limit':
             var message = settings.i18n.errorFilesLimit;
-            alert(message.replace(/%filesLimit%/g, settings.filesLimit));
+            window.messageModal('alert', {
+              message: message.replace(/%filesLimit%/g, settings.filesLimit)
+            });
             break;
 
           case 'size_limit':
@@ -470,12 +475,16 @@ function _typeof(obj) { "@babel/helpers - typeof"; if (typeof Symbol === "functi
             var message = settings.i18n.errorSizeLimit;
             message = message.replace(/%sizeLimit%/g, size);
             message = message.replace(/%fileName%/g, file.name);
-            alert(message);
+            window.messageModal('alert', {
+              message: message
+            });
             break;
 
           case 'file_type':
             var message = settings.i18n.errorFileType;
-            alert(message.replace(/%fileName%/g, file.name));
+            window.messageModal('alert', {
+              message: message.replace(/%fileName%/g, file.name)
+            });
             break;
 
           case 'bad_status':
@@ -486,7 +495,9 @@ function _typeof(obj) { "@babel/helpers - typeof"; if (typeof Symbol === "functi
             break;
 
           case 'old_browser':
-            alert(settings.i18n.errorOldBrowser);
+            window.messageModal('alert', {
+              message: settings.i18n.errorOldBrowser
+            });
             break;
         }
       },
@@ -1252,6 +1263,7 @@ var ImageLibraryPage = /*#__PURE__*/function () {
         if ($newRow) {
           $newRow.find('input.new-item-value').val(response.file);
           $newRow.find('img.new-item-img').attr('src', response.url);
+          $newRow.find('input[name^="sort"]').val(this.itemsTable.getRows().length);
         }
       }
     }

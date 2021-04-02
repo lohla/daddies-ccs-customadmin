@@ -37294,6 +37294,20 @@ module.exports = function(module) {
 __webpack_require__(/*! ./bootstrap */ "./resources/js/bootstrap.js");
 
 __webpack_require__(/*! jquery */ "./node_modules/jquery/dist/jquery.js"); //
+// Bootstrap Message modal
+//
+
+
+__webpack_require__(/*! ./utils/bootstrap-message */ "./resources/js/utils/bootstrap-message.js"); //
+// Bootstrap Confirm modal
+//
+
+
+__webpack_require__(/*! ./utils/bootstrap-confirm */ "./resources/js/utils/bootstrap-confirm.js");
+
+(function () {
+  $('a[data-confirm]').confirmModal();
+})(); //
 // Bootstrap Custom File input
 //
 
@@ -37395,6 +37409,137 @@ window.axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
 //     cluster: process.env.MIX_PUSHER_APP_CLUSTER,
 //     forceTLS: true
 // });
+
+/***/ }),
+
+/***/ "./resources/js/utils/bootstrap-confirm.js":
+/*!*************************************************!*\
+  !*** ./resources/js/utils/bootstrap-confirm.js ***!
+  \*************************************************/
+/*! no static exports found */
+/***/ (function(module, exports) {
+
+/* ===================================================
+ * confirmModal
+ * ========================================================== */
+(function ($) {
+  $.fn.confirmModal = function (opts) {
+    var body = $('body');
+    var defaultOptions = {
+      confirmTitle: 'Please confirm',
+      confirmMessage: 'Are you sure you want to perform this action ?',
+      confirmOk: 'Yes',
+      confirmCancel: 'Cancel',
+      confirmStyle: 'primary',
+      confirmCallback: defaultCallback,
+      confirmDismiss: true,
+      confirmAutoOpen: false
+    };
+    var headModalTemplate = '<div class="modal fade" id="#modalId#" tabindex="-1" role="dialog" aria-labelledby="#AriaLabel#" aria-hidden="true">' + '<div class="modal-dialog">' + '<div class="modal-content">' + '<div class="modal-header">' + '<h5 class="modal-title" id="#AriaLabel#">#Heading#</h5>' + '<button type="button" class="close" data-dismiss="modal" aria-label="Close">&times;</button>' + '</div>' + '<div class="modal-body">' + '<div class="d-flex align-items-center py-2">' + '<i class="fas fa-2x fa-exclamation-triangle mr-3 text-warning"></i>' + '#Body#' + '</div>' + '</div>' + '<div class="modal-footer">' + '#buttonTemplate#' + '</div>' + '</div>' + '</div>' + '</div>';
+    return this.each(function () {
+      var options = $.extend({}, defaultOptions, opts);
+      var confirmLink = $(this);
+      var targetData = confirmLink.data();
+      $.extend(options, targetData);
+      var modalId = "confirmModal" + Math.floor(Math.random() * 1e+9);
+      var modalTemplate = headModalTemplate;
+      var buttonTemplate = '<button class="btn btn-default" data-dismiss="modal">#Cancel#</button>' + '<button class="btn btn-#Style#" data-dismiss="ok">#Ok#</button>';
+      var confirmTitle = options.confirmTitle;
+
+      if (typeof options.confirmTitle == 'function') {
+        confirmTitle = options.confirmTitle.call(this);
+      }
+
+      var confirmMessage = options.confirmMessage;
+
+      if (typeof options.confirmMessage == 'function') {
+        confirmMessage = options.confirmMessage.call(this);
+      }
+
+      modalTemplate = modalTemplate.replace('#buttonTemplate#', buttonTemplate).replace('#modalId#', modalId).replace('#AriaLabel#', confirmTitle).replace('#Heading#', confirmTitle).replace('#Body#', confirmMessage).replace('#Ok#', options.confirmOk).replace('#Cancel#', options.confirmCancel).replace('#Style#', options.confirmStyle);
+      body.append(modalTemplate);
+      var confirmModal = $('#' + modalId);
+      confirmModal.on('hide.bs.modal', function () {
+        confirmModal.remove();
+      });
+      confirmLink.on('click', function (modalEvent) {
+        modalEvent.preventDefault();
+        confirmModal.modal('show');
+      });
+      $('button[data-dismiss="ok"]', confirmModal).on('click', function (event) {
+        if (options.confirmDismiss) {
+          confirmModal.modal('hide');
+        }
+
+        options.confirmCallback(confirmLink, confirmModal);
+      });
+
+      if (options.confirmAutoOpen) {
+        confirmModal.modal('show');
+      }
+    });
+
+    function defaultCallback(target, modal) {
+      window.location = $(target).attr('href');
+    }
+  };
+})(jQuery);
+
+/***/ }),
+
+/***/ "./resources/js/utils/bootstrap-message.js":
+/*!*************************************************!*\
+  !*** ./resources/js/utils/bootstrap-message.js ***!
+  \*************************************************/
+/*! no static exports found */
+/***/ (function(module, exports) {
+
+/* ===================================================
+ * messageModal
+ * ========================================================== */
+var messageModal = function messageModal(type, opts) {
+  var body = $('body');
+  var isAlert = type === 'alert';
+  var defaultOptions = {
+    title: isAlert ? 'Error' : 'Info',
+    message: '',
+    messageIcon: isAlert ? '<i class="fas fa-2x fa-exclamation-circle mr-3 text-danger"></i>' : '',
+    buttonOk: 'Ok',
+    buttonStyle: 'primary',
+    modalAutoOpen: true
+  };
+  var options = $.extend({}, defaultOptions, opts);
+  var modalId = "alertModal" + Math.floor(Math.random() * 1e+9);
+  var modalTemplate = '<div class="modal fade" id="#modalId#" tabindex="-1" role="dialog" aria-labelledby="#AriaLabel#" aria-hidden="true">' + '<div class="modal-dialog">' + '<div class="modal-content">' + '<div class="modal-header">' + '<h5 class="modal-title" id="#AriaLabel#">#Heading#</h5>' + '<button type="button" class="close" data-dismiss="modal" aria-label="Close">&times;</button>' + '</div>' + '<div class="modal-body">' + '<div class="d-flex align-items-center py-2">' + '#BodyIcon#' + '#Body#' + '</div>' + '</div>' + '<div class="modal-footer">' + '#buttonTemplate#' + '</div>' + '</div>' + '</div>' + '</div>';
+  var buttonTemplate = '<button class="btn btn-#Style#" data-dismiss="ok">#Ok#</button>';
+  var modalTitle = options.title;
+
+  if (typeof options.title == 'function') {
+    modalTitle = options.title.call(this);
+  }
+
+  var modalMessage = options.message;
+
+  if (typeof options.message == 'function') {
+    modalMessage = options.message.call(this);
+  }
+
+  modalTemplate = modalTemplate.replace('#buttonTemplate#', buttonTemplate).replace('#modalId#', modalId).replace('#AriaLabel#', modalTitle).replace('#Heading#', modalTitle).replace('#Body#', modalMessage).replace('#BodyIcon#', options.messageIcon).replace('#Ok#', options.buttonOk).replace('#Style#', options.buttonStyle);
+  body.append(modalTemplate);
+  var messageModal = $('#' + modalId);
+  messageModal.on('hide.bs.modal', function () {
+    messageModal.remove();
+  });
+  $('button[data-dismiss="ok"]', messageModal).on('click', function (event) {
+    messageModal.modal('hide');
+  });
+
+  if (options.modalAutoOpen) {
+    messageModal.modal('show');
+  }
+};
+
+window.messageModal = messageModal;
 
 /***/ }),
 

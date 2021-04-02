@@ -198,7 +198,10 @@ See source: https://github.com/debrouchee/dynamicrows
 
       $obj.data('dynamicRows', {
         addRow: addRow,
-        removeRow: removeRow
+        removeRow: removeRow,
+        getRows: function getRows() {
+          return $rows.find(settings.row);
+        }
       });
     } // Add new row
 
@@ -593,7 +596,9 @@ var ChangeTextPage = /*#__PURE__*/function (_adminQuasiTool) {
       });
 
       if (!letters.length) {
-        alert('Please add at least one letter');
+        window.messageModal('alert', {
+          message: 'Please add at least one letter'
+        });
         return null;
       }
 

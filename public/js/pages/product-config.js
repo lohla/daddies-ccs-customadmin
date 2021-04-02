@@ -360,7 +360,9 @@ var ProductConfigPage = /*#__PURE__*/function (_adminQuasiTool) {
       if (!val) {
         var label = $('label[for="' + fieldID + '"]', this.form).text().trim(); //field.closest('tr').find('td.label').text().trim();
 
-        alert('Please select ' + label + ' first');
+        window.messageModal('alert', {
+          message: 'Please select ' + label + ' first'
+        });
         return false;
       }
 
@@ -438,7 +440,9 @@ var ProductConfigPage = /*#__PURE__*/function (_adminQuasiTool) {
       }
 
       if (!baseImg) {
-        alert('Config for selected Color by Number Tool is invalid');
+        window.messageModal('alert', {
+          message: 'Config for selected Color by Number Tool is invalid'
+        });
         return null;
       }
 
@@ -543,7 +547,9 @@ var ProductConfigPage = /*#__PURE__*/function (_adminQuasiTool) {
       }
 
       if (!previewImg) {
-        alert('Config for selected Change Text Tool is invalid');
+        window.messageModal('alert', {
+          message: 'Config for selected Change Text Tool is invalid'
+        });
         return null;
       }
 
@@ -647,7 +653,9 @@ var ProductConfigPage = /*#__PURE__*/function (_adminQuasiTool) {
       }
 
       if (!frameImg || !image) {
-        alert('Config for selected Change Image Tool is invalid');
+        window.messageModal('alert', {
+          message: 'Config for selected Change Image Tool is invalid'
+        });
         return null;
       }
 
