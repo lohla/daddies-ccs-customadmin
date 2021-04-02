@@ -66,7 +66,10 @@ See source: https://github.com/debrouchee/dynamicrows
 
             $obj.data('dynamicRows', {
                 addRow: addRow,
-                removeRow: removeRow
+                removeRow: removeRow,
+                getRows: () => {
+                    return $rows.find(settings.row);
+                }
             });
         }
 

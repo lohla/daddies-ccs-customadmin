@@ -101,6 +101,7 @@ class ImageLibraryPage {
             if ($newRow) {
                 $newRow.find('input.new-item-value').val(response.file);
                 $newRow.find('img.new-item-img').attr('src', response.url);
+                $newRow.find('input[name^="sort"]').val(this.itemsTable.getRows().length);
             }
         }
     }
