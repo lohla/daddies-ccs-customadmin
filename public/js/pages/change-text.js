@@ -415,7 +415,6 @@ var AdminQuasiTool = /*#__PURE__*/function () {
     this.toolInstance = null;
     this.popup = null;
     this.initPopup();
-    this.initPrepopulating();
   }
   /*----- Popup -----*/
 
@@ -462,107 +461,6 @@ var AdminQuasiTool = /*#__PURE__*/function () {
       this.toolInstance.destroy();
       this.toolInstance = null;
       this.popup.close();
-    }
-    /*----- Basic Custom Fields -----*/
-
-  }, {
-    key: "initPrepopulating",
-    value: function initPrepopulating() {
-      var typeField = $('#quasi_canvas_type');
-      if (!typeField.length) return;
-      var map = {};
-      map[this.quasiTool.BaseEnums.TYPE.SKATEBOARD] = {
-        'quasi_init_direct': window.CustomizationTool.BaseEnums.DIRECTION.VERTICAL,
-        'quasi_init_back_color': '',
-        'quasi_show_layers_list': '1',
-        'quasi_enable_background': '1',
-        'quasi_enable_add_image': '1',
-        'quasi_enable_add_text': '1'
-      };
-      map[this.quasiTool.BaseEnums.TYPE.GRIPTAPE] = {
-        'quasi_init_direct': window.CustomizationTool.BaseEnums.DIRECTION.VERTICAL,
-        'quasi_init_back_color': '#000000',
-        'quasi_show_layers_list': '1',
-        'quasi_enable_background': '1',
-        'quasi_enable_add_image': '1',
-        'quasi_enable_add_text': '1'
-      };
-      map[this.quasiTool.BaseEnums.TYPE.TSHIRT] = {
-        'quasi_init_direct': window.CustomizationTool.BaseEnums.DIRECTION.VERTICAL,
-        'quasi_init_back_color': '',
-        'quasi_show_layers_list': '0',
-        'quasi_enable_background': '1',
-        'quasi_enable_add_image': '0',
-        'quasi_enable_add_text': '0'
-      };
-      map[this.quasiTool.BaseEnums.TYPE.PANTS] = {
-        'quasi_init_direct': window.CustomizationTool.BaseEnums.DIRECTION.VERTICAL,
-        'quasi_init_back_color': '',
-        'quasi_show_layers_list': '1',
-        'quasi_enable_background': '1',
-        'quasi_enable_add_image': '1',
-        'quasi_enable_add_text': '1'
-      };
-      typeField.on('change', function () {
-        var typeConf = map[typeField.val()] || {};
-
-        for (var elemID in typeConf) {
-          $('#' + elemID).val(typeConf[elemID]);
-        }
-      });
-    }
-  }, {
-    key: "initCustomFieldEdit",
-    value: function initCustomFieldEdit(obj) {
-      obj.fields.row = obj.fields.editLink.closest('table.custom-options');
-      obj.fields.editLink.on('click', function (e) {
-        e.preventDefault();
-        var type = this.validateSelectedType();
-        if (!type) return;
-        var val = this.validateRequiredField(obj.fields.select.attr('id'));
-        if (!val) return;
-        var config = obj.configFunc(type, obj.fields, obj.data);
-
-        if (config) {
-          this.openCustomizationPopup(config, obj.exportFunc.bind(obj));
-        }
-      }.bind(this));
-      obj.fields.select.on('change', function () {
-        obj.clearFunc.bind(obj)();
-        this.setCustomFieldRequiredClass(obj);
-      }.bind(this));
-      this.setCustomFieldRequiredClass(obj);
-    }
-  }, {
-    key: "setCustomFieldRequiredClass",
-    value: function setCustomFieldRequiredClass(obj) {
-      var isRequired = !!obj.fields.select.val();
-
-      for (var fieldsName in obj.fields) {
-        if (!obj.fields[fieldsName].is('input')) continue;
-        obj.fields[fieldsName].toggleClass('required-entry', isRequired);
-      }
-
-      obj.fields.row.toggleClass('no-display', !isRequired);
-    }
-  }, {
-    key: "validateRequiredField",
-    value: function validateRequiredField(fieldID) {
-      var field = $('#' + fieldID),
-          val = field.val();
-
-      if (!val) {
-        var label = field.closest('tr').find('td.label').text().trim();
-        alert('Please select ' + label + ' first');
-        return false;
-      }
-
-      return val;
-    }
-  }, {
-    key: "validateSelectedType",
-    value: function validateSelectedType() {
-      return this.validateRequiredField('quasi_canvas_type');
     }
   }]);
 

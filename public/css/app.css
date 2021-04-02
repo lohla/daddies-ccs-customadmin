@@ -15711,6 +15711,27 @@ a.text-dark:focus {
   }
 }
 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  clip: rect(0 0 0 0);
+}
+
+.fieldset-legend {
+  display: inline-block;
+  width: auto;
+  margin: 0;
+  padding: 0 0.25rem;
+  font-size: 1rem;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
 .customPopup {
   position: fixed;
   top: 0;
