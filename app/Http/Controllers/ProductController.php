@@ -81,7 +81,7 @@ class ProductController extends Controller
         }
 
         return redirect()
-            ->route('products')
+            ->back()
             ->with('success', 'The product has been successfully saved.');
     }
 

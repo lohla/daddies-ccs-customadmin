@@ -216,7 +216,7 @@ class Product extends Model
         if ($id) {
             $quasi = Quasi::find($id);
 
-            if ($quasi) {
+            if ($quasi instanceof Quasi) {
                 $config = $quasi->getToolConfig();
                 $config['navigateAfterInit'] = (bool)($value['open'] ?? false);
 

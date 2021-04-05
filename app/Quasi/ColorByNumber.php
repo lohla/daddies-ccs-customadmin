@@ -98,19 +98,19 @@ class ColorByNumber extends \App\Quasi
             "$mediaDir/$baseImagePath"
         );
         $cfg[self::BASE] = [
-            self::PATH => "/storage/$baseImagePath",
+            self::PATH => $baseImagePath,
         ];
         foreach ($config->getPatterns() as $pattern) {
             $patternName = pathinfo($pattern->getBasename(), PATHINFO_FILENAME);
             $mediaPath = "$mediaBase/patterns/{$pattern->getFilename()}";
             copy($pattern->getRealPath(), "$mediaDir/$mediaPath");
-            $patterns[$patternName] = "/storage/$mediaPath";
+            $patterns[$patternName] = $mediaPath;
         }
         foreach ($config->getAreas() as $area) {
             $areaName = pathinfo($area->getBasename(), PATHINFO_FILENAME);
             $mediaPath = "$mediaBase/areas/{$area->getFilename()}";
             copy($area->getRealPath(), "$mediaDir/$mediaPath");
-            $areas[$areaName][self::AREA] = "/storage/$mediaPath";
+            $areas[$areaName][self::AREA] = $mediaPath;
             $areas[$areaName][self::PATTERNS] = [];
             $areaSamplesPath  = "$mediaBase/samples/$areaName";
             mkdir("$mediaDir/$areaSamplesPath");
@@ -119,7 +119,7 @@ class ColorByNumber extends \App\Quasi
                 $sampleName = pathinfo($sample->getBasename(), PATHINFO_FILENAME);
                 $samplePath = "$areaSamplesPath/{$sample->getFilename()}";
                 copy($sample->getRealPath(), "$mediaDir/$samplePath");
-                $areas[$areaName][self::PATTERNS][$sampleName] = "/storage/$samplePath";
+                $areas[$areaName][self::PATTERNS][$sampleName] = $samplePath;
             }
         }
         $this->config = $cfg;
@@ -127,7 +127,6 @@ class ColorByNumber extends \App\Quasi
 
     public function getToolConfig()
     {
-
         if (empty($this->getColors())) {
             return parent::getToolConfig();
         }
@@ -156,13 +155,13 @@ class ColorByNumber extends \App\Quasi
                 'id' => $patternIndex[$name] = "p$i",
                 'type' => 'pattern',
                 'title' => $name,
-                'value' => $fileName,
+                'value' => $this->getMediaUrl($fileName),
             ];
             $i++;
         }
         if (isset($this->config[self::BASE])) {
             $baseImage = $this->config[self::BASE];
-            $config['data']['baseImage'] = ['path' => $baseImage[self::PATH]];
+            $config['data']['baseImage'] = ['path' => $this->getMediaUrl($baseImage[self::PATH])];
         }
 
         if (isset($this->config[self::AREAS])) {
@@ -173,13 +172,13 @@ class ColorByNumber extends \App\Quasi
 
                 foreach ($areaConfig[self::PATTERNS] as $sampleName => $samplePath) {
                     if (isset($patternIndex[$sampleName])) {
-                        $samples[$patternIndex[$sampleName]] = $samplePath;
+                        $samples[$patternIndex[$sampleName]] = $this->getMediaUrl($samplePath);
                     }
                 }
                 $config['data']['areas'][] = [
                     'id' => $areaName,
                     'title' => $areaConfig[self::TITLE] ?? '',
-                    'path' => $areaConfig[self::AREA],
+                    'path' => $this->getMediaUrl($areaConfig[self::AREA]),
                     'patterns' => $samples,
                     'defaultFill' => $areaConfig[self::DEFAULT_COLOR] ?? '',
                 ];
@@ -256,5 +255,10 @@ class ColorByNumber extends \App\Quasi
         Storage::makeDirectory($directory . '/patterns');
         Storage::makeDirectory($directory . '/areas');
         Storage::makeDirectory($directory . '/samples');
+    }
+
+    protected function getMediaUrl(string $path): string
+    {
+        return url("/storage/$path");
     }
 }
