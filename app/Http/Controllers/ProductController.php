@@ -6,6 +6,7 @@
 namespace App\Http\Controllers;
 
 use App\Product;
+use App\Quasi;
 use Illuminate\Http\Request;
 use Psr\Log\LoggerInterface;
 
@@ -28,8 +29,15 @@ class ProductController extends Controller
     }
 
 
-    public function edit(?int $id = null)
+    public function edit(Quasi\Type $type, ?int $id = null)
     {
+        $config = [];
+
+        foreach (Quasi::all() as $quasi) {
+            if ($type->isProductLevelConfigurable($quasi->type)) {
+                $config[$type->getJsNameByCode($quasi->type)][$quasi->id] = $quasi->getToolConfig();
+            }
+        }
         if (null !== $id) {
             $product = Product::find($id);
 
@@ -38,9 +46,10 @@ class ProductController extends Controller
                     ->route('products')
                     ->with('error', 'This product no longer exists.');
             }
-            return view('product.edit', ['product' => $product]);
+            return view('product.edit', ['product' => $product, 'config' => $config]);
         }
-        return view('product.edit');
+
+        return view('product.edit', ['config' => $config]);
     }
 
     public function update(LoggerInterface $logger, Request $request)

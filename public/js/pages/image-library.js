@@ -1288,7 +1288,7 @@ window.ImageLibraryPage = ImageLibraryPage;
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! C:\_Work\DaddiesLaravel\www\resources\js\pages\image-library.js */"./resources/js/pages/image-library.js");
+module.exports = __webpack_require__(/*! c:\workspace\daddies-standalone\resources\js\pages\image-library.js */"./resources/js/pages/image-library.js");
 
 
 /***/ })

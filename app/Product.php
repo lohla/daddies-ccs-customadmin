@@ -8,6 +8,7 @@ namespace App;
 use Illuminate\Database\Eloquent\Model;
 use App\Product\CanvasType;
 use App\Product\Direction;
+use Illuminate\Support\Facades\Storage;
 
 class Product extends Model
 {
@@ -32,7 +33,7 @@ class Product extends Model
         $options['exportWithBackground'] = true;
 
         $options['preview'] = ($this->show_preview_image && $this->preview_image)
-            ? asset($this->preview_image)
+            ? asset('storage/' . $this->preview_image)
             : false;
 
         $options['tools'] = [
@@ -163,6 +164,32 @@ class Product extends Model
     {
         return $this->custom_top_enabled && $this->custom_top;
     }
+
+    public function setPreviewImageAttribute(string $image)
+    {
+        if ('data:' == substr($image, 0, 5)) {
+            $package = explode(',', $image, 2);
+
+            if (count($package) != 2) {
+                throw new \InvalidArgumentException('Malformed preview image.');
+            }
+            $image = base64_decode($package[1]);
+
+            if (false === $image) {
+                throw new \InvalidArgumentException('Unable to save preview.');
+            }
+            $imageInfo = @getimagesizefromstring($image);
+
+            if (!is_array($imageInfo)) {
+                throw new \InvalidArgumentException('Unable to read image');
+            }
+            $imagePath = 'customproduct/preview/' . uniqid() . image_type_to_extension($imageInfo[2]);
+            Storage::put($imagePath, $image);
+            $image = $imagePath;
+        }
+        $this->attributes['preview_image'] = $image;
+    }
+
 
     protected function getColorByNumberConfig()
     {

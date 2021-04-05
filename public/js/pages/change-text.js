@@ -722,7 +722,7 @@ var ChangeTextPage = /*#__PURE__*/function (_adminQuasiTool) {
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! C:\_Work\DaddiesLaravel\www\resources\js\pages\change-text.js */"./resources/js/pages/change-text.js");
+module.exports = __webpack_require__(/*! c:\workspace\daddies-standalone\resources\js\pages\change-text.js */"./resources/js/pages/change-text.js");
 
 
 /***/ })

@@ -13,27 +13,37 @@ class Type
         ChangeImage::TYPE_CODE => [
             'Change Image',        // Name
             ChangeImage::class,    // Class
-            'quasi.change_image',        // Template
+            'quasi.change_image',  // Template
+            'changeImage',         // JS name
+            true,                  // Product level configurable
         ],
         EditText::TYPE_CODE => [
             'Change Text',
             EditText::class,
             'quasi.change_text',
+            'changeText',
+            true,
         ],
         ColorByNumber::TYPE_CODE => [
             'Color by Number',
             ColorByNumber::class,
             'quasi.color_by_number',
+            'colorByNumber',
+            true,
         ],
         ImageLibrary::TYPE_CODE => [
             'Image Library',
             ImageLibrary::class,
             'quasi.image_library',
+            'imageLibrary',
+            false,
         ],
         SpecialCollab::TYPE_CODE => [
             'Special Collaboration',
             SpecialCollab::class,
             'quasi.special_collab',
+            'specialCollab',
+            false,
         ],
     ];
 
@@ -73,9 +83,18 @@ class Type
         return $this->mapByIndex($code, 2);
     }
 
+    public function getJsNameByCode(string $code): string
+    {
+        return $this->mapByIndex($code,3);
+    }
+
+    public function isProductLevelConfigurable($code): bool
+    {
+        return $this->mapByIndex($code, 4);
+    }
+
     protected function mapByIndex(string $code, int $index)
     {
-
         if (!isset($this->map[$code][$index])) {
             throw new \InvalidArgumentException('Invalid type code');
         }

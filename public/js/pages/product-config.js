@@ -436,7 +436,7 @@ var ProductConfigPage = /*#__PURE__*/function (_adminQuasiTool) {
       var baseImg = null;
 
       if ((data || {}).hasOwnProperty(inpVal)) {
-        baseImg = data[inpVal].baseImage || null;
+        baseImg = data[inpVal].data.baseImage.path || null;
       }
 
       if (!baseImg) {
@@ -543,7 +543,7 @@ var ProductConfigPage = /*#__PURE__*/function (_adminQuasiTool) {
       var previewImg = null;
 
       if ((data || {}).hasOwnProperty(inpVal)) {
-        previewImg = data[inpVal].preview || null;
+        previewImg = data[inpVal].params.preview || null;
       }
 
       if (!previewImg) {
@@ -767,7 +767,7 @@ window.ProductConfigPage = ProductConfigPage;
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! C:\_Work\DaddiesLaravel\www\resources\js\pages\product-config.js */"./resources/js/pages/product-config.js");
+module.exports = __webpack_require__(/*! c:\workspace\daddies-standalone\resources\js\pages\product-config.js */"./resources/js/pages/product-config.js");
 
 
 /***/ })

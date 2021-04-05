@@ -37561,8 +37561,8 @@ window.messageModal = messageModal;
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-__webpack_require__(/*! C:\_Work\DaddiesLaravel\www\resources\js\app.js */"./resources/js/app.js");
-module.exports = __webpack_require__(/*! C:\_Work\DaddiesLaravel\www\resources\sass\app.scss */"./resources/sass/app.scss");
+__webpack_require__(/*! c:\workspace\daddies-standalone\resources\js\app.js */"./resources/js/app.js");
+module.exports = __webpack_require__(/*! c:\workspace\daddies-standalone\resources\sass\app.scss */"./resources/sass/app.scss");
 
 
 /***/ })

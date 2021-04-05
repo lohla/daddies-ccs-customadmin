@@ -169,9 +169,10 @@
                                        tabindex="-1" />
                             </div>
                             <div class="custom-control custom-checkbox w-100 visually-hidden">
-                                <input type="checkbox" name="quasi_show_preview_image_check" id="quasi_show_preview_image_check"
+                                <input type="hidden" name="show_preview_image" value="0"/>
+                                <input type="checkbox" name="show_preview_image" id="quasi_show_preview_image_check"
                                        class="custom-control-input"
-                                       value="1" @if (old('show_preview_image_check', $product->show_preview_image_check ?? false )) checked="checked" @endif />
+                                       value="1" @if (old('show_preview_image', $product->show_preview_image ?? false )) checked="checked" @endif />
                                 <label class="custom-control-label" for="quasi_show_preview_image_check">{{ __('Use as Initial Preview Image') }}</label>
 
                                 <input type="hidden"
@@ -428,23 +429,7 @@
         <script type="text/javascript">
             (function ($) {
                 $(document).ready(function () {
-                    /* TODO: get 'colorByNumber', 'changeText', 'changeImage' config from the server */
-                    new ProductConfigPage($('#product-config-form'), {
-                        colorByNumber: {
-                            '1': { 'baseImage': '/storage/customproduct/quasi/1/base.png' }
-                        },
-                        changeText: {
-                            '33': { 'preview': '/storage/customproduct/quasi/33/preview.png' },
-                            '34': { 'preview': '/storage/customproduct/quasi/34/preview.png' },
-                            '48': { 'preview': '/storage/customproduct/quasi/48/preview.png' }
-                        },
-                        changeImage: {
-                            '9': { 'framePath': '', 'image': '' },
-                            '30': { 'framePath': '/storage/customproduct/quasi/30/frame.png', 'image': '/storage/customproduct/quasi/30/main.jpeg' },
-                            '45': { 'framePath': '/storage/customproduct/quasi/45/frame.png', 'image': '/storage/customproduct/quasi/45/main.jpeg' }
-                        },
-
-                    });
+                    new ProductConfigPage($('#product-config-form'), @json($config));
                 });
             }(jQuery));
         </script>

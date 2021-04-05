@@ -203,7 +203,7 @@ class ProductConfigPage extends adminQuasiTool {
         let baseImg = null;
 
         if ((data || {}).hasOwnProperty(inpVal)) {
-            baseImg = data[inpVal].baseImage || null;
+            baseImg = data[inpVal].data.baseImage.path || null;
         }
 
         if (!baseImg) {
@@ -297,7 +297,7 @@ class ProductConfigPage extends adminQuasiTool {
         let previewImg = null;
 
         if ((data || {}).hasOwnProperty(inpVal)) {
-            previewImg = data[inpVal].preview || null;
+            previewImg = data[inpVal].params.preview || null;
         }
 
         if (!previewImg) {
