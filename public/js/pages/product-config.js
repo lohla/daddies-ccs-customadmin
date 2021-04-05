@@ -245,8 +245,6 @@ var ProductConfigPage = /*#__PURE__*/function (_adminQuasiTool) {
 
     _this.initSimpleToolWithConfig(_this.formFields.imageLibTool);
 
-    _this.initSimpleToolWithConfig(_this.formFields.collabTool);
-
     _this.initSimpleToolWithConfig(_this.formFields.topImageLibTool);
 
     return _this;

@@ -220,16 +220,6 @@
                                 </option>
                             @endforeach
                         </select>
-
-                        <div class="quasi-tool-config d-flex flex-wrap justify-content-between align-items-end visually-hidden">
-                            <div class="custom-control custom-checkbox mt-1">
-                                <input type="checkbox" name="special_collab[open]" id="special_collab_open"
-                                       class="custom-control-input"
-                                       value="1" @if (old('special_collab[open]', $product->special_collab['open'] ?? false )) checked="checked" @endif />
-                                <label class="custom-control-label" for="special_collab_open">{{ __('Open by Default') }}</label>
-                            </div>
-                        </div>
-
                         <div class="invalid-feedback" role="alert">{{ $errors->first('special_collab') }}</div>
                     </div>
                     <div class="form-group">

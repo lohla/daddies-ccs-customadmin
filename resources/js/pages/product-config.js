@@ -35,7 +35,6 @@ class ProductConfigPage extends adminQuasiTool {
         this.initChangeText(this.toolsConfig.changeText);
         this.initChangeImage(this.toolsConfig.changeImage);
         this.initSimpleToolWithConfig(this.formFields.imageLibTool);
-        this.initSimpleToolWithConfig(this.formFields.collabTool);
         this.initSimpleToolWithConfig(this.formFields.topImageLibTool);
     }
 
