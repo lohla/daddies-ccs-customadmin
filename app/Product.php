@@ -165,7 +165,7 @@ class Product extends Model
         return $this->custom_top_enabled && $this->custom_top;
     }
 
-    public function setPreviewImageAttribute(string $image)
+    public function setPreviewImageAttribute(?string $image)
     {
         if ('data:' == substr($image, 0, 5)) {
             $package = explode(',', $image, 2);
