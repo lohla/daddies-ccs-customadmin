@@ -41,7 +41,7 @@
                             <div class="invalid-feedback" role="alert">{{ $errors->first('artboard') }}</div>
                         </div>
                     </div>
-                    <div class="preview_image_container preview_cart_sm border p-2 mt-2">
+                    <div class="preview_image_container mh-200 border p-2 mt-2">
                         <img id="artboard-preview"
                              src="{{ !empty($config['artboardImage']) ? $config['artboardImage'] : asset('images/no-preview.svg') }}"
                              alt="{{ __('Artboard Preview') }}" />
@@ -58,7 +58,7 @@
                             <div class="invalid-feedback" role="alert">{{ $errors->first('skin') }}</div>
                         </div>
                     </div>
-                    <div class="preview_image_container preview_cart_sm border p-2 mt-2">
+                    <div class="preview_image_container mh-200 border p-2 mt-2">
                         <img id="skin-preview"
                              src="{{ !empty($config['skinImage']['main']) ? $config['skinImage']['main'] : asset('images/no-preview.svg') }}"
                              alt="{{ __('Sidebar Image Preview') }}" />
@@ -75,7 +75,7 @@
                             <div class="invalid-feedback" role="alert">{{ $errors->first('skin_mobile') }}</div>
                         </div>
                     </div>
-                    <div class="preview_image_container preview_cart_sm border p-2 mt-2">
+                    <div class="preview_image_container mh-200 border p-2 mt-2">
                         <img id="skin-mobile-preview"
                              src="{{ !empty($config['skinImage']['mobile']) ? $config['skinImage']['mobile'] : asset('images/no-preview.svg') }}"
                              alt="{{ __('Sidebar Mobile Image Preview') }}" />

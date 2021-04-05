@@ -444,11 +444,11 @@ var ColorByNumberPage = /*#__PURE__*/function () {
       var areaImg = this.formFields.areasPreview.filter('[data-area="' + areaId + '"]');
 
       if (areaImg.length) {
-        var cssClass = 'active';
-        this.formFields.areasPreview.removeClass(cssClass);
-        areaImg.addClass(cssClass);
+        var cssClass = 'invisible';
+        this.formFields.areasPreview.addClass(cssClass);
+        areaImg.removeClass(cssClass);
         window.setTimeout(function () {
-          areaImg.removeClass(cssClass);
+          areaImg.addClass(cssClass);
         }, 3000);
       }
     }
@@ -472,7 +472,7 @@ var ColorByNumberPage = /*#__PURE__*/function () {
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! c:\workspace\daddies-standalone\resources\js\pages\color-by-number.js */"./resources/js/pages/color-by-number.js");
+module.exports = __webpack_require__(/*! C:\_Work\DaddiesLaravel\www\resources\js\pages\color-by-number.js */"./resources/js/pages/color-by-number.js");
 
 
 /***/ })

@@ -139,9 +139,9 @@
                         <label class="form-control-label h6 d-block">{{ __('Preview') }}</label>
                         <div class="preview_image_container border mt-2">
                             @if (!empty($config['params']['preview'] ?? false))
-                                <img src="{{ $config['params']['preview'] }}" alt="" height="250"/>
+                                <img src="{{ $config['params']['preview'] }}" alt="" />
                             @else
-                                <img src="{{ asset('images/no-preview.svg') }}" alt="" height="250" />
+                                <img src="{{ asset('images/no-preview.svg') }}" alt="" />
                             @endif
                         </div>
                         <input type="hidden" name="preview_image" value="" />

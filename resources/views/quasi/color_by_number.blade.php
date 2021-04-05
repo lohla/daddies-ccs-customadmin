@@ -146,7 +146,7 @@
                         </div>
                         @endif
 
-                        <div class="preview_image_container border mt-2">
+                        <div class="preview_image_container border mt-2 p-2">
                             @if (!empty($config['data']) && !empty($config['data']['baseImage']))
                                 <img src="{{ $config['data']['baseImage']['path'] }}" class="base_img" alt="" />
                             @else
@@ -154,7 +154,9 @@
                             @endif
                             @if (!empty($config['data']) && !empty($config['data']['areas']))
                                 @foreach ($config['data']['areas'] as $area)
-                                    <img src="{{ $area['path'] }}" class="area_img" data-area="{{ $area['id'] }}" alt="" />
+                                    <div class="area_img p-2 invisible" data-area="{{ $area['id'] }}">
+                                        <img src="{{ $area['path'] }}" alt="" />
+                                    </div>
                                 @endforeach
                             @endif
                         </div>

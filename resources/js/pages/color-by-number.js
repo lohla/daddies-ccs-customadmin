@@ -32,12 +32,12 @@ class ColorByNumberPage {
         const areaImg = this.formFields.areasPreview.filter('[data-area="' + areaId + '"]');
 
         if (areaImg.length) {
-            const cssClass = 'active';
-            this.formFields.areasPreview.removeClass(cssClass);
+            const cssClass = 'invisible';
+            this.formFields.areasPreview.addClass(cssClass);
 
-            areaImg.addClass(cssClass);
+            areaImg.removeClass(cssClass);
             window.setTimeout(function () {
-                areaImg.removeClass(cssClass);
+                areaImg.addClass(cssClass);
             }, 3000);
         }
     }

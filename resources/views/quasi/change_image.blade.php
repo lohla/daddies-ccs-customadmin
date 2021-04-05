@@ -41,7 +41,7 @@
                             <div class="invalid-feedback" role="alert">{{ $errors->first('image') }}</div>
                         </div>
                     </div>
-                    <div class="preview_image_container preview_cart_sm border p-2 mt-2">
+                    <div class="preview_image_container mh-200 border p-2 mt-2">
                         <img id="main-image-preview"
                              src="{{ !empty($config['image']) ? $config['image'] : asset('images/no-preview.svg') }}"
                              alt="{{ __('Image Preview') }}" />
@@ -58,7 +58,7 @@
                             <div class="invalid-feedback" role="alert">{{ $errors->first('frame') }}</div>
                         </div>
                     </div>
-                    <div class="preview_image_container preview_cart_sm border p-2 mt-2">
+                    <div class="preview_image_container mh-200 border p-2 mt-2">
                         <img id="frame-image-preview"
                              src="{{ !empty($config['framePath']) ? $config['framePath'] : asset('images/no-preview.svg') }}"
                              alt="{{ __('Frame Preview') }}" />
