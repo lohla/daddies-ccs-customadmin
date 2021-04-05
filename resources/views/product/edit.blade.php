@@ -248,17 +248,17 @@
                             <a href="#" class="configure-link text-info"><u>{{ __('Configure Change Text') }}</u></a>
                             <div class="input-group visually-hidden">
                                 <input type="number"
-                                       id="change_text_config_x"
+                                       id="change_text_x"
                                        name="edit_text[x]"
                                        value="{{ old('edit_text[x]', $product->edit_text['x'] ?? '' ) }}"
                                        tabindex="-1" />
                                 <input type="number"
-                                       id="change_text_config_y"
+                                       id="change_text_y"
                                        name="edit_text[y]"
                                        value="{{ old('edit_text[y]', $product->edit_text['y'] ?? '' ) }}"
                                        tabindex="-1" />
                                 <input type="text"
-                                       id="change_text_config_scale"
+                                       id="change_text_scale"
                                        name="edit_text[scale]"
                                        value="{{ old('edit_text[scale]', $product->edit_text['scale'] ?? '' ) }}"
                                        tabindex="-1" />

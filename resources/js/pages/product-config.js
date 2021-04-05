@@ -167,10 +167,10 @@ class ProductConfigPage extends adminQuasiTool {
             fields: {
                 select: this.formFields.cbnTool,
                 editLink: $('.configure-link', container),
-                posX: $('#color_by_number_config_x', container),
-                posY: $('#color_by_number_config_y', container),
-                sizeW: $('#color_by_number_config_w', container),
-                sizeH: $('#color_by_number_config_h', container)
+                posX: $('#color_by_number_x', container),
+                posY: $('#color_by_number_y', container),
+                sizeW: $('#color_by_number_w', container),
+                sizeH: $('#color_by_number_h', container)
             },
             preview: {
                 imgInp: $('#quasi_preview_image', container),
@@ -281,9 +281,9 @@ class ProductConfigPage extends adminQuasiTool {
             fields: {
                 select: this.formFields.changeTextTool,
                 editLink: $('.configure-link', container),
-                offsetX: $('#change_text_config_x', container),
-                offsetY: $('#change_text_config_y', container),
-                scale: $('#change_text_config_scale', container)
+                offsetX: $('#change_text_x', container),
+                offsetY: $('#change_text_y', container),
+                scale: $('#change_text_scale', container)
             },
             data: data,
             configFunc: this._getChangeTextConfig.bind(this),
@@ -367,14 +367,14 @@ class ProductConfigPage extends adminQuasiTool {
             fields: {
                 select: this.formFields.changeImageTool,
                 editLink: $('.configure-link', container),
-                framePosX: $('#change_image_config_fx', container),
-                framePosY: $('#change_image_config_fy', container),
-                frameSizeW: $('#change_image_config_fw', container),
-                frameSizeH: $('#change_image_config_fh', container),
-                imagePosX: $('#change_image_config_ix', container),
-                imagePosY: $('#change_image_config_iy', container),
-                imageSizeW: $('#change_image_config_iw', container),
-                imageSizeH: $('#change_image_config_ih', container)
+                framePosX: $('#change_image_fx', container),
+                framePosY: $('#change_image_fy', container),
+                frameSizeW: $('#change_image_fw', container),
+                frameSizeH: $('#change_image_fh', container),
+                imagePosX: $('#change_image_ix', container),
+                imagePosY: $('#change_image_iy', container),
+                imageSizeW: $('#change_image_iw', container),
+                imageSizeH: $('#change_image_ih', container)
             },
             data: data,
             configFunc: this._getChangeImageConfig.bind(this),
