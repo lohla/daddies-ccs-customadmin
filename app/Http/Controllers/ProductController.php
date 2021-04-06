@@ -68,7 +68,7 @@ class ProductController extends Controller
                 $product->update($request->all());
             }
             $product->save();
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             $logger->error($e);
 
             $message =  ($e->getCode() == 23000)
@@ -81,7 +81,7 @@ class ProductController extends Controller
         }
 
         return redirect()
-            ->back()
+            ->route('product.edit', ['id' => $product->id])
             ->with('success', 'The product has been successfully saved.');
     }
 
