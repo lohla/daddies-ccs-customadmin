@@ -13,18 +13,25 @@ class Image extends \App\Quasi
     protected function importImage(string $name, $image)
     {
         if ($image instanceof UploadedFile) {
-            $imageInfo = @getimagesize($image->getRealPath());
+            $extInfo = (new \Symfony\Component\Mime\MimeTypes)->getExtensions($image->getMimeType());
+            $imageExt = is_array($extInfo) && count($extInfo) ? ("." . $extInfo[0]) : null;
         } else if (is_string($image)) {
             $imageInfo = @getimagesizefromstring($image);
+            if (!is_array($imageInfo)) {
+                throw new \InvalidArgumentException('Unable to read image');
+            }
+            $imageExt = image_type_to_extension($imageInfo[2]);
         } else {
             throw new \InvalidArgumentException('Invalid image; should be a string or uploaded file');
         }
-        if (!is_array($imageInfo)) {
-            throw new \InvalidArgumentException('Unable to read image');
+
+        if (is_null($imageExt) || empty($imageExt)) {
+            throw new \InvalidArgumentException('Unable to define image extension');
         }
+
         $this->initMediaDirectory(false);
         $mediaPath = $this->getMediaPath();
-        $fileName = $name . image_type_to_extension($imageInfo[2]);
+        $fileName = $name . $imageExt;
 
         if (Storage::exists("$mediaPath/$fileName")) {
             Storage::delete("$mediaPath/$fileName");
