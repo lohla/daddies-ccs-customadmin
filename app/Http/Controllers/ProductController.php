@@ -12,7 +12,7 @@ use Psr\Log\LoggerInterface;
 
 class ProductController extends Controller
 {
-    public function get(LoggerInterface $logger, string $sku)
+    public function get(LoggerInterface $logger, string $sku, Request $request)
     {
         try {
             $product = Product::where('sku', $sku)->first();
@@ -20,7 +20,11 @@ class ProductController extends Controller
             if (!$product) {
                 return response()->json('Product not found', 404);
             }
-            return response()->json($product->getToolOptions());
+
+            $config = $request->input('topGraphic') ?
+                ($product->isCustomTopToolEnabled() ? $product->getCustomTopToolOptions() : null) :
+                $product->getToolOptions();
+            return response()->json($config);
         } catch (\Throwable $e) {
             $logger->error($e);
 
