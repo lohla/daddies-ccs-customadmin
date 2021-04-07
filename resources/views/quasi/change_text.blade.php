@@ -44,17 +44,17 @@
                                 </span>
                             </div>
                             <div class="custom-file">
-                                <input type="file" name="main_image" id="input-main-image"
+                                <input type="file" name="main_image" id="input-main-image" accept="image/*"
                                        class="custom-file-input{{ $errors->has('image') ? ' is-invalid' : '' }}"
                                        data-preview-elem="#main_image_preview"
                                        data-path="{{$config['image']['path'] ?? ''}}" />
                                 <label class="custom-file-label" for="input-main-image">{{ __('Choose file') }}</label>
                                 <div class="invalid-feedback" role="alert">{{ $errors->first('image') }}</div>
                             </div>
-                            <input type="hidden" name="x" value="{{$config['image']['x'] ?? ''}}" />
-                            <input type="hidden" name="y" value="{{$config['image']['y'] ?? ''}}" />
-                            <input type="hidden" name="w" value="{{$config['image']['width'] ?? ''}}" />
-                            <input type="hidden" name="h" value="{{$config['image']['height'] ?? ''}}" />
+                            <input type="hidden" name="w" value="{{$config['image']['size']['width'] ?? ''}}" />
+                            <input type="hidden" name="h" value="{{$config['image']['size']['height'] ?? ''}}" />
+                            <input type="hidden" name="x" value="{{$config['image']['position']['x'] ?? ''}}" />
+                            <input type="hidden" name="y" value="{{$config['image']['position']['y'] ?? ''}}" />
                         </div>
                     </div>
 
@@ -80,10 +80,10 @@
                                             <input type="text" name="items[{{$loop->index}}][title]" value="{{ old("items.$loop->index.title", $item['text']) }}" class="form-control form-control-sm" maxlength="1" required />
                                         </td>
                                         <td>
-                                            <input type="number" name="items[{{$loop->index}}][x]" value="{{ old("items.$loop->index.x", $item['x']) }}" class="form-control-plaintext form-control-sm" readonly required />
+                                            <input type="number" name="items[{{$loop->index}}][x]" value="{{ old("items.$loop->index.x", $item['x']) }}" class="form-control-plaintext form-control-sm" tabindex="-1" readonly required />
                                         </td>
                                         <td>
-                                            <input type="number" name="items[{{$loop->index}}][y]" value="{{ old("items.$loop->index.y", $item['y']) }}" class="form-control-plaintext form-control-sm" readonly required />
+                                            <input type="number" name="items[{{$loop->index}}][y]" value="{{ old("items.$loop->index.y", $item['y']) }}" class="form-control-plaintext form-control-sm" tabindex="-1" readonly required />
                                         </td>
                                         <td class="action text-center align-middle">
                                             <a href="#" data-remove title="{{ __('Remove') }}"><i class="fas fa-times fa-lg text-muted"></i></a>

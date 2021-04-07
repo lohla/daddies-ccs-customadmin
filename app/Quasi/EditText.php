@@ -149,10 +149,14 @@ class EditText extends \App\Quasi\Image
         if ($mainImageUrl) {
             $toolConfig['image'] = [
                 'path' => $mainImageUrl ?? null,
-                'width' => $cfg[self::IMAGE_POSITION]['w'],
-                'height' => $cfg[self::IMAGE_POSITION]['h'],
-                'x' => $cfg[self::IMAGE_POSITION]['x'],
-                'y' => $cfg[self::IMAGE_POSITION]['y']
+                'size' => [
+                    'width' => $cfg[self::IMAGE_POSITION]['w'],
+                    'height' => $cfg[self::IMAGE_POSITION]['h']
+                ],
+                'position' => [
+                    'x' => $cfg[self::IMAGE_POSITION]['x'],
+                    'y' => $cfg[self::IMAGE_POSITION]['y']
+                ]
             ];
         }
 
