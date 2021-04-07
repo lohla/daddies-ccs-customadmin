@@ -53,3 +53,4 @@ Route::put('/products', [ProductController::class, 'update'])->name('product.put
 Route::post('/products', [ProductController::class, 'update'])->name('product.post');
 Route::get('/products/{id}/edit', [ProductController::class, 'edit'])->name('product.edit');
 Route::get('/products/{id}/delete', [ProductController::class, 'delete'])->name('product.delete');
+Route::post('/product/get-preview-config', [ProductController::class, 'getPreviewConfig'])->name('product.previewConfig');

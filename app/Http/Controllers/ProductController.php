@@ -101,4 +101,23 @@ class ProductController extends Controller
             ->route('products')
             ->with('success', 'The product has been deleted.');
     }
+
+    public function getPreviewConfig(LoggerInterface $logger, Request $request)
+    {
+        try {
+            $product = new Product();
+            $data = $request->except(['_token','_method']);
+            $product->fill($data);
+
+            $config = $request->input('isTopGraphic') ?
+                $product->getCustomTopToolOptions() :
+                $product->getToolOptions();
+
+            return response()->json($config);
+        } catch (\Throwable $e) {
+            $logger->error($e);
+
+            return response()->json('An error occurred', 500);
+        }
+    }
 }

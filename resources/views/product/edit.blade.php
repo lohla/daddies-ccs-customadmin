@@ -323,6 +323,13 @@
 
                         <div class="invalid-feedback" role="alert">{{ $errors->first('change_image') }}</div>
                     </div>
+
+                    <div class="form-row mt-3 justify-content-center">
+                        <a href="#" class="show-preview-btn btn btn-outline-dark w-50" type="button" data-tool-type="main">
+                            <span class="spinner-border spinner-border-sm mr-1 d-none" role="status" aria-hidden="true"></span>
+                            {{ __('Preview') }}
+                        </a>
+                    </div>
                 </fieldset>
             </div>
             <div class="form-group col-12 col-lg-6">
@@ -394,6 +401,13 @@
 
                         <div class="invalid-feedback" role="alert">{{ $errors->first('custom_top') }}</div>
                     </div>
+
+                    <div class="form-row mt-3 justify-content-center">
+                        <a href="#" class="show-preview-btn btn btn-outline-dark w-50" type="button" data-tool-type="top-graphic">
+                            <span class="spinner-border spinner-border-sm mr-1 d-none" role="status" aria-hidden="true"></span>
+                            {{ __('Preview') }}
+                        </a>
+                    </div>
                 </fieldset>
             </div>
         </div>
@@ -419,7 +433,12 @@
         <script type="text/javascript">
             (function ($) {
                 $(document).ready(function () {
-                    new ProductConfigPage($('#product-config-form'), @json($config));
+                    const toolsConfig = @json($config);
+                    const previewRequest = {
+                        url: '{{ route('product.previewConfig') }}',
+                        headers: { 'X-CSRF-TOKEN': "{{ csrf_token() }}" }
+                    };
+                    new ProductConfigPage($('#product-config-form'), toolsConfig, previewRequest);
                 });
             }(jQuery));
         </script>

@@ -202,6 +202,7 @@ var adminQuasiTool = __webpack_require__(/*! ../components/admin-quasi-tool.js *
  * Init "Product Configuration" page controls
  * @param {object} form
  * @param {object} toolsConfig
+ * @param {object} previewRequest
  */
 
 
@@ -210,7 +211,7 @@ var ProductConfigPage = /*#__PURE__*/function (_adminQuasiTool) {
 
   var _super = _createSuper(ProductConfigPage);
 
-  function ProductConfigPage(form, toolsConfig) {
+  function ProductConfigPage(form, toolsConfig, previewRequest) {
     var _this;
 
     _classCallCheck(this, ProductConfigPage);
@@ -231,11 +232,16 @@ var ProductConfigPage = /*#__PURE__*/function (_adminQuasiTool) {
       changeTextTool: $('#quasi_change_text', form),
       changeImageTool: $('#quasi_change_image', form),
       topEnabled: $('#quasi_custom_top_enabled', form),
+      topAddImageTool: $('#quasi_top_add_image', form),
+      topAddTextTool: $('#quasi_top_add_text', form),
       topImageLibTool: $('#quasi_top_image_library', form)
     };
     _this.toolsConfig = toolsConfig;
+    _this.previewRequest = previewRequest;
 
     _this.initPrepopulating();
+
+    _this.initPreviewButtons();
 
     _this.initColorByNumber(_this.toolsConfig.colorByNumber);
 
@@ -258,7 +264,6 @@ var ProductConfigPage = /*#__PURE__*/function (_adminQuasiTool) {
       var _this2 = this;
 
       var typeField = this.formFields.canvasType;
-      if (!typeField.length) return;
       var map = {};
       map[this.quasiTool.BaseEnums.TYPE.SKATEBOARD] = {
         direction: this.quasiTool.BaseEnums.DIRECTION.VERTICAL,
@@ -298,12 +303,40 @@ var ProductConfigPage = /*#__PURE__*/function (_adminQuasiTool) {
         for (var fieldName in typeConf) {
           _this2.formFields[fieldName].val(typeConf[fieldName]);
         }
+      }); // Top Graphic
+
+      this.formFields.topEnabled.on('change', function () {
+        var enabled = _this2.formFields.topEnabled.val();
+
+        _this2.formFields.topAddImageTool.val(enabled);
+
+        _this2.formFields.topAddTextTool.val(enabled);
+
+        if (!enabled || enabled !== '1') {
+          _this2.formFields.topImageLibTool.val("").trigger('change');
+        }
+      });
+    }
+  }, {
+    key: "initPreviewButtons",
+    value: function initPreviewButtons() {
+      var _this3 = this;
+
+      $('a.show-preview-btn', this.form).on('click', function (e) {
+        e.preventDefault();
+        var btn = $(e.currentTarget);
+        var isTopGraphic = btn.data('tool-type') === 'top-graphic';
+        var fieldToCheck = isTopGraphic ? _this3.formFields.topEnabled : _this3.formFields.canvasType;
+
+        if (_this3.validateRequiredField(fieldToCheck)) {
+          _this3.openQuasiPreview(isTopGraphic, btn);
+        }
       });
     }
   }, {
     key: "initCustomFieldEdit",
     value: function initCustomFieldEdit(obj) {
-      var _this3 = this;
+      var _this4 = this;
 
       obj.fields.row = obj.fields.select.next('.quasi-tool-config');
       obj.fields.select.on('change', function () {
@@ -311,24 +344,24 @@ var ProductConfigPage = /*#__PURE__*/function (_adminQuasiTool) {
           obj.clearFunc(obj);
         }
 
-        _this3.setCustomFieldRequiredClass(obj);
+        _this4.setCustomFieldRequiredClass(obj);
       });
 
       if (obj.fields.editLink) {
         obj.fields.editLink.on('click', function (e) {
           e.preventDefault();
 
-          var type = _this3.validateSelectedType();
+          var type = _this4.validateSelectedType();
 
           if (!type) return;
 
-          var val = _this3.validateRequiredField(obj.fields.select.attr('id'));
+          var val = _this4.validateRequiredField(obj.fields.select);
 
           if (!val) return;
           var config = obj.configFunc(type, obj.fields, obj.data);
 
           if (config) {
-            _this3.openCustomizationPopup(config, function (dataArr, toolCallback) {
+            _this4.openCustomizationPopup(config, function (dataArr, toolCallback) {
               obj.exportFunc(obj, dataArr, toolCallback);
             });
           }
@@ -351,15 +384,13 @@ var ProductConfigPage = /*#__PURE__*/function (_adminQuasiTool) {
     }
   }, {
     key: "validateRequiredField",
-    value: function validateRequiredField(fieldID) {
-      var field = $('#' + fieldID, this.form);
+    value: function validateRequiredField(field) {
       var val = field.val();
 
-      if (!val) {
-        var label = $('label[for="' + fieldID + '"]', this.form).text().trim(); //field.closest('tr').find('td.label').text().trim();
-
+      if (!val || field.is('select') && val === '0') {
+        var label = $('label[for="' + field.attr('id') + '"]', this.form).text();
         window.messageModal('alert', {
-          message: 'Please select ' + label + ' first'
+          message: 'Please select "' + label + '" first'
         });
         return false;
       }
@@ -369,7 +400,65 @@ var ProductConfigPage = /*#__PURE__*/function (_adminQuasiTool) {
   }, {
     key: "validateSelectedType",
     value: function validateSelectedType() {
-      return this.validateRequiredField('quasi_canvas_type');
+      return this.validateRequiredField(this.formFields.canvasType);
+    }
+    /*----- Quasi Preview -----*/
+
+  }, {
+    key: "openQuasiPreview",
+    value: function openQuasiPreview(isTopGraphic, btn) {
+      var _this5 = this;
+
+      var spinner = $('.spinner-border', btn);
+      var formData = new FormData(this.form[0]);
+      formData["delete"]('_method');
+
+      if (isTopGraphic) {
+        formData.append('isTopGraphic', isTopGraphic);
+      }
+
+      $.ajax({
+        type: 'POST',
+        url: this.previewRequest.url,
+        data: formData,
+        cache: false,
+        processData: false,
+        contentType: false,
+        dataType: "json",
+        headers: this.previewRequest.headers || {},
+        beforeSend: function beforeSend() {
+          spinner.removeClass('d-none');
+        },
+        success: function success(config) {
+          config.items = [];
+
+          if (config.tools.backgroundSelector && config.tools.backgroundSelector.type === _this5.quasiTool.BaseEnums.BACKGROUND_SELECTOR_TYPE.CUSTOM) {
+            config.tools.backgroundSelector.type = _this5.quasiTool.BaseEnums.BACKGROUND_SELECTOR_TYPE.SIMPLE;
+          }
+
+          _this5.openCustomizationPopup(config, function (dataArr, toolCallback) {
+            toolCallback();
+
+            _this5.closeCustomizationPopup();
+          });
+        },
+        error: function error(err) {
+          var errorMsg = "Can't open preview. ";
+
+          if (err.responseJSON && err.responseJSON.message) {
+            errorMsg += 'Details: ' + err.responseJSON.message;
+          } else {
+            errorMsg += 'Please try again later or contact administrator.';
+          }
+
+          window.messageModal('alert', {
+            message: errorMsg
+          });
+        },
+        complete: function complete() {
+          spinner.addClass('d-none');
+        }
+      });
     }
     /*----- Image Library, Special Collab -----*/
 
@@ -389,7 +478,7 @@ var ProductConfigPage = /*#__PURE__*/function (_adminQuasiTool) {
   }, {
     key: "initColorByNumber",
     value: function initColorByNumber(data) {
-      var _this4 = this;
+      var _this6 = this;
 
       var container = this.formFields.cbnTool.closest('.form-group');
       var obj = {
@@ -413,9 +502,9 @@ var ProductConfigPage = /*#__PURE__*/function (_adminQuasiTool) {
       this.initCustomFieldEdit(obj); // show "Use as Initial Preview Image" for T-Shirts only
 
       var changeTypeFunc = function changeTypeFunc() {
-        var type = _this4.formFields.canvasType.val(),
+        var type = _this6.formFields.canvasType.val(),
             checkboxRow = obj.preview.showCheckbox.parent(),
-            checkboxVis = type === _this4.quasiTool.BaseEnums.TYPE.TSHIRT;
+            checkboxVis = type === _this6.quasiTool.BaseEnums.TYPE.TSHIRT;
 
         checkboxRow.toggleClass('visually-hidden', !checkboxVis);
 

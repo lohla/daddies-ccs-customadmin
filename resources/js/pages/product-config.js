@@ -4,9 +4,10 @@ const adminQuasiTool = require('../components/admin-quasi-tool.js');
  * Init "Product Configuration" page controls
  * @param {object} form
  * @param {object} toolsConfig
+ * @param {object} previewRequest
  */
 class ProductConfigPage extends adminQuasiTool {
-    constructor(form, toolsConfig) {
+    constructor(form, toolsConfig, previewRequest) {
         super();
 
         this.form = form;
@@ -25,11 +26,15 @@ class ProductConfigPage extends adminQuasiTool {
             changeImageTool: $('#quasi_change_image', form),
 
             topEnabled: $('#quasi_custom_top_enabled', form),
+            topAddImageTool: $('#quasi_top_add_image', form),
+            topAddTextTool: $('#quasi_top_add_text', form),
             topImageLibTool: $('#quasi_top_image_library', form)
         };
         this.toolsConfig = toolsConfig;
+        this.previewRequest = previewRequest;
 
         this.initPrepopulating();
+        this.initPreviewButtons();
 
         this.initColorByNumber(this.toolsConfig.colorByNumber);
         this.initChangeText(this.toolsConfig.changeText);
@@ -41,8 +46,6 @@ class ProductConfigPage extends adminQuasiTool {
     /*----- Basic Custom Fields -----*/
     initPrepopulating() {
         const typeField = this.formFields.canvasType;
-        if (!typeField.length)
-            return;
 
         let map = {};
         map[this.quasiTool.BaseEnums.TYPE.SKATEBOARD] = {
@@ -84,6 +87,29 @@ class ProductConfigPage extends adminQuasiTool {
                 this.formFields[fieldName].val(typeConf[fieldName]);
             }
         });
+
+        // Top Graphic
+        this.formFields.topEnabled.on('change', () => {
+            const enabled = this.formFields.topEnabled.val();
+            this.formFields.topAddImageTool.val(enabled);
+            this.formFields.topAddTextTool.val(enabled);
+            if (!enabled || enabled !== '1') {
+                this.formFields.topImageLibTool.val("").trigger('change');
+            }
+        });
+    }
+
+    initPreviewButtons () {
+        $('a.show-preview-btn', this.form).on('click', (e) => {
+            e.preventDefault();
+
+            const btn = $(e.currentTarget);
+            const isTopGraphic = btn.data('tool-type') === 'top-graphic';
+            const fieldToCheck = isTopGraphic ? this.formFields.topEnabled : this.formFields.canvasType;
+            if (this.validateRequiredField(fieldToCheck)) {
+                this.openQuasiPreview(isTopGraphic, btn);
+            }
+        });
     }
 
     initCustomFieldEdit (obj) {
@@ -104,7 +130,7 @@ class ProductConfigPage extends adminQuasiTool {
                 if (!type)
                     return;
 
-                const val = this.validateRequiredField(obj.fields.select.attr('id'));
+                const val = this.validateRequiredField(obj.fields.select);
                 if (!val)
                     return;
 
@@ -132,20 +158,68 @@ class ProductConfigPage extends adminQuasiTool {
         obj.fields.row.toggleClass('visually-hidden', !isRequired);
     }
 
-    validateRequiredField(fieldID) {
-        const field = $('#' + fieldID, this.form);
+    validateRequiredField(field) {
         const val = field.val();
 
-        if (!val) {
-            const label = $('label[for="' + fieldID + '"]', this.form).text().trim();//field.closest('tr').find('td.label').text().trim();
-            window.messageModal('alert', { message: 'Please select ' + label + ' first' });
+        if (!val || (field.is('select') && val === '0')) {
+            const label = $('label[for="' + field.attr('id') + '"]', this.form).text();
+            window.messageModal('alert', { message: 'Please select "' + label + '" first' });
             return false;
         }
 
         return val;
     }
     validateSelectedType() {
-        return this.validateRequiredField('quasi_canvas_type');
+        return this.validateRequiredField(this.formFields.canvasType);
+    }
+
+    /*----- Quasi Preview -----*/
+    openQuasiPreview (isTopGraphic, btn) {
+        const spinner = $('.spinner-border', btn);
+
+        const formData = new FormData(this.form[0]);
+        formData.delete('_method');
+        if (isTopGraphic) {
+            formData.append('isTopGraphic', isTopGraphic);
+        }
+
+        $.ajax({
+            type: 'POST',
+            url: this.previewRequest.url,
+            data: formData,
+            cache: false,
+            processData: false,
+            contentType: false,
+            dataType: "json",
+            headers: this.previewRequest.headers || {},
+            beforeSend: () => {
+                spinner.removeClass('d-none');
+            },
+            success: (config) => {
+                config.items = [];
+                if (config.tools.backgroundSelector && config.tools.backgroundSelector.type === this.quasiTool.BaseEnums.BACKGROUND_SELECTOR_TYPE.CUSTOM) {
+                    config.tools.backgroundSelector.type = this.quasiTool.BaseEnums.BACKGROUND_SELECTOR_TYPE.SIMPLE;
+                }
+
+                this.openCustomizationPopup(config, (dataArr, toolCallback) => {
+                    toolCallback();
+                    this.closeCustomizationPopup();
+                });
+            },
+            error: (err) => {
+                let errorMsg = "Can't open preview. ";
+                if (err.responseJSON && err.responseJSON.message) {
+                    errorMsg += 'Details: ' + err.responseJSON.message;
+                } else {
+                    errorMsg += 'Please try again later or contact administrator.';
+                }
+                window.messageModal('alert', { message: errorMsg });
+            },
+            complete: () => {
+                spinner.addClass('d-none');
+            }
+        });
+
     }
 
     /*----- Image Library, Special Collab -----*/
