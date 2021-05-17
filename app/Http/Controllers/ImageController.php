@@ -6,6 +6,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Psr\Log\LoggerInterface;
 
 class ImageController extends Controller
@@ -14,10 +15,11 @@ class ImageController extends Controller
     {
         if ($request->expectsJson()) {
             try {
+                $fileName = $request->file('imagefile')->storePublicly('custom-images', 's3');
+
                 return response()->json([
                     'success' => true,
-                    'uploaded_filename' => $request->file('imagefile')->store('custom-images', 's3')
-
+                    'uploaded_filename' => Storage::disk('s3')->url($fileName),
                 ]);
             } catch (\Throwable $e) {
                 $logger->error($e);
