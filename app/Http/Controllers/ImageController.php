@@ -15,7 +15,7 @@ class ImageController extends Controller
     {
         if ($request->expectsJson()) {
             try {
-                $fileName = $request->file('imagefile')->storePublicly('custom-images', 's3');
+                $fileName = $request->file('imagefile')->store('custom-images', 's3');
 
                 return response()->json([
                     'success' => true,
