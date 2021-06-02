@@ -1,6 +1,5 @@
-var CustomizationToolPopup = Class.create();
-CustomizationToolPopup.prototype = {
-    initialize: function(config){
+function CustomizationToolPopup (config) {
+    this.initialize = function(config) {
         var defaults = {
             exportURL: '/customproduct/images/uploadImage',
             imagesDirURL: '',
@@ -77,9 +76,9 @@ CustomizationToolPopup.prototype = {
 
             }.bind(this));
         }
-    },
+    };
 
-    setConfigJsonModel: function (savedData) {
+    this.setConfigJsonModel = function(savedData) {
         if (!savedData || !(savedData.models || []).length) {
             this.config.toolOptions.items = [];
             return;
@@ -116,9 +115,9 @@ CustomizationToolPopup.prototype = {
         if (!(this.config.toolOptions.tabs || []).length && data[tabName].background) {
             this.config.toolOptions.background = data[tabName].background;
         }
-    },
+    };
 
-    getPDPColorAttributeData () {
+    this.getPDPColorAttributeData = function() {
         var result = null;
 
         if (this.config.toolOptions.tools.backgroundSelector.type !== window.CustomizationTool.BaseEnums.BACKGROUND_SELECTOR_TYPE.CUSTOM
@@ -190,9 +189,9 @@ CustomizationToolPopup.prototype = {
         }
 
         return result;
-    },
+    };
 
-    setCustomBackgroundConfig: function (toolOpts) {
+    this.setCustomBackgroundConfig = function(toolOpts) {
         var bgConfig = toolOpts.config.tools.backgroundSelector;
 
         if (bgConfig.type === window.CustomizationTool.BaseEnums.BACKGROUND_SELECTOR_TYPE.CUSTOM) {
@@ -234,9 +233,9 @@ CustomizationToolPopup.prototype = {
                 }
             };
         }
-    },
+    };
 
-    initPopup: function () {
+    this.initPopup = function() {
         var self = this;
         var wrap = jQuery('<div class="customPopup"></div>'),
             content = jQuery('<div class="customPopup_content"></div>').appendTo(wrap);
@@ -255,9 +254,9 @@ CustomizationToolPopup.prototype = {
                 wrap.remove();
             }
         };
-    },
+    };
 
-    initCustomizationTool: function () {
+    this.initCustomizationTool = function() {
         this.setConfigJsonModel(this.savedData);
 
         var toolOpts = {
@@ -269,9 +268,9 @@ CustomizationToolPopup.prototype = {
         this.setCustomBackgroundConfig(toolOpts);
 
         this.toolInstance = new window.CustomizationTool.Main(toolOpts);
-    },
+    };
 
-    open: function () {
+    this.open = function() {
         document.body.style.position = 'fixed';
         document.body.style.top = -window.scrollY + 'px';
 
@@ -285,9 +284,9 @@ CustomizationToolPopup.prototype = {
         window.setTimeout(function () { // fit to screen right after the popup is rendered
             this.toolInstance.refreshBoardView(true);
         }.bind(this), 100);
-    },
+    };
 
-    close: function (success) {
+    this.close = function(success) {
         this.popup.close();
 
         document.body.style.position = '';
@@ -296,9 +295,9 @@ CustomizationToolPopup.prototype = {
         var scrollTo = success ?  this.config.resultWrap : this.config.errorWrap;
         var scrollTop = jQuery(scrollTo).offset().top - jQuery('#mobileNav').height() - 5;
         jQuery('html, body').scrollTop(scrollTop);
-    },
+    };
 
-    clearItem: function () {
+    this.clearItem = function() {
         var resultWrap = jQuery(this.config.resultWrap);
 
         resultWrap.find(this.config.resultInp).val('');
@@ -306,9 +305,9 @@ CustomizationToolPopup.prototype = {
         resultWrap.removeClass('has-custom-image');
 
         this.savedData = null;
-    },
+    };
 
-    uploadImage: function (image) {
+    this.uploadImage = function(image) {
         var blob = this.base64toBlob(image.src);
         var formData = new FormData();
         formData.append('imagefile', blob, image.name);
@@ -324,9 +323,9 @@ CustomizationToolPopup.prototype = {
             },
             context: this
         });
-    },
+    };
 
-    getImageFullPath: function (filename) {
+    this.getImageFullPath = function(filename) {
         // Check if filename path already contains images directory URL
         if (filename.indexOf(this.config.imagesDirURL) === 0)
             return filename;
@@ -337,18 +336,18 @@ CustomizationToolPopup.prototype = {
 
         var lastChar = this.config.imagesDirURL.substr(-1);
         return this.config.imagesDirURL + (lastChar != '/' ? '/' : '') + filename;
-    },
+    };
 
-    isImageToolType: function(type) {
+    this.isImageToolType = function(type) {
         var namesArray = [
             window.CustomizationTool.BaseEnums.TOOL_TYPE.IMAGE,
             window.CustomizationTool.BaseEnums.TOOL_TYPE.CHANGE_IMAGE
         ];
 
         return namesArray.indexOf(type) !== -1;
-    },
+    };
 
-    processJsonModel: function (jsonModel) {
+    this.processJsonModel = function(jsonModel) {
         var processItem = function (item) {
             if (this.isImageToolType(item.type) && !item.path) {
                 return new Promise(function (resolve) {
@@ -380,9 +379,9 @@ CustomizationToolPopup.prototype = {
             });
             return jsonModel;
         });
-    },
+    };
 
-    exportResult: function (dataArr, toolCallback) {
+    this.exportResult = function(dataArr, toolCallback) {
         var processData = function (dataItem) {
             return new Promise(function (resolve) {
                 // process model
@@ -448,16 +447,16 @@ CustomizationToolPopup.prototype = {
             toolCallback();
             this.close(true);
         }.bind(this));
-    },
+    };
 
-    showExportError: function (msg) {
+    this.showExportError = function(msg) {
         var msg = 'Request to save image was unsuccessful. Please try again or contact administrator';
         var html = '<ul class="messages"><li class="error-msg"><ul><li>' + msg + '</li></ul></li></ul>';
         jQuery(this.config.errorWrap).html(html).show();
         jQuery(document).trigger(this.config.errorEventName, [ msg, this ]);
-    },
+    };
 
-    base64toBlob: function (b64Data, contentType) {
+    this.base64toBlob = function(b64Data, contentType) {
         contentType = contentType || '';
         var sliceSize = 1024;
         var byteCharacters = atob(b64Data.replace(/^data:image\/(png|jpeg|jpg);base64,/, ''));
@@ -476,16 +475,16 @@ CustomizationToolPopup.prototype = {
             byteArrays[sliceIndex] = new Uint8Array(bytes);
         }
         return new Blob(byteArrays, { type: contentType });
-    },
+    };
 
-    buildExportResult: function (resp) {
+    this.buildExportResult = function(resp) {
         this.savedData = this.getSavedCustomization(resp);
         jQuery(this.config.resultInp).val(JSON.stringify(this.savedData));
 
         this.buildResultHtml(this.savedData, false);
-    },
+    };
 
-    buildResultHtml: function (savedData, previewImg) {
+    this.buildResultHtml = function(savedData, previewImg) {
         var resultWrap = jQuery(this.config.resultWrap);
         var resultElem = resultWrap.find(this.config.resultElem);
         var hasSavedData = savedData && savedData.total
@@ -534,9 +533,9 @@ CustomizationToolPopup.prototype = {
         resultElem.children('.' + resultClass).remove();
         resultElem.append(htmlString)
             .children('.' + resultClass).show();
-    },
+    };
 
-    getSavedCustomization: function (result) {
+    this.getSavedCustomization = function(result) {
         var savedData = {
             total: 0,
             title: this.getSavedCustomizationTitle(),
@@ -551,9 +550,9 @@ CustomizationToolPopup.prototype = {
 
         savedData.total = savedData.models.length;
         return savedData;
-    },
+    };
 
-    getSavedCustomizationTitle: function () {
+    this.getSavedCustomizationTitle = function() {
         var title = 'Custom Graphic';
         switch (this.config.toolOptions.type) {
             case window.CustomizationTool.BaseEnums.TYPE.SKATEBOARD:
@@ -574,5 +573,7 @@ CustomizationToolPopup.prototype = {
         }
 
         return title;
-    }
-};
+    };
+
+    this.initialize(config);
+}
