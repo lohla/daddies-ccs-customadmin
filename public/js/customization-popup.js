@@ -38,7 +38,8 @@ function CustomizationToolPopup (config) {
                 },
                 tabs: [],	// list of tabs for switching between views
                 items: []	// list of items that should be added to the canvas
-            }
+            },
+            productOptions: null
         };
 
         this.config = jQuery.extend(true, {}, defaults, config);
@@ -48,7 +49,6 @@ function CustomizationToolPopup (config) {
                 this.config.toolOptions.tools[toolName] = config.toolOptions.tools[toolName]; // fix extending object with arrays
             }
         }
-        this.customBgConfig = this.getPDPColorAttributeData();
 
         try {
             this.savedData = JSON.parse(this.config.dataStr);
@@ -117,75 +117,44 @@ function CustomizationToolPopup (config) {
         }
     };
 
-    this.getPDPColorAttributeData = function() {
-        var result = null;
+    this.getProductColorOption = function() {
+        var colorOpt = (this.config.productOptions || []).filter(function (opt) {
+            return (opt.name || '').toLowerCase() == 'color' && (opt.values || []).length > 0;
+        });
 
-        if (this.config.toolOptions.tools.backgroundSelector.type !== window.CustomizationTool.BaseEnums.BACKGROUND_SELECTOR_TYPE.CUSTOM
-            || !spConfig || !spConfig.config || !spConfig.config.attributes) {
+        return colorOpt.length ? colorOpt[0] : null;
+    };
+
+    this.getCustomBackgroundColors = function() {
+        var result = null;
+        var colorOpt = this.getProductColorOption();
+
+        if (!colorOpt || !(colorOpt.values || []).length) {
             return result;
         }
 
-        function rgbToHex(r, g, b) {
-            if (r > 255 || g > 255 || b > 255)
-                return '#ffffff';
-            return ((r << 16) | (g << 8) | b).toString(16);
-        }
-        function setHexColor(opt) {
-            if (!opt.img || opt.title.toLowerCase().indexOf('white') === 0)
-                return;
-
-            var ctx = document.createElement('canvas').getContext('2d');
-            var img = new Image();
-            img.crossOrigin = "Anonymous";
-            img.src = opt.img;
-            img.onload = function () {
-                ctx.canvas.width = img.width;
-                ctx.canvas.height = img.height;
-                ctx.drawImage(img, 0, 0, img.width, img.height);
-                var p = ctx.getImageData(Math.floor(img.width / 2), Math.floor(img.height / 2), 1, 1).data;
-                opt.hex = "#" + ("000000" + rgbToHex(p[0], p[1], p[2])).slice(-6);
+        var selected = null;
+        var colors = colorOpt.values.map(function (opt, i) {
+            var color = {
+                id: i,
+                value: opt.value,
+                title: opt.label,
+                img: opt.image,
+                hex: opt.hex || '#ffffff'
             };
-        }
 
-        for (var attrId in spConfig.config.attributes) {
-            if (spConfig.config.attributes[attrId].code === 'config_color') {
-                var attrData = ((simpleSpConfig || {}).attributes || {})[attrId];
-                if (attrData && attrData.options) {
-                    var colorsConf = {
-                        attributeId: attrId,
-                        colors: []
-                    };
-
-                    for (var optId in attrData.options) {
-                        var opt = {
-                            id: optId,
-                            title: attrData.options[optId].label,
-                            img: attrData.options[optId].image,
-                            hex: '#ffffff'
-                        };
-
-                        // check `custom_background` config
-                        var spAttrData = (spConfig.config.attributes[attrId].options || []).find(function (o) { return o.id === optId });
-                        if (spAttrData && (spAttrData.products || []).length) {
-                            var sProduct = simpleSpConfig.simple_products[spAttrData.products[0]] || {};
-                            if (sProduct.custom_background) {
-                                opt.img = window.location.origin + sProduct.custom_background;
-                            }
-                        }
-
-                        // TODO: remove this function to define HEX-color - replace with config
-                        setHexColor(opt);
-                        // TODO: end remove this function
-
-                        colorsConf.colors.push(opt);
-                    }
-
-                    if (colorsConf.colors.length) {
-                        result = colorsConf;
-                    }
-                    break;
-                }
+            if (opt.selected) {
+                selected = color;
             }
+
+            return color;
+        });
+
+        if (colors.length) {
+            result = {
+                selected: selected ? selected : colors[0],
+                colors: colors
+            };
         }
 
         return result;
@@ -195,43 +164,36 @@ function CustomizationToolPopup (config) {
         var bgConfig = toolOpts.config.tools.backgroundSelector;
 
         if (bgConfig.type === window.CustomizationTool.BaseEnums.BACKGROUND_SELECTOR_TYPE.CUSTOM) {
-            var customBgConfig = this.customBgConfig;
-            var bgElem = jQuery('#attribute' + customBgConfig.attributeId);
+            var customBgConfig = this.getCustomBackgroundColors();
 
-            if (!customBgConfig || !bgElem.length) {
-                bgConfig = {
-                    type: window.CustomizationTool.BaseEnums.BACKGROUND_SELECTOR_TYPE.SIMPLE
-                };
+            if (!customBgConfig) {
+                toolOpts.config.tools.backgroundSelector.type = window.CustomizationTool.BaseEnums.BACKGROUND_SELECTOR_TYPE.SIMPLE;
                 return;
             }
 
             bgConfig.colors = customBgConfig.colors;
-            bgConfig.defaultOptionId = bgElem.val();
-            toolOpts.config.background = (bgConfig.colors.find(function (c) { return c.id == bgConfig.defaultOptionId }) || bgConfig.colors[0]).hex;
-
-            // set event listener when color is changed from PDP
-            bgElem.on('change', function () {
-                bgConfig.defaultOptionId = bgElem.val();
-
-                if (this.toolInstance) {
-                    this.toolInstance.updateCustomBackground({ id: bgElem.val() });
-                }
-            }.bind(this));
+            bgConfig.defaultOptionId = customBgConfig.selected.id;
 
             /**
              * set event listener when color is changed from Customization Tool
              * @param {Object} data {id: 1, hex: '#fff'}
              */
             toolOpts.onBackgroundChanged = function (data) {
-                var attrOpt = bgConfig.colors.find(function (c) { return String(c.id) === String(data.id) });
-                if (!attrOpt || bgElem.val() === attrOpt.id)
+                var selectedOpt = bgConfig.colors.find(function (c) {
+                    return String(c.id) === String(data.id)
+                });
+                if (!selectedOpt || bgConfig.defaultOptionId === selectedOpt.id)
                     return;
 
-                var elem = bgElem.parent().children('[data-option-id="' + attrOpt.id + '"]');
-                if (elem) {
-                    elem.trigger('click');
+                bgConfig.defaultOptionId = selectedOpt.id;
+
+                var colorOpt = this.getProductColorOption();
+                if (colorOpt && (colorOpt.values || []).length) {
+                    for (var i = 0; i < colorOpt.values.length; i++) {
+                        colorOpt.values[i].selected = colorOpt.values[i].hex === selectedOpt.hex;
+                    }
                 }
-            };
+            }.bind(this);
         }
     };
 
@@ -549,6 +511,9 @@ function CustomizationToolPopup (config) {
         }
 
         savedData.total = savedData.models.length;
+        if ((this.config.productOptions || []).length) {
+            savedData.productOptions = this.config.productOptions;
+        }
         return savedData;
     };
 
