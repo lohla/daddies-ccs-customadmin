@@ -2,7 +2,8 @@ function CustomizationToolPopup (config) {
     this.initialize = function(config) {
         var defaults = {
             exportURL: '/customproduct/images/uploadImage',
-            imagesDirURL: '',
+            toolImagesBaseUrl: null,
+            resultImagesBaseUrl: null,
             targetBtn: '#customize_bottom_deck',
             resultInp: '#customize_bottom',
             resultElem: '.action_lbl',
@@ -46,7 +47,9 @@ function CustomizationToolPopup (config) {
         this.config.toolOptions.tabs = config.toolOptions.tabs || defaults.tabs;
         if (config.toolOptions && config.toolOptions.tools) {
             for (var toolName in config.toolOptions.tools) {
-                this.config.toolOptions.tools[toolName] = config.toolOptions.tools[toolName]; // fix extending object with arrays
+                // fix extending object with arrays
+                // + converting tool images path to absoluteURLs based on `toolImagesBaseUrl` config
+                this.config.toolOptions.tools[toolName] = this.prepareToolConfig(toolName, config.toolOptions.tools[toolName]);
             }
         }
 
@@ -78,6 +81,61 @@ function CustomizationToolPopup (config) {
         }
     };
 
+    this.prepareToolConfig = function (toolName, toolConfig) {
+        if (!this.config.toolImagesBaseUrl || !toolConfig)
+            return toolConfig;
+
+        var baseUrl = this.config.toolImagesBaseUrl;
+        switch (toolName) {
+            case 'colorByNumber':
+            case 'colorByArea':
+                var data = toolConfig.data || {};
+                if ((data.baseImage || {}).path) {
+                    data.baseImage.path = this.getImageFullPath(data.baseImage.path, baseUrl);
+                }
+                for (var i = 0; i < (data.areas || []).length; i++) {
+                    if (data.areas[i].path) {
+                        data.areas[i].path = this.getImageFullPath(data.areas[i].path, baseUrl);
+                    }
+                }
+                break;
+            case 'itemsLibrary':
+            case 'artistSeries':
+                for (var i = 0; i < (toolConfig.items || []).length; i++) {
+                    if (toolConfig.items[i].content) {
+                        toolConfig.items[i].content = this.getImageFullPath(toolConfig.items[i].content, baseUrl);
+                    }
+                }
+                break;
+            case 'collabConfig':
+                if (toolConfig.artboardImage) {
+                    toolConfig.artboardImage = this.getImageFullPath(toolConfig.artboardImage, baseUrl);
+                }
+                if ((toolConfig.skinImage || {}).main) {
+                    toolConfig.skinImage.main = this.getImageFullPath(toolConfig.skinImage.main, baseUrl);
+                }
+                if ((toolConfig.skinImage || {}).mobile) {
+                    toolConfig.skinImage.mobile = this.getImageFullPath(toolConfig.skinImage.mobile, baseUrl);
+                }
+                break;
+            case 'customText':
+                if ((toolConfig.image || {}).path) {
+                    toolConfig.image.path = this.getImageFullPath(toolConfig.image.path, baseUrl);
+                }
+                break;
+            case 'customImageChange':
+                if (toolConfig.image) {
+                    toolConfig.image = this.getImageFullPath(toolConfig.image, baseUrl);
+                }
+                if (toolConfig.framePath) {
+                    toolConfig.framePath = this.getImageFullPath(toolConfig.framePath, baseUrl);
+                }
+                break;
+        }
+
+        return toolConfig;
+    };
+
     this.setConfigJsonModel = function(savedData) {
         if (!savedData || !(savedData.models || []).length) {
             this.config.toolOptions.items = [];
@@ -97,7 +155,7 @@ function CustomizationToolPopup (config) {
                 if (tab) {
                     tabName = tab.name;
                     if (savedData.models[i].filename) {
-                        tab.preview = this.getImageFullPath(savedData.models[i].filename);
+                        tab.preview = this.getImageFullPath(savedData.models[i].filename, this.config.resultImagesBaseUrl);
                     }
                 }
             }
@@ -105,7 +163,7 @@ function CustomizationToolPopup (config) {
             data[tabName] = savedData.models[i].data;
             if (savedData.models[i].filename) {
                 data[tabName].image = {
-                    path: this.getImageFullPath(savedData.models[i].filename)
+                    path: this.getImageFullPath(savedData.models[i].filename, this.config.resultImagesBaseUrl)
                 };
             }
         }
@@ -287,17 +345,17 @@ function CustomizationToolPopup (config) {
         });
     };
 
-    this.getImageFullPath = function(filename) {
-        // Check if filename path already contains images directory URL
-        if (filename.indexOf(this.config.imagesDirURL) === 0)
+    this.getImageFullPath = function(filename, baseUrl) {
+        // Check if filename path already contains images base URL
+        if (!baseUrl || filename.indexOf(baseUrl) === 0)
             return filename;
 
         // Check if filename path is absolute URL
         if (new RegExp('^(?:[a-z]+:)?//', 'i').test(filename))
             return filename;
 
-        var lastChar = this.config.imagesDirURL.substr(-1);
-        return this.config.imagesDirURL + (lastChar != '/' ? '/' : '') + filename;
+        var lastChar = baseUrl.substr(-1);
+        return baseUrl + (lastChar != '/' ? '/' : '') + filename;
     };
 
     this.isImageToolType = function(type) {
@@ -316,7 +374,7 @@ function CustomizationToolPopup (config) {
                     this.uploadImage({ src: item.src, name: item.name })
                         .done(function (resp) {
                             if (resp.success === true) {
-                                item.path = this.getImageFullPath(resp.uploaded_filename);
+                                item.path = this.getImageFullPath(resp.uploaded_filename, this.config.resultImagesBaseUrl);
                                 delete item.src;
                                 resolve(item);
                             } else {
@@ -474,7 +532,7 @@ function CustomizationToolPopup (config) {
 
                 return '<div class="thumbnail-container">' +
                     (dataItem.tab && dataItem.tab.title ? ('<div class="thumbnail-caption">' + dataItem.tab.title + '</div>') : '') +
-                    '<img src="' + this.getImageFullPath(dataItem.filename) + '" class="thumbnail" alt="' + dataItem.filename + '" />'
+                    '<img src="' + this.getImageFullPath(dataItem.filename, this.config.resultImagesBaseUrl) + '" class="thumbnail" alt="' + dataItem.filename + '" />'
                     + '</div>';
             }.bind(this)).join('');
         } else if (previewImg) {
