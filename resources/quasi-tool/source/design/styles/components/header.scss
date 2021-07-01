@@ -1,0 +1,125 @@
+@import "./imports/colors";
+@import "./imports/variables";
+
+.CustomizationTool {
+    .bct_sidebar {
+        .bct_sidebar_header {
+            border-bottom: 1px solid $gray;
+            display: flex;
+            justify-content: space-between;
+            align-content: center;
+            align-items: center;
+            flex-grow: 0;
+            position: relative;
+            min-height: 4em;
+
+            .bct_custom_header_bg {
+                position: absolute;
+                left: 0;
+                right: 0;
+                top: 0;
+
+                img {
+                    width: 100%;
+                }
+            }
+
+            .bct_sidebar_header_back {
+                position: absolute;
+                right: 1em;
+                top: 50%;
+                transform: translateY(-50%);
+                padding: 0.5em 0.5em 0.5em 2.5em;
+                font-weight: 500;
+
+                &:before {
+                    @include icon-font;
+                    content: '\e802';
+                    position: absolute;
+                    left: 1.42em;
+                    top: calc(50% - 0.1em); /*-0.1em - visual correction of base line*/
+                    transform: translate(-50%, -50%);
+                }
+            }
+
+            h2 {
+                text-transform: uppercase;
+                font-weight: bold;
+                font-size: 1.15em;
+                padding: 0;
+                margin: 0;
+            }
+
+            &.bct_desktop_collab_header {
+                .indention-block {
+                    padding-bottom: 4.5em;
+                }
+
+                h2 {
+                    z-index: 1;
+                }
+            }
+        }
+    }
+}
+
+
+@include media-breakpoint-up($desktop-breakpoint) {
+
+    .CustomizationTool {
+        .bct_sidebar .bct_sidebar_header {
+            .bct_skin_img_mobile {
+                display: none;
+            }
+
+            .bct_skin_img_title_mobile {
+                display: none;
+            }
+        }
+    }
+}
+
+@include media-breakpoint-down($desktop-breakpoint) {
+    .CustomizationTool {
+        .bct_sidebar {
+
+            .bct_items {
+                position: relative;
+            }
+
+            .bct_sidebar_header {
+
+                .bct_custom_header_bg {
+                    top: -0.5em;
+                    bottom: 6.7em;
+
+                    img {
+                        width: auto;
+                        height: 100%;
+                    }
+                }
+
+                .bct_skin_img_title_desktop {
+                    display: none;
+                }
+
+                &.bct_mobile_collab_header {
+                    padding-bottom: 1em;
+                    position: initial;
+
+                    + .bct_sidebar_main {
+                        z-index: 1;
+
+                        .bct_tools {
+                            padding-left: 14em;
+                        }
+                    }
+
+                    .bct_close-btn {
+                        position: fixed;
+                    }
+                }
+            }
+        }
+    }
+}

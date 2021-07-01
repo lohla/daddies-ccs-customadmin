@@ -1,0 +1,34 @@
+<%if(skinImage.main || skinImage.mobile){%>
+    <%if(isMainPage){%>
+        <picture class="bct_custom_header_bg">
+            <%if(skinImage.mobile){%>
+                <source srcset="<%- skinImage.mobile %>" media="(max-width: <%= breakpoint %>px)">
+            <%}%>
+            <%if(skinImage.main){%>
+                <img src="<%- skinImage.main %>">
+            <%} else if (skinImage.mobile) {%>
+                <img class="bct_skin_img_mobile" src="<%- skinImage.mobile %>">
+            <%}%>
+        </picture>
+
+        <%if(!skinImage.mobile){%>
+            <h2 class="bct_skin_img_title_mobile"><%= title %></h2>
+        <%}%>
+
+        <%if(!skinImage.main){%>
+            <h2 class="bct_skin_img_title_desktop"><%= title %></h2>
+        <%}%>
+    <%}%>
+
+    <%if(!isMainPage){%>
+        <h2><%= title %></h2>
+    <%}%>
+<%} else {%>
+    <h2><%= title %></h2>
+<%}%>
+
+<a class="bct_sidebar_header_back bct_button bct_secondary hiddenCustomizationTool hidden-mobile" href="/">Back to items</a>
+
+<%if(skinImage.main && isMainPage){%>
+<div class="indention-block"></div>
+<%}%>

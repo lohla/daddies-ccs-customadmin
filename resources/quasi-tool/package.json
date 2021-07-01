@@ -1,0 +1,43 @@
+{
+  "name": "customizationtool",
+  "version": "0.0.1",
+  "description": "Board customization tool for Daddies Board Shop",
+  "private": true,
+  "scripts": {
+    "gulp": "node ./node_modules/gulp/bin/gulp.js default",
+    "gulp build": "node ./node_modules/gulp/bin/gulp.js build",
+    "gulp release": "node ./node_modules/gulp/bin/gulp.js release"
+  },
+  "author": "Ihor Shamrai",
+  "license": "ISC",
+  "dependencies": {
+    "@babel/cli": "^7.5.5",
+    "enquire.js": "2.1.6",
+    "express": "^4.17.1",
+    "font-picker": "^3.4.0",
+    "gulp": "^4.0.1",
+    "gulp-replace": "^1.0.0",
+    "gulp-sass": "^4.0.2",
+    "gulp-sourcemaps": "^2.6.5",
+    "konva": "^6.0.0",
+    "underscore": "^1.9.1",
+    "url-loader": "^2.1.0",
+    "uuid": "^3.3.3",
+    "webfontloader": "^1.6.28"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.6.0",
+    "@babel/plugin-proposal-object-rest-spread": "^7.5.5",
+    "@babel/preset-env": "^7.6.0",
+    "babel-loader": "^8.0.6",
+    "css-loader": "^3.2.0",
+    "file-loader": "^4.2.0",
+    "html-loader": "^0.5.5",
+    "node-sass": "^4.12.0",
+    "resolve-url-loader": "^3.1.0",
+    "sass-loader": "^8.0.0",
+    "style-loader": "^1.0.0",
+    "webpack": "^4.39.3",
+    "webpack-cli": "^3.3.12"
+  }
+}

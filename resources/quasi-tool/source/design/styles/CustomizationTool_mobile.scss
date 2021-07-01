@@ -1,0 +1,314 @@
+@import "./components/imports/breakpoints";
+@import "./components/imports/mixins";
+@import "./components/imports/colors";
+@import "./components/imports/variables";
+@include media-breakpoint-down($desktop-breakpoint) {
+
+  body {
+    touch-action: none;
+  }
+
+  .hidden-mobile {
+    display: none !important;
+  }
+
+  .hidden-desktop {
+    display: initial !important;
+  }
+
+  .CustomizationTool {
+    flex-direction: column;
+    padding-bottom: 0;
+    font-size: 9px;
+
+    .bct_main {
+      .bct_artboard_tabs_wrapper {
+        top: 0;
+        bottom: unset;
+        right: 0;
+        padding: 0 .55em;
+        font-size: 1.3em;
+
+        .tab-section {
+          margin: 0 .82em 0 0;
+        }
+
+        .tab-section-items {
+          .tab-item {
+            min-height: 6.1em;
+            padding: 1em .65em;
+            border-top: none;
+
+            &:first-child {
+              border-top-left-radius: 0;
+            }
+            &:last-child {
+              border-top-right-radius: 0;
+            }
+
+            & > img {
+              max-width: 4em;
+            }
+
+            .tab-item-info {
+              min-width: 8em;
+              margin-left: .32em;
+              text-align: left;
+
+              .tab-item-title {
+                font-weight: normal;
+              }
+
+              .tab-item-result {
+                padding-top: 0.1em;
+                font-weight: bold;
+
+                img {
+                  max-width: 6.5em;
+                  max-height: 2.2em;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
+    .bct_sidebar {
+      flex-grow: 0;
+      width: 100%;
+      min-width: auto;
+      max-width: map-get($grid-breakpoints, $desktop-breakpoint);
+      height: 100%;
+      max-height: $sidebar-height;
+      padding: .5em 0 0;
+
+      .bct_items {
+
+        > div {
+          padding: 0;
+        }
+
+        .bct_sidebar_header {
+          border: none;
+          padding: 0 .5em 0 1.5em;
+
+          h2 {
+            text-transform: initial;
+            padding: 0.25em 0;
+            font-size: 2em;
+
+            &:after {
+              content: ':';
+            }
+          }
+        }
+
+        .mobile-sidebar-block {
+          display: flex !important;
+          flex-direction: column;
+          flex-grow: 1;
+
+          > div {
+            &:first-child {
+              flex-grow: 1;
+            }
+          }
+        }
+
+        .bct_sidebar_main {
+          justify-content: space-between;
+          height: auto;
+          overflow-x: hidden;
+        }
+      }
+    }
+
+    .bct_tool_instance_popup {
+      display: none;
+      position: fixed;
+      top: 0;
+      bottom: $sidebar-height;
+      left: 0;
+      right: 0;
+      height: auto;
+      background: #fff;
+      -webkit-box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.25);
+      -moz-box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.25);
+      box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+      z-index: 104;
+      touch-action: manipulation;
+
+      .bct_tool_canvas_wrapper {
+        position: relative;
+        display: flex;
+        align-items: flex-start;
+        justify-content: flex-start;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        z-index: 3;
+
+        &.center-align-x {
+          justify-content: center;
+        }
+        &.center-align-y {
+          align-items: center;
+        }
+      }
+      .bct_tool_canvas_back {
+        display: none;
+      }
+      .bct_tool_canvas_front {
+        z-index: 3;
+      }
+
+      .bct_canvas_tool {
+        position: fixed;
+        z-index: 5;
+      }
+    }
+
+    .arrangeLayers {
+      flex-grow: 1;
+    }
+
+    .bct_image_edit {
+      margin: 0;
+    }
+
+    .bct_layers.bct_layers_mobile {
+      min-height: unset;
+
+      > .layersList {
+        border-top: 1px solid $gray-lighter;
+        font-size: 2em;
+
+        > .bct_layers_item {
+          padding: 0.5em 0.8em;
+
+          &.dragging {
+            width: 60%;
+          }
+        }
+      }
+    }
+
+    .weirdSubMenuControls {
+      font-size: 2em;
+
+      .weirdSubMenuDone {
+        background: $black;
+        color: $white;
+      }
+    }
+
+    .subMenuList {
+      width: auto;
+      margin: 0;
+      padding: 0 1.5em 1em 1.5em;
+      align-items: center;
+    }
+
+    .textToolOptionList > div,
+    .imageToolOptionList > div,
+    .subMenuList > * {
+      margin-bottom: 0 !important;
+      font-size: 1.75em;
+      line-height: normal;
+
+      &:before {
+        top: .52em !important;
+      }
+    }
+
+    .textAreaInput {
+      font-size: 2.5em;
+    }
+
+    .slider.verticalSlider {
+      .sliderInput .sliderHandler {
+        background: $black;
+        border-width: 1em;
+        left: -0.97em;
+      }
+    }
+
+    .FaqExtendView {
+      .faqExtend_col {
+        display: block;
+
+        > .question {
+          margin: .8em 0;
+
+          h4 {
+            margin: .88em 0 .7em 0;
+            font-size: 1em;
+            font-weight: bold;
+            text-transform: unset;
+            line-height: 1.08;
+          }
+
+          p {
+            margin: 0;
+            font-size: .95em;
+            line-height: 1.2;
+          }
+        }
+      }
+    }
+
+    .GuidelineFaqExtendView {
+      h4 {
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        margin: 1.6em 0 .4em 0;
+        font-size: 1.1em;
+        font-weight: 600;
+        text-transform: capitalize;
+
+        &:after {
+          content: '';
+          margin: .72em;
+          padding-right: 5.4em;
+        }
+      }
+      .safeLine h4:after {
+        border-bottom: 2px dashed $green;
+      }
+      .boardOutline h4:after {
+        border-bottom: 2px solid $blue;
+      }
+      .bleedLine h4:after {
+        border-bottom: 2px solid $red;
+      }
+
+      p {
+        margin: .5em 0 1.45em 0;
+        font-size: .95em;
+        font-weight: normal;
+        line-height: 1.2;
+      }
+    }
+
+    .popup-overlay {
+      @include popup-overlay-mobile;
+
+      .popup-wrap {
+        @include popup-mobile;
+
+        .FaqExtendView {
+          display: block !important;
+          padding: 0;
+        }
+
+        .GuidelineFaqExtendView {
+          display: block !important;
+
+        }
+      }
+    }
+  }
+}

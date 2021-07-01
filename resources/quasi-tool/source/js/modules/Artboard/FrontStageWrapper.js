@@ -1,0 +1,102 @@
+'use strict';
+import { app } from '/{{%VERSION%}}/js/app.js';
+import { BaseStageWrapper } from './BaseStageWrapper.js';
+import { Stage, Layer, Rect } from 'konva';
+
+export class FrontStageWrapper extends BaseStageWrapper {
+    constructor (options) {
+        super(options);
+        
+        return this;
+    }
+    initStage (size) {
+        const area = this.getWorkingArea();
+        const stage = new Stage({
+            height: area.height,
+            width: area.width,
+            x: area.x,
+            y: area.y,
+            container: this.el
+        });
+        
+        return stage;
+    }
+    initLayer () {
+        return new Layer({
+            clipFunc : (ctx) => { this.setStageShape(ctx); }
+        });
+    }
+    getWorkingArea () {
+        let obj;
+        
+        switch (this.type) {
+            case app.enums.TYPE.TSHIRT:
+                obj = {
+                    x: this.size.width * 0.25,
+                    y: this.size.height * 0.15
+                };
+                obj.width = this.size.width - obj.x * 2;
+                obj.height = this.size.height * 0.9 - obj.y;
+                break;
+            case app.enums.TYPE.PANTS:
+                obj = {
+                    x: this.size.width * 0.09,
+                    y: this.size.height * 0.307
+                };
+                obj.width = this.size.width - obj.x * 2;
+                obj.height = this.size.height * 0.942 - obj.y;
+                break;
+            default:
+                obj = super.getWorkingArea();
+                break;
+        }
+        
+        return obj;
+    }
+    getBackgroundShape () {
+        return new Rect({
+            x: 0,
+            y: 0,
+            fill: this.fillColor,
+            width: this.stage.width(),
+            height: this.stage.height()
+        });
+    }
+    setStageShape (ctx) {
+        switch (this.type) {
+            case app.enums.TYPE.SKATEBOARD:
+                this.drawSkateboardShape(ctx);
+                break;
+            default:
+                // Draw full working area size clip path
+                const area = this.getWorkingArea();
+                ctx.fillStyle = 'rgba(0, 0, 0, 0)';
+                ctx.rect(0, 0, area.width, area.height);
+                ctx.fill();
+                break;
+        }
+    }
+    drawSkateboardShape (ctx) {
+        const cx1 = 0, cy1 = 1 / 4;
+        const cx2 = 1.5, cy2 = 0;
+        const cx3 = -4.5, cy3 = 1 / 6;
+        
+        // Draw board ellipse clip path
+        ctx.strokeStyle = 'rgba(0, 0, 0, 0)';
+        ctx.beginPath();
+        /*draw top-left arc*/
+        ctx.moveTo(cx1, this.size.height * cy1);
+        ctx.bezierCurveTo(cx2, this.size.height * cy3, cx3, cy2, this.size.width / 2,  0);
+        /*draw top-right arc*/
+        ctx.bezierCurveTo(this.size.width - cx3, cy2, this.size.width - cx2, this.size.height * cy3, this.size.width + cx1, this.size.height * cy1);
+        /*right border*/
+        ctx.lineTo(this.size.width + cx1, this.size.height * (1 - cy1));
+        /*bottom-right arc*/
+        ctx.bezierCurveTo(this.size.width - cx2, this.size.height * (1 - cy3), this.size.width - cx3, this.size.height - cy2, this.size.width / 2, this.size.height);
+        /*bottom-left arc*/
+        ctx.bezierCurveTo(cx3, this.size.height - cy2, cx2, this.size.height * (1 - cy3), cx1, this.size.height * (1 - cy1));
+        /*left border*/
+        ctx.lineTo(cx1, this.size.height * cy1);
+        ctx.stroke();
+    }
+}
