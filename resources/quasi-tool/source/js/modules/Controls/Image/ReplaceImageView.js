@@ -1,0 +1,34 @@
+'use strict';
+import { ImageControlsView } from '/{{%VERSION%}}/js/modules/AddImage/ImageControlsView';
+import template from '/{{%VERSION%}}/html/templates/ReplaceImageView.html';
+
+export class ReplaceImageView extends ImageControlsView {
+    initialize () {
+        this.className = 'imageOptions changeImageView bct_tool_wrap';
+        this.importTemplate = template;
+        this.events = {
+            'change #changeImageInp' : 'changeImage',
+            'click .deleteImage' : 'removeImage',
+            'click .resetImage' : 'reset',
+            'click .weirdSubMenuDone' : 'done'
+        };
+        this.render();
+        return this;
+    }
+    render () {
+        const data = Object.assign({}, {
+            required: this.model.required,
+            reset: this.model.controlsBlockEnabled.reset,
+            attributes: this.model.attributes
+        });
+
+        this.template('ReplaceImageView', data, false).then((html) => {
+            this.cleanAppendNodesToThisEl(this.parseHtmlString(html));
+        }, console.error.bind(console));
+    }
+    done (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        this.model.trigger('done');
+    }
+}

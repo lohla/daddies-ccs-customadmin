@@ -1,0 +1,19 @@
+<div class="bct_dropdown_control">
+    <span class="bct_dropdown_preview"></span>
+    <span class="bct_dropdown_label">
+        <span class="dropdown-label"></span>
+        <strong class="color-label">Yellow</strong>
+    </span>
+</div>
+
+<div class="bct_dropdown_content">
+    <div class="swatches-list">
+        <%for(var i = 0; i < itemsList.length; i++){%>
+            <div class="swatch swatch-<%= itemsList[i].id %>"
+                 data-id="<%-itemsList[i].id%>"
+                 title="<%-itemsList[i].title%>">
+                <img src="<%=itemsList[i].img%>" alt="" />
+            </div>
+        <%}%>
+    </div>
+</div>

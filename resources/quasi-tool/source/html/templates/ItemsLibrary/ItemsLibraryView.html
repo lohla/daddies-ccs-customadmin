@@ -1,0 +1,37 @@
+<%if(mobile){%>
+    <div class="bct_tool_content">
+<%}%>
+
+<div class="bct_tile_list bct_itemsLibrary_list <%=additionalClass%>" <%if (!mobile) {%>data-columns="<%=columnsNum%>"<%}%>>
+    <%for(var i = 0; i < items.length; i++){%>
+    <div class="bct_tile <%if (showInfo) {%>bct_tile_with_info<%}%>" title="<%-items[i].title%>"
+         data-type="<%-items[i].type%>"
+         data-name="<%-items[i].title%>"
+         data-content="<%-items[i].content%>">
+        <%if (items[i].type == 'text') {%>
+            <span><%-items[i].content%></span>
+        <%} else {%>
+            <img src="<%=items[i].content%>" alt="" />
+        <%}%>
+        <%if (showInfo) {%>
+        <div class="bct_tile_info">
+            <span class="bct_tile_title"><%-items[i].title%></span>
+            <span class="bct_tile_desc"><%-items[i].description%></span>
+        </div>
+        <%}%>
+    </div>
+    <%}%>
+</div>
+
+<%if(!mobile){%>
+    <div class="bct_editor_bottom">
+        <a href="/" class="bct_button bct_green bct_done hidden-mobile">Done</a>
+    </div>
+<%}%>
+
+<%if(mobile){%>
+    </div>
+    <div class="weirdSubMenuControls bct_tool_buttons">
+        <div class="weirdSubMenuDone">Done</div>
+    </div>
+<%}%>

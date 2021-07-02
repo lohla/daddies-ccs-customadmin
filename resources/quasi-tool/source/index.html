@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <title>Daddies Board customization tool</title>
+    <style>
+        html, body {
+            margin: 0;
+            height: 100%;
+            width: 100%;
+        }
+        .wrapper {
+            width: 100%;
+            height: 100%;
+        }
+        /*custom popup*/
+        .customPopup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: rgba(0, 0, 0, 0.35);
+            display: flex;
+            width: 100%;
+            height: 100%;
+            z-index: 666;
+        }
+        .customPopup_content {
+            width: 100%;
+            height: 100%;
+            background: #FFFFFF;
+            position: relative;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        .result-image {
+            display: none;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            max-width: 99vh;
+            max-height: 99vw;
+            transform: translate3d(-50%, -50%, 0) rotate(90deg);
+        }
+    </style>
+    <meta name="viewport" content="width=640, user-scalable=no" />
+</head>
+<body>
+<div class="wrapper"></div>
+<img id="res" class="result-image" />
+
+<script src="/bundle.js" type="text/javascript"></script>
+<script type="module" async>
+    function initCustomPopup() {
+        const core = document.createElement('div');
+        core.classList.add('customPopup');
+        const content = document.createElement('div');
+        content.classList.add('customPopup_content');
+        core.appendChild(content);
+        function openCustomPopup () {
+            document.body.appendChild(core);
+        }
+        function closeCustomPopup () {
+            core.parentNode.removeChild(core);
+        }
+        return {
+            coreEl : core,
+            content : content,
+            open : openCustomPopup,
+            close : closeCustomPopup
+        }
+    }
+    const popup = initCustomPopup();
+    popup.open();
+
+    var config = {
+        type: window.CustomizationTool.BaseEnums.TYPE.SKATEBOARD,
+        direction: window.CustomizationTool.BaseEnums.DIRECTION.VERTICAL,
+        background: null,
+        exportWithBackground: true,
+        faqContent: '<div class="question"><h4>Question 1</h4><p>Answer 1</p></div>',
+        tools: {
+            artboardDirection: true,
+            layersList: true,
+            backgroundSelector: {
+                type: window.CustomizationTool.BaseEnums.BACKGROUND_SELECTOR_TYPE.SIMPLE
+            },
+            addImage: true,
+            addText: true,
+            colorByNumber: false,	// object with available colors, patterns, image
+            itemsLibrary: false,	// object with library images
+            collabConfig: false,	// object with Special Collab config
+            artistSeries: false,	// object with Artist Series images
+            customText: false, 		// object with bg image + text style + letters info (array { text, x, y })
+            customImage: false,		// object with bg image + 'editable' image + it's position & size
+            customImageChange: false// object with bg image + 'editable' image + it's position & size
+        },
+        items: []	// list of items that should be added to the canvas
+    };
+
+    /**
+    // custom background
+    backgroundSelector: {
+        type: window.CustomizationTool.BaseEnums.BACKGROUND_SELECTOR_TYPE.CUSTOM,
+        label: "T-Shirt Color",
+        defaultOptionId: 546,
+        colors: [
+            {id: 546, title: 'Gray', img: 'testImages/gray.jpg', hex: '#cccccc'}
+        ]
+    }
+    **/
+
+    /**
+     // Collaboration config "config.tools"
+    collabConfig: {
+        artboardImage: 'testImages/itemsLibrary/simpsons/artboard-bg-rotated.png',
+            skinImage: {
+            main: 'testImages/itemsLibrary/simpsons/collab-bg.png',
+                mobile: 'testImages/itemsLibrary/simpsons/collab-bg-mobile.png',
+        }
+    }
+    **/
+
+    /** Items Library & Artist Series config "config.tools"
+        itemsLibrary: {
+            sidebar: {  // not required
+                columnsNum: 2,
+                showInfo: false
+            },
+            items: [
+                {title: 'bart', description: 'by Simpsons', content: 'testImages/itemsLibrary/simpsons/icons/bart.png'}
+            ],
+            maxItemSize: { width: 100, height: 100 }
+        }
+     */
+
+    /**
+    // Custom Text tool
+    customText: {
+        required: true,
+        style: {
+            color: "#187498",
+            fontFamily: "Futura LT Bold",
+            fontSize: 32,
+            bold: true,
+            italic: false,
+            underline: false
+        },
+        items: [
+            { text: "W", x: 34, y: 228 },
+            { text: "K", x: 102, y: 228 },
+            { text: "N", x: 34, y: 328 },
+            { text: "D", x: 102, y: 328 }
+        ],
+        image: {
+            path: "/ChangeText/test-img.png",
+            size: { width: 100, height: 100 },
+            position: { x: 30, y: 200 }
+        }
+    }
+    **/
+
+    /**
+    // Custom Text tool
+    customImageChange: {
+        required: true,  true | false
+        framePath: 'testImages/changeImage/artboardBg_transparent.png',
+        size: { width: 150, height: 200 },
+        position: { x: 5, y: 236 },
+        image: 'testImages/changeImage/img.png',
+    }
+    **/
+
+    window.main = new window.CustomizationTool.Main({
+        el: popup.content,
+        config: config,
+        exportResult: function (image, jsonObj, callback) {
+            var imgElem = document.getElementById('res');
+            imgElem.src = image.src;
+            imgElem.style.display = 'block';
+            console.log(image.src, image.name);
+            popup.close();
+            callback();
+        }
+    });
+
+</script>
+
+</body>
+</html>

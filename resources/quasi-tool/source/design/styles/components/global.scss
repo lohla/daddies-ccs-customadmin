@@ -1,0 +1,51 @@
+@import "./imports/variables";
+@import "./imports/colors";
+
+.CustomizationTool,
+.CustomizationTool * {
+  box-sizing: border-box;
+}
+
+.CustomizationTool {
+  font-family: $main-font;
+  font-size: 14px;
+
+  .hiddenCustomizationTool {
+    display: none !important;
+  }
+
+  .hidden-desktop {
+    display: none;
+  }
+  
+  a {
+    text-decoration: none;
+    color: $black;
+    
+    &:focus {
+      outline: none;
+    }
+    
+    &:active {
+      color: $black;
+    }
+  }
+  
+  /*input header*/
+  h2,
+  h3,
+  h4 {
+    font-family: $main-font;
+  }
+  h3 {
+    font-size: 1.17em;
+    font-weight: bold;
+    line-height: 1.25;
+  }
+  h4 {
+    margin: 0 0 0.25em 0;
+    font-size: 1.16em;
+    font-weight: 500;
+    text-transform: uppercase;
+  }
+}

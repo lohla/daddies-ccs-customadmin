@@ -1,0 +1,27 @@
+<div class="bct_color_swatches bct_tool_content">
+    <div class="swatch-row">
+    <%for(var i = 0; i < swatches.length; i++){%>
+        <div class="swatch-item <%-swatches[i].class%>" data-id="<%-swatches[i].id%>" style="<%-swatches[i].css%>" title="<%-swatches[i].title%>"></div>
+        <%if(mobile && i == Math.ceil(swatches.length / 2)){%></div><div class="swatch-row"><%}%>
+    <%}%>
+    </div>
+</div>
+<%if(mobile){%>
+<div class="weirdSubMenuControls bct_tool_buttons">
+    <%if(controlsBlockEnabled.reset){%>
+        <div class="btn_gray bct_color_areas_reset">Reset</div>
+    <%}%>
+    <%if(controlsBlockEnabled.done){%>
+        <div class="weirdSubMenuDone">Done</div>
+    <%}%>
+</div>
+<%}else{%>
+<div class="bct_editor_bottom">
+    <%if(controlsBlockEnabled.reset){%>
+        <a href="#" class="bct_button bct_color_areas_reset">Reset</a>
+    <%}%>
+    <%if(controlsBlockEnabled.done){%>
+        <a href="/" class="bct_button bct_green bct_done">Done</a>
+    <%}%>
+</div>
+<%}%>

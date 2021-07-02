@@ -4,5 +4,6 @@
     "/js/pages/change-text.js": "/js/pages/change-text.js",
     "/js/pages/color-by-number.js": "/js/pages/color-by-number.js",
     "/js/pages/image-library.js": "/js/pages/image-library.js",
-    "/js/pages/product-config.js": "/js/pages/product-config.js"
+    "/js/pages/product-config.js": "/js/pages/product-config.js",
+    "/js/shopify-bundle.js": "/js/shopify-bundle.js"
 }

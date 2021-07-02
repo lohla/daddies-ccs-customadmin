@@ -1,0 +1,20 @@
+<%for(var group in tabs){%>
+    <div class="tab-section" data-name="<%=tabs[group].name%>" title="<%=tabs[group].title%>">
+        <div class="tab-section-title hidden-mobile"><%=(tabs[group][0].groupTitle || '')%></div>
+        <div class="tab-section-items">
+        <%for(var i = 0; i < tabs[group].length; i++){%>
+            <div class="tab-item tab-item-<%=tabs[group][i].name%>" data-name="<%=tabs[group][i].name%>" title="<%=tabs[group][i].fullTitle%>">
+                <img src="<%=tabs[group][i].image%>" alt="" />
+                <div class="tab-item-info">
+                    <div class="tab-item-title">
+                        <span class="hidden-mobile"><%=tabs[group][i].title%></span>
+                        <span class="hidden-desktop"><%=tabs[group][i].fullTitle%></span>
+                    </div>
+                    <div class="tab-item-result"></div>
+                    <a href="#" class="tab-item-clear-btn">Clear</a>
+                </div>
+            </div>
+        <%}%>
+        </div>
+    </div>
+<%}%>

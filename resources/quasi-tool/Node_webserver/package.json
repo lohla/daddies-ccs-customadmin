@@ -1,0 +1,14 @@
+{
+  "name": "node_webserver",
+  "version": "1.0.0",
+  "description": "Simple Node webserver",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "Igor Shamrai",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.16.2"
+  }
+}

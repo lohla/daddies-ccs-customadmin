@@ -1,0 +1,10 @@
+'use strict';
+export { ChangeTextView } from './ChangeTextView.js';
+export { AlignmentView } from './AlignmentView.js';
+export { TextStyleView } from './TextStyleView.js';
+export { TextOrientationView } from './TextOrientationView.js';
+export { FontSizeView } from './FontSizeView.js';
+export { TextColorView } from './TextColorView.js';
+export { TextFontView } from './TextFontView.js';
+export { RotateView } from '../Rotate/RotateView.js';
+export { ScaleView } from '../Scale/ScaleView.js';

@@ -1,0 +1,1138 @@
+@import "./imports/breakpoints";
+@import "./imports/mixins";
+@import "./imports/colors";
+@import "./imports/variables";
+
+.CustomizationTool {
+    .bct_tools {
+        display: flex;
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+
+        .bct_tile {
+            &:before {
+                @include icon-font;
+                content: '\e801';
+                font-size: 2.5em;
+                position: absolute;
+                top: 1rem;
+                width: 100%;
+                left: 0;
+            }
+
+            &:hover {
+                border-color: $black;
+            }
+
+            &.bct_addText_tool:before {
+                content: '\e801';
+            }
+
+            &.bct_customImageChange_tool:before,
+            &.bct_addImage_tool:before {
+                content: '\e80D';
+            }
+
+            &.bct_colorByNumber_tool:before {
+                content: '\E82B';
+            }
+
+            &.bct_artboardDirection_tool:before {
+                content: '\e823';
+            }
+
+            &.bct_layers_tool:before {
+                content: '\E800';
+            }
+
+            &.bct_customText_tool:before,
+            &.bct_adminCustomText_tool:before {
+                content: '\e815';
+            }
+
+            &.bct_faq_tool:before {
+                content: '\E826';
+                top: 1.2rem;
+                font-size: 3em;
+            }
+
+            &.bct_itemsLibrary_tool:before {
+                content: '\e82f';
+            }
+
+            &.bct_artistSeries_tool:before {
+                content: '\e82e';
+            }
+        }
+    }
+
+    .bct_itemsLibrary_list {
+        margin-bottom: 1em;
+        max-height: calc(100vh - 280px);
+        overflow: auto;
+
+        .bct_tile {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 110px;
+            padding: 5px;
+
+            img {
+                max-width: 100%;
+                max-height: 100%;
+                object-fit: contain;
+            }
+
+            .bct_tile_info {
+                display: none;
+            }
+
+            &.bct_tile_with_info {
+                margin-bottom: 3em;
+
+                .bct_tile_info {
+                    position: absolute;
+                    left: 0;
+                    right: 0;
+                    top: 100%;
+                    display: block;
+                    padding-top: 0.1em;
+                    text-align: left;
+                    text-overflow: ellipsis;
+                    overflow: hidden;
+
+                    & > span {
+                        display: block;
+                        text-overflow: ellipsis;
+                        overflow: hidden;
+                    }
+
+                    .bct_tile_title {
+                        font-size: 1.1em;
+                        font-weight: 500;
+                    }
+                    .bct_tile_desc {
+                        color: $gray-light-dark;
+                        font-style: italic;
+                    }
+                }
+            }
+        }
+
+        &[data-columns="1"] {
+            .bct_tile {
+                width: 100%;
+                height: auto;
+                max-height: 110px;
+                margin: 0 0 0.75em 0;
+
+                &.bct_tile_with_info {
+                    margin-bottom: 1.75em;
+
+                    .bct_tile_info {
+                        & > span {
+                            display: inline;
+                        }
+                    }
+                }
+            }
+        }
+
+        &.bct_artistSeries {
+            .bct_tile {
+                padding: 0;
+            }
+        }
+    }
+
+    .bct_tools_wrapper {
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        flex-grow: 1;
+
+        .bct_image {
+            .bct_image_preview {
+                display: flex;
+                flex-direction: row;
+                height: 6em;
+                width: 100%;
+
+                .bct_image_preview_wrapper {
+                    height: 100%;
+                    flex-basis: 75%;
+                    flex-grow: 1;
+
+                    img {
+                        height: 100%;
+                        width: auto;
+                        max-width: 100%;
+                        object-fit: contain;
+                    }
+                }
+
+                .bct_image_preview_controls {
+                    display: flex;
+                    flex-direction: column;
+                    flex-basis: 25%;
+                    justify-content: space-around;
+
+                    .bct_image_preview_controls__change {
+                        font-weight: bold;
+                        text-decoration: underline;
+                        cursor: pointer;
+                        padding: 0.5em;
+
+                        &:hover {
+                            text-decoration: none;
+                        }
+                    }
+
+                    .bct_image_preview_controls__delete {
+                        font-weight: bold;
+                        text-decoration: underline;
+                        cursor: pointer;
+                        padding: 0.5em;
+                        color: $red;
+
+                        &:hover {
+                            text-decoration: none;
+                        }
+                    }
+                }
+            }
+
+            .bct_image_fitting {
+                margin: 1em 0;
+
+                h3 {
+                    text-transform: uppercase;
+                    margin: 0 0 0.5em 0;
+                }
+
+                .image_fittings {
+                    display: flex;
+                    width: 100%;
+
+                    > div {
+                        cursor: pointer;
+                        border: 1px solid $gray-lighter;
+                        border-left: none;
+                        text-align: center;
+                        flex-grow: 1;
+                        padding: 1em;
+                        transition: 0.3s ease;
+                        font-weight: 500;
+                        user-select: none;
+
+                        &:hover {
+                            background-color: $gray-lighter;
+                        }
+
+                        &.active {
+                            background-color: $black;
+                            color: $white;
+                            border-color: $black;
+                        }
+                    }
+
+                    > div:first-child {
+                        border-left: 1px solid $gray-lighter;
+                    }
+                }
+            }
+        }
+
+        .bct_image_mobile {
+            .imageToolOptionList {
+                display: flex;
+                width: 100%;
+                flex-wrap: nowrap;
+                justify-content: space-between;
+                overflow-x: auto;
+
+                > div {
+                    border: 1px solid $gray-dark;
+                    border-radius: 5px;
+                    padding: 4em 1em 1em 1em;
+                    position: relative;
+                    text-align: center;
+                    width: calc(50% - 1em);
+                    cursor: pointer;
+                    transition: 0.3s ease border-color;
+                    margin: 0 0 1em 1em;
+                    white-space: nowrap;
+                    flex-basis: 20%;
+                    flex-grow: 1;
+                    min-width: 10em;
+
+                    &:first-child {
+                        margin: 0 0 1em 0;
+                    }
+
+                    &:before {
+                        @include icon-font;
+                        content: '\e801';
+                        font-size: 2.5em;
+                        position: absolute;
+                        top: 1rem;
+                        width: 100%;
+                        left: 0;
+                    }
+
+                    &:hover {
+                        border-color: $black;
+                    }
+
+                    &.change:before {
+                        content: '\E820';
+                    }
+
+                    &.rotate:before {
+                        content: '\E811';
+                    }
+
+                    &.scale:before {
+                        content: '\E814';
+                    }
+
+                    &.centerImage:before {
+                        content: '\e807';
+                    }
+
+                    &.fitting:before {
+                        content: '\E800';
+                    }
+                }
+            }
+        }
+
+        .bct_text {
+            .textareaWrapper {
+                height: 6em;
+                margin-bottom: 0.5em;
+
+                textarea {
+                    display: block;
+                    width: 100%;
+                    height: 100%;
+                    min-height: auto;
+                    border: 1px solid $gray-dark;
+                }
+            }
+
+            .addTextView {
+                .bct_tool_buttons {
+                    display: flex;
+                    align-items: flex-start;
+                    justify-content: flex-start;
+
+                    .bct_button {
+                        flex-grow: 0;
+                        min-width: 8em;
+                        margin: 0;
+
+                        &.nextStep {
+                            margin-right: 0.8em;
+                        }
+                    }
+                }
+            }
+
+            .addTextOptions {
+                h4 {
+                    text-transform: capitalize;
+                }
+
+                .textInputWrapper {
+                    margin-bottom: 1em;
+
+                    > label {
+                        display: block;
+                        position: relative;
+                        height: 100%;
+                        width: 100%;
+
+                        input {
+                            font-size: 1.17em;
+                            padding: 0.5em;
+                            border: 1px solid #bebebe;
+                            width: 100%;
+                        }
+
+                        &.disabled {
+                            input {
+                                background-color: $gray;
+                            }
+                        }
+                    }
+
+                    .textInputWrapper_controls {
+                        margin-top: 0.5em;
+                        font-size: 1.17em;
+                        text-align: right;
+
+                        > span {
+                            cursor: pointer;
+                            margin-left: 0.5em;
+                            text-decoration: underline;
+
+                            &:hover {
+                                text-decoration: none;
+                            }
+                        }
+
+                        .delete {
+                            color: $red;
+                        }
+                    }
+                }
+
+                .fontSelectorWrapper {
+                    margin: 0 0 1em 0;
+
+                    .fontSelect {
+                        width: 100%;
+                        z-index: 666;
+
+                        .fontSelectExpandable {
+                            bottom: unset !important;
+                            top: 100%;
+                            max-height: 10em;
+                            overflow: auto;
+
+                            > div {
+                                cursor: pointer;
+                                text-align: center;
+                            }
+                        }
+                    }
+                }
+
+                .textStyling {
+                    display: flex;
+
+                    > div {
+                        display: flex;
+                        flex-direction: column;
+                        justify-content: flex-start;
+                        align-items: stretch;
+                        margin: 0 5% 0 0;
+
+                        &:last-child {
+                            margin: 0;
+                        }
+                    }
+
+                    .SizeChange {
+                        flex-basis: 50%;
+
+                        select {
+                            height: 100%;
+                            width: 100%;
+                            font-size: 1.16em;
+                        }
+
+                        input[type="number"] {
+                            position: relative;
+                            height: 3em;
+                            padding: 0.5em;
+                            border: 1px solid $gray-lighter;
+                            cursor: pointer;
+
+                            &:hover {
+                                border-color: $black;
+                            }
+                        }
+                    }
+
+                    .textOrientationWrapper {
+                        flex-basis: 50%;
+                    }
+                }
+
+                .textOrientation {
+                    .current {
+                        > span {
+                            font-size: 2em;
+                        }
+                    }
+
+                    .textOrientationExtend {
+                        z-index: 777;
+
+                        > div {
+                            text-align: center;
+
+                            > span {
+                                font-size: 2em;
+                            }
+                        }
+                    }
+                }
+
+                .sizeSelect {
+                    .sizeSelectExtend {
+                        max-height: 10em;
+                        overflow: auto;
+                        z-index: 777;
+                        text-align: center;
+                    }
+                }
+
+                .fontParameters {
+                    display: flex;
+                    justify-content: space-between;
+                    margin: 1em 0;
+
+                    .fontProperties,
+                    .fontAlignment {
+                        display: flex;
+
+                        > div {
+                            padding: .75em 0.5em .25em;
+                            border: 1px solid $gray-lighter;
+                            transition: 0.3s ease;
+                            cursor: pointer;
+
+                            &:not(:first-child) {
+                                border-left: none;
+                            }
+
+                            &.active,
+                            &:hover {
+                                background: $black;
+                                color: $white;
+                                border-color: $black;
+                            }
+
+                            span {
+                                font-size: 1.46em;
+                            }
+                        }
+
+                    }
+
+                    .fontProperties {
+                        > .fontOption {
+                            padding: .75em .5em .25em;
+
+                            &:first-child {
+                                border-radius: 66em 0 0 66em;
+                            }
+
+                            &:last-child {
+                                border-radius: 0 66em 66em 0;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        .bct_color_by_number,
+        .bct_color_by_area {
+            .bct_color_swatches {
+                .swatch-row {
+                    display: flex;
+                    flex-wrap: wrap;
+                    margin: 14px -14px 14px 0;
+                }
+
+                .swatch-item {
+                    position: relative;
+                    display: block;
+                    width: 42px;
+                    height: 42px;
+                    border: 1px solid transparent;
+                    margin: 0 14px 14px 0;
+                    border-radius: 50%;
+                    background-size: contain;
+                    background-repeat: no-repeat;
+                    background-position: center;
+                    cursor: pointer;
+
+                    &.selected:after {
+                        @include icon-font;
+                        content: '\E824';
+                        position: absolute;
+                        top: 50%;
+                        left: 50%;
+                        transform: translate(-50%, -50%);
+                        color: $white;
+                        font-size: 20px;
+                        text-shadow: 1px 1px 3px $rgba-dark;
+                    }
+
+                    &.swatch-item-white {
+                        border-color: $rgba-light-dark;
+
+                        &.selected:after {
+                            color: $gray-light-dark;
+                        }
+                    }
+                }
+            }
+
+            .bct_editor_bottom {
+                .bct_color_areas_reset {
+                    display: block;
+                    margin: 0 0 1em 0;
+                }
+            }
+        }
+
+        .bct_color_by_area {
+            .bct_tool_wrap.hiddenCustomizationTool {
+                display: none !important;
+            }
+
+            .bct_color_areas {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: flex-start;
+                justify-content: space-between;
+                max-height: calc(100vh - 325px);
+                overflow: auto;
+
+                .area-item {
+                    width: calc(50% - 0.5em);
+                    margin: 0 0 1em 0;
+                    padding: 1em 0.5em;
+                    background: $gray;
+                    border: 1px solid $gray-lighter;
+                    border-radius: 5px;
+                    font-size: 15px;
+                    text-align: center;
+                    line-height: normal;
+                    white-space: nowrap;
+                    cursor: pointer;
+
+                    .area-color {
+                        width: 2.5em;
+                        height: 2.5em;
+                        margin: .5em auto 0 auto;
+                        border-radius: 50%;
+                        box-shadow: 0 0 2px rgba(0, 0, 0, 0.3);
+                    }
+
+                    .area-change-btn {
+                        display: block;
+                        margin: .6em auto 0 auto;
+                        padding: 0.4em 0.5em;
+                        border-radius: 1.5em;
+                        text-align: center;
+                    }
+                }
+            }
+
+            .bct_color_by_area_step2 {
+                .bct_editor_bottom,
+                .bct_tool_buttons {
+                    .bct_color_areas_reset {
+                        display: none;
+                    }
+                }
+            }
+        }
+
+        .bct_layers {
+            flex-grow: 1;
+            min-height: 9em;
+            position: relative;
+            height: 100%;
+            width: 100%;
+
+            > .layersWrapper {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 0;
+                left: 0;
+                bottom: 0;
+                height: 100%;
+                width: 100%;
+            }
+        }
+
+        .bct_editor_bottom {
+            & > .bct_button {
+                display: block;
+                margin: 0 0 1em 0;
+
+                &:last-child {
+                    margin-bottom: 0;
+                }
+            }
+        }
+
+        .bct_custom_text {
+            .bct_custom_text_items {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: flex-start;
+                justify-content: space-between;
+
+                .bct_custom_text_item {
+                    width: calc(50% - 0.5em);
+                    margin: 0 0 1em 0;
+                    padding: 1.5em 0.5em 1em 0.5em;
+                    background: $gray;
+                    border: 1px solid $gray-lighter;
+                    border-radius: 5px;
+                    text-align: center;
+                    line-height: normal;
+                    white-space: nowrap;
+
+                    input {
+                        display: block;
+                        max-width: 70px;
+                        max-height: 55px;
+                        margin: 0 auto;
+                        padding: 8px 0 0 0;
+                        background: $white;
+                        border: 1px dashed $black;
+                        color: $black;
+                        font-family: $main-font;
+                        font-weight: bold;
+                        font-size: 42px;
+                        text-align: center;
+                        vertical-align: middle;
+                        outline: none;
+
+                        &[disabled="disabled"] {
+                            background: transparent;
+                            border-color: transparent;
+                        }
+                    }
+
+                    a.bct_custom_text_btn {
+                        display: block;
+                        margin: 1.5em auto 0 auto;
+                        padding: 0.5em;
+                        border-radius: 5px;
+                        text-align: center;
+                    }
+                }
+            }
+
+            .addTextOptions {
+                margin: 0 0 1em 0;
+
+                .textStyling {
+                    > div {
+                        margin: 0 3% 0 0;
+                    }
+                }
+            }
+        }
+    }
+}
+
+
+@include media-breakpoint-down($desktop-breakpoint) {
+    .CustomizationTool {
+        .bct_tools_wrapper {
+            min-height: unset;
+            flex-grow: 0;
+
+            .bct_tool_wrap {
+                display: flex !important;
+                flex-direction: column;
+                justify-content: space-between;
+                flex-grow: 1;
+                height: 100%;
+
+                .bct_tool_content {
+                    flex-grow: 1;
+                    width: 100%;
+                    overflow: auto;
+                }
+            }
+
+            .bct_image,
+            .bct_text {
+                display: flex;
+                flex-direction: column;
+                flex-grow: 1;
+                height: 100%;
+
+                .textToolOptionList,
+                .imageToolOptionList {
+                    width: auto;
+                    margin: 0 .5em .4em 1.5em;
+                    align-items: center;
+                }
+
+                .slider {
+                    margin: 0;
+                    height: auto;
+                    min-height: 5em;
+                }
+
+                .fontSize_input,
+                .rotate_input {
+                    display: flex;
+                    flex-direction: column;
+                    flex-grow: 1;
+
+                    > .slider {
+                        flex-grow: 1;
+                    }
+                }
+            }
+
+            .bct_text {
+                .textareaWrapper {
+                    display: flex;
+                    flex-direction: column;
+                    padding: 0 1.5em 1em 1.5em;
+
+                    textarea {
+                        flex-grow: 1;
+                    }
+                }
+
+                .addTextView {
+                    .bct_tool_buttons {
+                        flex-direction: row-reverse;
+                        font-size: 2em;
+
+                        .bct_button {
+                            flex-grow: 1;
+
+                            &.nextStep {
+                                margin-right: 0;
+                            }
+                        }
+                    }
+                }
+
+                .textToolOptionList {
+                    display: flex;
+                    width: auto;
+                    flex-wrap: nowrap;
+                    justify-content: space-between;
+                    overflow-x: auto;
+
+                    > div {
+                        border: 1px solid $gray-dark;
+                        border-radius: 5px;
+                        padding: 4em 1em 1em 1em;
+                        position: relative;
+                        text-align: center;
+                        width: calc(50% - 1em);
+                        cursor: pointer;
+                        transition: 0.3s ease border-color;
+                        margin: 0 1em 0 0;
+                        white-space: nowrap;
+                        flex-basis: 20%;
+                        flex-grow: 1;
+                        min-width: 10em;
+                        font-size: 1.76em;
+
+                        &:before {
+                            @include icon-font;
+                            content: '\e801';
+                            position: absolute;
+                            top: .26em;
+                            left: 0;
+                            width: 100%;
+                            font-size: 2.5em;
+                        }
+
+                        &:hover {
+                            border-color: $black;
+                        }
+
+                        &.change:before {
+                            content: '\E815';
+                        }
+
+                        &.changeFont:before {
+                            content: '\E81B';
+                        }
+
+                        &.changeColor:before {
+                            content: '\E80C';
+                        }
+
+                        &.changeSize:before {
+                            content: '\E81C';
+                        }
+
+                        &.changeOrientation:before {
+                            content: '\E81A';
+                        }
+
+                        &.changeStyle:before {
+                            content: '\E81D';
+                        }
+
+                        &.changeAlignment:before {
+                            content: '\E817';
+                        }
+
+                        &.changeScale:before {
+                            content: '\E814';
+                        }
+
+                        &.changeRotation:before {
+                            content: '\E811';
+                        }
+
+                        &.centerImage:before {
+                            content: '\e807';
+                        }
+                    }
+                }
+
+                .fontAlignment {
+                    display: flex;
+                    max-width: calc(100% - 3em);
+                    max-height: 10em;
+                    margin: 1em 1.5em;
+                    border: 1px solid $black;
+                    text-align: center;
+
+                    .fonAlignmentOption {
+                        display: flex;
+                        flex-direction: column;
+                        align-items: center;
+                        justify-content: center;
+                        flex-grow: 1;
+                        padding: 1em;
+
+                        &.active,
+                        &:hover {
+                            background: $gray-lighter;
+                        }
+
+                        > span {
+                            &:before {
+                                font-size: 4em;
+                            }
+                        }
+                    }
+                }
+
+                .textStyleView {
+                    .styles {
+                        display: flex;
+                        align-items: center;
+                        justify-content: space-between;
+                        padding: 0 4em;
+                        margin: 0 0 1em 0;
+
+                        > span {
+                            &.active {
+                                color: $blue;
+                            }
+
+                            &:before {
+                                font-size: 4em;
+                            }
+                        }
+                    }
+                }
+
+                .FontSelectCollectionMobileView {
+                    .fontSelect {
+                        max-height: 14em;
+                    }
+                }
+            }
+
+            .bct_color_by_number,
+            .bct_color_by_area {
+                .bct_color_swatches {
+                    .swatch-row {
+                        flex-wrap: nowrap;
+                        margin: 0.5em 0 0 0;
+                    }
+
+                    .swatch-item {
+                        width: 3em;
+                        height: 3em;
+                        min-width: 4.5em;
+                        min-height: 4.5em;
+                        margin: 0 0 1.5em 1.5em;
+                    }
+
+                    .swatch-break {
+                        flex-basis: 100%;
+                        height: 0;
+                    }
+                }
+            }
+
+            .bct_color_by_area {
+                .bct_color_areas {
+                    flex-wrap: nowrap;
+                    align-items: stretch;
+                    width: auto;
+
+                    .area-item {
+                        width: auto;
+                        min-width: 36%;
+                        max-height: calc(100% - 3em);
+                        margin: 1em 0 2em 1.5em;
+                        padding-top: 2em;
+                        background: $white;
+                        border-color: $gray-dark;
+                        font-size: 1.08em;
+
+                        .area-color {
+                            width: 3em;
+                            height: 3em;
+                            margin: 0 auto;
+                        }
+
+                        .area-change-btn {
+                            margin-top: 0;
+                            border-color: $white;
+                            font-size: 1.5em;
+                        }
+                    }
+                }
+            }
+
+            .bct_custom_text {
+                .bct_custom_text_items {
+                    flex-wrap: nowrap;
+                    align-items: stretch;
+                    width: auto;
+
+                    .bct_custom_text_item {
+                        width: auto;
+                        min-width: 36%;
+                        max-height: calc(100% - 3em);
+                        margin: 1em 0 2em 1.5em;
+                        padding-top: 2em;
+                        background: $white;
+                        border-color: $gray-dark;
+
+                        input {
+                            max-width: 1.67em;
+                            max-height: 1.3em;
+                            padding: .2em 0 0 0;
+                            background: #efefef;
+                            border-style: dotted;
+                            font-size: 3em;
+                            opacity: 1;
+                        }
+
+                        a.bct_custom_text_btn {
+                            display: inline-block;
+                            padding: 0 0.25em;
+                            margin: 0.5em auto 0 auto;
+                            border: none;
+                            border-radius: 0;
+                            font-size: 1.72em;
+                            line-height: 1.2;
+
+                            &.btn_gray {
+                                background: $white;
+                                color: $black;
+                                border-bottom: 1px solid $black;
+                            }
+                        }
+                    }
+                }
+            }
+
+            .colorPickerMobileWrapper {
+                margin: -0.86em 0;
+            }
+        }
+
+        .bct_tools {
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            padding-bottom: 1em;
+            margin-left: 1.5em;
+            flex-grow: 1;
+            align-items: center;
+
+            &.hiddenCustomizationTool {
+                + .bct_tools_wrapper {
+                    flex-grow: 1;
+                    height: 100%;
+                }
+            }
+
+            .bct_artboardDirection_tool {
+                min-width: 11em;
+            }
+
+           .bct_tile {
+                flex-basis: 20%;
+                flex-grow: 0;
+                width: auto;
+                min-width: 10em;
+                margin: 0 0 0 1em;
+                font-size: 1.76em;
+                border: none;
+                border-radius: 0;
+                background: $gray;
+
+                &:before {
+                    top: 0.4em;
+                }
+
+                &:nth-child(odd) {
+                    margin: 0 0 0 1em;
+
+                    &:first-child {
+                        margin-left: 0;
+                    }
+                }
+            }
+        }
+
+        .bct_itemsLibrary_list {
+            flex-wrap: nowrap;
+            max-height: none;
+
+            .bct_tile {
+                position: relative;
+                flex-basis: 20%;
+                flex-grow: 1;
+                width: auto;
+                min-width: 10em;
+                height: 6em;
+                margin: 0 1em .15em 0;
+                padding: 0;
+                border: 1px solid #464646;
+                border-radius: 5px;
+                font-size: 1.76em;
+                text-align: center;
+                white-space: nowrap;
+                transition: 0.3s ease border-color;
+                cursor: pointer;
+
+                &:nth-child(odd) {
+                    margin-bottom: .15em;
+
+                    &:first-child {
+                        margin-left: 0;
+                    }
+                }
+
+                &.bct_tile_with_info {
+                    height: 5em;
+                    margin-bottom: 2.5em;
+                    padding-bottom: 0;
+
+                    .bct_tile_info {
+                        padding-top: 0.3em;
+                        font-size: 0.9em;
+                        line-height: 1;
+                    }
+                }
+            }
+        }
+    }
+}

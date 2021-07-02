@@ -1,0 +1,73 @@
+'use strict';
+import { app } from '/{{%VERSION%}}/js/app';
+import { ImageControlsView } from './ImageControlsView.js';
+import { ReplaceImageView, ImageFittingView, RotateView, ScaleView } from '/{{%VERSION%}}/js/modules/Controls/Image/_mixin';
+import template from '/{{%VERSION%}}/html/templates/AddImageMobileView.html';
+
+export class AddImageMobileView extends ImageControlsView {
+    initialize () {
+        this.className = 'bct_image bct_image_mobile bct_tool_wrap hidden-desktop';
+        this.importTemplate = template;
+        this.rotationSnaps = [0, 45, 90, 135, 180, 225, 270, 315, 360];
+        this.events = {
+            'click .change' : 'goToChange',
+            'click .rotate' : 'goToRotate',
+            'click .scale' : 'goToScale',
+            'click .centerImage' : 'centerElement',
+            'click .fitting' : 'goToFitting',
+            'click .weirdSubMenuDone' : 'back'
+        };
+        this.render();
+        this.model.on('done', this.render, this);
+        this.model.on('cancel', this.render, this);
+        return this;
+    }
+    render () {
+        const config = {
+            attributes: this.model.attributes,
+            controlsBlockEnabled: this.model.controlsBlockEnabled
+        };
+
+        this.template('AddImageView', config, false).then((html) => {
+            this.cleanAppendNodesToThisEl(this.parseHtmlString(html));
+            app.sidebarHeaderView.title = 'Image tool';
+            app.main.refreshBoardView();
+        }, console.error.bind(console));
+    }
+    goToChange () {
+        const replaceImageView = new ReplaceImageView({ model: this.model });
+        this.cleanNode(this.el);
+        this.el.appendChild(replaceImageView.el);
+        app.sidebarHeaderView.title = 'Change image';
+    }
+    goToRotate () {
+        const rotateView = new RotateView({
+            model: this.model,
+            rotationSnaps: this.rotationSnaps
+        });
+        this.cleanNode(this.el);
+        this.el.appendChild(rotateView.el);
+        app.sidebarHeaderView.title = 'Rotate image';
+    }
+    goToScale () {
+        const scaleView = new ScaleView({ model: this.model });
+        this.cleanNode(this.el);
+        this.el.appendChild(scaleView.el);
+        app.sidebarHeaderView.title = 'Scale image';
+    }
+    goToFitting () {
+        const imageFittingView = new ImageFittingView({ model: this.model });
+        this.cleanNode(this.el);
+        this.el.appendChild(imageFittingView.el);
+        app.sidebarHeaderView.title = 'Fitting';
+    }
+    back () {
+        app.router.navigate(app.router.ROUTE_PATH.MAIN);
+    }
+    remove () {
+        this.model.off('done', this.render);
+        this.model.off('cancel', this.render);
+
+        super.remove();
+    }
+}

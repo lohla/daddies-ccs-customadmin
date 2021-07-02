@@ -1,0 +1,32 @@
+@import "./imports/breakpoints";
+@import "./imports/colors";
+@import "./imports/variables";
+
+.CustomizationTool {
+    .bct_sidebar .bct_sidebar_main .bct_tools {
+        > a.bct_backgroundSelector_tool,
+        > label.bct_backgroundSelector_tool {
+            &:before {
+                content: '\E80C';
+            }
+
+            &.bct_backgroundSelector_custom {
+                &:before {
+                    display: none;
+                }
+                
+                span.bct_dropdown_preview {
+                    position: absolute;
+                    top: 1em;
+                    left: 50%;
+                    width: 2.4em;
+                    height: 2.4em;
+                    margin-left: -1.2em;
+                    border: 1px solid $black;
+                    background-color: $white;
+                    border-radius: 50%;
+                }
+            }
+        }
+    }
+}

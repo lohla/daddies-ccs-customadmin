@@ -1,0 +1,206 @@
+@import "./imports/breakpoints";
+@import "./imports/mixins";
+@import "./imports/colors";
+@import "./imports/variables";
+
+.bct_dropdown {
+    margin-bottom: 1em;
+    user-select: none;
+    position: relative;
+
+    &.active {
+        .bct_dropdown_control {
+            &:after {
+                @include triangle(top, .5em, .5em, $black);
+            }
+        }
+
+        .bct_dropdown_content {
+            display: block;
+        }
+
+        &.top {
+            .bct_dropdown_control {
+                border-radius: 0 0 5px 5px;
+                border-top: none;
+            }
+        }
+
+        &.bottom {
+            .bct_dropdown_control {
+                border-radius: 5px 5px 0 0;
+                border-bottom: none;
+
+            }
+        }
+    }
+
+    &.left {
+        .bct_dropdown_content {
+            width: 330px;
+            right: 100%;
+            top: 0;
+            left: auto;
+        }
+    }
+
+    &.bottom {
+        .bct_dropdown_content {
+            top: 100%;
+        }
+    }
+
+    &.top {
+        .bct_dropdown_content {
+            bottom: 100%;
+        }
+    }
+
+    .bct_dropdown_control {
+        width: 100%;
+        padding: 0.5em 2.5em 0.5em 4em;
+        border: 1px solid $gray-dark;
+        position: relative;
+        cursor: pointer;
+        transition: border-color 0.3s ease-in;
+        height: 3em;
+        display: inline-block;
+        transform: rotate(360deg);
+
+        border-radius: 5px;
+
+        &:after {
+            @include triangle(bottom, .5em, .5em, $black);
+
+            content: '';
+            position: absolute;
+            right: .5em;
+            transform: perspective(1px) translateY(-50%);
+            top: 50%;
+        }
+    }
+
+    .bct_dropdown_preview {
+        width: 2em;
+        height: 2em;
+        border: 1px solid $black;
+        position: absolute;
+        left: 1em;
+        top: 0.5em;
+        background-color: $white;
+    }
+
+    .bct_dropdown_label {
+        line-height: 2em;
+    }
+
+    .bct_dropdown_content {
+        padding: 1em;
+        display: none;
+        background: $white;
+        border: 1px solid $gray-light-dark;
+        height: 277px;
+        overflow-x: auto;
+        position: absolute;
+        width: 100%;
+        left: 0;
+        right: 0;
+        z-index: 100;
+
+        .bct_dropdown_reset {
+            cursor: pointer;
+            background: $white;
+            text-align: center;
+            padding: .75em;
+            position: absolute;
+            bottom: 10px;
+            left: 12px;
+            right: 12px;
+        }
+    }
+}
+
+// --------------------------------------
+// Custom Background Selector styles
+// --------------------------------------
+.CustomBackgroundSelectorView,
+.CustomBackgroundSelectorMobileView {
+    .swatches-list {
+        display: flex;
+        width: 100%;
+
+        .swatch {
+            height: 7.5em;
+            max-height: 7.5em;
+            text-align: center;
+            cursor: pointer;
+            
+            img {
+                height: 100%;
+            }
+
+            &.icon-check {
+                position: relative;
+
+                &:before {
+                    color: white;
+                    font-size: 24px;
+                    margin: 0;
+                    position: absolute;
+                    right: 50%;
+                    transform: translate(50%, -50%);
+                    top: 50%;
+                    text-shadow: 0 0 3px $black;
+                }
+            }
+        }
+    }
+}
+
+.CustomBackgroundSelectorView {
+    .swatches-list {
+        flex-wrap: wrap;
+
+        .swatch {
+            flex: 0 0 33%;
+            height: auto;
+            margin: 0 0 2em;
+            
+            img {
+                width: 100%;
+                height: auto;
+            }
+        }
+    }
+
+    .bct_dropdown_control {
+        .bct_dropdown_preview {
+            width: 1.8em;
+            height: 1.8em;
+            border-radius: 50%;
+        }
+    }
+}
+
+@include media-breakpoint-down($desktop-breakpoint) {
+    .CustomBackgroundSelectorMobileView {
+        .bct_tool_content {
+            display: flex;
+            align-items: center;
+        }
+
+        .swatch-wrap {
+            flex: 0 0 25%;
+
+            .swatch-label {
+                display: block;
+                text-align: center;
+                font-size: 1.5em;
+            }
+        }
+    }
+}
+
+// --------------------------------------
+// Custom Background Selector styles END
+// --------------------------------------
