@@ -36,6 +36,8 @@ class Product extends Model
             ? asset('storage/' . $this->preview_image)
             : false;
 
+        $options['faqContent'] = $this->getFaqContent($this->canvas_type);
+
         $options['tools'] = [
             'artboardDirection' => true,
             'layersList' => (bool)$this->show_layers_list,
@@ -139,10 +141,11 @@ class Product extends Model
     public function getCustomTopToolOptions(): array
     {
         $options = [];
-        $options['type'] = 'TOP_GRAPHIC';
+        $options['type'] = CanvasType::TOP_GRAPHIC;
         $options['direction'] = Direction::VERTICAL;
         $options['background'] = null;
         $options['exportWithBackground'] = true;
+        $options['faqContent'] = $this->getFaqContent(CanvasType::TOP_GRAPHIC);
 
         $options['tools'] = [
             'addImage' => (bool)$this->custom_add_image,
@@ -272,5 +275,15 @@ class Product extends Model
     protected function getSkinUrl(string $path)
     {
         return asset($path);
+    }
+
+    protected function getFaqContent(string $canvas_type) {
+        if ($canvas_type && !empty($canvas_type)) {
+            $faqRow = QuasiFaq::where('canvas_type', $canvas_type)->first();
+
+            return $faqRow ? $faqRow->content : '';
+        }
+
+        return '';
     }
 }
