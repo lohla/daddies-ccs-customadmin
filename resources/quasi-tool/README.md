@@ -17,7 +17,7 @@ Also it uses font icons available with the help of [Fontello](http://fontello.co
 4. Run `npm install` to install node_modules required for work
 5. Run `gulp release` in order to get `index.html` to `/build` folder. This isn't necessary to repeat - unless you change `index.html` to have a proper environment set up
 6. Run `npx webpack --mode development` to build and rebuild the project to `/build` folder
-7. You can specify other build parameters within `npx webpack` command (i.e. `npx webpack --filename shopify-bundle.js --mediaUrl https://cdn.ccs.com/`):
+7. You can specify other build parameters within `npx webpack` command (i.e. `npx webpack --filename shopify-bundle.js --mediaUrl https://customs.ccs.com/`):
     * `--filename test-bundle.js` - result file name. Default: "bundle.js"
     * `--mediaUrl https://cdn-test.com/` - absolute path for media files (images, fonts). Default: relative path
 8. Adjust `./Node_webserver/config/main.js` if necessary
