@@ -103,7 +103,7 @@ class Product extends Model
                         "title" => __("Front of leg"),
                         "groupTitle" => __("Left Leg"),
                         "fullTitle" => __("Front of left leg"),
-                        "image" => $this->getSkinUrl('images/customization-tool/cuff-left-back.png'),
+                        "image" => $this->getSkinUrl('images/quasi-tabs/cuff-left-back.png'),
                         "preview" => null
                     ],
                     [
@@ -111,7 +111,7 @@ class Product extends Model
                         "group" => "left",
                         "title" => __("Back of leg"),
                         "fullTitle" => __("Back of left leg"),
-                        "image" => $this->getSkinUrl('images/customization-tool/cuff-left-back.png'),
+                        "image" => $this->getSkinUrl('images/quasi-tabs/cuff-left-back.png'),
                         "preview" => null
                     ],
                     [
@@ -120,7 +120,7 @@ class Product extends Model
                         "title" => __("Front of leg"),
                         "groupTitle" => __("Right Leg"),
                         "fullTitle" => __("Front of right leg"),
-                        "image" => $this->getSkinUrl('images/customization-tool/cuff-right-front.png'),
+                        "image" => $this->getSkinUrl('images/quasi-tabs/cuff-right-front.png'),
                         "preview" => null
                     ],
                     [
@@ -128,7 +128,7 @@ class Product extends Model
                         "group" => "right",
                         "title" => __("Back of leg"),
                         "fullTitle" => __("Back of right leg"),
-                        "image" => $this->getSkinUrl('images/customization-tool/cuff-right-back.png'),
+                        "image" => $this->getSkinUrl('images/quasi-tabs/cuff-right-back.png'),
                         "preview" => null
                     ]
                 ];
