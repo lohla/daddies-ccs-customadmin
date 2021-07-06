@@ -9,6 +9,7 @@ class CanvasType
 {
     const T_SHIRT = 'T-SHIRT';
     const SKATEBOARD = 'SKATEBOARD';
+    const TOP_GRAPHIC = 'TOP_GRAPHIC';
     const GRIPTAPE = 'GRIPTAPE';
     const PANTS = 'PANTS';
 
