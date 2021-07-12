@@ -297,7 +297,6 @@ class ProductConfigPage extends adminQuasiTool {
             },
             direction: this.formFields.direction.val() || this.quasiTool.BaseEnums.DIRECTION.VERTICAL,
             background: this.formFields.bgColor.val() || '',
-            faqContent: "",
             tools: {
                 artboardDirection: false,
                 layersList: false,
@@ -391,7 +390,6 @@ class ProductConfigPage extends adminQuasiTool {
             },
             direction: this.formFields.direction.val() || this.quasiTool.BaseEnums.DIRECTION.VERTICAL,
             background: this.formFields.bgColor.val() || '',
-            faqContent: "",
             tools: {
                 artboardDirection: false,
                 layersList: false,
@@ -488,7 +486,6 @@ class ProductConfigPage extends adminQuasiTool {
             },
             direction: this.formFields.direction.val() || this.quasiTool.BaseEnums.DIRECTION.VERTICAL,
             background: this.formFields.bgColor.val() || '',
-            faqContent: "",
             tools: {
                 artboardDirection: false,
                 layersList: true,

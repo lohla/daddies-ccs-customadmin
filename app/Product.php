@@ -36,7 +36,7 @@ class Product extends Model
             ? asset('storage/' . $this->preview_image)
             : false;
 
-        $options['faqContent'] = $this->getFaqContent($this->canvas_type);
+        $options['faqContentBaseUrl'] = $this->getFaqContentBaseUrl($this->canvas_type);
 
         $options['tools'] = [
             'artboardDirection' => true,
@@ -145,7 +145,7 @@ class Product extends Model
         $options['direction'] = Direction::VERTICAL;
         $options['background'] = null;
         $options['exportWithBackground'] = true;
-        $options['faqContent'] = $this->getFaqContent(CanvasType::TOP_GRAPHIC);
+        $options['faqContentBaseUrl'] = $this->getFaqContentBaseUrl(CanvasType::TOP_GRAPHIC);
 
         $options['tools'] = [
             'addImage' => (bool)$this->custom_add_image,
@@ -277,13 +277,11 @@ class Product extends Model
         return asset($path);
     }
 
-    protected function getFaqContent(string $canvas_type) {
+    protected function getFaqContentBaseUrl(string $canvas_type) {
         if ($canvas_type && !empty($canvas_type)) {
-            $faqRow = QuasiFaq::where('canvas_type', $canvas_type)->first();
-
-            return $faqRow ? $faqRow->content : '';
+            return asset("/quasi-faq");
         }
 
-        return '';
+        return null;
     }
 }

@@ -545,7 +545,6 @@ var ProductConfigPage = /*#__PURE__*/function (_adminQuasiTool) {
         },
         direction: this.formFields.direction.val() || this.quasiTool.BaseEnums.DIRECTION.VERTICAL,
         background: this.formFields.bgColor.val() || '',
-        faqContent: "",
         tools: {
           artboardDirection: false,
           layersList: false,
@@ -652,7 +651,6 @@ var ProductConfigPage = /*#__PURE__*/function (_adminQuasiTool) {
         },
         direction: this.formFields.direction.val() || this.quasiTool.BaseEnums.DIRECTION.VERTICAL,
         background: this.formFields.bgColor.val() || '',
-        faqContent: "",
         tools: {
           artboardDirection: false,
           layersList: false,
@@ -762,7 +760,6 @@ var ProductConfigPage = /*#__PURE__*/function (_adminQuasiTool) {
         },
         direction: this.formFields.direction.val() || this.quasiTool.BaseEnums.DIRECTION.VERTICAL,
         background: this.formFields.bgColor.val() || '',
-        faqContent: "",
         tools: {
           artboardDirection: false,
           layersList: true,

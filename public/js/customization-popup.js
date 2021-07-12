@@ -20,7 +20,7 @@ function CustomizationToolPopup (config) {
                 direction: window.CustomizationTool.BaseEnums.DIRECTION.VERTICAL,
                 background: null,
                 exportWithBackground: true,
-                faqContent: '',
+                faqContentBaseUrl: 'https://customs.ccs.com/quasi-faq',
                 tools: {
                     artboardDirection: true,
                     layersList: true,
