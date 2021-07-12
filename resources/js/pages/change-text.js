@@ -110,7 +110,6 @@ class ChangeTextPage extends adminQuasiTool {
             },
             direction: this.quasiTool.BaseEnums.DIRECTION.VERTICAL,
             background: "",
-            faqContent: "",
             tools: {
                 artboardDirection: false,
                 layersList: false,

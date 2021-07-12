@@ -119,7 +119,7 @@ class UiResolver {
         /* Faq View */
         if (!app.config.admin) {
             const faqView = new FaqView({
-                content: app.config.faqContent
+                contentBaseUrl: app.config.faqContentBaseUrl
             });
             nodes = app.main.el.querySelectorAll('.FaqView');
             this.replaceNodes(nodes, faqView.el);
@@ -226,7 +226,7 @@ class UiResolver {
 
         return this;
     }
-    
+
     /**
      * Initialize Artboard Tabs based on config.tabs parameter
      * otherwise delete the control
@@ -234,7 +234,7 @@ class UiResolver {
      */
     initializeArtboardTabs () {
         let wrapper = app.main.el.querySelector('.bct_artboard_tabs_wrapper');
-	   
+
 	    if ((app.config.tabs || []).length > 1) {
             app.artboardTabsView = new ArtboardTabsView({
                 tabs: app.config.tabs,
