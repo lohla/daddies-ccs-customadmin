@@ -19,6 +19,7 @@ mix.js('resources/js/app.js', 'public/js')
     .sass('resources/sass/app.scss', 'public/css')
     .copyDirectory('resources/assets/images', 'public/images')
     .copyDirectory('resources/assets/examples', 'public/examples')
+    .copyDirectory('resources/assets/quasi-faq', 'public/quasi-faq')
     .copy('public/js/customization_tool/shopify-bundle.js', 'public/js');
 
 if (mix.inProduction()) {
