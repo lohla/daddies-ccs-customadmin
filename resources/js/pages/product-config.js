@@ -72,6 +72,22 @@ class ProductConfigPage extends adminQuasiTool {
             addImageTool: '0',
             addTextTool: '0'
         };
+        map[this.quasiTool.BaseEnums.TYPE.HOODIE] = {
+            direction: this.quasiTool.BaseEnums.DIRECTION.VERTICAL,
+            bgColor: '',
+            layersList: '0',
+            bgTool: '1',
+            addImageTool: '0',
+            addTextTool: '0'
+        };
+        map[this.quasiTool.BaseEnums.TYPE.LONG_SLEEVE] = {
+            direction: this.quasiTool.BaseEnums.DIRECTION.VERTICAL,
+            bgColor: '',
+            layersList: '0',
+            bgTool: '1',
+            addImageTool: '0',
+            addTextTool: '0'
+        };
         map[this.quasiTool.BaseEnums.TYPE.PANTS] = {
             direction: this.quasiTool.BaseEnums.DIRECTION.VERTICAL,
             bgColor: '',

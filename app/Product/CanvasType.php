@@ -7,10 +7,12 @@ namespace App\Product;
 
 class CanvasType
 {
-    const T_SHIRT = 'T-SHIRT';
     const SKATEBOARD = 'SKATEBOARD';
-    const TOP_GRAPHIC = 'TOP_GRAPHIC';
     const GRIPTAPE = 'GRIPTAPE';
+    const T_SHIRT = 'T-SHIRT';
+    const HOODIE = 'HOODIE';
+    const LONG_SLEEVE = 'LONG-SLEEVE';
+    const TOP_GRAPHIC = 'TOP_GRAPHIC';
     const PANTS = 'PANTS';
 
     static public function getAllOptions()
@@ -18,8 +20,10 @@ class CanvasType
         return [
             '' => '',
             self::SKATEBOARD => 'Skateboard',
-            self::T_SHIRT => 'T-Shirt',
             self::GRIPTAPE => 'Griptape',
+            self::T_SHIRT => 'T-Shirt',
+            self::HOODIE => 'Hoodie',
+            self::LONG_SLEEVE => 'Long Sleeve',
             self::PANTS => 'Cuff (Pants)',
         ];
     }
