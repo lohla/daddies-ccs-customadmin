@@ -59,6 +59,10 @@ class ProductController extends Controller
     public function update(LoggerInterface $logger, Request $request)
     {
         try {
+            if (!$request->has('export_with_background')) {
+                $request['export_with_background'] = false;
+            }
+
             if (!$request->id) {
                 $product = Product::create($request->all());
             } else {

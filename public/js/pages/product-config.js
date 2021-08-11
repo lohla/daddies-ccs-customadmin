@@ -224,6 +224,7 @@ var ProductConfigPage = /*#__PURE__*/function (_adminQuasiTool) {
       bgColor: $('#quasi_init_back_color', form),
       layersList: $('#quasi_show_layers_list', form),
       bgTool: $('#quasi_enable_background', form),
+      exportWithBg: $('#quasi_export_with_background', form),
       addImageTool: $('#quasi_enable_add_image', form),
       addTextTool: $('#quasi_enable_add_text', form),
       cbnTool: $('#quasi_color_by_number', form),
@@ -271,7 +272,8 @@ var ProductConfigPage = /*#__PURE__*/function (_adminQuasiTool) {
         layersList: '1',
         bgTool: '1',
         addImageTool: '1',
-        addTextTool: '1'
+        addTextTool: '1',
+        exportWithBg: true
       };
       map[this.quasiTool.BaseEnums.TYPE.GRIPTAPE] = {
         direction: this.quasiTool.BaseEnums.DIRECTION.VERTICAL,
@@ -279,7 +281,8 @@ var ProductConfigPage = /*#__PURE__*/function (_adminQuasiTool) {
         layersList: '1',
         bgTool: '1',
         addImageTool: '1',
-        addTextTool: '1'
+        addTextTool: '1',
+        exportWithBg: true
       };
       map[this.quasiTool.BaseEnums.TYPE.TSHIRT] = {
         direction: this.quasiTool.BaseEnums.DIRECTION.VERTICAL,
@@ -287,7 +290,8 @@ var ProductConfigPage = /*#__PURE__*/function (_adminQuasiTool) {
         layersList: '0',
         bgTool: '1',
         addImageTool: '0',
-        addTextTool: '0'
+        addTextTool: '0',
+        exportWithBg: false
       };
       map[this.quasiTool.BaseEnums.TYPE.HOODIE] = {
         direction: this.quasiTool.BaseEnums.DIRECTION.VERTICAL,
@@ -295,7 +299,8 @@ var ProductConfigPage = /*#__PURE__*/function (_adminQuasiTool) {
         layersList: '0',
         bgTool: '1',
         addImageTool: '0',
-        addTextTool: '0'
+        addTextTool: '0',
+        exportWithBg: false
       };
       map[this.quasiTool.BaseEnums.TYPE.LONG_SLEEVE] = {
         direction: this.quasiTool.BaseEnums.DIRECTION.VERTICAL,
@@ -303,7 +308,8 @@ var ProductConfigPage = /*#__PURE__*/function (_adminQuasiTool) {
         layersList: '0',
         bgTool: '1',
         addImageTool: '0',
-        addTextTool: '0'
+        addTextTool: '0',
+        exportWithBg: false
       };
       map[this.quasiTool.BaseEnums.TYPE.PANTS] = {
         direction: this.quasiTool.BaseEnums.DIRECTION.VERTICAL,
@@ -311,13 +317,20 @@ var ProductConfigPage = /*#__PURE__*/function (_adminQuasiTool) {
         layersList: '1',
         bgTool: '1',
         addImageTool: '1',
-        addTextTool: '1'
+        addTextTool: '1',
+        exportWithBg: true
       };
       typeField.on('change', function () {
         var typeConf = map[typeField.val()] || {};
 
         for (var fieldName in typeConf) {
-          _this2.formFields[fieldName].val(typeConf[fieldName]);
+          var formField = _this2.formFields[fieldName];
+
+          if (formField.is('input[type="checkbox"]')) {
+            formField.attr('checked', typeConf[fieldName]);
+          } else {
+            formField.val(typeConf[fieldName]);
+          }
         }
       }); // Top Graphic
 
