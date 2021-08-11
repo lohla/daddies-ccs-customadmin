@@ -20,11 +20,13 @@ import uuid from 'uuid';
 export const BaseEnums = Object.freeze({
     TYPE: {
         SKATEBOARD: 'SKATEBOARD',
-        TSHIRT: 'T-SHIRT',
         GRIPTAPE: 'GRIPTAPE',
+        TOP_GRAPHIC: 'TOP_GRAPHIC',
+        TSHIRT: 'T-SHIRT',
+        HOODIE: 'HOODIE',
+        LONG_SLEEVE: 'LONG-SLEEVE',
         PANTS: 'PANTS',
         UNDEFINED: 'UNDEFINED',
-        TOP_GRAPHIC: 'TOP_GRAPHIC',
         TOOL_POPUP: 'TOOL_POPUP'
     },
     STAGE: {
@@ -56,6 +58,34 @@ export const BaseEnums = Object.freeze({
             SIZE_INIT: {
                 width: 500,
                 height: 4978 / (5431 / 500)
+            },
+            ZOOM: {
+                min: 0.8,
+                max: 6
+            }
+        },
+        'HOODIE': {
+            SIZE_ORIG: {
+                width: 3542,
+                height: 4978
+            },
+            SIZE_INIT: {
+                width: 500,
+                height: 4978 / (3542 / 500)
+            },
+            ZOOM: {
+                min: 0.8,
+                max: 6
+            }
+        },
+        'LONG-SLEEVE': {
+            SIZE_ORIG: {
+                width: 6206,
+                height: 4978
+            },
+            SIZE_INIT: {
+                width: 500,
+                height: 4978 / (6206 / 500)
             },
             ZOOM: {
                 min: 0.8,

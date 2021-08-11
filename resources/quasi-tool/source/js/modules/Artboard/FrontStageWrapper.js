@@ -6,7 +6,7 @@ import { Stage, Layer, Rect } from 'konva';
 export class FrontStageWrapper extends BaseStageWrapper {
     constructor (options) {
         super(options);
-        
+
         return this;
     }
     initStage (size) {
@@ -18,7 +18,7 @@ export class FrontStageWrapper extends BaseStageWrapper {
             y: area.y,
             container: this.el
         });
-        
+
         return stage;
     }
     initLayer () {
@@ -28,7 +28,7 @@ export class FrontStageWrapper extends BaseStageWrapper {
     }
     getWorkingArea () {
         let obj;
-        
+
         switch (this.type) {
             case app.enums.TYPE.TSHIRT:
                 obj = {
@@ -37,6 +37,22 @@ export class FrontStageWrapper extends BaseStageWrapper {
                 };
                 obj.width = this.size.width - obj.x * 2;
                 obj.height = this.size.height * 0.9 - obj.y;
+                break;
+            case app.enums.TYPE.HOODIE:
+                obj = {
+                    x: this.size.width * 0.256,
+                    y: this.size.height * 0.1795
+                };
+                obj.width = this.size.width - obj.x * 2;
+                obj.height = this.size.height * 0.3715;
+                break;
+            case app.enums.TYPE.LONG_SLEEVE:
+                obj = {
+                    x: this.size.width * 0.313,
+                    y: this.size.height * 0.188
+                };
+                obj.width = this.size.width - obj.x * 2;
+                obj.height = this.size.height * 0.5;
                 break;
             case app.enums.TYPE.PANTS:
                 obj = {
@@ -50,7 +66,7 @@ export class FrontStageWrapper extends BaseStageWrapper {
                 obj = super.getWorkingArea();
                 break;
         }
-        
+
         return obj;
     }
     getBackgroundShape () {
@@ -80,7 +96,7 @@ export class FrontStageWrapper extends BaseStageWrapper {
         const cx1 = 0, cy1 = 1 / 4;
         const cx2 = 1.5, cy2 = 0;
         const cx3 = -4.5, cy3 = 1 / 6;
-        
+
         // Draw board ellipse clip path
         ctx.strokeStyle = 'rgba(0, 0, 0, 0)';
         ctx.beginPath();
