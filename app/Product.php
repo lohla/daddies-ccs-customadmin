@@ -16,6 +16,7 @@ class Product extends Model
     protected $guarded = [];
 
     protected $casts = [
+        'export_with_background' => 'boolean',
         'color_by_number' => 'array',
         'image_library' => 'array',
         'special_collab' => 'array',
@@ -30,7 +31,7 @@ class Product extends Model
         $options['type'] = $this->canvas_type;
         $options['direction'] = $this->init_direct;
         $options['background'] = $this->init_back_color;
-        $options['exportWithBackground'] = true;
+        $options['exportWithBackground'] = $this->export_with_background;
 
         $options['preview'] = ($this->show_preview_image && $this->preview_image)
             ? asset('storage/' . $this->preview_image)
@@ -76,12 +77,31 @@ class Product extends Model
 
             case CanvasType::T_SHIRT:
                 $options['required'] = true;
-                $options['exportWithBackground'] = false;
                 $options['direction'] = Direction::VERTICAL;
                 $options['tools']['artboardDirection'] = false;
 
                 if ($this->enable_background) {
                     $options['tools']['backgroundSelector'] = ['type' => 'custom', 'label' => __('T-Shirt Color')];
+                }
+                break;
+
+            case CanvasType::HOODIE:
+                $options['required'] = true;
+                $options['direction'] = Direction::VERTICAL;
+                $options['tools']['artboardDirection'] = false;
+
+                if ($this->enable_background) {
+                    $options['tools']['backgroundSelector'] = ['type' => 'custom', 'label' => __('Hoodie Color')];
+                }
+                break;
+
+            case CanvasType::LONG_SLEEVE:
+                $options['required'] = true;
+                $options['direction'] = Direction::VERTICAL;
+                $options['tools']['artboardDirection'] = false;
+
+                if ($this->enable_background) {
+                    $options['tools']['backgroundSelector'] = ['type' => 'custom', 'label' => __('Long Sleeve Color')];
                 }
                 break;
 

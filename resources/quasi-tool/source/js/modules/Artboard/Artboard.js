@@ -23,7 +23,7 @@ export class Artboard extends Abstract {
         this.parentElem = options.parentElem;
         this.frontImgElem = options.frontImgElem;
         this.background = this.getBackgroundObjectByConfig();
-        
+
         this.backStage = new BackStageWrapper({
             type: this.type,
             el: options.backStageElem,
@@ -37,12 +37,12 @@ export class Artboard extends Abstract {
             fillColor: this.background.hex
         });
         this.frontImgElem.classList.add('bct_' + this.type.toLowerCase() + '_front_img');
-        
+
         this.zoom = 1;
         this.direction = app.enums.DIRECTION.VERTICAL;
         this.rotationAngle = this.getRotationAngle(this.direction);
         this.minParentSizePercents = { x: 1.1, y: 1.1 }; // +10% from each side
-        
+
         this.setZoom(this.zoom);
         this.setDirection(options.direction);
 
@@ -60,7 +60,7 @@ export class Artboard extends Abstract {
             id: app.config.background,
             hex: app.config.background
         };
-        
+
         if (app.config.tools.backgroundSelector && app.config.tools.backgroundSelector.type === app.enums.BACKGROUND_SELECTOR_TYPE.CUSTOM) {
             const item = BaseHelper.findById(app.config.tools.backgroundSelector.colors, app.config.tools.backgroundSelector.defaultOptionId);
 
@@ -68,7 +68,7 @@ export class Artboard extends Abstract {
                 bgObj = { id: item.id, hex: item.hex };
             }
         }
-        
+
         return bgObj;
     }
 
@@ -89,11 +89,11 @@ export class Artboard extends Abstract {
         });
         this.refreshArtboardView();
     }
-			
+
     setDirection (direction) {
         if (this.direction === direction)
             return;
-        
+
         this.direction = direction;
         this.rotationAngle = this.getRotationAngle(direction);
 
@@ -106,32 +106,32 @@ export class Artboard extends Abstract {
         });
         this.refreshArtboardView();
     }
-    
+
     getZoomToFitScreen (step) {
         const dimensions = this.stageSize;
         const isVertical = this.direction === app.enums.DIRECTION.VERTICAL;
         const getZoom = (fitSize, size) => {
             const ratio = fitSize / size;
-            
+
             let zoom = (ratio - ratio % step).toFixed(2);
             if (size * zoom > fitSize) {
                 zoom -= step;
             }
-            
+
             return zoom;
         };
-        
+
         const size1 = dimensions.height * this.minParentSizePercents.y;
         const fitSize1 = isVertical ? this.mainElem.clientHeight : this.mainElem.clientWidth;
         const zoom1 = getZoom(fitSize1, size1);
-        
+
         const size2 = dimensions.width * this.minParentSizePercents.x;
         const fitSize2 = isVertical ? this.mainElem.clientWidth : this.mainElem.clientHeight;
         const zoom2 = getZoom(fitSize2, size2);
 
         return Math.min(zoom1, zoom2);
     }
-			
+
     getZoomedSize (stage, zoom) {
         if (!zoom)
             zoom = 1;
@@ -144,7 +144,7 @@ export class Artboard extends Abstract {
             height: initSize.height * zoom
         };
     }
-    
+
     getRotationAngle (direction) {
         return direction === app.enums.DIRECTION.HORIZONTAL ? 90 : 0;
     }
@@ -158,13 +158,13 @@ export class Artboard extends Abstract {
             if (!obj) return;
             obj.setBackgroundColor(colorData.hex);
         });
-        
+
         if (this.background !== colorData) {
             this.background = colorData;
             app.main.onBackgroundChanged(colorData);
         }
     }
-    
+
     clearBackgroundColor () {
         if (app.config.tools.backgroundSelector && app.config.tools.backgroundSelector.type === app.enums.BACKGROUND_SELECTOR_TYPE.SIMPLE) {
             const colorData = { id: this.frontStage.defaultFillColor, hex: this.frontStage.defaultFillColor };
@@ -209,6 +209,10 @@ export class Artboard extends Abstract {
         // clear background if necessary
         if (!app.config.exportWithBackground) {
             this.setBackgroundColor({ id: this.background.id, hex: null });
+            if (app.config.tools.collabConfig) {
+                this.frontStage.background.visible(false);
+                this.frontStage.background.clearCache();
+            }
         }
 
         // apply additional changes before converting
@@ -236,6 +240,12 @@ export class Artboard extends Abstract {
             if (initBg !== this.background.hex) {
                 this.setBackgroundColor({ id: this.background.id, hex: initBg });
             }
+            if (!app.config.exportWithBackground && app.config.tools.collabConfig) {
+                this.frontStage.background.visible(true);
+                this.frontStage.background.cache({
+                    pixelRatio: Math.ceil(this.getAbsolutePixelRatio())
+                });
+            }
         }
 
         return res;
@@ -244,7 +254,7 @@ export class Artboard extends Abstract {
     convertToPreview (previewSize) {
         const pixelRatio = Math.min(previewSize.width / this.frontStage.stage.width(), previewSize.height / this.frontStage.stage.height());
         const area = this.frontStage.getWorkingArea();
-        
+
         app.itemsCollection.removeTransformers();
         const res = this.frontStage.stage.toDataURL({
             x: area.x * this.zoom,
@@ -253,29 +263,29 @@ export class Artboard extends Abstract {
             height: area.height * this.zoom,
             pixelRatio: pixelRatio
         });
-        
+
         return res;
     }
-    
+
     refreshArtboardView () {
         this.refreshStages();
         if (app.itemsCollection) {
             app.itemsCollection.updateTransformers();
         }
     }
-    
+
     refreshStages () {
         this.setParentSize();
         this.setBackStageSize();
         this.setFrontImgSize();
     }
-    
+
     centerStageAfterRotation (obj) {
         const relativeSize = BaseHelper.getRotatedScaledSize(this.stageSize, this.zoom, this.rotationAngle);
         const middlePoint = BaseHelper.getRotatedScaledRelativeMiddlePoint(obj.size, obj.stage.scale(), this.rotationAngle);
         const area = obj.getWorkingArea();
         const rotatedCoords = BaseHelper.getRotatedCoords(area.x, area.y, this.rotationAngle);
-        
+
         const position = {
             x: relativeSize.width / 2 - obj.stage.offsetX() * this.zoom + rotatedCoords.x * this.zoom - middlePoint.x,
             y: relativeSize.height / 2 - obj.stage.offsetY() * this.zoom + rotatedCoords.y * this.zoom - middlePoint.y
@@ -283,7 +293,7 @@ export class Artboard extends Abstract {
         obj.stage.position(position);
         obj.stage.draw();
     }
-    
+
     setParentSize () {
         if (!this.frontStage)
             return;
@@ -308,7 +318,7 @@ export class Artboard extends Abstract {
 
         const main = this.backStage.stage;
         const front = this.frontStage.stage;
-        
+
         main.position(front.position());
         main.offset(front.offset());
         const newSize = {
@@ -322,7 +332,7 @@ export class Artboard extends Abstract {
             y: relativeSize.height / 2 - middlePoint.y
         };
         const offset = BaseHelper.getRotatedCoords(diff.x, diff.y, 0 - this.rotationAngle);
-        
+
         main.size(newSize);
         main.offset({
             x: offset.x / this.zoom,
@@ -330,13 +340,13 @@ export class Artboard extends Abstract {
         });
         main.batchDraw();
     }
-    
+
     setFrontImgSize () {
         const size = BaseHelper.getRotatedScaledSize(this.stageSize, this.zoom, 0);//this.getZoomedSize(this.boardStage.stage, this.zoom);
         this.frontImgElem.style.width = Math.ceil(size.width) + 'px';
         this.frontImgElem.style.height = Math.ceil(size.height) + 'px';
     }
-    
+
     setScroll () {
         const scrollDiff = {
             x: this.mainElem.scrollWidth - this.mainElem.clientWidth,

@@ -33,18 +33,30 @@
                 <fieldset class="card bg-light h-100 p-3">
                     <legend class="fieldset-legend text-muted">{{ __('Customization Tools') }}</legend>
 
-                    <div class="form-group">
-                        <label class="form-control-label h6 mb-1" for="quasi_canvas_type">{{ __('Canvas Type') }}</label>
-                        <select name="canvas_type" id="quasi_canvas_type"
-                                class="custom-select{{ $errors->has('canvas_type') ? ' is-invalid' : '' }}">
-                            @foreach(\App\Product\CanvasType::getAllOptions() as $value => $label)
-                                <option value="{{ $value }}" @if ($value == ($product->canvas_type ?? '')) selected @endif>
-                                    {{ $label }}
-                                </option>
-                            @endforeach
-                        </select>
-                        <div class="invalid-feedback" role="alert">{{ $errors->first('canvas_type') }}</div>
+                    <div class="form-row">
+                        <div class="form-group col-12 col-md-12">
+                            <label class="form-control-label h6 mb-1" for="quasi_canvas_type">{{ __('Canvas Type') }}</label>
+                            <select name="canvas_type" id="quasi_canvas_type"
+                                    class="custom-select{{ $errors->has('canvas_type') ? ' is-invalid' : '' }}">
+                                @foreach(\App\Product\CanvasType::getAllOptions() as $value => $label)
+                                    <option value="{{ $value }}" @if ($value == ($product->canvas_type ?? '')) selected @endif>
+                                        {{ $label }}
+                                    </option>
+                                @endforeach
+                            </select>
+                            <div class="invalid-feedback" role="alert">{{ $errors->first('canvas_type') }}</div>
+                        </div>
+                        <div class="form-group col-12 col-md-12">
+                            <div class="custom-control custom-checkbox">
+                                <input type="checkbox" name="export_with_background" id="quasi_export_with_background"
+                                       class="custom-control-input"
+                                       value="1" @if (old('export_with_background', $product->export_with_background ?? false )) checked="checked" @endif />
+                                <label class="custom-control-label" for="quasi_export_with_background">{{ __('Export Result with Background') }}</label>
+                            </div>
+                            <div class="invalid-feedback" role="alert">{{ $errors->first('export_with_background') }}</div>
+                        </div>
                     </div>
+                    <hr />
                     <div class="form-row">
                         <div class="form-group col-12 col-md-6">
                             <label class="form-control-label h6 mb-1" for="quasi_init_direct">{{ __('Initial Direction') }}</label>

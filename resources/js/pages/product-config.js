@@ -17,6 +17,7 @@ class ProductConfigPage extends adminQuasiTool {
             bgColor: $('#quasi_init_back_color', form),
             layersList: $('#quasi_show_layers_list', form),
             bgTool: $('#quasi_enable_background', form),
+            exportWithBg: $('#quasi_export_with_background', form),
             addImageTool: $('#quasi_enable_add_image', form),
             addTextTool: $('#quasi_enable_add_text', form),
             cbnTool: $('#quasi_color_by_number', form),
@@ -54,7 +55,8 @@ class ProductConfigPage extends adminQuasiTool {
             layersList: '1',
             bgTool: '1',
             addImageTool: '1',
-            addTextTool: '1'
+            addTextTool: '1',
+            exportWithBg: true
         };
         map[this.quasiTool.BaseEnums.TYPE.GRIPTAPE] = {
             direction: this.quasiTool.BaseEnums.DIRECTION.VERTICAL,
@@ -62,7 +64,8 @@ class ProductConfigPage extends adminQuasiTool {
             layersList: '1',
             bgTool: '1',
             addImageTool: '1',
-            addTextTool: '1'
+            addTextTool: '1',
+            exportWithBg: true
         };
         map[this.quasiTool.BaseEnums.TYPE.TSHIRT] = {
             direction: this.quasiTool.BaseEnums.DIRECTION.VERTICAL,
@@ -70,7 +73,26 @@ class ProductConfigPage extends adminQuasiTool {
             layersList: '0',
             bgTool: '1',
             addImageTool: '0',
-            addTextTool: '0'
+            addTextTool: '0',
+            exportWithBg: false
+        };
+        map[this.quasiTool.BaseEnums.TYPE.HOODIE] = {
+            direction: this.quasiTool.BaseEnums.DIRECTION.VERTICAL,
+            bgColor: '',
+            layersList: '0',
+            bgTool: '1',
+            addImageTool: '0',
+            addTextTool: '0',
+            exportWithBg: false
+        };
+        map[this.quasiTool.BaseEnums.TYPE.LONG_SLEEVE] = {
+            direction: this.quasiTool.BaseEnums.DIRECTION.VERTICAL,
+            bgColor: '',
+            layersList: '0',
+            bgTool: '1',
+            addImageTool: '0',
+            addTextTool: '0',
+            exportWithBg: false
         };
         map[this.quasiTool.BaseEnums.TYPE.PANTS] = {
             direction: this.quasiTool.BaseEnums.DIRECTION.VERTICAL,
@@ -78,13 +100,19 @@ class ProductConfigPage extends adminQuasiTool {
             layersList: '1',
             bgTool: '1',
             addImageTool: '1',
-            addTextTool: '1'
+            addTextTool: '1',
+            exportWithBg: true
         };
 
         typeField.on('change', () => {
             const typeConf = map[typeField.val()] || {};
             for (let fieldName in typeConf) {
-                this.formFields[fieldName].val(typeConf[fieldName]);
+                const formField = this.formFields[fieldName];
+                if (formField.is('input[type="checkbox"]')) {
+                    formField.attr('checked', typeConf[fieldName]);
+                } else {
+                    formField.val(typeConf[fieldName]);
+                }
             }
         });
 
