@@ -7,17 +7,17 @@ export class ArtboardTabsCollection extends Collection {
     initialize (models, options) {
         this.models = models || [];
         this.Model = Model;
-        
+
         this.populateFromData(options.tabs, options.items || []);
-        
+
         this.activeTabModel = null;
         this.setActiveTab(this.at(0));
-        
+
         app.artboard.on('clear:all', this.clearAllTabs, this);
-        
+
         return this;
     }
-    
+
     populateFromData (tabs, savedData) {
         tabs.forEach((tab) => {
             this.add(new Model({
@@ -32,11 +32,11 @@ export class ArtboardTabsCollection extends Collection {
             }));
         });
     }
-    
+
     changeActiveTab (activeName) {
         if (this.activeTabModel && this.activeTabModel.get('name') === activeName)
             return;
-        
+
         const newActive = this.findModelByName(activeName);
         if (!newActive)
             return;
@@ -48,7 +48,7 @@ export class ArtboardTabsCollection extends Collection {
             this.saveActiveTabData();
             this.activeTabModel.set('active', false);
         }
-        
+
         // set new tab active
         this.setActiveTab(newActive);
 
@@ -58,7 +58,7 @@ export class ArtboardTabsCollection extends Collection {
 
         app.main.toggleOverlay(false);
     }
-    
+
     saveActiveTabData () {
         const tabData = app.itemsCollection.convertToJSON();
         const tabPreview = app.artboard.convertToPreview({ width: 200, height: 200 });
@@ -74,15 +74,20 @@ export class ArtboardTabsCollection extends Collection {
     }
 
     setActiveTab (tabModel) {
-        // clear artboard & restore new tab data
-        const newData = tabModel.get('savedData');
+        // clear artboard
         app.itemsCollection.clear();
+
+        // refresh artboard view based on new tab
+        this.activeTabModel = tabModel;
+        app.artboard.refreshArtboardFrontBack();
+
+        // restore new tab data
+        const newData = tabModel.get('savedData');
         if (newData && newData.items && (newData.items || []).length) {
             app.itemsCollection.restoreSavedData(newData.items);
         }
 
         // set new tab active
-        this.activeTabModel = tabModel;
         tabModel.set('active', true);
     }
 
@@ -102,17 +107,17 @@ export class ArtboardTabsCollection extends Collection {
             app.main.navigateHome();
         }
     }
-    
+
     clearAllTabs () {
         const models = this.getModelsArray();
         models.forEach((model) => {
             model.set('savedData', null);
             model.set('preview', null);
         });
-        
+
         this.changeActiveTab(models[0].get('name'));
         this.trigger('refresh');
-        
+
         if (app.router.currentRoute !== app.router.ROUTE_PATH.MAIN) {
             app.main.navigateHome();
         }
@@ -121,7 +126,7 @@ export class ArtboardTabsCollection extends Collection {
     findModelByName (name) {
         return this.getModelsArray().find(x => x.get('name') === name);
     }
-    
+
     convertToJSON () {
         this.saveActiveTabData();
 

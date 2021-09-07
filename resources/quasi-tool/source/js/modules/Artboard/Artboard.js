@@ -280,6 +280,18 @@ export class Artboard extends Abstract {
         this.setFrontImgSize();
     }
 
+    refreshArtboardFrontBack () {
+        // refresh guideline image
+        this.backStage.setBackgroundColor(this.background.hex);
+
+        // refresh working area
+        this.centerStageAfterRotation(this.frontStage);
+        const newSize = BaseHelper.getRotatedScaledSize(this.stageSize, this.zoom, this.rotationAngle);
+        this.frontStage.stage.size(newSize);
+
+        this.refreshArtboardView();
+    }
+
     centerStageAfterRotation (obj) {
         const relativeSize = BaseHelper.getRotatedScaledSize(this.stageSize, this.zoom, this.rotationAngle);
         const middlePoint = BaseHelper.getRotatedScaledRelativeMiddlePoint(obj.size, obj.stage.scale(), this.rotationAngle);
