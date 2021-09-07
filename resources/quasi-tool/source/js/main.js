@@ -25,6 +25,9 @@ export const BaseEnums = Object.freeze({
         TSHIRT: 'T-SHIRT',
         HOODIE: 'HOODIE',
         LONG_SLEEVE: 'LONG-SLEEVE',
+        TSHIRT_FULL: 'T-SHIRT-FULL',
+        HOODIE_FULL: 'HOODIE-FULL',
+        LONG_SLEEVE_FULL: 'LONG-SLEEVE-FULL',
         PANTS: 'PANTS',
         UNDEFINED: 'UNDEFINED',
         TOOL_POPUP: 'TOOL_POPUP'
@@ -79,6 +82,48 @@ export const BaseEnums = Object.freeze({
             }
         },
         'LONG-SLEEVE': {
+            SIZE_ORIG: {
+                width: 6206,
+                height: 4978
+            },
+            SIZE_INIT: {
+                width: 500,
+                height: 4978 / (6206 / 500)
+            },
+            ZOOM: {
+                min: 0.8,
+                max: 6
+            }
+        },
+        'T-SHIRT-FULL': {
+            SIZE_ORIG: {
+                width: 5526,
+                height: 4978
+            },
+            SIZE_INIT: {
+                width: 500,
+                height: 4978 / (5431 / 500)
+            },
+            ZOOM: {
+                min: 0.8,
+                max: 6
+            }
+        },
+        'HOODIE-FULL': {
+            SIZE_ORIG: {
+                width: 3542,
+                height: 4978
+            },
+            SIZE_INIT: {
+                width: 500,
+                height: 4978 / (3542 / 500)
+            },
+            ZOOM: {
+                min: 0.8,
+                max: 6
+            }
+        },
+        'LONG-SLEEVE-FULL': {
             SIZE_ORIG: {
                 width: 6206,
                 height: 4978

@@ -62,6 +62,36 @@ export class FrontStageWrapper extends BaseStageWrapper {
                 obj.width = this.size.width - obj.x * 2;
                 obj.height = this.size.height * 0.942 - obj.y;
                 break;
+            case app.enums.TYPE.TSHIRT_FULL:
+                obj = {
+                    x: this.size.width * 663/2326,
+                    y: this.size.height * 355/2095,
+                    width: this.size.width * 1000/2326,
+                    height: this.size.height * 1123/2095
+                };
+
+                const activeTab = app.config.tabs && app.tabsCollection ? app.tabsCollection.activeTabModel.get('name') : null;
+                switch (activeTab) {
+                    case "back":
+                        obj.x = this.size.width * 663/2326;
+                        obj.y = this.size.height * 290/2095;
+                        obj.width = this.size.width * 1000/2326;
+                        obj.height = this.size.height * 1123/2095;
+                        break;
+                    case "left-sleeve":
+                        obj.x = this.size.width * 1021/2284;
+                        obj.y = this.size.height * 484/2057;
+                        obj.width = this.size.width * 284/2284;
+                        obj.height = this.size.height * 419/2057;
+                        break;
+                    case "right-sleeve":
+                        obj.x = this.size.width * 978/2284;
+                        obj.y = this.size.height * 484/2057;
+                        obj.width = this.size.width * 284/2284;
+                        obj.height = this.size.height * 419/2057;
+                        break;
+                }
+                break;
             default:
                 obj = super.getWorkingArea();
                 break;
