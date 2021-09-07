@@ -151,6 +151,12 @@
             margin-left: -1px;
           }
 
+          & > img {
+              display: block;
+              max-width: 100px;
+              max-height: 80px;
+          }
+
           .tab-item-info {
             min-width: 85px;
             margin-left: 10px;
