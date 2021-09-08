@@ -111,16 +111,16 @@ export const BaseEnums = Object.freeze({
         },
         'HOODIE-FULL': {
             SIZE_ORIG: {
-                width: 3542,
-                height: 4978
+                width: 3982,
+                height: 4803
             },
             SIZE_INIT: {
                 width: 500,
-                height: 4978 / (3542 / 500)
+                height: 4803 / (3982 / 500)
             },
             ZOOM: {
-                min: 0.8,
-                max: 6
+                min: 0.5,
+                max: 4
             }
         },
         'LONG-SLEEVE-FULL': {

@@ -92,6 +92,36 @@ export class FrontStageWrapper extends BaseStageWrapper {
                         break;
                 }
                 break;
+            case app.enums.TYPE.HOODIE_FULL:
+                obj = {
+                    x: this.size.width * 379/1604,
+                    y: this.size.height * 402/1935,
+                    width: this.size.width * 846/1604,
+                    height: this.size.height * 604.5/1935
+                };
+
+                const hoodieTab = app.config.tabs && app.tabsCollection ? app.tabsCollection.activeTabModel.get('name') : null;
+                switch (hoodieTab) {
+                    case "back":
+                        obj.x = this.size.width * 379/1604;
+                        obj.y = this.size.height * 473/1935;
+                        obj.width = this.size.width * 846/1604;
+                        obj.height = this.size.height * 967/1935;
+                        break;
+                    case "left-sleeve":
+                        obj.x = this.size.width * 635/1604;
+                        obj.y = this.size.height * 444.5/1935;
+                        obj.width = this.size.width * 322.5/1604;
+                        obj.height = this.size.height * 1225/1935;
+                        break;
+                    case "right-sleeve":
+                        obj.x = this.size.width * 652/1604;
+                        obj.y = this.size.height * 444.5/1935;
+                        obj.width = this.size.width * 322.5/1604;
+                        obj.height = this.size.height * 1225/1935;
+                        break;
+                }
+                break;
             default:
                 obj = super.getWorkingArea();
                 break;
