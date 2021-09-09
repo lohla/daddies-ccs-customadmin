@@ -125,12 +125,12 @@ export const BaseEnums = Object.freeze({
         },
         'LONG-SLEEVE-FULL': {
             SIZE_ORIG: {
-                width: 6206,
+                width: 6150,
                 height: 4978
             },
             SIZE_INIT: {
                 width: 500,
-                height: 4978 / (6206 / 500)
+                height: 4978 / (6150 / 500)
             },
             ZOOM: {
                 min: 0.8,

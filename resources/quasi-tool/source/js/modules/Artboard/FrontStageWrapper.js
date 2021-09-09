@@ -122,6 +122,36 @@ export class FrontStageWrapper extends BaseStageWrapper {
                         break;
                 }
                 break;
+            case app.enums.TYPE.LONG_SLEEVE_FULL:
+                obj = {
+                    x: this.size.width * 795/2591,
+                    y: this.size.height * 345/2097,
+                    width: this.size.width * 1000/2591,
+                    height: this.size.height * 1142.5/2097
+                };
+
+                const longSleeveTab = app.config.tabs && app.tabsCollection ? app.tabsCollection.activeTabModel.get('name') : null;
+                switch (longSleeveTab) {
+                    case "back":
+                        obj.x = this.size.width * 796/2591;
+                        obj.y = this.size.height * 276/2097;
+                        obj.width = this.size.width * 1000/2591;
+                        obj.height = this.size.height * 1142.5/2097;
+                        break;
+                    case "left-sleeve":
+                        obj.x = this.size.width * 1122/2565;
+                        obj.y = this.size.height * 566/2076;
+                        obj.width = this.size.width * 306.75/2565;
+                        obj.height = this.size.height * 1168/2076;
+                        break;
+                    case "right-sleeve":
+                        obj.x = this.size.width * 1139/2565;
+                        obj.y = this.size.height * 566/2076;
+                        obj.width = this.size.width * 306.75/2565;
+                        obj.height = this.size.height * 1168/2076;
+                        break;
+                }
+                break;
             default:
                 obj = super.getWorkingArea();
                 break;
