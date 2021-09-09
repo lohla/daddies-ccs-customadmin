@@ -79,30 +79,21 @@ class Product extends Model
                 $options['required'] = true;
                 $options['direction'] = Direction::VERTICAL;
                 $options['tools']['artboardDirection'] = false;
-
-                if ($this->enable_background) {
-                    $options['tools']['backgroundSelector'] = ['type' => 'custom', 'label' => __('T-Shirt Color')];
-                }
+                $this->setCustomBackgroundConfig($options);
                 break;
 
             case CanvasType::HOODIE:
                 $options['required'] = true;
                 $options['direction'] = Direction::VERTICAL;
                 $options['tools']['artboardDirection'] = false;
-
-                if ($this->enable_background) {
-                    $options['tools']['backgroundSelector'] = ['type' => 'custom', 'label' => __('Hoodie Color')];
-                }
+                $this->setCustomBackgroundConfig($options);
                 break;
 
             case CanvasType::LONG_SLEEVE:
                 $options['required'] = true;
                 $options['direction'] = Direction::VERTICAL;
                 $options['tools']['artboardDirection'] = false;
-
-                if ($this->enable_background) {
-                    $options['tools']['backgroundSelector'] = ['type' => 'custom', 'label' => __('Long Sleeve Color')];
-                }
+                $this->setCustomBackgroundConfig($options);
                 break;
 
             case CanvasType::PANTS:
@@ -112,10 +103,8 @@ class Product extends Model
                 $options['direction'] = Direction::VERTICAL;
                 $options['tools']['artboardDirection'] = false;
                 $options['tools']['artistSeries'] = false;
+                $this->setCustomBackgroundConfig($options);
 
-                if ($this->enable_background) {
-                    $options['tools']['backgroundSelector'] = ['type' => 'custom', 'label' => __('Pants Color')];
-                }
                 $options['tabs'] = [
                     [
                         "name" => "left-front",
@@ -149,6 +138,138 @@ class Product extends Model
                         "title" => __("Back of leg"),
                         "fullTitle" => __("Back of right leg"),
                         "image" => $this->getSkinUrl('images/quasi-tabs/cuff-right-back.png'),
+                        "preview" => null
+                    ]
+                ];
+                break;
+
+            case CanvasType::T_SHIRT_FULL:
+                $options['required'] = true;
+                $options['direction'] = Direction::VERTICAL;
+                $options['tools']['artboardDirection'] = false;
+                $this->setCustomBackgroundConfig($options);
+
+                $options['tabs'] = [
+                    [
+                        "name" => "front",
+                        "group" => "body",
+                        "title" => __("T-Shirt Front"),
+                        "groupTitle" => "",
+                        "fullTitle" => __("T-Shirt Front"),
+                        "image" => $this->getSkinUrl('images/quasi-tabs/tshirt-front.png'),
+                        "preview" => null
+                    ],
+                    [
+                        "name" => "back",
+                        "group" => "body",
+                        "title" => __("T-Shirt Back"),
+                        "fullTitle" => __("T-Shirt Back"),
+                        "image" => $this->getSkinUrl('images/quasi-tabs/tshirt-back.png'),
+                        "preview" => null
+                    ],
+                    [
+                        "name" => "right-sleeve",
+                        "group" => "sleeve",
+                        "title" => __("Right"),
+                        "groupTitle" => "",
+                        "fullTitle" => __("Right Sleeve"),
+                        "image" => $this->getSkinUrl('images/quasi-tabs/tshirt-right.png'),
+                        "preview" => null
+                    ],
+                    [
+                        "name" => "left-sleeve",
+                        "group" => "sleeve",
+                        "title" => __("Left"),
+                        "fullTitle" => __("Left Sleeve"),
+                        "image" => $this->getSkinUrl('images/quasi-tabs/tshirt-left.png'),
+                        "preview" => null
+                    ]
+                ];
+                break;
+
+            case CanvasType::HOODIE_FULL:
+                $options['required'] = true;
+                $options['direction'] = Direction::VERTICAL;
+                $options['tools']['artboardDirection'] = false;
+                $this->setCustomBackgroundConfig($options);
+
+                $options['tabs'] = [
+                    [
+                        "name" => "front",
+                        "group" => "body",
+                        "title" => __("Hoodie Front"),
+                        "groupTitle" => "",
+                        "fullTitle" => __("Hoodie Front"),
+                        "image" => $this->getSkinUrl('images/quasi-tabs/hoodie-front.png'),
+                        "preview" => null
+                    ],
+                    [
+                        "name" => "back",
+                        "group" => "body",
+                        "title" => __("Hoodie Back"),
+                        "fullTitle" => __("Hoodie Back"),
+                        "image" => $this->getSkinUrl('images/quasi-tabs/hoodie-back.png'),
+                        "preview" => null
+                    ],
+                    [
+                        "name" => "right-sleeve",
+                        "group" => "sleeve",
+                        "title" => __("Right"),
+                        "groupTitle" => "",
+                        "fullTitle" => __("Right Sleeve"),
+                        "image" => $this->getSkinUrl('images/quasi-tabs/hoodie-right.png'),
+                        "preview" => null
+                    ],
+                    [
+                        "name" => "left-sleeve",
+                        "group" => "sleeve",
+                        "title" => __("Left"),
+                        "fullTitle" => __("Left Sleeve"),
+                        "image" => $this->getSkinUrl('images/quasi-tabs/hoodie-left.png'),
+                        "preview" => null
+                    ]
+                ];
+                break;
+
+            case CanvasType::LONG_SLEEVE_FULL:
+                $options['required'] = true;
+                $options['direction'] = Direction::VERTICAL;
+                $options['tools']['artboardDirection'] = false;
+                $this->setCustomBackgroundConfig($options);
+
+                $options['tabs'] = [
+                    [
+                        "name" => "front",
+                        "group" => "body",
+                        "title" => __("Long Sleeve Front"),
+                        "groupTitle" => "",
+                        "fullTitle" => __("Long Sleeve Front"),
+                        "image" => $this->getSkinUrl('images/quasi-tabs/long-sleeve-front.png'),
+                        "preview" => null
+                    ],
+                    [
+                        "name" => "back",
+                        "group" => "body",
+                        "title" => __("Long Sleeve Back"),
+                        "fullTitle" => __("Long Sleeve Back"),
+                        "image" => $this->getSkinUrl('images/quasi-tabs/long-sleeve-back.png'),
+                        "preview" => null
+                    ],
+                    [
+                        "name" => "right-sleeve",
+                        "group" => "sleeve",
+                        "title" => __("Right"),
+                        "groupTitle" => "",
+                        "fullTitle" => __("Right Sleeve"),
+                        "image" => $this->getSkinUrl('images/quasi-tabs/long-sleeve-right.png'),
+                        "preview" => null
+                    ],
+                    [
+                        "name" => "left-sleeve",
+                        "group" => "sleeve",
+                        "title" => __("Left"),
+                        "fullTitle" => __("Left Sleeve"),
+                        "image" => $this->getSkinUrl('images/quasi-tabs/long-sleeve-left.png'),
                         "preview" => null
                     ]
                 ];
@@ -290,6 +411,31 @@ class Product extends Model
         }
 
         return false;
+    }
+
+    protected function setCustomBackgroundConfig(array &$options) {
+        if ($this->enable_background) {
+            $title = '';
+            switch ($this->canvas_type) {
+                case CanvasType::T_SHIRT:
+                case CanvasType::T_SHIRT_FULL:
+                    $title = 'T-Shirt';
+                    break;
+                case CanvasType::HOODIE:
+                case CanvasType::HOODIE_FULL:
+                    $title = 'Hoodie';
+                    break;
+                case CanvasType::LONG_SLEEVE:
+                case CanvasType::LONG_SLEEVE_FULL:
+                    $title = 'Long Sleeve';
+                    break;
+                case CanvasType::PANTS:
+                    $title = 'Pants';
+                    break;
+            }
+
+            $options['tools']['backgroundSelector'] = ['type' => 'custom', 'label' => __($title . ' Color')];
+        }
     }
 
     protected function getSkinUrl(string $path)

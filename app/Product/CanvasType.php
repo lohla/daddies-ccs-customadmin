@@ -12,6 +12,9 @@ class CanvasType
     const T_SHIRT = 'T-SHIRT';
     const HOODIE = 'HOODIE';
     const LONG_SLEEVE = 'LONG-SLEEVE';
+    const T_SHIRT_FULL = 'T-SHIRT-FULL';
+    const HOODIE_FULL = 'HOODIE-FULL';
+    const LONG_SLEEVE_FULL = 'LONG-SLEEVE-FULL';
     const TOP_GRAPHIC = 'TOP_GRAPHIC';
     const PANTS = 'PANTS';
 
@@ -19,12 +22,15 @@ class CanvasType
     {
         return [
             '' => '',
-            self::SKATEBOARD => 'Skateboard',
-            self::GRIPTAPE => 'Griptape',
-            self::T_SHIRT => 'T-Shirt',
-            self::HOODIE => 'Hoodie',
-            self::LONG_SLEEVE => 'Long Sleeve',
-            self::PANTS => 'Cuff (Pants)',
+            self::SKATEBOARD => __('Skateboard'),
+            self::GRIPTAPE => __('Griptape'),
+            self::T_SHIRT => __('T-Shirt'),
+            self::HOODIE => __('Hoodie'),
+            self::LONG_SLEEVE => __('Long Sleeve'),
+            self::T_SHIRT_FULL => __('Total T-Shirt'),
+            self::HOODIE_FULL => __('Total Hoodie'),
+            self::LONG_SLEEVE_FULL => __('Total Long Sleeve'),
+            self::PANTS => __('Cuff (Pants)'),
         ];
     }
 }
