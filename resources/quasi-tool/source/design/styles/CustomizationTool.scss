@@ -71,13 +71,16 @@
           background-image: url("../images/stage-board-image.png");
           z-index: 6;
         }
-        &.bct_t-shirt_front_img {
+        &.bct_t-shirt_front_img,
+        &.bct_t-shirt-full_front_img {
           background-image: url("../images/stage-tshirt-image.png");
         }
-        &.bct_hoodie_front_img {
+        &.bct_hoodie_front_img,
+        &.bct_hoodie-full_front_img {
           background-image: url("../images/stage-hoodie-image.png");
         }
-        &.bct_long-sleeve_front_img {
+        &.bct_long-sleeve_front_img,
+        &.bct_long-sleeve-full_front_img {
           background-image: url("../images/stage-long-sleeve-image.png");
         }
         &.bct_griptape_front_img {
