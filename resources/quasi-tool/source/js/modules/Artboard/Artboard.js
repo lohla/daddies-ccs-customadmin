@@ -305,10 +305,19 @@ export class Artboard extends Abstract {
         // refresh guideline image
         this.backStage.setBackgroundColor(this.background.hex);
 
-        // refresh working area
+        // refresh working area size & position
         this.centerStageAfterRotation(this.frontStage);
         const newSize = BaseHelper.getRotatedScaledSize(this.stageSize, this.zoom, this.rotationAngle);
         this.frontStage.stage.size(newSize);
+
+        // refresh working area background
+        if (this.frontStage.background) {
+            const workingArea = this.frontStage.getWorkingArea();
+            this.frontStage.background.size({
+                width: workingArea.width,
+                height: workingArea.height
+            });
+        }
 
         this.refreshArtboardView();
     }

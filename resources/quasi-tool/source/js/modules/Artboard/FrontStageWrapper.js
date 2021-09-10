@@ -29,6 +29,7 @@ export class FrontStageWrapper extends BaseStageWrapper {
     getWorkingArea () {
         let obj;
 
+        const activeTab = app.config.tabs && app.tabsCollection ? app.tabsCollection.activeTabModel.get('name') : null;
         switch (this.type) {
             case app.enums.TYPE.TSHIRT:
                 obj = {
@@ -70,8 +71,7 @@ export class FrontStageWrapper extends BaseStageWrapper {
                     height: this.size.height * 1124/2095
                 };
 
-                const tshirtTab = app.config.tabs && app.tabsCollection ? app.tabsCollection.activeTabModel.get('name') : null;
-                switch (tshirtTab) {
+                switch (activeTab) {
                     case "back":
                         obj.x = this.size.width * 663/2326;
                         obj.y = this.size.height * 290/2095;
@@ -100,8 +100,7 @@ export class FrontStageWrapper extends BaseStageWrapper {
                     height: this.size.height * 604.5/1935
                 };
 
-                const hoodieTab = app.config.tabs && app.tabsCollection ? app.tabsCollection.activeTabModel.get('name') : null;
-                switch (hoodieTab) {
+                switch (activeTab) {
                     case "back":
                         obj.x = this.size.width * 379/1604;
                         obj.y = this.size.height * 473/1935;
@@ -130,8 +129,7 @@ export class FrontStageWrapper extends BaseStageWrapper {
                     height: this.size.height * 1142.5/2097
                 };
 
-                const longSleeveTab = app.config.tabs && app.tabsCollection ? app.tabsCollection.activeTabModel.get('name') : null;
-                switch (longSleeveTab) {
+                switch (activeTab) {
                     case "back":
                         obj.x = this.size.width * 796/2591;
                         obj.y = this.size.height * 276/2097;
@@ -160,12 +158,13 @@ export class FrontStageWrapper extends BaseStageWrapper {
         return obj;
     }
     getBackgroundShape () {
+        const area = this.getWorkingArea();
         return new Rect({
             x: 0,
             y: 0,
             fill: this.fillColor,
-            width: this.stage.width(),
-            height: this.stage.height()
+            width: area.width,
+            height: area.height
         });
     }
     setStageShape (ctx) {
