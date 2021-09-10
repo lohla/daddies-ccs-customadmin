@@ -55,7 +55,7 @@ export const BaseEnums = Object.freeze({
         },
         'T-SHIRT': {
             SIZE_ORIG: {
-                width: 5431,
+                width: 5526,
                 height: 4978
             },
             SIZE_INIT: {
@@ -69,12 +69,12 @@ export const BaseEnums = Object.freeze({
         },
         'HOODIE': {
             SIZE_ORIG: {
-                width: 3542,
-                height: 4978
+                width: 3982,
+                height: 4803
             },
             SIZE_INIT: {
                 width: 500,
-                height: 4978 / (3542 / 500)
+                height: 4803 / (3982 / 500)
             },
             ZOOM: {
                 min: 0.8,

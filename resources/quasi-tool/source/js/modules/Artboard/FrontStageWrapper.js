@@ -32,19 +32,19 @@ export class FrontStageWrapper extends BaseStageWrapper {
         switch (this.type) {
             case app.enums.TYPE.TSHIRT:
                 obj = {
-                    x: this.size.width * 0.25,
-                    y: this.size.height * 0.15
+                    x: this.size.width * 663/2326,
+                    y: this.size.height * 355/2095,
+                    width: this.size.width * 1000/2326,
+                    height: this.size.height * 1124/2095
                 };
-                obj.width = this.size.width - obj.x * 2;
-                obj.height = this.size.height * 0.9 - obj.y;
                 break;
             case app.enums.TYPE.HOODIE:
                 obj = {
-                    x: this.size.width * 0.256,
-                    y: this.size.height * 0.1795
+                    x: this.size.width * 379/1604,
+                    y: this.size.height * 402/1935,
+                    width: this.size.width * 846/1604,
+                    height: this.size.height * 604.5/1935
                 };
-                obj.width = this.size.width - obj.x * 2;
-                obj.height = this.size.height * 0.3715;
                 break;
             case app.enums.TYPE.LONG_SLEEVE:
                 obj = {
