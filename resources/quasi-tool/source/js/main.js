@@ -507,26 +507,29 @@ export class Main {
         app.itemsCollection.removeTransformers();
         app.router.navigate(app.router.ROUTE_PATH.MAIN);
 
-        if(modalElement) {
+        if (modalElement) {
             modalElement.remove();
         }
     }
 
     destroy () {
-        app.router = null;
-
-        app.itemsCollection.removeTransformers();
-        app.itemsCollection.destroy();
-
         if (app.tabsCollection) {
+            app.tabsCollection.clearAllTabs();
             app.tabsCollection.destroy();
+        }
+        if (app.artboardTabsView) {
+            app.artboardTabsView.destroy();
         }
 
         if (app.toolPopup) {
             app.toolPopup.destroy();
         }
 
+        app.itemsCollection.removeTransformers();
+        app.itemsCollection.destroy();
+
         app.artboard.destroy();
+        app.router = null;
 
         this.el.innerHTML = '';
     }
