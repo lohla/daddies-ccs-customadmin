@@ -109,6 +109,7 @@
       align-items: stretch;
       justify-content: stretch;
       padding: 20px 15px 40px 15px;
+      visibility: hidden;
       overflow-x: auto;
       z-index: 1;
 
@@ -193,6 +194,12 @@
             }
           }
         }
+      }
+    }
+
+    &.bct_main_with_tabs {
+      .bct_artboard_tabs_wrapper {
+        visibility: visible;
       }
     }
   }

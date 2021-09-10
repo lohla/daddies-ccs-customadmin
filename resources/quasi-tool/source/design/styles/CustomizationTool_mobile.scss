@@ -73,6 +73,12 @@
           }
         }
       }
+
+        &.bct_main_with_tabs {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: flex-end;
+      }
     }
 
     .bct_sidebar {

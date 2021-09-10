@@ -105,8 +105,8 @@ export const BaseEnums = Object.freeze({
                 height: 4978 / (5431 / 500)
             },
             ZOOM: {
-                min: 0.8,
-                max: 6
+                min: 0.6,
+                max: 5
             }
         },
         'HOODIE-FULL': {
@@ -133,7 +133,7 @@ export const BaseEnums = Object.freeze({
                 height: 4978 / (6150 / 500)
             },
             ZOOM: {
-                min: 0.8,
+                min: 0.6,
                 max: 6
             }
         },
@@ -284,7 +284,8 @@ export class Main {
             frontStageElem: this.el.querySelector('.bct_canvas_front'),
             frontImgElem: this.el.querySelector('.bct_canvas_front_img'),
             type: config.type || BaseEnums.TYPE.SKATEBOARD,
-            direction: config.direction || BaseEnums.DIRECTION.VERTICAL
+            direction: config.direction || BaseEnums.DIRECTION.VERTICAL,
+            hasTabs: (config.tabs || []).length > 1
         });
 
         /**

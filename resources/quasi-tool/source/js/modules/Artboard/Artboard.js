@@ -21,8 +21,13 @@ export class Artboard extends Abstract {
         this.stageSize = app.enums.STAGE[this.type].SIZE_INIT;
         this.mainElem = options.mainElem;
         this.parentElem = options.parentElem;
+        this.hasTabs = options.hasTabs;
         this.frontImgElem = options.frontImgElem;
         this.background = this.getBackgroundObjectByConfig();
+
+        if (options.hasTabs) {
+            this.mainElem.classList.add('bct_main_with_tabs');
+        }
 
         this.backStage = new BackStageWrapper({
             type: this.type,
@@ -70,6 +75,19 @@ export class Artboard extends Abstract {
         }
 
         return bgObj;
+    }
+
+    getTabsElementSize () {
+        const tabsElem = this.hasTabs ? this.mainElem.querySelector('.bct_artboard_tabs_wrapper') : null;
+
+        if (!tabsElem) {
+            return { width: 0, height: 0 }
+        }
+
+        return {
+            width: tabsElem.clientWidth,
+            height: tabsElem.clientHeight
+        }
     }
 
     setZoom (zoom) {
@@ -121,12 +139,15 @@ export class Artboard extends Abstract {
             return zoom;
         };
 
+        const screenW = this.mainElem.clientWidth;
+        const screenH = this.mainElem.clientHeight - this.getTabsElementSize().height;
+
         const size1 = dimensions.height * this.minParentSizePercents.y;
-        const fitSize1 = isVertical ? this.mainElem.clientHeight : this.mainElem.clientWidth;
+        const fitSize1 = isVertical ? screenH : screenW;
         const zoom1 = getZoom(fitSize1, size1);
 
         const size2 = dimensions.width * this.minParentSizePercents.x;
-        const fitSize2 = isVertical ? this.mainElem.clientWidth : this.mainElem.clientHeight;
+        const fitSize2 = isVertical ? screenW : screenH;
         const zoom2 = getZoom(fitSize2, size2);
 
         return Math.min(zoom1, zoom2);
@@ -314,7 +335,7 @@ export class Artboard extends Abstract {
 
         const minSize = {
             width: Math.round(Math.max(size.width * this.minParentSizePercents.x, this.mainElem.clientWidth)),
-            height: Math.round(Math.max(size.height * this.minParentSizePercents.y, this.mainElem.clientHeight))
+            height: Math.round(Math.max(size.height * this.minParentSizePercents.y, this.mainElem.clientHeight)) - this.getTabsElementSize().height
         };
 
         if (this.parentElem.clientWidth != minSize.width || this.parentElem.clientHeight != minSize.height) {
