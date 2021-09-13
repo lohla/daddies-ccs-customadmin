@@ -25,6 +25,9 @@ export const BaseEnums = Object.freeze({
         TSHIRT: 'T-SHIRT',
         HOODIE: 'HOODIE',
         LONG_SLEEVE: 'LONG-SLEEVE',
+        TSHIRT_FULL: 'T-SHIRT-FULL',
+        HOODIE_FULL: 'HOODIE-FULL',
+        LONG_SLEEVE_FULL: 'LONG-SLEEVE-FULL',
         PANTS: 'PANTS',
         UNDEFINED: 'UNDEFINED',
         TOOL_POPUP: 'TOOL_POPUP'
@@ -52,7 +55,7 @@ export const BaseEnums = Object.freeze({
         },
         'T-SHIRT': {
             SIZE_ORIG: {
-                width: 5431,
+                width: 5526,
                 height: 4978
             },
             SIZE_INIT: {
@@ -66,12 +69,12 @@ export const BaseEnums = Object.freeze({
         },
         'HOODIE': {
             SIZE_ORIG: {
-                width: 3542,
-                height: 4978
+                width: 3982,
+                height: 4803
             },
             SIZE_INIT: {
                 width: 500,
-                height: 4978 / (3542 / 500)
+                height: 4803 / (3982 / 500)
             },
             ZOOM: {
                 min: 0.8,
@@ -89,6 +92,48 @@ export const BaseEnums = Object.freeze({
             },
             ZOOM: {
                 min: 0.8,
+                max: 6
+            }
+        },
+        'T-SHIRT-FULL': {
+            SIZE_ORIG: {
+                width: 5526,
+                height: 4978
+            },
+            SIZE_INIT: {
+                width: 500,
+                height: 4978 / (5431 / 500)
+            },
+            ZOOM: {
+                min: 0.6,
+                max: 5
+            }
+        },
+        'HOODIE-FULL': {
+            SIZE_ORIG: {
+                width: 3982,
+                height: 4803
+            },
+            SIZE_INIT: {
+                width: 500,
+                height: 4803 / (3982 / 500)
+            },
+            ZOOM: {
+                min: 0.5,
+                max: 4
+            }
+        },
+        'LONG-SLEEVE-FULL': {
+            SIZE_ORIG: {
+                width: 6150,
+                height: 4978
+            },
+            SIZE_INIT: {
+                width: 500,
+                height: 4978 / (6150 / 500)
+            },
+            ZOOM: {
+                min: 0.6,
                 max: 6
             }
         },
@@ -239,7 +284,8 @@ export class Main {
             frontStageElem: this.el.querySelector('.bct_canvas_front'),
             frontImgElem: this.el.querySelector('.bct_canvas_front_img'),
             type: config.type || BaseEnums.TYPE.SKATEBOARD,
-            direction: config.direction || BaseEnums.DIRECTION.VERTICAL
+            direction: config.direction || BaseEnums.DIRECTION.VERTICAL,
+            hasTabs: (config.tabs || []).length > 1
         });
 
         /**
@@ -461,26 +507,29 @@ export class Main {
         app.itemsCollection.removeTransformers();
         app.router.navigate(app.router.ROUTE_PATH.MAIN);
 
-        if(modalElement) {
+        if (modalElement) {
             modalElement.remove();
         }
     }
 
     destroy () {
-        app.router = null;
-
-        app.itemsCollection.removeTransformers();
-        app.itemsCollection.destroy();
-
         if (app.tabsCollection) {
+            app.tabsCollection.clearAllTabs();
             app.tabsCollection.destroy();
+        }
+        if (app.artboardTabsView) {
+            app.artboardTabsView.destroy();
         }
 
         if (app.toolPopup) {
             app.toolPopup.destroy();
         }
 
+        app.itemsCollection.removeTransformers();
+        app.itemsCollection.destroy();
+
         app.artboard.destroy();
+        app.router = null;
 
         this.el.innerHTML = '';
     }

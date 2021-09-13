@@ -287,30 +287,33 @@ var ProductConfigPage = /*#__PURE__*/function (_adminQuasiTool) {
       map[this.quasiTool.BaseEnums.TYPE.TSHIRT] = {
         direction: this.quasiTool.BaseEnums.DIRECTION.VERTICAL,
         bgColor: '',
-        layersList: '0',
+        layersList: '1',
         bgTool: '1',
         addImageTool: '0',
         addTextTool: '0',
         exportWithBg: false
       };
+      map[this.quasiTool.BaseEnums.TYPE.TSHIRT_FULL] = map[this.quasiTool.BaseEnums.TYPE.TSHIRT];
       map[this.quasiTool.BaseEnums.TYPE.HOODIE] = {
         direction: this.quasiTool.BaseEnums.DIRECTION.VERTICAL,
         bgColor: '',
-        layersList: '0',
+        layersList: '1',
         bgTool: '1',
         addImageTool: '0',
         addTextTool: '0',
         exportWithBg: false
       };
+      map[this.quasiTool.BaseEnums.TYPE.HOODIE_FULL] = map[this.quasiTool.BaseEnums.TYPE.HOODIE];
       map[this.quasiTool.BaseEnums.TYPE.LONG_SLEEVE] = {
         direction: this.quasiTool.BaseEnums.DIRECTION.VERTICAL,
         bgColor: '',
-        layersList: '0',
+        layersList: '1',
         bgTool: '1',
         addImageTool: '0',
         addTextTool: '0',
         exportWithBg: false
       };
+      map[this.quasiTool.BaseEnums.TYPE.LONG_SLEEVE_FULL] = map[this.quasiTool.BaseEnums.TYPE.LONG_SLEEVE];
       map[this.quasiTool.BaseEnums.TYPE.PANTS] = {
         direction: this.quasiTool.BaseEnums.DIRECTION.VERTICAL,
         bgColor: '',
@@ -463,6 +466,10 @@ var ProductConfigPage = /*#__PURE__*/function (_adminQuasiTool) {
 
           if (config.tools.backgroundSelector && config.tools.backgroundSelector.type === _this5.quasiTool.BaseEnums.BACKGROUND_SELECTOR_TYPE.CUSTOM) {
             config.tools.backgroundSelector.type = _this5.quasiTool.BaseEnums.BACKGROUND_SELECTOR_TYPE.SIMPLE;
+          }
+
+          if (!config.background) {
+            config.background = '#ffffff';
           }
 
           _this5.openCustomizationPopup(config, function (dataArr, toolCallback) {

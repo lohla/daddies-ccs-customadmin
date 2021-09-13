@@ -29,22 +29,23 @@ export class FrontStageWrapper extends BaseStageWrapper {
     getWorkingArea () {
         let obj;
 
+        const activeTab = app.config.tabs && app.tabsCollection ? app.tabsCollection.activeTabModel.get('name') : null;
         switch (this.type) {
             case app.enums.TYPE.TSHIRT:
                 obj = {
-                    x: this.size.width * 0.25,
-                    y: this.size.height * 0.15
+                    x: this.size.width * 663/2326,
+                    y: this.size.height * 355/2095,
+                    width: this.size.width * 1000/2326,
+                    height: this.size.height * 1124/2095
                 };
-                obj.width = this.size.width - obj.x * 2;
-                obj.height = this.size.height * 0.9 - obj.y;
                 break;
             case app.enums.TYPE.HOODIE:
                 obj = {
-                    x: this.size.width * 0.256,
-                    y: this.size.height * 0.1795
+                    x: this.size.width * 379/1604,
+                    y: this.size.height * 402/1935,
+                    width: this.size.width * 846/1604,
+                    height: this.size.height * 604.5/1935
                 };
-                obj.width = this.size.width - obj.x * 2;
-                obj.height = this.size.height * 0.3715;
                 break;
             case app.enums.TYPE.LONG_SLEEVE:
                 obj = {
@@ -62,6 +63,93 @@ export class FrontStageWrapper extends BaseStageWrapper {
                 obj.width = this.size.width - obj.x * 2;
                 obj.height = this.size.height * 0.942 - obj.y;
                 break;
+            case app.enums.TYPE.TSHIRT_FULL:
+                obj = {
+                    x: this.size.width * 663/2326,
+                    y: this.size.height * 355/2095,
+                    width: this.size.width * 1000/2326,
+                    height: this.size.height * 1124/2095
+                };
+
+                switch (activeTab) {
+                    case "back":
+                        obj.x = this.size.width * 663/2326;
+                        obj.y = this.size.height * 290/2095;
+                        obj.width = this.size.width * 1000/2326;
+                        obj.height = this.size.height * 1124/2095;
+                        break;
+                    case "left-sleeve":
+                        obj.x = this.size.width * 1021/2284;
+                        obj.y = this.size.height * 487/2057;
+                        obj.width = this.size.width * 283/2284;
+                        obj.height = this.size.height * 417/2057;
+                        break;
+                    case "right-sleeve":
+                        obj.x = this.size.width * 979/2284;
+                        obj.y = this.size.height * 487/2057;
+                        obj.width = this.size.width * 283/2284;
+                        obj.height = this.size.height * 417/2057;
+                        break;
+                }
+                break;
+            case app.enums.TYPE.HOODIE_FULL:
+                obj = {
+                    x: this.size.width * 379/1604,
+                    y: this.size.height * 402/1935,
+                    width: this.size.width * 846/1604,
+                    height: this.size.height * 604.5/1935
+                };
+
+                switch (activeTab) {
+                    case "back":
+                        obj.x = this.size.width * 379/1604;
+                        obj.y = this.size.height * 473/1935;
+                        obj.width = this.size.width * 846/1604;
+                        obj.height = this.size.height * 967/1935;
+                        break;
+                    case "left-sleeve":
+                        obj.x = this.size.width * 635/1604;
+                        obj.y = this.size.height * 444.5/1935;
+                        obj.width = this.size.width * 322.5/1604;
+                        obj.height = this.size.height * 1225/1935;
+                        break;
+                    case "right-sleeve":
+                        obj.x = this.size.width * 652/1604;
+                        obj.y = this.size.height * 444.5/1935;
+                        obj.width = this.size.width * 322.5/1604;
+                        obj.height = this.size.height * 1225/1935;
+                        break;
+                }
+                break;
+            case app.enums.TYPE.LONG_SLEEVE_FULL:
+                obj = {
+                    x: this.size.width * 795/2591,
+                    y: this.size.height * 345/2097,
+                    width: this.size.width * 1000/2591,
+                    height: this.size.height * 1142.5/2097
+                };
+
+                switch (activeTab) {
+                    case "back":
+                        obj.x = this.size.width * 796/2591;
+                        obj.y = this.size.height * 276/2097;
+                        obj.width = this.size.width * 1000/2591;
+                        obj.height = this.size.height * 1142.5/2097;
+                        break;
+                    case "left-sleeve":
+                        obj.x = this.size.width * 1122/2565;
+                        obj.y = this.size.height * 566/2076;
+                        obj.width = this.size.width * 306.75/2565;
+                        obj.height = this.size.height * 1168/2076;
+                        break;
+                    case "right-sleeve":
+                        obj.x = this.size.width * 1139/2565;
+                        obj.y = this.size.height * 566/2076;
+                        obj.width = this.size.width * 306.75/2565;
+                        obj.height = this.size.height * 1168/2076;
+                        break;
+                }
+                break;
             default:
                 obj = super.getWorkingArea();
                 break;
@@ -70,12 +158,13 @@ export class FrontStageWrapper extends BaseStageWrapper {
         return obj;
     }
     getBackgroundShape () {
+        const area = this.getWorkingArea();
         return new Rect({
             x: 0,
             y: 0,
             fill: this.fillColor,
-            width: this.stage.width(),
-            height: this.stage.height()
+            width: area.width,
+            height: area.height
         });
     }
     setStageShape (ctx) {

@@ -71,13 +71,16 @@
           background-image: url("../images/stage-board-image.png");
           z-index: 6;
         }
-        &.bct_t-shirt_front_img {
+        &.bct_t-shirt_front_img,
+        &.bct_t-shirt-full_front_img {
           background-image: url("../images/stage-tshirt-image.png");
         }
-        &.bct_hoodie_front_img {
+        &.bct_hoodie_front_img,
+        &.bct_hoodie-full_front_img {
           background-image: url("../images/stage-hoodie-image.png");
         }
-        &.bct_long-sleeve_front_img {
+        &.bct_long-sleeve_front_img,
+        &.bct_long-sleeve-full_front_img {
           background-image: url("../images/stage-long-sleeve-image.png");
         }
         &.bct_griptape_front_img {
@@ -109,6 +112,7 @@
       align-items: stretch;
       justify-content: stretch;
       padding: 20px 15px 40px 15px;
+      visibility: hidden;
       overflow-x: auto;
       z-index: 1;
 
@@ -151,6 +155,12 @@
             margin-left: -1px;
           }
 
+          & > img {
+              display: block;
+              max-width: 100px;
+              max-height: 80px;
+          }
+
           .tab-item-info {
             min-width: 85px;
             margin-left: 10px;
@@ -187,6 +197,12 @@
             }
           }
         }
+      }
+    }
+
+    &.bct_main_with_tabs {
+      .bct_artboard_tabs_wrapper {
+        visibility: visible;
       }
     }
   }
