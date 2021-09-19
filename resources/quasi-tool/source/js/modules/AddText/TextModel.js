@@ -69,6 +69,10 @@ export class TextModel extends ItemModel {
                  this.toggleUnderline(textStyle.underline);
              }
 
+             if (textStyle.fontAlignment) {
+                 this.changeFontAlignment(textStyle.fontAlignment);
+             }
+
              if (textStyle.orientation) {
                  this.changeOrientationValue(textStyle.orientation);
                  this.setText();
