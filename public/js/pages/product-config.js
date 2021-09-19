@@ -294,6 +294,7 @@ var ProductConfigPage = /*#__PURE__*/function (_adminQuasiTool) {
         exportWithBg: false
       };
       map[this.quasiTool.BaseEnums.TYPE.TSHIRT_FULL] = map[this.quasiTool.BaseEnums.TYPE.TSHIRT];
+      map[this.quasiTool.BaseEnums.TYPE.TSHIRT_FRONT_BACK] = map[this.quasiTool.BaseEnums.TYPE.TSHIRT];
       map[this.quasiTool.BaseEnums.TYPE.HOODIE] = {
         direction: this.quasiTool.BaseEnums.DIRECTION.VERTICAL,
         bgColor: '',
@@ -304,6 +305,7 @@ var ProductConfigPage = /*#__PURE__*/function (_adminQuasiTool) {
         exportWithBg: false
       };
       map[this.quasiTool.BaseEnums.TYPE.HOODIE_FULL] = map[this.quasiTool.BaseEnums.TYPE.HOODIE];
+      map[this.quasiTool.BaseEnums.TYPE.HOODIE_FRONT_BACK] = map[this.quasiTool.BaseEnums.TYPE.HOODIE];
       map[this.quasiTool.BaseEnums.TYPE.LONG_SLEEVE] = {
         direction: this.quasiTool.BaseEnums.DIRECTION.VERTICAL,
         bgColor: '',
@@ -314,6 +316,7 @@ var ProductConfigPage = /*#__PURE__*/function (_adminQuasiTool) {
         exportWithBg: false
       };
       map[this.quasiTool.BaseEnums.TYPE.LONG_SLEEVE_FULL] = map[this.quasiTool.BaseEnums.TYPE.LONG_SLEEVE];
+      map[this.quasiTool.BaseEnums.TYPE.LONG_SLEEVE_FRONT_BACK] = map[this.quasiTool.BaseEnums.TYPE.LONG_SLEEVE];
       map[this.quasiTool.BaseEnums.TYPE.PANTS] = {
         direction: this.quasiTool.BaseEnums.DIRECTION.VERTICAL,
         bgColor: '',
@@ -540,7 +543,7 @@ var ProductConfigPage = /*#__PURE__*/function (_adminQuasiTool) {
       var changeTypeFunc = function changeTypeFunc() {
         var type = _this6.formFields.canvasType.val(),
             checkboxRow = obj.preview.showCheckbox.parent(),
-            checkboxVis = type === _this6.quasiTool.BaseEnums.TYPE.TSHIRT;
+            checkboxVis = type === _this6.quasiTool.BaseEnums.TYPE.TSHIRT || type === _this6.quasiTool.BaseEnums.TYPE.HOODIE || type === _this6.quasiTool.BaseEnums.TYPE.LONG_SLEEVE;
 
         checkboxRow.toggleClass('visually-hidden', !checkboxVis);
 
