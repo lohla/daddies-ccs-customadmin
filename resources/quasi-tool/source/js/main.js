@@ -23,11 +23,14 @@ export const BaseEnums = Object.freeze({
         GRIPTAPE: 'GRIPTAPE',
         TOP_GRAPHIC: 'TOP_GRAPHIC',
         TSHIRT: 'T-SHIRT',
-        HOODIE: 'HOODIE',
-        LONG_SLEEVE: 'LONG-SLEEVE',
         TSHIRT_FULL: 'T-SHIRT-FULL',
+        TSHIRT_FRONT_BACK: 'T-SHIRT-FRONT-BACK',
+        HOODIE: 'HOODIE',
         HOODIE_FULL: 'HOODIE-FULL',
+        HOODIE_FRONT_BACK: 'HOODIE-FRONT-BACK',
+        LONG_SLEEVE: 'LONG-SLEEVE',
         LONG_SLEEVE_FULL: 'LONG-SLEEVE-FULL',
+        LONG_SLEEVE_FRONT_BACK: 'LONG-SLEEVE-FRONT-BACK',
         PANTS: 'PANTS',
         UNDEFINED: 'UNDEFINED',
         TOOL_POPUP: 'TOOL_POPUP'
@@ -60,11 +63,39 @@ export const BaseEnums = Object.freeze({
             },
             SIZE_INIT: {
                 width: 500,
-                height: 4978 / (5431 / 500)
+                height: 4978 / (5526 / 500)
             },
             ZOOM: {
                 min: 0.8,
                 max: 6
+            }
+        },
+        'T-SHIRT-FULL': {
+            SIZE_ORIG: {
+                width: 5526,
+                height: 4978
+            },
+            SIZE_INIT: {
+                width: 500,
+                height: 4978 / (5526 / 500)
+            },
+            ZOOM: {
+                min: 0.6,
+                max: 5
+            }
+        },
+        'T-SHIRT-FRONT-BACK': {
+            SIZE_ORIG: {
+                width: 5526,
+                height: 4978
+            },
+            SIZE_INIT: {
+                width: 500,
+                height: 4978 / (5526 / 500)
+            },
+            ZOOM: {
+                min: 0.6,
+                max: 5
             }
         },
         'HOODIE': {
@@ -81,34 +112,6 @@ export const BaseEnums = Object.freeze({
                 max: 6
             }
         },
-        'LONG-SLEEVE': {
-            SIZE_ORIG: {
-                width: 6206,
-                height: 4978
-            },
-            SIZE_INIT: {
-                width: 500,
-                height: 4978 / (6206 / 500)
-            },
-            ZOOM: {
-                min: 0.8,
-                max: 6
-            }
-        },
-        'T-SHIRT-FULL': {
-            SIZE_ORIG: {
-                width: 5526,
-                height: 4978
-            },
-            SIZE_INIT: {
-                width: 500,
-                height: 4978 / (5431 / 500)
-            },
-            ZOOM: {
-                min: 0.6,
-                max: 5
-            }
-        },
         'HOODIE-FULL': {
             SIZE_ORIG: {
                 width: 3982,
@@ -123,7 +126,49 @@ export const BaseEnums = Object.freeze({
                 max: 4
             }
         },
+        'HOODIE-FRONT-BACK': {
+            SIZE_ORIG: {
+                width: 3982,
+                height: 4803
+            },
+            SIZE_INIT: {
+                width: 500,
+                height: 4803 / (3982 / 500)
+            },
+            ZOOM: {
+                min: 0.5,
+                max: 4
+            }
+        },
+        'LONG-SLEEVE': {
+            SIZE_ORIG: {
+                width: 6206,
+                height: 4978
+            },
+            SIZE_INIT: {
+                width: 500,
+                height: 4978 / (6206 / 500)
+            },
+            ZOOM: {
+                min: 0.8,
+                max: 6
+            }
+        },
         'LONG-SLEEVE-FULL': {
+            SIZE_ORIG: {
+                width: 6150,
+                height: 4978
+            },
+            SIZE_INIT: {
+                width: 500,
+                height: 4978 / (6150 / 500)
+            },
+            ZOOM: {
+                min: 0.6,
+                max: 6
+            }
+        },
+        'LONG-SLEEVE-FRONT-BACK': {
             SIZE_ORIG: {
                 width: 6150,
                 height: 4978

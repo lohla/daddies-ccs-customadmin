@@ -9,13 +9,16 @@ class CanvasType
 {
     const SKATEBOARD = 'SKATEBOARD';
     const GRIPTAPE = 'GRIPTAPE';
-    const T_SHIRT = 'T-SHIRT';
-    const HOODIE = 'HOODIE';
-    const LONG_SLEEVE = 'LONG-SLEEVE';
-    const T_SHIRT_FULL = 'T-SHIRT-FULL';
-    const HOODIE_FULL = 'HOODIE-FULL';
-    const LONG_SLEEVE_FULL = 'LONG-SLEEVE-FULL';
     const TOP_GRAPHIC = 'TOP_GRAPHIC';
+    const T_SHIRT = 'T-SHIRT';
+    const T_SHIRT_FULL = 'T-SHIRT-FULL';
+    const T_SHIRT_FRONT_BACK = 'T-SHIRT-FRONT-BACK';
+    const HOODIE = 'HOODIE';
+    const HOODIE_FULL = 'HOODIE-FULL';
+    const HOODIE_FRONT_BACK = 'HOODIE-FRONT-BACK';
+    const LONG_SLEEVE = 'LONG-SLEEVE';
+    const LONG_SLEEVE_FULL = 'LONG-SLEEVE-FULL';
+    const LONG_SLEEVE_FRONT_BACK = 'LONG-SLEEVE-FRONT-BACK';
     const PANTS = 'PANTS';
 
     static public function getAllOptions()
@@ -24,12 +27,15 @@ class CanvasType
             '' => '',
             self::SKATEBOARD => __('Skateboard'),
             self::GRIPTAPE => __('Griptape'),
-            self::T_SHIRT => __('T-Shirt'),
-            self::HOODIE => __('Hoodie'),
-            self::LONG_SLEEVE => __('Long Sleeve'),
-            self::T_SHIRT_FULL => __('Total T-Shirt'),
-            self::HOODIE_FULL => __('Total Hoodie'),
-            self::LONG_SLEEVE_FULL => __('Total Long Sleeve'),
+            self::T_SHIRT => __('T-Shirt - Front'),
+            self::T_SHIRT_FULL => __('T-Shirt - All'),
+            self::T_SHIRT_FRONT_BACK => __('T-Shirt - Front/Back'),
+            self::HOODIE => __('Hoodie - Front'),
+            self::HOODIE_FULL => __('Hoodie - All'),
+            self::HOODIE_FRONT_BACK => __('Hoodie - Front/Back'),
+            self::LONG_SLEEVE => __('L/S T-Shirt - Front'),
+            self::LONG_SLEEVE_FULL => __('L/S T-Shirt - All'),
+            self::LONG_SLEEVE_FRONT_BACK => __('L/S T-Shirt - Front/Back'),
             self::PANTS => __('Cuff (Pants)'),
         ];
     }

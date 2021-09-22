@@ -76,71 +76,12 @@ class Product extends Model
                 break;
 
             case CanvasType::T_SHIRT:
-                $options['required'] = true;
-                $options['direction'] = Direction::VERTICAL;
-                $options['tools']['artboardDirection'] = false;
-                $this->setCustomBackgroundConfig($options);
-                break;
-
             case CanvasType::HOODIE:
-                $options['required'] = true;
-                $options['direction'] = Direction::VERTICAL;
-                $options['tools']['artboardDirection'] = false;
-                $this->setCustomBackgroundConfig($options);
-                break;
-
             case CanvasType::LONG_SLEEVE:
                 $options['required'] = true;
                 $options['direction'] = Direction::VERTICAL;
                 $options['tools']['artboardDirection'] = false;
                 $this->setCustomBackgroundConfig($options);
-                break;
-
-            case CanvasType::PANTS:
-                $options['required'] = true;
-                $options['button_create_text'] = __('Customize Cuff Print');
-                $options['button_edit_text'] = __('Edit Cuff Print');
-                $options['direction'] = Direction::VERTICAL;
-                $options['tools']['artboardDirection'] = false;
-                $options['tools']['artistSeries'] = false;
-                $this->setCustomBackgroundConfig($options);
-
-                $options['tabs'] = [
-                    [
-                        "name" => "left-front",
-                        "group" => "left",
-                        "title" => __("Front of leg"),
-                        "groupTitle" => __("Left Leg"),
-                        "fullTitle" => __("Front of left leg"),
-                        "image" => $this->getSkinUrl('images/quasi-tabs/cuff-left-back.png'),
-                        "preview" => null
-                    ],
-                    [
-                        "name" => "left-back",
-                        "group" => "left",
-                        "title" => __("Back of leg"),
-                        "fullTitle" => __("Back of left leg"),
-                        "image" => $this->getSkinUrl('images/quasi-tabs/cuff-left-back.png'),
-                        "preview" => null
-                    ],
-                    [
-                        "name" => "right-front",
-                        "group" => "right",
-                        "title" => __("Front of leg"),
-                        "groupTitle" => __("Right Leg"),
-                        "fullTitle" => __("Front of right leg"),
-                        "image" => $this->getSkinUrl('images/quasi-tabs/cuff-right-front.png'),
-                        "preview" => null
-                    ],
-                    [
-                        "name" => "right-back",
-                        "group" => "right",
-                        "title" => __("Back of leg"),
-                        "fullTitle" => __("Back of right leg"),
-                        "image" => $this->getSkinUrl('images/quasi-tabs/cuff-right-back.png'),
-                        "preview" => null
-                    ]
-                ];
                 break;
 
             case CanvasType::T_SHIRT_FULL:
@@ -182,6 +123,33 @@ class Product extends Model
                         "title" => __("Left"),
                         "fullTitle" => __("Left Sleeve"),
                         "image" => $this->getSkinUrl('images/quasi-tabs/tshirt-left.png'),
+                        "preview" => null
+                    ]
+                ];
+                break;
+
+            case CanvasType::T_SHIRT_FRONT_BACK:
+                $options['required'] = true;
+                $options['direction'] = Direction::VERTICAL;
+                $options['tools']['artboardDirection'] = false;
+                $this->setCustomBackgroundConfig($options);
+
+                $options['tabs'] = [
+                    [
+                        "name" => "front",
+                        "group" => "body",
+                        "title" => __("T-Shirt Front"),
+                        "groupTitle" => "",
+                        "fullTitle" => __("T-Shirt Front"),
+                        "image" => $this->getSkinUrl('images/quasi-tabs/tshirt-front.png'),
+                        "preview" => null
+                    ],
+                    [
+                        "name" => "back",
+                        "group" => "body",
+                        "title" => __("T-Shirt Back"),
+                        "fullTitle" => __("T-Shirt Back"),
+                        "image" => $this->getSkinUrl('images/quasi-tabs/tshirt-back.png'),
                         "preview" => null
                     ]
                 ];
@@ -231,6 +199,33 @@ class Product extends Model
                 ];
                 break;
 
+            case CanvasType::HOODIE_FRONT_BACK:
+                $options['required'] = true;
+                $options['direction'] = Direction::VERTICAL;
+                $options['tools']['artboardDirection'] = false;
+                $this->setCustomBackgroundConfig($options);
+
+                $options['tabs'] = [
+                    [
+                        "name" => "front",
+                        "group" => "body",
+                        "title" => __("Hoodie Front"),
+                        "groupTitle" => "",
+                        "fullTitle" => __("Hoodie Front"),
+                        "image" => $this->getSkinUrl('images/quasi-tabs/hoodie-front.png'),
+                        "preview" => null
+                    ],
+                    [
+                        "name" => "back",
+                        "group" => "body",
+                        "title" => __("Hoodie Back"),
+                        "fullTitle" => __("Hoodie Back"),
+                        "image" => $this->getSkinUrl('images/quasi-tabs/hoodie-back.png'),
+                        "preview" => null
+                    ]
+                ];
+                break;
+
             case CanvasType::LONG_SLEEVE_FULL:
                 $options['required'] = true;
                 $options['direction'] = Direction::VERTICAL;
@@ -270,6 +265,80 @@ class Product extends Model
                         "title" => __("Left"),
                         "fullTitle" => __("Left Sleeve"),
                         "image" => $this->getSkinUrl('images/quasi-tabs/long-sleeve-left.png'),
+                        "preview" => null
+                    ]
+                ];
+                break;
+
+            case CanvasType::LONG_SLEEVE_FRONT_BACK:
+                $options['required'] = true;
+                $options['direction'] = Direction::VERTICAL;
+                $options['tools']['artboardDirection'] = false;
+                $this->setCustomBackgroundConfig($options);
+
+                $options['tabs'] = [
+                    [
+                        "name" => "front",
+                        "group" => "body",
+                        "title" => __("Long Sleeve Front"),
+                        "groupTitle" => "",
+                        "fullTitle" => __("Long Sleeve Front"),
+                        "image" => $this->getSkinUrl('images/quasi-tabs/long-sleeve-front.png'),
+                        "preview" => null
+                    ],
+                    [
+                        "name" => "back",
+                        "group" => "body",
+                        "title" => __("Long Sleeve Back"),
+                        "fullTitle" => __("Long Sleeve Back"),
+                        "image" => $this->getSkinUrl('images/quasi-tabs/long-sleeve-back.png'),
+                        "preview" => null
+                    ]
+                ];
+                break;
+
+            case CanvasType::PANTS:
+                $options['required'] = true;
+                $options['button_create_text'] = __('Customize Cuff Print');
+                $options['button_edit_text'] = __('Edit Cuff Print');
+                $options['direction'] = Direction::VERTICAL;
+                $options['tools']['artboardDirection'] = false;
+                $options['tools']['artistSeries'] = false;
+                $this->setCustomBackgroundConfig($options);
+
+                $options['tabs'] = [
+                    [
+                        "name" => "left-front",
+                        "group" => "left",
+                        "title" => __("Front of leg"),
+                        "groupTitle" => __("Left Leg"),
+                        "fullTitle" => __("Front of left leg"),
+                        "image" => $this->getSkinUrl('images/quasi-tabs/cuff-left-back.png'),
+                        "preview" => null
+                    ],
+                    [
+                        "name" => "left-back",
+                        "group" => "left",
+                        "title" => __("Back of leg"),
+                        "fullTitle" => __("Back of left leg"),
+                        "image" => $this->getSkinUrl('images/quasi-tabs/cuff-left-back.png'),
+                        "preview" => null
+                    ],
+                    [
+                        "name" => "right-front",
+                        "group" => "right",
+                        "title" => __("Front of leg"),
+                        "groupTitle" => __("Right Leg"),
+                        "fullTitle" => __("Front of right leg"),
+                        "image" => $this->getSkinUrl('images/quasi-tabs/cuff-right-front.png'),
+                        "preview" => null
+                    ],
+                    [
+                        "name" => "right-back",
+                        "group" => "right",
+                        "title" => __("Back of leg"),
+                        "fullTitle" => __("Back of right leg"),
+                        "image" => $this->getSkinUrl('images/quasi-tabs/cuff-right-back.png'),
                         "preview" => null
                     ]
                 ];
@@ -419,14 +488,17 @@ class Product extends Model
             switch ($this->canvas_type) {
                 case CanvasType::T_SHIRT:
                 case CanvasType::T_SHIRT_FULL:
+                case CanvasType::T_SHIRT_FRONT_BACK:
                     $title = 'T-Shirt';
                     break;
                 case CanvasType::HOODIE:
                 case CanvasType::HOODIE_FULL:
+                case CanvasType::HOODIE_FRONT_BACK:
                     $title = 'Hoodie';
                     break;
                 case CanvasType::LONG_SLEEVE:
                 case CanvasType::LONG_SLEEVE_FULL:
+                case CanvasType::LONG_SLEEVE_FRONT_BACK:
                     $title = 'Long Sleeve';
                     break;
                 case CanvasType::PANTS:

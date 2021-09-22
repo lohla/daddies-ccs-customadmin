@@ -34,10 +34,40 @@ export class FrontStageWrapper extends BaseStageWrapper {
             case app.enums.TYPE.TSHIRT:
                 obj = {
                     x: this.size.width * 663/2326,
-                    y: this.size.height * 355/2095,
+                    y: this.size.height * 342/2095,
                     width: this.size.width * 1000/2326,
-                    height: this.size.height * 1124/2095
+                    height: this.size.height * 1143.5/2095
                 };
+                break;
+            case app.enums.TYPE.TSHIRT_FULL:
+            case app.enums.TYPE.TSHIRT_FRONT_BACK:
+                obj = {
+                    x: this.size.width * 663/2326,
+                    y: this.size.height * 342/2095,
+                    width: this.size.width * 1000/2326,
+                    height: this.size.height * 1143.5/2095
+                };
+
+                switch (activeTab) {
+                    case "back":
+                        obj.x = this.size.width * 663/2326;
+                        obj.y = this.size.height * 277/2095;
+                        obj.width = this.size.width * 1000/2326;
+                        obj.height = this.size.height * 1143.5/2095;
+                        break;
+                    case "left-sleeve":
+                        obj.x = this.size.width * 1021/2284;
+                        obj.y = this.size.height * 476/2057;
+                        obj.width = this.size.width * 283/2284;
+                        obj.height = this.size.height * 424/2057;
+                        break;
+                    case "right-sleeve":
+                        obj.x = this.size.width * 979/2284;
+                        obj.y = this.size.height * 476/2057;
+                        obj.width = this.size.width * 283/2284;
+                        obj.height = this.size.height * 424/2057;
+                        break;
+                }
                 break;
             case app.enums.TYPE.HOODIE:
                 obj = {
@@ -47,52 +77,8 @@ export class FrontStageWrapper extends BaseStageWrapper {
                     height: this.size.height * 604.5/1935
                 };
                 break;
-            case app.enums.TYPE.LONG_SLEEVE:
-                obj = {
-                    x: this.size.width * 0.313,
-                    y: this.size.height * 0.188
-                };
-                obj.width = this.size.width - obj.x * 2;
-                obj.height = this.size.height * 0.5;
-                break;
-            case app.enums.TYPE.PANTS:
-                obj = {
-                    x: this.size.width * 0.09,
-                    y: this.size.height * 0.307
-                };
-                obj.width = this.size.width - obj.x * 2;
-                obj.height = this.size.height * 0.942 - obj.y;
-                break;
-            case app.enums.TYPE.TSHIRT_FULL:
-                obj = {
-                    x: this.size.width * 663/2326,
-                    y: this.size.height * 355/2095,
-                    width: this.size.width * 1000/2326,
-                    height: this.size.height * 1124/2095
-                };
-
-                switch (activeTab) {
-                    case "back":
-                        obj.x = this.size.width * 663/2326;
-                        obj.y = this.size.height * 290/2095;
-                        obj.width = this.size.width * 1000/2326;
-                        obj.height = this.size.height * 1124/2095;
-                        break;
-                    case "left-sleeve":
-                        obj.x = this.size.width * 1021/2284;
-                        obj.y = this.size.height * 487/2057;
-                        obj.width = this.size.width * 283/2284;
-                        obj.height = this.size.height * 417/2057;
-                        break;
-                    case "right-sleeve":
-                        obj.x = this.size.width * 979/2284;
-                        obj.y = this.size.height * 487/2057;
-                        obj.width = this.size.width * 283/2284;
-                        obj.height = this.size.height * 417/2057;
-                        break;
-                }
-                break;
             case app.enums.TYPE.HOODIE_FULL:
+            case app.enums.TYPE.HOODIE_FRONT_BACK:
                 obj = {
                     x: this.size.width * 379/1604,
                     y: this.size.height * 402/1935,
@@ -121,7 +107,16 @@ export class FrontStageWrapper extends BaseStageWrapper {
                         break;
                 }
                 break;
+            case app.enums.TYPE.LONG_SLEEVE:
+                obj = {
+                    x: this.size.width * 0.313,
+                    y: this.size.height * 0.188
+                };
+                obj.width = this.size.width - obj.x * 2;
+                obj.height = this.size.height * 0.5;
+                break;
             case app.enums.TYPE.LONG_SLEEVE_FULL:
+            case app.enums.TYPE.LONG_SLEEVE_FRONT_BACK:
                 obj = {
                     x: this.size.width * 795/2591,
                     y: this.size.height * 345/2097,
@@ -149,6 +144,14 @@ export class FrontStageWrapper extends BaseStageWrapper {
                         obj.height = this.size.height * 1168/2076;
                         break;
                 }
+                break;
+            case app.enums.TYPE.PANTS:
+                obj = {
+                    x: this.size.width * 0.09,
+                    y: this.size.height * 0.307
+                };
+                obj.width = this.size.width - obj.x * 2;
+                obj.height = this.size.height * 0.942 - obj.y;
                 break;
             default:
                 obj = super.getWorkingArea();

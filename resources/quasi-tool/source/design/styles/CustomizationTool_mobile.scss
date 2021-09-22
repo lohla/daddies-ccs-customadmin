@@ -26,11 +26,12 @@
         top: 0;
         bottom: unset;
         right: 0;
-        padding: 0 .55em;
+        padding: 0 .11em;
         font-size: 1.3em;
 
         .tab-section {
-          margin: 0 .82em 0 0;
+          max-width: 85vw;
+          padding: 0 .45em;
         }
 
         .tab-section-items {

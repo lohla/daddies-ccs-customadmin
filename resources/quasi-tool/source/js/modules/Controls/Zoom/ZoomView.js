@@ -17,11 +17,14 @@ export class ZoomView extends View {
 
         // Fix maximum scale for mobile devices (max canvas size is 1448x1448)
         if (app.main.isMobile()) {
-            const maxSize = 1448 * screen.width / window.innerWidth;
+            const maxSize = (1448 * screen.width / window.innerWidth) / 2; // two canvases on the page
             const stageSize = options.stageSize || { width: 0, height: 0  };
             const maxScale = Math.sqrt(maxSize * maxSize / (stageSize.width * stageSize.height));
             if (maxScale < this.maximumScale) {
                 this.maximumScale = Math.floor(maxScale * 10 - 1) / 10;
+                if (this.minimumScale > (this.maximumScale / 2)) {
+                    this.minimumScale = (this.maximumScale / 2);
+                }
             }
         }
         this.singleStepValue = (this.maximumScale - this.minimumScale) * this.percentFactor / 100; // single step - 5% zoom
@@ -43,11 +46,11 @@ export class ZoomView extends View {
         this.events = {
             'click .bct_canvas_zoom_icon' : 'toggleZoomSlider'
         };
-        
+
         this.render().then(() => {
             this.fitToScreen();
         });
-        
+
         return this;
     }
     render () {
@@ -115,7 +118,7 @@ export class ZoomView extends View {
             return false;
         }
     }
-    
+
     setZoom (percent) {
         const zoom = percent / this.percentFactor;
         this.targetObj.setZoom(zoom);
@@ -126,13 +129,13 @@ export class ZoomView extends View {
     fitToScreen () {
         const step = this.singleStepValue / this.percentFactor;
         let properScale = this.targetObj.getZoomToFitScreen(step);
-        
+
         if (properScale < this.minimumScale) {
             properScale = this.minimumScale;
         } else if (properScale > this.maximumScale) {
             properScale = this.maximumScale;
         }
-        
+
         this.verticalSliderView.currentValue = properScale * this.percentFactor;
     }
 }
