@@ -76,6 +76,7 @@ class ProductConfigPage extends adminQuasiTool {
             addTextTool: '0',
             exportWithBg: false
         };
+        map[this.quasiTool.BaseEnums.TYPE.TSHIRT_BACK] = map[this.quasiTool.BaseEnums.TYPE.TSHIRT];
         map[this.quasiTool.BaseEnums.TYPE.TSHIRT_FULL] = map[this.quasiTool.BaseEnums.TYPE.TSHIRT];
         map[this.quasiTool.BaseEnums.TYPE.TSHIRT_FRONT_BACK] = map[this.quasiTool.BaseEnums.TYPE.TSHIRT];
         map[this.quasiTool.BaseEnums.TYPE.HOODIE] = {
@@ -87,6 +88,7 @@ class ProductConfigPage extends adminQuasiTool {
             addTextTool: '0',
             exportWithBg: false
         };
+        map[this.quasiTool.BaseEnums.TYPE.HOODIE_BACK] = map[this.quasiTool.BaseEnums.TYPE.HOODIE];
         map[this.quasiTool.BaseEnums.TYPE.HOODIE_FULL] = map[this.quasiTool.BaseEnums.TYPE.HOODIE];
         map[this.quasiTool.BaseEnums.TYPE.HOODIE_FRONT_BACK] = map[this.quasiTool.BaseEnums.TYPE.HOODIE];
         map[this.quasiTool.BaseEnums.TYPE.LONG_SLEEVE] = {
@@ -98,6 +100,7 @@ class ProductConfigPage extends adminQuasiTool {
             addTextTool: '0',
             exportWithBg: false
         };
+        map[this.quasiTool.BaseEnums.TYPE.LONG_SLEEVE_BACK] = map[this.quasiTool.BaseEnums.TYPE.LONG_SLEEVE];
         map[this.quasiTool.BaseEnums.TYPE.LONG_SLEEVE_FULL] = map[this.quasiTool.BaseEnums.TYPE.LONG_SLEEVE];
         map[this.quasiTool.BaseEnums.TYPE.LONG_SLEEVE_FRONT_BACK] = map[this.quasiTool.BaseEnums.TYPE.LONG_SLEEVE];
         map[this.quasiTool.BaseEnums.TYPE.PANTS] = {
@@ -300,7 +303,10 @@ class ProductConfigPage extends adminQuasiTool {
                 checkboxRow = obj.preview.showCheckbox.parent(),
                 checkboxVis = type === this.quasiTool.BaseEnums.TYPE.TSHIRT
                     || type === this.quasiTool.BaseEnums.TYPE.HOODIE
-                    || type === this.quasiTool.BaseEnums.TYPE.LONG_SLEEVE;
+                    || type === this.quasiTool.BaseEnums.TYPE.LONG_SLEEVE
+                    || type === this.quasiTool.BaseEnums.TYPE.TSHIRT_BACK
+                    || type === this.quasiTool.BaseEnums.TYPE.HOODIE_BACK
+                    || type === this.quasiTool.BaseEnums.TYPE.LONG_SLEEVE_BACK;
 
             checkboxRow.toggleClass('visually-hidden', !checkboxVis);
             if (!checkboxVis) {

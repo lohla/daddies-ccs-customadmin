@@ -78,6 +78,9 @@ class Product extends Model
             case CanvasType::T_SHIRT:
             case CanvasType::HOODIE:
             case CanvasType::LONG_SLEEVE:
+            case CanvasType::T_SHIRT_BACK:
+            case CanvasType::HOODIE_BACK:
+            case CanvasType::LONG_SLEEVE_BACK:
                 $options['required'] = true;
                 $options['direction'] = Direction::VERTICAL;
                 $options['tools']['artboardDirection'] = false;
@@ -487,16 +490,19 @@ class Product extends Model
             $title = '';
             switch ($this->canvas_type) {
                 case CanvasType::T_SHIRT:
+                case CanvasType::T_SHIRT_BACK:
                 case CanvasType::T_SHIRT_FULL:
                 case CanvasType::T_SHIRT_FRONT_BACK:
                     $title = 'T-Shirt';
                     break;
                 case CanvasType::HOODIE:
+                case CanvasType::HOODIE_BACK:
                 case CanvasType::HOODIE_FULL:
                 case CanvasType::HOODIE_FRONT_BACK:
                     $title = 'Hoodie';
                     break;
                 case CanvasType::LONG_SLEEVE:
+                case CanvasType::LONG_SLEEVE_BACK:
                 case CanvasType::LONG_SLEEVE_FULL:
                 case CanvasType::LONG_SLEEVE_FRONT_BACK:
                     $title = 'Long Sleeve';

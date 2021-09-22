@@ -588,16 +588,19 @@ function CustomizationToolPopup (config) {
                 title = 'Custom Griptape';
                 break;
             case window.CustomizationTool.BaseEnums.TYPE.TSHIRT:
+            case window.CustomizationTool.BaseEnums.TYPE.TSHIRT_BACK:
             case window.CustomizationTool.BaseEnums.TYPE.TSHIRT_FULL:
             case window.CustomizationTool.BaseEnums.TYPE.TSHIRT_FRONT_BACK:
                 title = 'Custom T-Shirt Print';
                 break;
             case window.CustomizationTool.BaseEnums.TYPE.HOODIE:
+            case window.CustomizationTool.BaseEnums.TYPE.HOODIE_BACK:
             case window.CustomizationTool.BaseEnums.TYPE.HOODIE_FULL:
             case window.CustomizationTool.BaseEnums.TYPE.HOODIE_FRONT_BACK:
                 title = 'Custom Hoodie Print';
                 break;
             case window.CustomizationTool.BaseEnums.TYPE.LONG_SLEEVE:
+            case window.CustomizationTool.BaseEnums.TYPE.LONG_SLEEVE_BACK:
             case window.CustomizationTool.BaseEnums.TYPE.LONG_SLEEVE_FULL:
             case window.CustomizationTool.BaseEnums.TYPE.LONG_SLEEVE_FRONT_BACK:
                 title = 'Custom Long Sleeve Print';

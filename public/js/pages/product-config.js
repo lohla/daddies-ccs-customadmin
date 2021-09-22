@@ -293,6 +293,7 @@ var ProductConfigPage = /*#__PURE__*/function (_adminQuasiTool) {
         addTextTool: '0',
         exportWithBg: false
       };
+      map[this.quasiTool.BaseEnums.TYPE.TSHIRT_BACK] = map[this.quasiTool.BaseEnums.TYPE.TSHIRT];
       map[this.quasiTool.BaseEnums.TYPE.TSHIRT_FULL] = map[this.quasiTool.BaseEnums.TYPE.TSHIRT];
       map[this.quasiTool.BaseEnums.TYPE.TSHIRT_FRONT_BACK] = map[this.quasiTool.BaseEnums.TYPE.TSHIRT];
       map[this.quasiTool.BaseEnums.TYPE.HOODIE] = {
@@ -304,6 +305,7 @@ var ProductConfigPage = /*#__PURE__*/function (_adminQuasiTool) {
         addTextTool: '0',
         exportWithBg: false
       };
+      map[this.quasiTool.BaseEnums.TYPE.HOODIE_BACK] = map[this.quasiTool.BaseEnums.TYPE.HOODIE];
       map[this.quasiTool.BaseEnums.TYPE.HOODIE_FULL] = map[this.quasiTool.BaseEnums.TYPE.HOODIE];
       map[this.quasiTool.BaseEnums.TYPE.HOODIE_FRONT_BACK] = map[this.quasiTool.BaseEnums.TYPE.HOODIE];
       map[this.quasiTool.BaseEnums.TYPE.LONG_SLEEVE] = {
@@ -315,6 +317,7 @@ var ProductConfigPage = /*#__PURE__*/function (_adminQuasiTool) {
         addTextTool: '0',
         exportWithBg: false
       };
+      map[this.quasiTool.BaseEnums.TYPE.LONG_SLEEVE_BACK] = map[this.quasiTool.BaseEnums.TYPE.LONG_SLEEVE];
       map[this.quasiTool.BaseEnums.TYPE.LONG_SLEEVE_FULL] = map[this.quasiTool.BaseEnums.TYPE.LONG_SLEEVE];
       map[this.quasiTool.BaseEnums.TYPE.LONG_SLEEVE_FRONT_BACK] = map[this.quasiTool.BaseEnums.TYPE.LONG_SLEEVE];
       map[this.quasiTool.BaseEnums.TYPE.PANTS] = {
@@ -538,12 +541,12 @@ var ProductConfigPage = /*#__PURE__*/function (_adminQuasiTool) {
         clearFunc: this._clearColorByNumber.bind(this),
         exportFunc: this._exportColorByNumber.bind(this)
       };
-      this.initCustomFieldEdit(obj); // show "Use as Initial Preview Image" for T-Shirts only
+      this.initCustomFieldEdit(obj); // show "Use as Initial Preview Image" for T-Shirt|Hoodie|Long-Sleeve only
 
       var changeTypeFunc = function changeTypeFunc() {
         var type = _this6.formFields.canvasType.val(),
             checkboxRow = obj.preview.showCheckbox.parent(),
-            checkboxVis = type === _this6.quasiTool.BaseEnums.TYPE.TSHIRT || type === _this6.quasiTool.BaseEnums.TYPE.HOODIE || type === _this6.quasiTool.BaseEnums.TYPE.LONG_SLEEVE;
+            checkboxVis = type === _this6.quasiTool.BaseEnums.TYPE.TSHIRT || type === _this6.quasiTool.BaseEnums.TYPE.HOODIE || type === _this6.quasiTool.BaseEnums.TYPE.LONG_SLEEVE || type === _this6.quasiTool.BaseEnums.TYPE.TSHIRT_BACK || type === _this6.quasiTool.BaseEnums.TYPE.HOODIE_BACK || type === _this6.quasiTool.BaseEnums.TYPE.LONG_SLEEVE_BACK;
 
         checkboxRow.toggleClass('visually-hidden', !checkboxVis);
 
