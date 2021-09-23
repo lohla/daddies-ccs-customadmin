@@ -80,15 +80,24 @@
         &.bct_t-shirt-front-back_front_img {
           background-image: url("../images/stage-tshirt-image.png");
         }
+        &.bct_t-shirt-back_front_img {
+          background-image: url("../images/stage-tshirt-back-image.png");
+        }
         &.bct_hoodie_front_img,
         &.bct_hoodie-full_front_img,
         &.bct_hoodie-front-back_front_img {
           background-image: url("../images/stage-hoodie-image.png");
         }
+        &.bct_hoodie-back_front_img {
+          background-image: url("../images/stage-hoodie-back-image.png");
+        }
         &.bct_long-sleeve_front_img,
         &.bct_long-sleeve-full_front_img,
         &.bct_long-sleeve-front-back_front_img {
           background-image: url("../images/stage-long-sleeve-image.png");
+        }
+        &.bct_long-sleeve-back_front_img {
+          background-image: url("../images/stage-long-sleeve-back-image.png");
         }
         &.bct_pants_front_img {
           background-image: url("../images/stage-pants-image.png");

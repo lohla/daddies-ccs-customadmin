@@ -23,12 +23,15 @@ export const BaseEnums = Object.freeze({
         GRIPTAPE: 'GRIPTAPE',
         TOP_GRAPHIC: 'TOP_GRAPHIC',
         TSHIRT: 'T-SHIRT',
+        TSHIRT_BACK: 'T-SHIRT-BACK',
         TSHIRT_FULL: 'T-SHIRT-FULL',
         TSHIRT_FRONT_BACK: 'T-SHIRT-FRONT-BACK',
         HOODIE: 'HOODIE',
+        HOODIE_BACK: 'HOODIE-BACK',
         HOODIE_FULL: 'HOODIE-FULL',
         HOODIE_FRONT_BACK: 'HOODIE-FRONT-BACK',
         LONG_SLEEVE: 'LONG-SLEEVE',
+        LONG_SLEEVE_BACK: 'LONG-SLEEVE-BACK',
         LONG_SLEEVE_FULL: 'LONG-SLEEVE-FULL',
         LONG_SLEEVE_FRONT_BACK: 'LONG-SLEEVE-FRONT-BACK',
         PANTS: 'PANTS',
@@ -57,6 +60,20 @@ export const BaseEnums = Object.freeze({
             }
         },
         'T-SHIRT': {
+            SIZE_ORIG: {
+                width: 5526,
+                height: 4978
+            },
+            SIZE_INIT: {
+                width: 500,
+                height: 4978 / (5526 / 500)
+            },
+            ZOOM: {
+                min: 0.8,
+                max: 6
+            }
+        },
+        'T-SHIRT-BACK': {
             SIZE_ORIG: {
                 width: 5526,
                 height: 4978
@@ -112,6 +129,20 @@ export const BaseEnums = Object.freeze({
                 max: 6
             }
         },
+        'HOODIE-BACK': {
+            SIZE_ORIG: {
+                width: 3982,
+                height: 4803
+            },
+            SIZE_INIT: {
+                width: 500,
+                height: 4803 / (3982 / 500)
+            },
+            ZOOM: {
+                min: 0.8,
+                max: 6
+            }
+        },
         'HOODIE-FULL': {
             SIZE_ORIG: {
                 width: 3982,
@@ -142,12 +173,26 @@ export const BaseEnums = Object.freeze({
         },
         'LONG-SLEEVE': {
             SIZE_ORIG: {
-                width: 6206,
+                width: 6150,
                 height: 4978
             },
             SIZE_INIT: {
                 width: 500,
-                height: 4978 / (6206 / 500)
+                height: 4978 / (6150 / 500)
+            },
+            ZOOM: {
+                min: 0.8,
+                max: 6
+            }
+        },
+        'LONG-SLEEVE-BACK': {
+            SIZE_ORIG: {
+                width: 6150,
+                height: 4978
+            },
+            SIZE_INIT: {
+                width: 500,
+                height: 4978 / (6150 / 500)
             },
             ZOOM: {
                 min: 0.8,
