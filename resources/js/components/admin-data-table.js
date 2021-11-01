@@ -14,6 +14,7 @@ See source: https://github.com/debrouchee/dynamicrows
             addNewBtn             : '[data-add]:not(.disabled)', /* Selector for "Add Row" button */
             focusAfterAdd         : true, /* Focus input element after inserting new row */
             removeBtn             : '[data-remove]:not(.disabled)', /* Selector for "Remove Row" button */
+            removeAllBtn          : '[data-remove-all]:not(.disabled)', /* Selector for "Remove All Rows" button */
             startIndex            : 0, /* Start index of the table elements */
             copyRow               : null, /* Index of the line to be copied; e.g. 2 */
             copyWithValues        : false, /* Do not clean values when cloning */
@@ -25,6 +26,7 @@ See source: https://github.com/debrouchee/dynamicrows
 
             beforeAdd             : null, /* Callback before inserting new row */
             beforeRemove          : null, /* Callback before removing row */
+            beforeRemoveAll       : null, /* Callback before removing all rows */
             beforeFormUpdateNames : null, /* Callback before changing the form element names in the new row */
             afterAdd              : null, /* Callback after inserting new row */
             afterRemove           : null, /* Callback after removing row */
@@ -61,6 +63,13 @@ See source: https://github.com/debrouchee/dynamicrows
                 $obj.on('click', settings.removeBtn, function(obj) {
                     obj.preventDefault();
                     removeRow(this);
+                });
+            }
+
+            if (settings.removeAllBtn) {
+                $obj.on('click', settings.removeAllBtn, function(obj) {
+                    obj.preventDefault();
+                    removeAllRows(this);
                 });
             }
 
@@ -153,6 +162,20 @@ See source: https://github.com/debrouchee/dynamicrows
 
             if (settings.afterRemove) {
                 settings.afterRemove($row);
+            }
+        }
+
+        // Delete all rows
+        function removeAllRows() {
+            if (settings.beforeRemoveAll) {
+                const result = settings.beforeRemoveAll();
+                if (result === false)
+                    return false;
+            }
+
+            const rowsCount = $rows.children(settings.row).length;
+            for (let i = rowsCount - 1; i >= settings.minRows; i--) {
+                removeRow($rows.find(settings.row).eq(i));
             }
         }
 
