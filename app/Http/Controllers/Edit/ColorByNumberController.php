@@ -83,6 +83,13 @@ class ColorByNumberController extends EditController
             $model->save();
             $model->importAreaPatternConfig($config);
         }
+
+        if (empty($model->getColors()) && empty($model->getPatterns())) {
+            $model->addColor('White', '#ffffff');
+            $model->save();
+            // throw special type of exception for warning
+            throw new \App\Exceptions\Warning('"Color by Number" has been saved. Default system color has been added automatically as this tool does not contain any patterns.');
+        }
     }
 
     public function exampleAction(Request $request)
