@@ -97,24 +97,24 @@ class Product extends Model
                     [
                         "name" => "front",
                         "group" => "body",
-                        "title" => __("T-Shirt Front"),
+                        "title" => __("Front"),
                         "groupTitle" => "",
-                        "fullTitle" => __("T-Shirt Front"),
+                        "fullTitle" => __("Front"),
                         "image" => $this->getSkinUrl('images/quasi-tabs/tshirt-front.png'),
                         "preview" => null
                     ],
                     [
                         "name" => "back",
                         "group" => "body",
-                        "title" => __("T-Shirt Back"),
-                        "fullTitle" => __("T-Shirt Back"),
+                        "title" => __("Back"),
+                        "fullTitle" => __("Back"),
                         "image" => $this->getSkinUrl('images/quasi-tabs/tshirt-back.png'),
                         "preview" => null
                     ],
                     [
                         "name" => "right-sleeve",
                         "group" => "sleeve",
-                        "title" => __("Right"),
+                        "title" => __("Right Sleeve"),
                         "groupTitle" => "",
                         "fullTitle" => __("Right Sleeve"),
                         "image" => $this->getSkinUrl('images/quasi-tabs/tshirt-right.png'),
@@ -123,7 +123,7 @@ class Product extends Model
                     [
                         "name" => "left-sleeve",
                         "group" => "sleeve",
-                        "title" => __("Left"),
+                        "title" => __("Left Sleeve"),
                         "fullTitle" => __("Left Sleeve"),
                         "image" => $this->getSkinUrl('images/quasi-tabs/tshirt-left.png'),
                         "preview" => null
@@ -141,17 +141,17 @@ class Product extends Model
                     [
                         "name" => "front",
                         "group" => "body",
-                        "title" => __("T-Shirt Front"),
+                        "title" => __("Front"),
                         "groupTitle" => "",
-                        "fullTitle" => __("T-Shirt Front"),
+                        "fullTitle" => __("Front"),
                         "image" => $this->getSkinUrl('images/quasi-tabs/tshirt-front.png'),
                         "preview" => null
                     ],
                     [
                         "name" => "back",
                         "group" => "body",
-                        "title" => __("T-Shirt Back"),
-                        "fullTitle" => __("T-Shirt Back"),
+                        "title" => __("Back"),
+                        "fullTitle" => __("Back"),
                         "image" => $this->getSkinUrl('images/quasi-tabs/tshirt-back.png'),
                         "preview" => null
                     ]
@@ -168,24 +168,24 @@ class Product extends Model
                     [
                         "name" => "front",
                         "group" => "body",
-                        "title" => __("Hoodie Front"),
+                        "title" => __("Front"),
                         "groupTitle" => "",
-                        "fullTitle" => __("Hoodie Front"),
+                        "fullTitle" => __("Front"),
                         "image" => $this->getSkinUrl('images/quasi-tabs/hoodie-front.png'),
                         "preview" => null
                     ],
                     [
                         "name" => "back",
                         "group" => "body",
-                        "title" => __("Hoodie Back"),
-                        "fullTitle" => __("Hoodie Back"),
+                        "title" => __("Back"),
+                        "fullTitle" => __("Back"),
                         "image" => $this->getSkinUrl('images/quasi-tabs/hoodie-back.png'),
                         "preview" => null
                     ],
                     [
                         "name" => "right-sleeve",
                         "group" => "sleeve",
-                        "title" => __("Right"),
+                        "title" => __("Right Sleeve"),
                         "groupTitle" => "",
                         "fullTitle" => __("Right Sleeve"),
                         "image" => $this->getSkinUrl('images/quasi-tabs/hoodie-right.png'),
@@ -194,7 +194,7 @@ class Product extends Model
                     [
                         "name" => "left-sleeve",
                         "group" => "sleeve",
-                        "title" => __("Left"),
+                        "title" => __("Left Sleeve"),
                         "fullTitle" => __("Left Sleeve"),
                         "image" => $this->getSkinUrl('images/quasi-tabs/hoodie-left.png'),
                         "preview" => null
@@ -212,17 +212,17 @@ class Product extends Model
                     [
                         "name" => "front",
                         "group" => "body",
-                        "title" => __("Hoodie Front"),
+                        "title" => __("Front"),
                         "groupTitle" => "",
-                        "fullTitle" => __("Hoodie Front"),
+                        "fullTitle" => __("Front"),
                         "image" => $this->getSkinUrl('images/quasi-tabs/hoodie-front.png'),
                         "preview" => null
                     ],
                     [
                         "name" => "back",
                         "group" => "body",
-                        "title" => __("Hoodie Back"),
-                        "fullTitle" => __("Hoodie Back"),
+                        "title" => __("Back"),
+                        "fullTitle" => __("Back"),
                         "image" => $this->getSkinUrl('images/quasi-tabs/hoodie-back.png'),
                         "preview" => null
                     ]
@@ -239,24 +239,24 @@ class Product extends Model
                     [
                         "name" => "front",
                         "group" => "body",
-                        "title" => __("Long Sleeve Front"),
+                        "title" => __("Front"),
                         "groupTitle" => "",
-                        "fullTitle" => __("Long Sleeve Front"),
+                        "fullTitle" => __("Front"),
                         "image" => $this->getSkinUrl('images/quasi-tabs/long-sleeve-front.png'),
                         "preview" => null
                     ],
                     [
                         "name" => "back",
                         "group" => "body",
-                        "title" => __("Long Sleeve Back"),
-                        "fullTitle" => __("Long Sleeve Back"),
+                        "title" => __("Back"),
+                        "fullTitle" => __("Back"),
                         "image" => $this->getSkinUrl('images/quasi-tabs/long-sleeve-back.png'),
                         "preview" => null
                     ],
                     [
                         "name" => "right-sleeve",
                         "group" => "sleeve",
-                        "title" => __("Right"),
+                        "title" => __("Right Sleeve"),
                         "groupTitle" => "",
                         "fullTitle" => __("Right Sleeve"),
                         "image" => $this->getSkinUrl('images/quasi-tabs/long-sleeve-right.png'),
@@ -265,7 +265,7 @@ class Product extends Model
                     [
                         "name" => "left-sleeve",
                         "group" => "sleeve",
-                        "title" => __("Left"),
+                        "title" => __("Left Sleeve"),
                         "fullTitle" => __("Left Sleeve"),
                         "image" => $this->getSkinUrl('images/quasi-tabs/long-sleeve-left.png'),
                         "preview" => null
@@ -283,17 +283,17 @@ class Product extends Model
                     [
                         "name" => "front",
                         "group" => "body",
-                        "title" => __("Long Sleeve Front"),
+                        "title" => __("Front"),
                         "groupTitle" => "",
-                        "fullTitle" => __("Long Sleeve Front"),
+                        "fullTitle" => __("Front"),
                         "image" => $this->getSkinUrl('images/quasi-tabs/long-sleeve-front.png'),
                         "preview" => null
                     ],
                     [
                         "name" => "back",
                         "group" => "body",
-                        "title" => __("Long Sleeve Back"),
-                        "fullTitle" => __("Long Sleeve Back"),
+                        "title" => __("Back"),
+                        "fullTitle" => __("Back"),
                         "image" => $this->getSkinUrl('images/quasi-tabs/long-sleeve-back.png'),
                         "preview" => null
                     ]
