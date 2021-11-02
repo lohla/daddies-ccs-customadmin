@@ -124,7 +124,7 @@ class UiResolver {
             nodes = app.main.el.querySelectorAll('.FaqView');
             this.replaceNodes(nodes, faqView.el);
         } else if (app.config.admin.instructions) {
-            document.querySelector('.bct_tools_info').innerHTML = '<div class="bct_admin_info">' + app.config.admin.instructions + '</div>';
+            document.querySelector('.bct_tools_info').innerHTML = '<div class="bct_admin_info hidden-mobile">' + app.config.admin.instructions + '</div>';
         }
 
         /* Sidebar Header */
@@ -372,7 +372,7 @@ class UiResolver {
             return;
         }
 
-        app.sidebarHeaderView.title = 'Add Items';
+        app.sidebarHeaderView.title = mobile ? 'Add Graphics' : 'Click to Add Graphics';
 
         const promises = [
             import('/{{%VERSION%}}/js/modules/ItemsLibrary/ItemsLibraryView')

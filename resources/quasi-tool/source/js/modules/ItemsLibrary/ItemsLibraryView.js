@@ -31,7 +31,7 @@ export class ItemsLibraryView extends View {
         };
         this.template(this.constructor.name, model, false).then((html) => {
             this.appendNodesToThisEl(this.parseHtmlString(html));
-            app.sidebarHeaderView.title = this.sidebarConf.title || 'Add Items';
+            app.sidebarHeaderView.title = this.sidebarConf.title || (this.mobile ? 'Add Graphics' : 'Click to Add Graphics');
 
         }, console.error.bind(console));
     }
