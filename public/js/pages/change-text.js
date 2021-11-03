@@ -121,6 +121,9 @@ See source: https://github.com/debrouchee/dynamicrows
       removeBtn: '[data-remove]:not(.disabled)',
 
       /* Selector for "Remove Row" button */
+      removeAllBtn: '[data-remove-all]:not(.disabled)',
+
+      /* Selector for "Remove All Rows" button */
       startIndex: 0,
 
       /* Start index of the table elements */
@@ -151,6 +154,9 @@ See source: https://github.com/debrouchee/dynamicrows
       beforeRemove: null,
 
       /* Callback before removing row */
+      beforeRemoveAll: null,
+
+      /* Callback before removing all rows */
       beforeFormUpdateNames: null,
 
       /* Callback before changing the form element names in the new row */
@@ -193,6 +199,13 @@ See source: https://github.com/debrouchee/dynamicrows
         $obj.on('click', settings.removeBtn, function (obj) {
           obj.preventDefault();
           removeRow(this);
+        });
+      }
+
+      if (settings.removeAllBtn) {
+        $obj.on('click', settings.removeAllBtn, function (obj) {
+          obj.preventDefault();
+          removeAllRows(this);
         });
       }
 
@@ -280,6 +293,20 @@ See source: https://github.com/debrouchee/dynamicrows
 
       if (settings.afterRemove) {
         settings.afterRemove($row);
+      }
+    } // Delete all rows
+
+
+    function removeAllRows() {
+      if (settings.beforeRemoveAll) {
+        var result = settings.beforeRemoveAll();
+        if (result === false) return false;
+      }
+
+      var rowsCount = $rows.children(settings.row).length;
+
+      for (var i = rowsCount - 1; i >= settings.minRows; i--) {
+        removeRow($rows.find(settings.row).eq(i));
       }
     } // Adjust the array indexes of the form elements
 

@@ -121,6 +121,9 @@ See source: https://github.com/debrouchee/dynamicrows
       removeBtn: '[data-remove]:not(.disabled)',
 
       /* Selector for "Remove Row" button */
+      removeAllBtn: '[data-remove-all]:not(.disabled)',
+
+      /* Selector for "Remove All Rows" button */
       startIndex: 0,
 
       /* Start index of the table elements */
@@ -151,6 +154,9 @@ See source: https://github.com/debrouchee/dynamicrows
       beforeRemove: null,
 
       /* Callback before removing row */
+      beforeRemoveAll: null,
+
+      /* Callback before removing all rows */
       beforeFormUpdateNames: null,
 
       /* Callback before changing the form element names in the new row */
@@ -193,6 +199,13 @@ See source: https://github.com/debrouchee/dynamicrows
         $obj.on('click', settings.removeBtn, function (obj) {
           obj.preventDefault();
           removeRow(this);
+        });
+      }
+
+      if (settings.removeAllBtn) {
+        $obj.on('click', settings.removeAllBtn, function (obj) {
+          obj.preventDefault();
+          removeAllRows(this);
         });
       }
 
@@ -280,6 +293,20 @@ See source: https://github.com/debrouchee/dynamicrows
 
       if (settings.afterRemove) {
         settings.afterRemove($row);
+      }
+    } // Delete all rows
+
+
+    function removeAllRows() {
+      if (settings.beforeRemoveAll) {
+        var result = settings.beforeRemoveAll();
+        if (result === false) return false;
+      }
+
+      var rowsCount = $rows.children(settings.row).length;
+
+      for (var i = rowsCount - 1; i >= settings.minRows; i--) {
+        removeRow($rows.find(settings.row).eq(i));
       }
     } // Adjust the array indexes of the form elements
 
@@ -425,8 +452,19 @@ var ColorByNumberPage = /*#__PURE__*/function () {
     key: "initColorsTable",
     value: function initColorsTable() {
       if (this.formFields.colorsGrid.length) {
-        this.formFields.colorsGrid.dynamicRows();
+        this.formFields.colorsGrid.dynamicRows({
+          minRows: 0,
+          row: 'tr:not(.new-color-row)',
+          copyRow: 'tr.new-color-row',
+          beforeAdd: this._beforeAddNewColor
+        });
       }
+    }
+  }, {
+    key: "_beforeAddNewColor",
+    value: function _beforeAddNewColor($newRow) {
+      $newRow.removeClass('new-color-row d-none').find(':input[disabled]').attr('disabled', null);
+      return true;
     }
   }, {
     key: "initAreasTable",
@@ -472,7 +510,7 @@ var ColorByNumberPage = /*#__PURE__*/function () {
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! C:\_Work\DaddiesLaravel\www\resources\js\pages\color-by-number.js */"./resources/js/pages/color-by-number.js");
+module.exports = __webpack_require__(/*! c:\workspace\daddies-standalone\resources\js\pages\color-by-number.js */"./resources/js/pages/color-by-number.js");
 
 
 /***/ })
