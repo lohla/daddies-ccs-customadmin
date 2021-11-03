@@ -15,8 +15,19 @@ class ColorByNumberPage {
 
     initColorsTable() {
         if (this.formFields.colorsGrid.length) {
-            this.formFields.colorsGrid.dynamicRows();
+            this.formFields.colorsGrid.dynamicRows({
+                minRows: 0,
+                row: 'tr:not(.new-color-row)',
+                copyRow: 'tr.new-color-row',
+                beforeAdd: this._beforeAddNewColor
+            });
         }
+    }
+    _beforeAddNewColor($newRow) {
+        $newRow.removeClass('new-color-row d-none')
+            .find(':input[disabled]')
+            .attr('disabled', null);
+        return true;
     }
 
     initAreasTable() {

@@ -127,7 +127,10 @@ class ColorByNumber extends \App\Quasi
 
     public function getToolConfig()
     {
-        if (empty($this->getColors())) {
+        $colors = $this->getColors();
+        $patterns = $this->getPatterns();
+
+        if (empty($colors) && empty($patterns)) {
             return parent::getToolConfig();
         }
         $config = [
@@ -138,7 +141,7 @@ class ColorByNumber extends \App\Quasi
         ];
         $i = 1;
 
-        foreach ($this->getColors() as $title => $code) {
+        foreach ($colors as $title => $code) {
             $config['swatches'][] = [
                 'id' => "c$i",
                 'type' => 'color',
@@ -150,7 +153,7 @@ class ColorByNumber extends \App\Quasi
         $i = 1;
         $patternIndex = [];
 
-        foreach ($this->getPatterns() as $name => $fileName) {
+        foreach ($patterns as $name => $fileName) {
             $config['swatches'][] = [
                 'id' => $patternIndex[$name] = "p$i",
                 'type' => 'pattern',

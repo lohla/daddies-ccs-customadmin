@@ -86,6 +86,11 @@ abstract class EditController extends Controller
                 ->back()
                 ->with('error', 'Please enter all required fields.')
                 ->withErrors($e->errors());
+        } catch (\App\Exceptions\Warning $e) {
+            $this->logger->warning($e);
+
+            return ($model->id ? redirect()->route('edit', ['id' => $model->id]) : redirect()->back())
+                ->with('warning', $e->getMessage());
         } catch (\Exception $e) {
             $this->logger->error($e);
 

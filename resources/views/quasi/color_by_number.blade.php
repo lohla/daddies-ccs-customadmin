@@ -96,6 +96,20 @@
                             </tr>
                             </thead>
                             <tbody class="table-sm border-bottom">
+                                <tr class="new-color-row d-none">
+                                    <td>
+                                        <input type="text" name="colors[0][title]" value="" class="form-control form-control-sm" required disabled />
+                                    </td>
+                                    <td>
+                                        <input type="text" name="colors[0][code]" value="" class="form-control form-control-sm" maxlength="7" required disabled />
+                                    </td>
+                                    <td>
+                                        <input type="number" name="colors[0][sort_order]" value="" class="form-control form-control-sm" disabled />
+                                    </td>
+                                    <td class="action text-center align-middle">
+                                        <a href="#" data-remove title="{{ __('Remove') }}"><i class="fas fa-times fa-lg text-muted"></i></a>
+                                    </td>
+                                </tr>
                             @if (is_array($config['swatches']) && count($config['swatches']))
                                 @foreach ($config['swatches'] as $color)
                                     @if ($color['type'] == 'pattern')
@@ -120,9 +134,14 @@
                             </tbody>
                             <tfoot class="bg-light border-bottom">
                                 <tr>
-                                    <th colspan="2" class="py-2"></th>
-                                    <th colspan="2" class="py-2 text-right">
-                                        <a href="#" data-add class="btn btn-outline-dark text-nowrap">{{ __('Add Color') }}</a>
+                                    <th colspan="1" class="py-2"></th>
+                                    <th colspan="3" class="py-2 text-right">
+                                        <a href="#" data-remove-all class="btn btn-secondary text-muted mr-2">
+                                            <i class="fas fa-times fa-sm mr-1"></i> {{ __('Remove All') }}
+                                        </a>
+                                        <a href="#" data-add class="btn btn-outline-dark text-nowrap">
+                                            {{ __('Add Color') }}
+                                        </a>
                                     </th>
                                 </tr>
                             </tfoot>
