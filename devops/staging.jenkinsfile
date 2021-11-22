@@ -1,0 +1,89 @@
+@Library('deployment-helpers') _
+
+pipeline {
+	agent any
+    options {
+        disableConcurrentBuilds()
+    }
+	parameters {
+	    string(name: 'branch', defaultValue: 'master', description: '')
+	    booleanParam(name: 'perform_near_zero_deployment', defaultValue: false, description: '')
+	}
+	environment {
+		/*
+        NOTE: Empty values must be set to " " (space)
+        Jenkins Pipeline does not allow for setting empty environment variables at this point. (see: https://issues.jenkins-ci.org/browse/JENKINS-43632)
+         */
+        application = "com.ccs.customs.stage"
+		deploy_to = "/var/www/com.ccs.customs.stage"
+		linked_files = " "
+		linked_dirs = " "
+		keep_releases = "5"
+		tmp_dir = "/tmp"
+		custom_permission_folders = " "
+		magento_cache_flush = "false"
+		magento_cache_skip_storage = "true"
+
+        stage = "staging"
+        project = "dbsshop"
+
+		github_token = credentials('guidance-automaton-dbsshop')
+        repo_url = "https://${env.github_token}@github.com/guidance/daddies-ccs-customadmin.git"
+
+        email_to = "wwrig@guidance.com"
+
+		slack_token = " "
+        slack_channel = " "
+        team_domain = "guidance-chat"
+
+        registryURL = "https://233502929942.dkr.ecr.us-west-2.amazonaws.com"
+        registryPath = "233502929942.dkr.ecr.us-west-2.amazonaws.com/guidance/"
+        registryCredentialsId = 'ecr:us-west-2:jenkins-ecr-233502929942'
+        repoCredentialsId = 'guidance-automaton-dbsshop'
+        builderKeyCredentialsId = 'Daddies-Builder-SSH-Private-Key'
+	}
+	stages {
+		stage('Deployment') {
+			steps {
+                script {
+                    docker.withRegistry(registryURL, registryCredentialsId) {
+                        sh "/usr/bin/docker pull ${env.registryPath}capistrano:${env.project}"
+                    }
+                }
+                withCredentials([sshUserPrivateKey(credentialsId: builderKeyCredentialsId, keyFileVariable: 'builderkey', passphraseVariable: 'password', usernameVariable: 'username')]) {
+                    runTask('deploy', builderkey)
+                }
+			}
+            post {
+                success {
+                    script {
+                        message = "${env.JOB_NAME} #${env.BUILD_NUMBER}, status: 'SUCCESS', details: ${env.BUILD_URL}"
+                        mail (to: email_to,
+                            subject: "Job '${env.JOB_NAME}' has finished",
+                            body: message);
+
+                        // message = "${env.JOB_NAME} #${env.BUILD_NUMBER}, commit ${env.GIT_COMMIT}, status: 'SUCCESS' (<${env.BUILD_URL}|Open>)"
+                        // slackSend message: message, color: 'good', channel: slack_channel , teamDomain: team_domain, token: slack_token
+                    }
+                }
+                failure {
+                    script {
+                        message = "${env.JOB_NAME} #${env.BUILD_NUMBER}, status: 'FAILURE', details: ${env.BUILD_URL}"
+                        mail (to: email_to,
+                            subject: "Job '${env.JOB_NAME}' has finished",
+                            body: message);
+
+                        // message = "${env.JOB_NAME} #${env.BUILD_NUMBER}, commit ${env.GIT_COMMIT}, status: 'FAILURE' (<${env.BUILD_URL}|Open>)"
+                        // slackSend message: message, color: 'danger', channel: slack_channel , teamDomain: team_domain, token: slack_token
+                    }
+                }
+            }
+        }
+    }
+    post {
+        always {
+            sh "/usr/bin/docker rmi ${env.registryPath}capistrano:${env.project}"
+            cleanWs()
+        }
+    }
+}
