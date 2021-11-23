@@ -30,7 +30,7 @@ pipeline {
 		github_token = credentials('guidance-automaton-dbsshop')
         repo_url = "https://${env.github_token}@github.com/guidance/daddies-ccs-customadmin.git"
 
-        email_to = "wwrig@guidance.com"
+        email_to = "clohm@guidance.com"
 
 		slack_token = " "
         slack_channel = " "
