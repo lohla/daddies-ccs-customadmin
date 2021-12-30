@@ -1,4 +1,5 @@
 'use strict';
+import { Image as KonvaImage } from 'konva';
 
 export const ImageHelper = {
     /**
@@ -66,5 +67,103 @@ export const ImageHelper = {
                     return imageData;
                 });
         }
+    },
+
+    /**
+     * Get Image|Canvas natural size
+     * @param {HTMLImageElement|HTMLCanvasElement} image
+     * @returns {Object}
+     */
+    getImageNaturalSize(image) {
+        let size = {
+            width: image.width,
+            height: image.height
+        };
+        if (image instanceof HTMLImageElement) {
+            size = {
+                width: image.naturalWidth,
+                height: image.naturalHeight
+            };
+        }
+
+        return size;
+    },
+
+    /**
+     * Check image is svg based on it's source & detect Safari browser
+     * @param {String} imageSrc
+     * @returns {boolean}
+     */
+    isSafariSvgImage(imageSrc) {
+        const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
+        if (!imageSrc || !isSafari)
+            return false;
+
+        const base64Match = imageSrc.toLowerCase().match(/data:image\/([a-zA-Z0-9-.+]+).*,.*/);
+
+        if ((base64Match || []).length > 1) {
+            return base64Match[1].indexOf('svg') === 0;
+        } else {
+            return(imageSrc.toLowerCase().match(/\.(svg)$/) != null);
+        }
+    },
+
+    /**
+     * Create KonvaImage object based on loaded svg-image (special logic for Safari)
+     * @param {HTMLImageElement} img
+     * @returns {KonvaImage}
+     */
+    buildSvgKonvaImage(img) {
+        const scale = 2;
+        const canvas = document.createElement('canvas');
+        canvas.width = img.width * scale;
+        canvas.height = img.height * scale;
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        return new KonvaImage({ image: canvas });
+    },
+
+    /**
+     * Get KonvaImage object from URL - separate logic for svg-images in Safari
+     * @param {String} imageSrc
+     * @param {function|null} callback
+     * @returns {Promise<KonvaImage>}
+     */
+    getKonvaImageFromSrc(imageSrc, callback= null) {
+        return new Promise( (resolve) => {
+            const callbackFunc = typeof callback === "function" ? callback : (() => {});
+
+            if (this.isSafariSvgImage(imageSrc)) {
+                const img = new window.Image();
+                img.onload = () => {
+                    const image = this.buildSvgKonvaImage(img);
+                    callbackFunc(image);
+                    resolve(image);
+                }
+                img.src = imageSrc;
+            } else {
+                KonvaImage.fromURL(imageSrc, (image) => {
+                    callbackFunc(image);
+                    resolve(image);
+                });
+            }
+        });
+    },
+
+    /**
+     * Get KonvaImage object from window.Image - separate logic for svg-images in Safari
+     * @param {HTMLImageElement} img
+     * @param {function|null} callback
+     * @returns KonvaImage
+     */
+    getKonvaImageFromImg(img, callback = null) {
+        const image = this.isSafariSvgImage(img.src) ?
+            this.buildSvgKonvaImage(img) :
+            new KonvaImage({ image: img });
+
+        if (typeof callback === "function") {
+            callback(image);
+        }
+
+        return image;
     }
 };

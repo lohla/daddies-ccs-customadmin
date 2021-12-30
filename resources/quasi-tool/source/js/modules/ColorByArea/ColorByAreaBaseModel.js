@@ -2,7 +2,8 @@
 import { ItemModel } from '/{{%VERSION%}}/js/modules/Base/ItemModel.js';
 import { app } from '/{{%VERSION%}}/js/app.js';
 import { BaseHelper } from '/{{%VERSION%}}/js/modules/Base/Helper.js';
-import { Group, Image as KonvaImage } from 'konva';
+import { ImageHelper } from '/{{%VERSION%}}/js/Helpers/Image';
+import { Group } from 'konva';
 
 export class ColorByAreaBaseModel extends ItemModel {
     initialize (options) {
@@ -50,7 +51,7 @@ export class ColorByAreaBaseModel extends ItemModel {
 
     initBaseImage (data) {
         return new Promise( (resolve) => {
-            KonvaImage.fromURL(data.path, (baseImg) => {
+            ImageHelper.getKonvaImageFromSrc(data.path, (baseImg) => {
                 const mainGroup = this.get('backStageItem');
 
                 this.set('baseImage', {
@@ -138,7 +139,7 @@ export class ColorByAreaBaseModel extends ItemModel {
                     model.image.visible(true);
                     if (fill.type === app.enums.SWATCH_TYPE.COLOR) {
                         var rgb = BaseHelper.hexToRgb(fill.value) || {};
-    
+
                         model.image.cache({
                             pixelRatio: Math.ceil(this.collection.maxZoom)
                         });
@@ -164,20 +165,18 @@ export class ColorByAreaBaseModel extends ItemModel {
                     if (model.image) {
                         model.image.destroy();
                     }
-    
+
                     // create new image instead
-                    const areaImg = new KonvaImage({
-                        image: img,
-                        size: this.get('size')
-                    });
+                    const areaImg = ImageHelper.getKonvaImageFromImg(img);
+                    areaImg.size(this.get('size'));
                     model.image = areaImg;
 
                     areaImg.off('click tap');
                     areaImg.on('click tap', this.handleClickEvent.bind(this));
-                    
+
                     this.get('frontStageItem').add(model.image);
                     fillModelImage();
-    
+
                     resolve(model);
                 };
                 img.onerror = () => {

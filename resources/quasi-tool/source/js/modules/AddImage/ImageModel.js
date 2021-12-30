@@ -92,12 +92,8 @@ export class ImageModel extends ItemModel {
      * @returns {Promise<unknown>}
      */
     addImageToCanvas () {
-        return new Promise( (resolve) => {
-            Image.fromURL(this.get('image'), (mainImage) => {
-                this.setNewItems(mainImage);
-
-                resolve();
-            });
+        return ImageHelper.getKonvaImageFromSrc(this.get('image'), (mainImage) => {
+            this.setNewItems(mainImage);
         });
     }
 

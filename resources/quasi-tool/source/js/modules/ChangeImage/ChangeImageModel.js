@@ -2,7 +2,8 @@
 
 import { app } from '/{{%VERSION%}}/js/app';
 import { ImageModel } from '/{{%VERSION%}}/js/modules/AddImage/ImageModel';
-import { Group, Image } from 'konva';
+import { ImageHelper } from '/{{%VERSION%}}/js/Helpers/Image';
+import { Group } from 'konva';
 
 export class ChangeImageModel extends ImageModel {
     initialize(options) {
@@ -128,7 +129,7 @@ export class ChangeImageModel extends ImageModel {
 
         return new Promise((resolve) => {
             if (frameImg) {
-                Image.fromURL(frameImg, (img) => {
+                ImageHelper.getKonvaImageFromSrc(frameImg, (img) => {
                     const frontStageArea = this.getLocalWorkingArea();
 
                     this.set('frameImage', img);
