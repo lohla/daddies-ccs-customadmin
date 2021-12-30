@@ -2,6 +2,7 @@
 import {Model} from '/{{%VERSION%}}/js/core/core.js';
 import {app} from '/{{%VERSION%}}/js/app.js';
 import {BaseHelper} from '/{{%VERSION%}}/js/modules/Base/Helper.js';
+import {ImageHelper} from '/{{%VERSION%}}/js/Helpers/Image';
 import {Transformer} from '/{{%VERSION%}}/js/modules/Base/Transformer.js';
 import {throttle} from 'underscore';
 
@@ -269,18 +270,18 @@ export class ItemModel extends Model {
         }
     }
 
-    fit() {
+    fit(skipScaleUp = true) {
         const frontSize = app.artboard.frontStage.getWorkingArea();
-        this.fitToSize(frontSize, true);
+        this.fitToSize(frontSize, true, skipScaleUp);
     }
 
-    fitToSize(size, centerAfter = false) {
+    fitToSize(size, centerAfter = false, skipScaleUp = true) {
         const image = this.get('backStageItem').attrs.image;
-        const imgSize = { width: image.naturalWidth, height: image.naturalHeight };
+        const imgSize = ImageHelper.getImageNaturalSize(image);
         const rotatedSize = BaseHelper.getRotatedScaledSize(imgSize, 1, this.getRotation());
         const ratio = Math.min(size.width / rotatedSize.width, size.height / rotatedSize.height);
 
-        if (ratio < 1) {
+        if (!skipScaleUp || ratio < 1) {
             this._updateSizeBasedOnRatio(imgSize, ratio, centerAfter);
         }
 
@@ -291,7 +292,7 @@ export class ItemModel extends Model {
 
     fill(frontSize = app.artboard.frontStage.getWorkingArea()) {
         const image = this.get('backStageItem').attrs.image;
-        const imgSize = { width: image.naturalWidth, height: image.naturalHeight };
+        const imgSize = ImageHelper.getImageNaturalSize(image);
         const rotatedSize = BaseHelper.getRotatedScaledSize(imgSize, 1, this.getRotation());
         const ratio = Math.max(frontSize.width / rotatedSize.width, frontSize.height / rotatedSize.height);
 

@@ -37,7 +37,7 @@ export class ImageControlsView extends SharedControlsView {
     }
 
     fit () {
-        this.model.fit();
+        this.model.fit(false);
         this.model.redraw();
         return true;
     }
