@@ -4,14 +4,10 @@
 .CustomizationTool {
     .bct_sidebar {
         .bct_sidebar_header {
-            border-bottom: 1px solid $gray;
-            display: flex;
-            justify-content: space-between;
-            align-content: center;
-            align-items: center;
             flex-grow: 0;
             position: relative;
             min-height: 4em;
+            padding: 1.2em 1em;
 
             .bct_custom_header_bg {
                 position: absolute;
@@ -43,11 +39,11 @@
             }
 
             h2 {
-                text-transform: uppercase;
+                font-size: 1em;
                 font-weight: bold;
-                font-size: 1.15em;
                 padding: 0;
                 margin: 0;
+                text-align: center;
             }
 
             &.bct_desktop_collab_header {

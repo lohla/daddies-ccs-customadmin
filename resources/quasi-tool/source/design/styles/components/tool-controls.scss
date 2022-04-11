@@ -10,32 +10,73 @@
         flex-wrap: wrap;
         justify-content: flex-start;
 
-        .bct_tile {
+        .bct_tool_item {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: stretch;
+            width: 100%;
+            background: $gray;
+            margin: 0 0 10px 0;
+            padding: 22px 25px;
+            border-radius: 5px;
+            text-align: center;
+            line-height: normal;
+            white-space: nowrap;
+            cursor: pointer;
+
+            &:after {
+                @include icon-font;
+                content: $icon-right;
+                display: inline-block;
+                margin-left: auto;
+                font-size: 0.9em;
+                line-height: 1;
+            }
+
             &:before {
                 @include icon-font;
-                content: '\e801';
-                font-size: 2.5em;
-                position: absolute;
-                top: 1rem;
-                width: 100%;
-                left: 0;
+                content: '';
+                display: inline-block;
+                width: 30px;
+                padding-right: 10px;
+                font-size: 25px;
+                line-height: 1;
             }
 
             &:hover {
-                border-color: $black;
+                background: $gray-lighter;
+            }
+
+            &.bct_addImage_tool:before {
+                content: $icon-add-image;
+                font-size: 22px;
             }
 
             &.bct_addText_tool:before {
-                content: '\e801';
+                content: $icon-add-text;
             }
 
-            &.bct_customImageChange_tool:before,
-            &.bct_addImage_tool:before {
-                content: '\e80D';
+            &.bct_customImageChange_tool:before {
+                content: $icon-change-image;
+            }
+
+            &.bct_customText_tool:before,
+            &.bct_adminCustomText_tool:before {
+                content: $icon-change-text;
             }
 
             &.bct_colorByNumber_tool:before {
-                content: '\E82B';
+                content: $icon-color-palette;
+            }
+
+            &.bct_itemsLibrary_tool:before,
+            &.bct_artistSeries_tool:before {
+                content: $icon-add-items;
+            }
+
+            &.bct_backgroundSelector_tool:before {
+                content: $icon-color-fill;
             }
 
             &.bct_artboardDirection_tool:before {
@@ -46,23 +87,10 @@
                 content: '\E800';
             }
 
-            &.bct_customText_tool:before,
-            &.bct_adminCustomText_tool:before {
-                content: '\e815';
-            }
-
             &.bct_faq_tool:before {
                 content: '\E826';
                 top: 1.2rem;
                 font-size: 3em;
-            }
-
-            &.bct_itemsLibrary_tool:before {
-                content: '\e82f';
-            }
-
-            &.bct_artistSeries_tool:before {
-                content: '\e82e';
             }
         }
     }
@@ -1067,12 +1095,14 @@
                 min-width: 11em;
             }
 
-           .bct_tile {
-                flex-basis: 20%;
+            .bct_tool_item {
                 flex-grow: 0;
+                flex-basis: 20%;
+                flex-direction: column;
                 width: auto;
                 min-width: 10em;
                 margin: 0 0 0 1em;
+                padding: 4em 1em 1em 1em;
                 font-size: 1.76em;
                 border: none;
                 border-radius: 0;
@@ -1081,13 +1111,12 @@
                 &:before {
                     top: 0.4em;
                 }
+                &:after {
+                   display: none;
+                }
 
-                &:nth-child(odd) {
-                    margin: 0 0 0 1em;
-
-                    &:first-child {
-                        margin-left: 0;
-                    }
+                &:first-child {
+                   margin-left: 0;
                 }
             }
         }
