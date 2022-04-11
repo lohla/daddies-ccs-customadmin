@@ -2,18 +2,10 @@
 @import "./components/imports/mixins";
 @import "./components/imports/colors";
 @import "./components/imports/variables";
-@include media-breakpoint-down($desktop-breakpoint) {
 
+@include media-breakpoint-down($desktop-breakpoint) {
   body {
     touch-action: none;
-  }
-
-  .hidden-mobile {
-    display: none !important;
-  }
-
-  .hidden-desktop {
-    display: initial !important;
   }
 
   .CustomizationTool {

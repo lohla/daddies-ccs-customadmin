@@ -1,3 +1,4 @@
+@import "./imports/breakpoints";
 @import "./imports/variables";
 @import "./imports/colors";
 
@@ -14,23 +15,19 @@
     display: none !important;
   }
 
-  .hidden-desktop {
-    display: none;
-  }
-  
   a {
     text-decoration: none;
     color: $black;
-    
+
     &:focus {
       outline: none;
     }
-    
+
     &:active {
       color: $black;
     }
   }
-  
+
   /*input header*/
   h2,
   h3,
@@ -48,4 +45,16 @@
     font-weight: 500;
     text-transform: uppercase;
   }
+}
+
+@include media-breakpoint-down($desktop-breakpoint) {
+    .hidden-mobile {
+        display: none !important;
+    }
+}
+
+@include media-breakpoint-up($desktop-breakpoint) {
+    .hidden-desktop {
+        display: none !important;
+    }
 }

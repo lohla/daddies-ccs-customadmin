@@ -1,5 +1,4 @@
-$main-font: "DIN Next LT Pro", sans-serif;
-$icon-font: "customizationtool";
+$main-font: "proxima-nova", sans-serif;
 $min-width: xs;
 $max-width: xl;
 $desktop-breakpoint: lg;
@@ -9,9 +8,9 @@ $sidebar-width: 350px;
 $sidebar-height: 226px;
 
 $grid-breakpoints: (
-        xs: 320px,
-        sm: 576px,
-        md: 768px,
-        lg: 992px,
-        xl: 1200px
+    xs: 320px,
+    sm: 576px,
+    md: 768px,
+    lg: 992px,
+    xl: 1200px
 );
