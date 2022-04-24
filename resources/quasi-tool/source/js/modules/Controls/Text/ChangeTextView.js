@@ -1,6 +1,6 @@
 'use strict';
 import { TextControlsView } from '/{{%VERSION%}}/js/modules/AddText/TextControlsView.js';
-import template from '/{{%VERSION%}}/html/templates/ChangeTextView.html';
+import template from '/{{%VERSION%}}/html/templates/Controls/Text/ChangeTextView.html';
 
 export class ChangeTextView extends TextControlsView {
     initialize () {

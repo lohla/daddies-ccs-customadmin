@@ -107,7 +107,7 @@ export const customFontsList = [
         name: 'Times New Roman',
         fontFamily: 'Times New Roman',
         src: '/design/fonts/timesNewRomanMTStd.css',
-        className: 'timesNewRomanMTStd'
+        className: 'timesnewroman'
     },
     {
         name: 'Arial',

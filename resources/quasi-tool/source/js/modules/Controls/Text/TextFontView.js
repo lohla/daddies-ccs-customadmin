@@ -1,11 +1,11 @@
 'use strict';
 import { TextControlsView } from '/{{%VERSION%}}/js/modules/AddText/TextControlsView.js';
 import { FontSelectModel, FontSelectCollection, FontSelectCollectionMobileView } from '/{{%VERSION%}}/js/modules/Controls/FontSelect/_mixin.js';
-import template from '/{{%VERSION%}}/html/templates/TextFontView.html';
+import template from '/{{%VERSION%}}/html/templates/Controls/Text/TextFontView.html';
 
 export class TextFontView extends TextControlsView {
     initialize () {
-        this.className = 'imageOptions textFontView bct_tool_wrap';
+        this.className = 'textFontView bct_tool_wrap';
         this.importTemplate = template;
         this.events = {
             'click .weirdSubMenuDone' : 'done',

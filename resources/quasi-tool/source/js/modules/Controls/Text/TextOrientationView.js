@@ -1,10 +1,10 @@
 'use strict';
 import { TextControlsView } from '/{{%VERSION%}}/js/modules/AddText/TextControlsView.js';
-import template from '/{{%VERSION%}}/html/templates/TextOrientationView.html';
+import template from '/{{%VERSION%}}/html/templates/Controls/Text/TextOrientationView.html';
 
 export class TextOrientationView extends TextControlsView {
     initialize () {
-        this.className = 'imageOptions textOrientationView bct_tool_wrap';
+        this.className = 'textOrientationView bct_tool_wrap';
         this.importTemplate = template;
         this.events = {
             'click .weirdSubMenuDone' : 'done',
@@ -27,12 +27,12 @@ export class TextOrientationView extends TextControlsView {
         this.updateElement(value);
     }
     updateElement (value) {
-        this.el.querySelectorAll('.subMenuList > div').forEach((item) => {
-            item.classList.toggle('selected', item.getAttribute('data-value') === value);
+        this.el.querySelectorAll('.bct_tool_tile').forEach((item) => {
+            item.classList.toggle('active', item.getAttribute('data-value') === value);
         });
     }
     onChange (e) {
-        this.changeOrientation(e.target.getAttribute('data-value'));
+        this.changeOrientation(e.target.closest('.bct_tool_tile').getAttribute('data-value'));
     }
     done (e) {
         e.preventDefault();

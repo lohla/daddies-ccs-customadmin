@@ -2,7 +2,7 @@
 import { FontSelectCollectionView } from './FontSelectCollectionView.js';
 import { FontSelectView } from './FontSelectView.js';
 import { app } from '/{{%VERSION%}}/js/app.js';
-import template from '/{{%VERSION%}}/html/templates/FontSelectCollectionMobileView.html';
+import template from '/{{%VERSION%}}/html/templates/Controls/FontSelect/FontSelectCollectionMobileView.html';
 export class FontSelectCollectionMobileView extends FontSelectCollectionView {
     initialize () {
         this.importTemplate = template;
@@ -22,11 +22,11 @@ export class FontSelectCollectionMobileView extends FontSelectCollectionView {
         return this.template('FontSelectCollectionView').then((html) => {
             this.cleanAppendNodesToThisEl(this.parseHtmlString(html));
             this.collection.models.forEach(this.addOne, this);
-            
+
             app.main.refreshBoardView();
         }, console.error.bind(console));
     }
-    
+
     getSelectWrap () {
         return this.el.querySelector('.fontSelect');
     }
@@ -35,16 +35,16 @@ export class FontSelectCollectionMobileView extends FontSelectCollectionView {
         let view = new FontSelectView({model : model});
         this.getSelectWrap().appendChild(view.el);
     }
-    
+
     changeCurrentFont (model, scrollToSelected) {
         const wrap = this.getSelectWrap();
         if (!wrap)
             return;
-        
-        const items = wrap.querySelectorAll('.fontSelectOption');
-        const selectedItem = wrap.querySelector('.fontSelector-' + model.get('className'));
+
+        const items = wrap.querySelectorAll('.font-option');
+        const selectedItem = wrap.querySelector('.font-type-' + model.get('className'));
         const cssClass = 'current';
-        
+
         items.forEach((item) => {
             if (item === selectedItem) {
                 item.classList.add(cssClass);
@@ -52,7 +52,7 @@ export class FontSelectCollectionMobileView extends FontSelectCollectionView {
                 item.classList.remove(cssClass);
             }
         });
-        
+
         if (selectedItem && scrollToSelected) {
             wrap.scrollTop = Math.max(0, selectedItem.offsetTop - selectedItem.clientHeight);
         } else {

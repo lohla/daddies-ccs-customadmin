@@ -1,7 +1,7 @@
 'use strict';
 import { app } from '/{{%VERSION%}}/js/app.js';
 import { View } from '/{{%VERSION%}}/js/core/core.js';
-import template from '/{{%VERSION%}}/html/templates/AddTextView.html';
+import template from '/{{%VERSION%}}/html/templates/AddText/AddTextView.html';
 
 export class AddTextView extends View {
     initialize () {
@@ -21,7 +21,7 @@ export class AddTextView extends View {
     render () {
         this.template('editTextView', {isActive: true}, false).then((html) => {
             this.appendNodesToThisEl(this.parseHtmlString(html));
-            app.sidebarHeaderView.title = 'Add Text';
+            app.sidebarHeaderView.title = 'Text Tool';
 
             this.setFocus('.textAreaInput');
         }, console.error.bind(console));
