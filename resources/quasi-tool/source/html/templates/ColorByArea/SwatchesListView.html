@@ -9,19 +9,19 @@
 <%if(mobile){%>
 <div class="weirdSubMenuControls bct_tool_buttons">
     <%if(controlsBlockEnabled.reset){%>
-        <div class="btn_gray bct_color_areas_reset">Reset</div>
+        <div class="bct_color_areas_reset bct_button btn_ouline">Reset</div>
     <%}%>
     <%if(controlsBlockEnabled.done){%>
-        <div class="weirdSubMenuDone">Done</div>
+        <div class="bct_done bct_button bct_primary">Done</div>
     <%}%>
 </div>
 <%}else{%>
 <div class="bct_editor_bottom">
     <%if(controlsBlockEnabled.reset){%>
-        <a href="#" class="bct_button bct_color_areas_reset">Reset</a>
+        <a href="#" class="bct_color_areas_reset bct_button bct_secondary">Reset</a>
     <%}%>
     <%if(controlsBlockEnabled.done){%>
-        <a href="/" class="bct_button bct_green bct_done">Done</a>
+        <a href="/" class="bct_done bct_button bct_primary">Done</a>
     <%}%>
 </div>
 <%}%>
