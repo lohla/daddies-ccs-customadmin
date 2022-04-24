@@ -2,8 +2,8 @@
 
 import {app} from '/{{%VERSION%}}/js/app';
 import {BackgroundSelector} from './BackgroundSelectorResolver';
-import {BackgroundSelectorMobileView} from '/{{%VERSION%}}/js/modules/Controls/ColorSelector/BackgroundSelectorMobileView';
-import {CustomBackgroundSelectorMobileView} from './Custom/CustomBackgroundSelectorMobileView';
+import {BackgroundSelectorMobileView} from '/{{%VERSION%}}/js/modules/BackgroundColor/BackgroundSelectorMobileView';
+import {CustomBackgroundSelectorMobileView} from './CustomBackgroundSelectorMobileView';
 
 export class BackgroundSelectorMobile extends BackgroundSelector {
     createBackgroundSelector() {
@@ -18,7 +18,7 @@ export class BackgroundSelectorMobile extends BackgroundSelector {
                 break;
 
             default:
-                app.sidebarHeaderView.title = 'Change background color';
+                app.sidebarHeaderView.title = 'Background Color';
 
                 this.backgroundComponent = new BackgroundSelectorMobileView({
                     color: app.artboard.background.hex || '#FFFFFF'

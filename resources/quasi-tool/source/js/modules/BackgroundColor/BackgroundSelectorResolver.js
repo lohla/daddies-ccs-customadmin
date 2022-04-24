@@ -2,8 +2,8 @@
 
 import {app} from '/{{%VERSION%}}/js/app';
 import {View} from '/{{%VERSION%}}/js/core/core';
-import {BackgroundSelectorView} from '/{{%VERSION%}}/js/modules/Controls/ColorSelector/BackgroundSelectorView';
-import {CustomBackgroundSelectorView} from './Custom/CustomBackgroundSelectorView';
+import {BackgroundSelectorView} from '/{{%VERSION%}}/js/modules/BackgroundColor/BackgroundSelectorView';
+import {CustomBackgroundSelectorView} from './CustomBackgroundSelectorView';
 
 export class BackgroundSelector extends View {
     initialize(options) {

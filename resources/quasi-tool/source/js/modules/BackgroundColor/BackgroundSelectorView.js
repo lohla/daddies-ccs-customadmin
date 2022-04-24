@@ -1,31 +1,23 @@
 'use strict';
 import { app } from '/{{%VERSION%}}/js/app.js';
-import { ColorSelectorView } from "./ColorSelectorView";
-import template from '/{{%VERSION%}}/html/templates/BackgroundSelectorView.html';
+import { UiDropdown } from '/{{%VERSION%}}/js/ui/drop-down.js';
+import { ColorSelectorView } from "/{{%VERSION%}}/js/modules/Controls/ColorSelectorView";
+import template from '/{{%VERSION%}}/html/templates/BackgroundColor/BackgroundSelectorView.html';
 
 export class BackgroundSelectorView extends ColorSelectorView {
     initialize (options) {
         super.initialize({
             defaultColor: '#FFFFFF',
-            color: options.color,
-            pickerSettings: {
-                position: options.pickerPos || 'bottom',
-                background: '#EBEBEB',
-                border: '#BBBBBB'
-            },
-            showOnClick: true
+            color: options.color
         });
         this.importTemplate = template;
         this.templateName = 'BackgroundSelectorView';
-        this.className = 'BackgroundSelectorView bct_background colorSelector hidden-mobile';
-        
-        this.events = {
-            'click .colorSelector_extend': 'silentClick',
-            'mousedown .color-picker_reset': 'resetToDefaultColor'
-        };
+        this.className = 'backgroundColorTool backgroundColorWrap hidden-mobile';
+
         this.on('colorChanged', this.changeBackgroundColor.bind(this));
         app.artboard.on('background:cleared', this.setPickerColor, this);
 
+        this.dropdown = null;
         this.render();
         return this;
     }
@@ -33,13 +25,23 @@ export class BackgroundSelectorView extends ColorSelectorView {
     render () {
         this.template(this.templateName).then((html) => {
             this.cleanAppendNodesToThisEl(this.parseHtmlString(html));
-            this.initColorPicker();
-            this.el.classList.add(this.pickerSettings.position);
+
+            this.initColorPicker(this.el.querySelector('.color-input'), this.el.querySelector('.color-picker-box'));
+            this.initDropwdown();
         }, console.error.bind(console));
+    }
+
+    initDropwdown () {
+        this.dropdown = new UiDropdown(this.el, {
+            closeOnSelectOption: false
+        });
     }
 
     remove () {
         app.artboard.off('background:cleared', this.setPickerColor);
+        if (this.dropdown) {
+            this.dropdown.destroy();
+        }
         super.remove();
     }
 }
