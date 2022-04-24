@@ -1,0 +1,39 @@
+<div class="imageToolOptionList bct_tool_content bct_tool_tiles_list">
+    <%if(controlsBlockEnabled.change){%>
+        <div class="bct_tool_tile changeImage">
+            <span class="icon-upload"></span>
+            <span>Change Image</span>
+        </div>
+    <%}%>
+
+    <%if(controlsBlockEnabled.fill){%>
+    <div class="bct_tool_tile fitting">
+        <span class="icon-pos-fit"></span>
+        <span>Fitting</span>
+    </div>
+    <%}%>
+
+    <%if(controlsBlockEnabled.scale){%>
+        <div class="bct_tool_tile changeScale">
+            <span class="icon-scale"></span>
+            <span>Scale</span>
+        </div>
+    <%}%>
+
+    <%if(controlsBlockEnabled.rotate){%>
+    <div class="bct_tool_tile changeRotation">
+        <span class="icon-repeat"></span>
+        <span>Rotate</span>
+    </div>
+    <%}%>
+
+    <%if(controlsBlockEnabled.center){%>
+    <!--<div class="bct_tool_tile centerImage">
+        <span class="icon-pos-center"></span>
+        <span>Center</span>
+    </div>-->
+    <%}%>
+</div>
+<div class="weirdSubMenuControls bct_tool_buttons">
+    <div class="weirdSubMenuDone bct_button bct_primary">Done</div>
+</div>

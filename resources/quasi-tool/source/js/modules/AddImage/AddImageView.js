@@ -1,29 +1,27 @@
 'use strict';
 import { app } from '/{{%VERSION%}}/js/app';
 import { ImageControlsView } from './ImageControlsView';
-import template from '/{{%VERSION%}}/html/templates/AddImageView.html';
+import { UiButtonsGroup } from "/{{%VERSION%}}/js/ui/buttons-group";
+import template from '/{{%VERSION%}}/html/templates/AddImage/AddImageView.html';
 
 export class AddImageView extends ImageControlsView {
     initialize () {
-        this.className = 'bct_image hidden-mobile';
+        this.className = 'bct_image bct_tool_wrap hidden-mobile';
         this.importTemplate = template;
         this.events = {
-            'click .bct_image_preview_controls__delete' : 'removeImage',
+            'click .delete' : 'removeImage',
             'change #changeImageInp' : 'changeImage',
-            'click .image_fittings > .image_fitting' : 'setActiveFitting',
-            'click .image_fittings > fill' : 'fill',
-            'click .image_fittings > fit' : 'fit',
-            'click .bct_image_edit_scale_decrement' : 'decrementScale',
-            'click .bct_image_edit_scale_increment' : 'incrementScale',
-            'click .bct_image_edit_rotate_decrement' : 'decrementRotation',
-            'change .bct_image_edit_rotate_value' : 'changeRotation',
-            'keydown .bct_image_edit_rotate_value' : 'onlyNumbers',
-            'keyup .bct_image_edit_rotate_value' : 'changeRotation',
-            'click .bct_image_edit_rotate_increment' :'incrementRotation',
-            'click .bct_image_edit__center ' : 'centerElement',
-            'click .bct_image_reset': 'reset'
+
+            'click .scale-decrement' : 'decrementScale',
+            'click .scale-increment' : 'incrementScale',
+            'click .rotate-decrement' : 'decrementRotation',
+            'change .rotate-value' : 'changeRotation',
+            'keydown .rotate-value' : 'onlyNumbers',
+            'keyup .rotate-value' : 'changeRotation',
+            'click .rotate-increment' :'incrementRotation',
+            //'click .bct_image_edit__center ' : 'centerElement',
+            //'click .bct_image_reset': 'reset'
         };
-        this.model.on('customSyncAfter', this.updateRotateValue, this);
         this.render();
         return this;
     }
@@ -36,36 +34,28 @@ export class AddImageView extends ImageControlsView {
 
         this.template('AddImageView', config, false).then((html) => {
             this.cleanAppendNodesToThisEl(this.parseHtmlString(html));
+
+            this.initFittingControl();
             this.updateRotateValue();
+
+            this.model.off('customSyncAfter', this.updateRotateValue);
+            this.model.on('customSyncAfter', this.updateRotateValue, this);
         }, console.error.bind(console));
     }
 
-    setActiveFitting (e) {
-        e.preventDefault();
-        e.stopPropagation();
+    initFittingControl () {
+        const fittingElem = this.el.querySelector('.ImageFittingWrapper');
 
-        let target = e.target;
-        if (!target.classList.contains('image_fitting')) {
-            let end = false;
-            while (target.parentNode && !end && !target.classList.contains('image_fittings')) {
-                target = target.parentNode;
-                if(target.classList.contains('image_fitting')) {
-                    end = true;
+        this.textStyleButtons = new UiButtonsGroup(fittingElem, {
+            buttons: '.fitting-option',
+            multiselect: false,
+            onChanged: (btnData) => {
+                const fittingFunc = btnData.button.dataset.value;
+                if (typeof (this[fittingFunc]) === 'function') {
+                    this[fittingFunc]();
                 }
             }
-        }
-
-        const flag = !target.classList.contains('active');
-        const type = target.dataset.type;
-        if (this[type] && flag) { // fill / fit / tile etc
-            this[type]();
-        }
-
-        let elements = this.el.querySelectorAll('.image_fittings > div');
-        elements.forEach((el) => {
-            el.classList.remove('active');
         });
-        target.classList.toggle('active', flag);
     }
 
     navigateHome () {

@@ -1,0 +1,22 @@
+<div class="bct_tool_tiles_list bct_tool_edit_view">
+    <input type="file" id="changeImageInp" class="fileInput_hidden" accept="image/*" />
+    <div class="bct_tool_tile changeImage">
+        <span class="icon-change-image"></span>
+        <span>Change</span>
+    </div>
+    <%if(!required){%>
+        <div class="bct_tool_tile deleteImage">
+            <span class="icon-cancel"></span>
+            <span>Delete</span>
+        </div>
+    <%}%>
+    <%if(reset){%>
+    <div class="bct_tool_tile resetImage">
+        <span class="icon-repeat"></span>
+        <span>Reset</span>
+    </div>
+    <%}%>
+</div>
+<div class="weirdSubMenuControls bct_tool_buttons">
+    <div class="weirdSubMenuDone bct_button bct_primary">Done</div>
+</div>

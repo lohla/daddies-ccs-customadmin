@@ -7,14 +7,17 @@ export class ImageControlsView extends SharedControlsView {
     }
 
     changeImage (e) {
-        let file = e.target.files[0];
+        const input = e.target;
+        let file = input.files[0];
         let regExp = /image\/.*/;
 
         if (file) {
             if (regExp.test(file.type)) {
                 this.model.updateModelImages(file)
                     .then(() => {
-                        e.target.value = '';
+                        if (input.value) {
+                            input.value = '';
+                        }
                         this.render();
                         this.model.selectElement();
                     });
