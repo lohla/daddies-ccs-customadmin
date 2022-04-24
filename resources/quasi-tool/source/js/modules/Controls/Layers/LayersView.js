@@ -1,7 +1,7 @@
 'use strict';
 import { View } from '/{{%VERSION%}}/js/core/core.js';
 import { app } from '/{{%VERSION%}}/js/app.js';
-import template from '/{{%VERSION%}}/html/templates/LayersView.html';
+import template from '/{{%VERSION%}}/html/templates/Controls/Layers/LayersView.html';
 
 export class LayersView extends View {
     initialize () {
@@ -85,11 +85,11 @@ export class LayersView extends View {
         e.stopPropagation();
         if (!this.model.required) {
             this.model.deleteElement();
-            
+
             // Do not navigate to the main screen if "Layers" tool is enabled and still have items
-            if (app.router.currentRoute !== app.router.ROUTE_PATH.LAYERS || !this.model.collection.models.length) {
+            //if (!this.model.collection.models.length) {
                 app.main.navigateHome();
-            }
+            //}
         }
     }
     editElement () {
@@ -218,7 +218,7 @@ export class LayersView extends View {
         const items = e.dataTransfer.items;
         return items.length <= 0 || items[0].kind !== 'file';
     }
-    
+
     remove () {
         this.model.off('change', this.render);
         this.model.off('remove', this.remove);
