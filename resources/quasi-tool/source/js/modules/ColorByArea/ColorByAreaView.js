@@ -7,7 +7,7 @@ import swatchesTmpl from '/{{%VERSION%}}/html/templates/ColorByArea/SwatchesList
 export class ColorByAreaView extends ColorByAreaBaseView {
     initialize (options) {
         super.initialize(options);
-        this.className += ' bct_color_by_area';
+        this.className += ' colorByNumber bct_color_by_area';
         this.importTemplate = areasTmpl + '<div class="bct_color_by_area_step2 bct_tool_wrap">' + swatchesTmpl + '</div>';
         this.selectedArea = null;
 
