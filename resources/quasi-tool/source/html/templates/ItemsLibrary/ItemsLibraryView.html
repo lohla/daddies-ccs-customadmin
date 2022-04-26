@@ -1,17 +1,15 @@
-<%if(mobile){%>
-    <div class="bct_tool_content">
-<%}%>
-
-<div class="bct_tile_list bct_itemsLibrary_list <%=additionalClass%>" <%if (!mobile) {%>data-columns="<%=columnsNum%>"<%}%>>
+<div class="itemsLibraryList bct_tool_tiles_list bct_tool_edit_view <%=additionalClass%>" data-columns="<%=columnsNum%>">
     <%for(var i = 0; i < items.length; i++){%>
-    <div class="bct_tile <%if (showInfo) {%>bct_tile_with_info<%}%>" title="<%-items[i].title%>"
+    <div class="bct_tile <%if (showInfo) {%>bct_tile_with_info<%}%>"
+         title="<%-items[i].title%>"
          data-type="<%-items[i].type%>"
          data-name="<%-items[i].title%>"
-         data-content="<%-items[i].content%>">
+         data-content="<%-items[i].content%>"
+        <%if(!mobile){%>draggable="true"<%}%>>
         <%if (items[i].type == 'text') {%>
             <span><%-items[i].content%></span>
         <%} else {%>
-            <img src="<%=items[i].content%>" alt="" />
+            <img src="<%=items[i].content%>" alt="<%-items[i].title%>" />
         <%}%>
         <%if (showInfo) {%>
         <div class="bct_tile_info">
@@ -25,13 +23,12 @@
 
 <%if(!mobile){%>
     <div class="bct_editor_bottom">
-        <a href="/" class="bct_button bct_green bct_done hidden-mobile">Done</a>
+        <a href="/" class="bct_done bct_button bct_primary">Done</a>
     </div>
 <%}%>
 
 <%if(mobile){%>
-    </div>
-    <div class="weirdSubMenuControls bct_tool_buttons">
-        <div class="weirdSubMenuDone">Done</div>
+    <div class="bct_tool_buttons">
+        <div class="bct_done bct_button bct_primary">Done</div>
     </div>
 <%}%>
