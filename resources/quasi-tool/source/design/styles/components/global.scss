@@ -4,47 +4,74 @@
 
 .CustomizationTool,
 .CustomizationTool * {
-  box-sizing: border-box;
+    box-sizing: border-box;
 }
 
 .CustomizationTool {
-  font-family: $main-font;
-  font-size: 14px;
-
-  .hiddenCustomizationTool {
-    display: none !important;
-  }
-
-  a {
-    text-decoration: none;
-    color: $black;
-
-    &:focus {
-      outline: none;
-    }
-
-    &:active {
-      color: $black;
-    }
-  }
-
-  /*input header*/
-  h2,
-  h3,
-  h4 {
     font-family: $main-font;
-  }
-  h3 {
-    font-size: 1.17em;
-    font-weight: bold;
-    line-height: 1.25;
-  }
-  h4 {
-    margin: 0 0 0.25em 0;
-    font-size: 1.16em;
-    font-weight: 500;
-    text-transform: uppercase;
-  }
+    font-size: 14px;
+
+    .hiddenCustomizationTool {
+        display: none !important;
+    }
+
+    a {
+        text-decoration: none;
+        color: $black;
+
+        &:focus {
+            outline: none;
+        }
+
+        &:active {
+            color: $black;
+        }
+    }
+
+    /*input header*/
+    h2,
+    h3,
+    h4 {
+        font-family: $main-font;
+    }
+
+    h3 {
+        font-size: 1.17em;
+        font-weight: bold;
+        line-height: 1.25;
+    }
+
+    h4 {
+        margin: 0 0 0.25em 0;
+        font-size: 1.15em;
+        font-weight: bold;
+        text-transform: uppercase;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    textarea {
+        padding: 0.85em 1.25em;
+        background-color: $white;
+        border: 1px solid $light-gray;
+        border-radius: 5px;
+        font-family: $main-font;
+        font-size: 1em;
+        line-height: 1.3;
+
+        &:disabled,
+        &[readonly] {
+            background-color: $white-alabaster;
+            color: $gray-dark;
+        }
+
+        &::-webkit-input-placeholder,
+        &::-moz-placeholder,
+        &:-ms-input-placeholder,
+        &:-moz-placeholder {
+            color: #a7a7a7;
+        }
+    }
 }
 
 @include media-breakpoint-down($desktop-breakpoint) {

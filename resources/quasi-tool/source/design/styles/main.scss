@@ -1,7 +1,8 @@
-@import "./components/fonts";
+/*@import "./components/fonts";*/
 @import "./components/icons";
 @import "./components/global";
 @import "./components/buttons";
+@import "./components/ui-components";
 /**
 * Customization Tool( or BCT ) actual styles
 */
@@ -10,8 +11,6 @@
 
 @import "./components/header";
 @import "./components/footer";
-@import "./components/tile";
 @import "./components/tool-controls";
-@import "./components/dropDownSelect";
-@import "./components/background-control";
-@import "./components/artboadControls";
+@import "./components/color-picker";
+@import "./components/artboard-controls";

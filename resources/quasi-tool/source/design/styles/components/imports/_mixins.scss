@@ -1,4 +1,6 @@
 @import "./_variables.scss";
+@import "./_colors.scss";
+
 @mixin icon-font {
   font-family: $icon-font;
   -webkit-font-smoothing: antialiased;
@@ -57,67 +59,13 @@
 // =============================================================================
 // Mobile Popup
 // =============================================================================
-@mixin popup-overlay-mobile {
-  position: fixed;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  max-width: 100%;
-  max-height: 100%;
-  background: rgba(0, 0, 0, 0.5);
-  z-index: 101;
-}
-@mixin popup-mobile {
-  position: fixed;
-  top: 50%;
-  left: 1.2em;
-  right: 1.2em;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  max-height: calc(100% - 2.4em);
-  padding: 0 .6em;
-  background: #FFFFFF;
-  font-size: 1.8em;
-  line-height: 1.08;
-  transform: translate3d(0, -50%, 0);
-  overflow: hidden;
-
-  .popup-content {
-    display: block;
-    margin: 0 0 3.2em 0;
-    max-height: calc(100% - 5.6em);
-    padding: 0 1.2em;
-    overflow: auto;
-  }
-
-  .popup-title {
-    display: block !important;
-    margin: 1.16em 0 0 0;
-    border-bottom: 1px solid $black;
-    font-size: 1.1em;
-    font-weight: 700;
-    line-height: 1.35;
-  }
-
-  .popup-buttons {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 3.2em;
-
-    button {
-      display: block;
-      width: 100%;
-      height: 100%;
-      padding: 0;
-      font-size: 1em;
-      font-weight: bold;
-      outline: none;
-    }
-  }
+@mixin color-icon {
+    width: 1.45em;
+    height: 1.45em;
+    padding: 0;
+    background: $white;
+    border: 1px solid $black;
+    border-radius: 50%;
 }
 
 // =============================================================================
@@ -145,4 +93,125 @@
     border-width: $sizeV 0 $sizeV $sizeH;
     border-color: transparent transparent transparent $color;
   }
+}
+
+// =============================================================================
+// Animations
+// =============================================================================
+
+// Fade In animation
+@keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
+@-moz-keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
+@-webkit-keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
+@-o-keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
+@-ms-keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
+@mixin animation-fadeIn {
+    animation: fadeIn 0.5s;
+    -webkit-animation: fadeIn 0.5s;
+    -moz-animation: fadeIn 0.5s;
+    -o-animation: fadeIn 0.5s;
+    -ms-animation: fadeIn 0.5s;
+}
+
+// Fade Out animation
+@keyframes fadeOut {
+    0% { opacity: 1; }
+    100% { opacity: 0; }
+}
+@-moz-keyframes fadeOut {
+    0% { opacity: 1; }
+    100% { opacity: 0; }
+}
+@-webkit-keyframes fadeOut {
+    0% { opacity: 1; }
+    100% { opacity: 0; }
+}
+@-o-keyframes fadeOut {
+    0% { opacity: 1; }
+    100% { opacity: 0; }
+}
+@-ms-keyframes fadeOut {
+    0% { opacity: 1; }
+    100% { opacity: 0; }
+}
+@mixin animation-fadeOut {
+    animation: fadeOut 0.5s;
+    -webkit-animation: fadeOut 0.5s;
+    -moz-animation: fadeOut 0.5s;
+    -o-animation: fadeOut 0.5s;
+    -ms-animation: fadeOut 0.5s;
+}
+
+// Slide bottom mobile animation
+@keyframes slideBottomMob {
+    0% { bottom: -100vh; }
+    100% { bottom: $sidebar-height; }
+}
+@-moz-keyframes slideBottomMob {
+    0% { bottom: -100vh; }
+    100% { bottom: $sidebar-height; }
+}
+@-webkit-keyframes slideBottomMob {
+    0% { bottom: -100vh; }
+    100% { bottom: $sidebar-height; }
+}
+@-o-keyframes slideBottomMob {
+    0% { bottom: -100vh; }
+    100% { bottom: $sidebar-height; }
+}
+@-ms-keyframes slideBottomMob {
+    0% { bottom: -100vh; }
+    100% { bottom: $sidebar-height; }
+}
+@mixin animation-slideBottomMob {
+    animation: slideBottomMob 0.5s;
+    -webkit-animation: slideBottomMob 0.5s;
+    -moz-animation: slideBottomMob 0.5s;
+    -o-animation: slideBottomMob 0.5s;
+    -ms-animation: slideBottomMob 0.5s;
+}
+
+
+// Slide bottom animation
+@keyframes slideBottom {
+    0% { bottom: -100vh; }
+    100% { bottom: 0; }
+}
+@-moz-keyframes slideBottom {
+    0% { bottom: -100vh; }
+    100% { bottom: 0; }
+}
+@-webkit-keyframes slideBottom {
+    0% { bottom: -100vh; }
+    100% { bottom: 0; }
+}
+@-o-keyframes slideBottom {
+    0% { bottom: -100vh; }
+    100% { bottom: 0; }
+}
+@-ms-keyframes slideBottom {
+    0% { bottom: -100vh; }
+    100% { bottom: 0; }
+}
+@mixin animation-slideBottom {
+    animation: slideBottom 0.5s;
+    -webkit-animation: slideBottom 0.5s;
+    -moz-animation: slideBottom 0.5s;
+    -o-animation: slideBottom 0.5s;
+    -ms-animation: slideBottom 0.5s;
 }

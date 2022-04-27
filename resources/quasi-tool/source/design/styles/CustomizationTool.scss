@@ -2,1116 +2,432 @@
 @import "./components/imports/mixins";
 @import "./components/imports/colors";
 @import "./components/imports/variables";
+
 /**
 * Styles specific to Customization Tool or BTC
 */
 .CustomizationTool {
-  position: relative;
-  display: flex;
-  align-items: stretch;
-  width: 100%;
-  min-width: map-get($grid-breakpoints, $min-width);
-  height: 100%;
-  padding: 0;
-  text-align: left;
-  line-height: 1.35;
-  overflow: auto;
-  user-select: none;
-  touch-action: manipulation;
-
-  > div {
-    height: 100%;
-  }
-
-  .bct_main {
-    flex-grow: 1;
-    background: $gray;
     position: relative;
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    min-width: map-get($grid-breakpoints, $min-width);
+    height: 100%;
+    padding: 0;
+    text-align: left;
+    line-height: 1.35;
     overflow: auto;
-    overflow-x: hidden;
+    user-select: none;
+    touch-action: manipulation;
 
     > div {
-      position: relative;
-      z-index: 6;
-    }
-    .bct_canvas_wrapper {
-      z-index: 1;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-
-      .bct_canvas_main,
-      .bct_canvas_front,
-      .bct_canvas_front_img {
-        position: absolute;
-        left: 50%;
-        top: 50%;
-        transform: translate3d(-50%, -50%, 0);
-      }
-
-      .bct_canvas_front {
-        position: absolute;
-        background: transparent;
-        z-index: 5;
-        overflow: hidden;
-        pointer-events: none;
-      }
-      .bct_canvas_main {
-        z-index: 2;
-        transform-origin: top;
-      }
-      .bct_canvas_front_img {
-        background-repeat: no-repeat;
-        background-position: center center;
-        background-size: contain;
-        pointer-events: none;
-        z-index: 1;
-
-        &.bct_skateboard_front_img {
-          background-image: url("../images/stage-board-image.png");
-          z-index: 6;
-        }
-        &.bct_griptape_front_img {
-          background-image: url("../images/stage-board-image.png");
-          background-size:  90% 97%;
-        }
-        &.bct_t-shirt_front_img,
-        &.bct_t-shirt-full_front_img,
-        &.bct_t-shirt-front-back_front_img {
-          background-image: url("../images/stage-tshirt-image.png");
-        }
-        &.bct_t-shirt-back_front_img {
-          background-image: url("../images/stage-tshirt-back-image.png");
-        }
-        &.bct_hoodie_front_img,
-        &.bct_hoodie-full_front_img,
-        &.bct_hoodie-front-back_front_img {
-          background-image: url("../images/stage-hoodie-image.png");
-        }
-        &.bct_hoodie-back_front_img {
-          background-image: url("../images/stage-hoodie-back-image.png");
-        }
-        &.bct_long-sleeve_front_img,
-        &.bct_long-sleeve-full_front_img,
-        &.bct_long-sleeve-front-back_front_img {
-          background-image: url("../images/stage-long-sleeve-image.png");
-        }
-        &.bct_long-sleeve-back_front_img {
-          background-image: url("../images/stage-long-sleeve-back-image.png");
-        }
-        &.bct_pants_front_img {
-          background-image: url("../images/stage-pants-image.png");
-          z-index: 2;
-        }
-      }
+        height: 100%;
     }
 
-    &.horizontal {
-      overflow-y: hidden;
-      overflow-x: auto;
-
-      .bct_canvas_front_img {
-        transform: translate3d(-50%, -50%, 0) rotate(90deg);
-      }
-    }
-
-    .bct_artboard_tabs_wrapper {
-      position: fixed;
-      left: 0;
-      right: $sidebar-width;
-      bottom: 0;
-      display: flex;
-      align-items: stretch;
-      justify-content: stretch;
-      padding: 20px 15px 40px 15px;
-      visibility: hidden;
-      overflow-x: auto;
-      z-index: 1;
-
-      .tab-section {
+    .bct_main {
         flex-grow: 1;
-        max-width: 50%;
-        margin: 0 auto;
-        padding: 0 15px;
-        text-align: center;
-
-        .tab-section-title {
-          margin-bottom: 5px;
-          font-weight: bold;
-        }
-      }
-
-      .tab-section-items {
-        display: flex;
-        align-items: stretch;
-        justify-content: stretch;
-
-        .tab-item {
-          flex-grow: 1;
-          display: flex;
-          align-items: center;
-          justify-content: flex-start;
-          padding: 10px;
-          background: $gray-lighter;
-          border: 1px solid $gray-lighter;
-          cursor: pointer;
-
-          &:first-child {
-            border-top-left-radius: 10px;
-            border-bottom-left-radius: 10px;
-          }
-          &:last-child {
-            border-top-right-radius: 10px;
-            border-bottom-right-radius: 10px;
-          }
-          & + .tab-item {
-            border-left: 1px dashed $white;
-            margin-left: -1px;
-          }
-
-          & > img {
-              display: block;
-              max-width: 100px;
-              max-height: 80px;
-          }
-
-          .tab-item-info {
-            min-width: 85px;
-            margin-left: 10px;
-
-            .tab-item-title {
-              font-weight: bold;
-            }
-
-            .tab-item-result {
-              img {
-                max-width: 85px;
-                max-height: 40px;
-              }
-            }
-
-            .tab-item-clear-btn {
-              display: none;
-              border-bottom: 1px solid $black;
-              text-transform: uppercase;
-            }
-          }
-
-          &.active {
-            background: $white;
-
-            .tab-item-info {
-              .tab-item-result {
-                color: $green;
-              }
-
-              .tab-item-clear-btn {
-                display: initial;
-              }
-            }
-          }
-        }
-      }
-    }
-
-    &.bct_main_with_tabs {
-      .bct_artboard_tabs_wrapper {
-        visibility: visible;
-      }
-    }
-  }
-
-  .bct_sidebar {
-    background: $white;
-    width: $sidebar-width;
-    min-width: $sidebar-width;
-    max-width: 600px;
-
-    .bct_items {
-      display: flex;
-      height: 100%;
-      flex-direction: column;
-
-      > div {
-        padding: 1em;
-      }
-
-      .bct_sidebar_main {
-        display: flex;
-        flex-grow: 1;
-        flex-direction: column;
-        padding-top: 0;
-        padding-bottom: 0;
-
-        .bct_tools_info {
-          .bct_admin_info {
-            padding: 10px;
-            border: 1px dashed $gray-light-dark;
-
-            p {
-              margin: 8px 0 0 0;
-            }
-          }
-        }
-      }
-    }
-  }
-
-  .bct_overlay {
-    display: none;
-    position: fixed;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: rgba(255, 255, 255, 0.5);
-    z-index: 105;
-
-    &:before {
-      content: '';
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 100px;
-      height: 100px;
-      margin: -50px 0 0 -50px;
-      background: url("../images/ajax-loader.gif") no-repeat center;
-      background-size: 75%;
-      z-index: 105;
-    }
-  }
-
-  .color-picker_controls {
-    width: 100%;
-    padding: 0.5em 2.5em 0.5em 4em;
-    border: 1px solid $gray-lighter;
-    position: relative;
-    cursor: pointer;
-    transition: border-color 0.3s ease-in;
-    height: 3em;
-    display: inline-block;
-
-    transform: rotate(360deg); /*antialiasing*/
-
-    &:hover {
-      border-color: $black;
-    }
-
-    > span {
-      display: inline-block;
-    }
-
-    .colorSelector_extend {
-      position: absolute;
-      bottom: 100%;
-      left: -1px; /*border adjustments*/
-      background: $gray;
-      border: 1px solid $gray-lighter;
-      box-sizing: unset;
-      width: 100%;
-      min-height: 100px;
-      cursor: default;
-    }
-
-    .colorSelector_selectedColor {
-      width: 2em;
-      height: 2em;
-      border: 1px solid $black;
-      position: absolute;
-      left: 1em;
-      top: 0.5em;
-      background-color: #FFFFFF;
-    }
-    .colorSelectorPicker { /*fixme - shouldn't be visible at all*/
-      position: absolute;
-      left: -1px;
-      top: -1px;
-      width: 1px;
-      height: 1px;
-      border: none;
-      outline: none;
-      user-select: none;
-      pointer-events: none;
-      display: none;
-    }
-    .colorSelector_label {
-      line-height: 2em;
-    }
-
-    &:before {
-      @include triangle(bottom, .5em, .5em, $black);
-
-      content: '';
-      right: .5em;
-      top: 50%;
-      transform: perspective(1px) translateY(-50%);
-      position: absolute;
-    }
-  }
-
-  .colorSelector {
-    width: 100%;
-
-    &.BackgroundSelectorView {
-      margin-bottom: 1em;
-      user-select: none;
-
-      &:before {
-        @include triangle(right, .5em, .5em, $black);
-
-        right: .6em;
-      }
-      &.active {
+        background: $gray;
         position: relative;
-
-        .color-picker_controls {
-          border-radius: 5px 5px 0 0;
-
-          &:before {
-            @include triangle(top, .5em, .5em, $black);
-
-            transform: perspective(1px) translate(-20%, -50%);
-          }
-        }
-      }
-
-      .color-picker_controls {
-        border: 1px solid $gray-dark;
-        border-radius: 5px;
-      }
-
-      .color-picker_view {
-        border-top: none;
-      }
-
-      .colorSelector_selectedColor {
-        top: 50%;
-        transform: translateY(-50%);
-      }
-    }
-  }
-
-  .colorSelector {
-    position: relative;
-
-    &.active {
-      .color-picker_view {
-        display: block;
-      }
-    }
-
-    &.left {
-      .color-picker_view {
-        width: 330px;
-        right: 100%;
-        top: 0;
-        left: auto;
-      }
-    }
-
-    &.bottom {
-      .color-picker_view {
-        top: 100%;
-        left: 0;
-        right: 0;
-        z-index: 10;
-      }
-    }
-
-
-    .color-picker_container {
-      height: 202px;
-      margin-bottom: .5em;
-    }
-
-    .color-picker_view {
-      padding-bottom: 1em;
-      display: none;
-      background: $gray;
-      border: 1px solid $gray-light-dark;
-      height: 277px;
-      position: absolute;
-      z-index: 100;
-
-      .color-picker_reset {
-        cursor: pointer;
-        background: white;
-        text-align: center;
-        padding: .75em;
-        position: absolute;
-        bottom: 10px;
-        left: 12px;
-        right: 12px;
-      }
-    }
-  }
-
-  .DragOver {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translateY(-50%) translateX(-50%);
-    background: $white;
-    width: 75%;
-    height: 75%;
-    padding: 3em;
-    box-shadow: 0 0 5px 5px rgba(0,0,0,0.5);
-    z-index: 777;
-    display: none;
-
-    > span {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 100%;
-      display: inline-block;
-      text-align: center;
-      font-size: 1.6em;
-    }
-
-    &.active {
-      display: block;
-    }
-  }
-
-  .bct_layers {
-    .layersExpandable {
-      margin: 0;
-      padding: 1em 2em 1em 1em;
-      background: $gray-more-dark;
-      display: block;
-      position: relative;
-      color: $white;
-      font-weight: normal;
-      user-select: none;
-      cursor: pointer;
-      &:after {
-        @include icon-font;
-        content: '\E821';
-        font-size: 1em;
-        position: absolute;
-        top: 50%;
-        right: 1em;
-        transform: translateY(-50%);
-      }
-      &.active {
-        &:after {
-          content: '\E822';
-        }
-      }
-    }
-    .layersList {
-      border: 1px solid $gray-lighter;
-      border-top: none;
-      min-height: 3em;
-      overflow: auto;
-      &:empty {
-        text-align: center;
-        padding: 1em;
-        &:after {
-          content: 'Multiple images and text fields allowed.';
-          text-align: center;
-          font-size: 1em;
-          color: $gray-dark;
-        }
-      }
-      > .bct_layers_item {
-        border-bottom: 1px solid $gray-lighter;
-        padding: 1em;
-        margin: 3px 0;
-        display: flex;
-        cursor: pointer;
-        user-select: none;
-        background: $white;
-        &.hideDrag {
-          > * {
-            visibility: hidden;
-          }
-        }
-        &.dragging {
-          pointer-events: none;
-          border: none;
-          z-index: 999;
-          position: absolute;
-          top: 0;
-          left: 0;
-          width: 20%; /*FIXME refactor - same as sidebar*/
-        }
-        &.layerDragOverUp, &.layerDragOverDown{
-          > * {
-            pointer-events: none;
-          }
-        }
-        &.layerDragOverUp {
-          box-shadow:  0 -3px 0 0 $blue;
-        }
-        &.layerDragOverDown{
-          box-shadow:  0 3px 0 0 $blue;
-        }
-        &:last-child {
-          border-bottom: none;
-        }
-        .layersInfo {
-          flex-grow: 1;
-          display: flex;
-          align-items: center;
-          flex-wrap: nowrap;
-          min-width: 6em; /*required for ellipsis to work*/
-          .type {
-            margin-right: 1em;
-            &:after {
-              @include icon-font;
-              font-size: 2em;
-            }
-            &.changeImage:after,
-            &.image:after {
-              content: '\E80D';
-            }
-            &.text:after {
-              content: '\E815';
-            }
-            &.customText:after {
-              content: '\E815';
-            }
-            &.colorByNumber:after {
-              content: '\E82B';
-            }
-          }
-          .name {
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow:ellipsis;
-          }
-
-        }
-        .layersControls {
-          display: flex;
-          justify-content: space-between;
-          > span {
-            display: block;
-            cursor: pointer;
-            transition: opacity 0.3s ease;
-            opacity: 0.75; /*TODO better hover transition*/
-            padding: 0.25em;
-            font-size: 1.46em;
-            margin: 0 0 0 0.25em;
-            &:first-child {
-              margin: 0;
-            }
-            &:hover {
-              opacity: 1;
-            }
-            &:after {
-              @include icon-font;
-            }
-            &.enterLayer:after {
-              content: '\E806';
-            }
-            &.layerUp:after {
-              content: '\E821';
-            }
-            &.layerDown:after {
-              content: '\E822';
-            }
-            &.layerUp,
-            &.layerDown {
-              &.disabled {
-                color: $gray-light-dark;
-              }
-            }
-            &.deleteLayer {
-              color: $red;
-              &:after {
-                content: '\E810';
-              }
-              &.disabled {
-                color: $gray-dark;
-                opacity: 0.2;
-              }
-            }
-          }
-        }
-      }
-    }
-  }
-  .fileInput_hidden {
-    width: 0;
-    height: 0;
-    position: absolute;
-    top: -9999px;
-    left: -9999px;
-    border: none;
-    background: rgba(0,0,0,0);
-    outline: none;
-    visibility: hidden;
-  }
-
-  /*FIXME refactor. Same in AddTextView.html and AddImageView.html*/
-  .bct_image_edit {
-    background: $gray-dark;
-    padding: 2em;
-    margin: 1em -1em;
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-
-    .bct_image_edit__scale,
-    .bct_image_edit__rotate {
-      flex-grow: 1;
-      display: flex;
-      flex-direction: column;
-      h3 {
-        margin: 0;
-        color: $white;
-        text-transform: capitalize;
-      }
-    }
-    .bct_image_edit__scale {
-      margin: 0;
-    }
-    .bct_image_edit__scale + .bct_image_edit__rotate {
-      margin-left: 2em;
-    }
-    .bct_image_edit_scale_wrapper {
-      display: flex;
-      width: 100%;
-      height: 100%;
-      align-items: center;
-      .bct_image_edit_scale_decrement,
-      .bct_image_edit_scale_increment {
-        width: 50%;
-        height: 100%;
-        padding: 0.25rem;
-        background: $white;
-        border: 1px solid $gray-lighter;
-        font-size: 2em;
-        text-align: center;
-        line-height: normal;
-        transition: background-color 0.3s ease;
-        user-select: none;
-        cursor: pointer;
-        &:hover {
-          background-color: $gray-lighter;
-        }
-      }
-      > div:first-child {
-        border-right: none;
-      }
-    }
-    .bct_image_edit_rotate_wrapper {
-      display: flex;
-      width: 100%;
-      height: 100%;
-      align-items: center;
-      .bct_image_edit_rotate_decrement,
-      .bct_image_edit_rotate_increment {
-        display: flex;
-        align-items: center;
-        height: 100%;
-        padding: 0.5em 1em;
-        background: $white;
-        border: 1px solid $gray-lighter;
-        line-height: normal;
-        transition: background-color 0.3s ease;
-        user-select: none;
-        cursor: pointer;
-        &:hover{
-          background-color: $gray-lighter;
-        }
-      }
-      .bct_image_edit_rotate_value {
-        height: 100%;
-        flex-basis: 100%;
-        flex-grow: 1;
-        position: relative;
-        border: 1px solid $gray-lighter;
-        border-left: none;
-        border-right: none;
-        margin: 0;
-        input {
-          width: 100%;
-          height: 100%;
-          position: absolute;
-          left: 0;
-          top: 0;
-          border: none;
-          text-align: center;
-          padding-right: 0.3em;
-          &:focus {
-            outline: none;
-          }
-        }
-        &:before {
-          content: '\00a0\00a0\00a0\00a0\00a0\00a0\00a0\00a0°'; /*FIXME better alignment. \00a0 is &nbsp;. 8 of those are somewhat equal to 3 numbers*/
-          position: absolute;
-          right: 0.15em;
-          top: calc(50% - 0.15em);
-          width: 100%;
-          z-index: 3;
-          text-align: center;
-          transform: translateY(-50%);
-        }
-
-      }
-      .bct_image_edit_rotate_increment {
-
-      }
-    }
-    .bct_image_edit__center {
-      flex-basis: 100%;
-      flex-grow: 1;
-      margin: 2em 0 0 0;
-      background: $white;
-      user-select: none;
-    }
-  }
-
-  .expandable {
-      padding: 0.5em 2em 0.5em 0.5em;
-      border: 1px solid $gray-lighter;
-      position: relative;
-      cursor: pointer;
-      transition: border-color 0.3s ease-in;
-      height: 3em;
-      display: inline-block;
-
-      &:hover {
-        border-color: $black;
-      }
-
-      > span {
-        display: inline-block;
-      }
-
-      .expandable_extend {
-        position: absolute;
-        top: calc(100% + 1px);
-        left: -1px; /*border adjustments*/
-        background: $white;
-        border: 1px solid $gray-lighter;
-        box-sizing: unset;
-        width: 100%;
-        cursor: default;
-        display: none;
+        overflow: auto;
+        overflow-x: hidden;
 
         > div {
-          background: $white;
-          padding: 1em 0;
-          transition: background-color 0.3s ease;
-          border-top: 1px solid $gray;
-          &:hover {
-            background: $gray-lighter;
-          }
+            position: relative;
+            z-index: 6;
         }
-        > div:first-child {
-          border-top: none;
+
+        .bct_canvas_wrapper {
+            z-index: 1;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+
+            .bct_canvas_main,
+            .bct_canvas_front,
+            .bct_canvas_front_img {
+                position: absolute;
+                left: 50%;
+                top: 50%;
+                transform: translate3d(-50%, -50%, 0);
+            }
+
+            .bct_canvas_front {
+                position: absolute;
+                background: transparent;
+                z-index: 5;
+                overflow: hidden;
+                pointer-events: none;
+            }
+
+            .bct_canvas_main {
+                z-index: 2;
+                transform-origin: top;
+            }
+
+            .bct_canvas_front_img {
+                background-repeat: no-repeat;
+                background-position: center center;
+                background-size: contain;
+                pointer-events: none;
+                z-index: 1;
+
+                &.bct_skateboard_front_img {
+                    background-image: url("../images/stage-board-image.png");
+                    z-index: 6;
+                }
+
+                &.bct_griptape_front_img {
+                    background-image: url("../images/stage-board-image.png");
+                    background-size: 90% 97%;
+                }
+
+                &.bct_t-shirt_front_img,
+                &.bct_t-shirt-full_front_img,
+                &.bct_t-shirt-front-back_front_img {
+                    background-image: url("../images/stage-tshirt-image.png");
+                }
+
+                &.bct_t-shirt-back_front_img {
+                    background-image: url("../images/stage-tshirt-back-image.png");
+                }
+
+                &.bct_hoodie_front_img,
+                &.bct_hoodie-full_front_img,
+                &.bct_hoodie-front-back_front_img {
+                    background-image: url("../images/stage-hoodie-image.png");
+                }
+
+                &.bct_hoodie-back_front_img {
+                    background-image: url("../images/stage-hoodie-back-image.png");
+                }
+
+                &.bct_long-sleeve_front_img,
+                &.bct_long-sleeve-full_front_img,
+                &.bct_long-sleeve-front-back_front_img {
+                    background-image: url("../images/stage-long-sleeve-image.png");
+                }
+
+                &.bct_long-sleeve-back_front_img {
+                    background-image: url("../images/stage-long-sleeve-back-image.png");
+                }
+
+                &.bct_pants_front_img {
+                    background-image: url("../images/stage-pants-image.png");
+                    z-index: 2;
+                }
+            }
         }
-      }
 
-     .expandable_label {
-        line-height: 2em;
-      }
+        &.horizontal {
+            overflow-y: hidden;
+            overflow-x: auto;
 
-      &:before {
-        @include triangle(bottom, .5em, .5em, $black);
+            .bct_canvas_front_img {
+                transform: translate3d(-50%, -50%, 0) rotate(90deg);
+            }
+        }
 
-        content: '';
-        right: 0.5em;
-        top: 50%;
-        transform: perspective(1px) translateY(-50%);
+        .bct_artboard_tabs_wrapper {
+            position: fixed;
+            left: 0;
+            right: $sidebar-width;
+            bottom: 0;
+            display: flex;
+            align-items: stretch;
+            justify-content: stretch;
+            padding: 20px 15px 40px 15px;
+            visibility: hidden;
+            overflow-x: auto;
+            z-index: 1;
+
+            .tab-section {
+                flex-grow: 1;
+                max-width: 50%;
+                margin: 0 auto;
+                padding: 0 15px;
+                text-align: center;
+
+                .tab-section-title {
+                    margin-bottom: 5px;
+                    font-weight: bold;
+                }
+            }
+
+            .tab-section-items {
+                display: flex;
+                align-items: stretch;
+                justify-content: stretch;
+
+                .tab-item {
+                    flex-grow: 1;
+                    display: flex;
+                    align-items: center;
+                    justify-content: flex-start;
+                    padding: 10px;
+                    background: $gray-lighter;
+                    border: 1px solid $gray-lighter;
+                    cursor: pointer;
+
+                    &:first-child {
+                        border-top-left-radius: 10px;
+                        border-bottom-left-radius: 10px;
+                    }
+
+                    &:last-child {
+                        border-top-right-radius: 10px;
+                        border-bottom-right-radius: 10px;
+                    }
+
+                    & + .tab-item {
+                        border-left: 1px dashed $white;
+                        margin-left: -1px;
+                    }
+
+                    & > img {
+                        display: block;
+                        max-width: 100px;
+                        max-height: 80px;
+                    }
+
+                    .tab-item-info {
+                        min-width: 85px;
+                        margin-left: 10px;
+
+                        .tab-item-title {
+                            font-weight: bold;
+                        }
+
+                        .tab-item-result {
+                            img {
+                                max-width: 85px;
+                                max-height: 40px;
+                            }
+                        }
+
+                        .tab-item-clear-btn {
+                            display: none;
+                            border-bottom: 1px solid $black;
+                            text-transform: uppercase;
+                        }
+                    }
+
+                    &.active {
+                        background: $white;
+
+                        .tab-item-info {
+                            .tab-item-result {
+                                color: $green;
+                            }
+
+                            .tab-item-clear-btn {
+                                display: initial;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        &.bct_main_with_tabs {
+            .bct_artboard_tabs_wrapper {
+                visibility: visible;
+            }
+        }
+    }
+
+    .bct_sidebar {
+        background: $white;
+        width: $sidebar-width;
+        min-width: $sidebar-width;
+        max-width: 600px;
+
+        .bct_items {
+            display: flex;
+            height: 100%;
+            flex-direction: column;
+
+            > div {
+                padding: 1em;
+            }
+
+            .bct_sidebar_main {
+                display: flex;
+                flex-grow: 1;
+                flex-direction: column;
+                padding-top: 0;
+                padding-bottom: 0;
+
+                .bct_tools_info {
+                    .bct_admin_info {
+                        padding: 10px;
+                        border: 1px dashed $gray-light-dark;
+
+                        p {
+                            margin: 8px 0 0 0;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .bct_overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: rgba(255, 255, 255, 0.5);
+        z-index: 105;
+
+        &:before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100px;
+            height: 100px;
+            margin: -50px 0 0 -50px;
+            background: url("../images/ajax-loader.gif") no-repeat center;
+            background-size: 75%;
+            z-index: 105;
+        }
+    }
+
+    .DragOver {
         position: absolute;
-      }
+        left: 50%;
+        top: 50%;
+        transform: translateY(-50%) translateX(-50%);
+        background: $white;
+        width: 75%;
+        height: 75%;
+        padding: 3em;
+        box-shadow: 0 0 5px 5px rgba(0, 0, 0, 0.5);
+        z-index: 777;
+        display: none;
 
-      &.active {
+        > span {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 100%;
+            display: inline-block;
+            text-align: center;
+            font-size: 1.6em;
+        }
 
-        .expandable_extend {
+        &.active {
             display: block;
         }
-        &:before {
-          border-bottom: none;
-          border-top: 0.5em solid black;
-        }
-      }
-  }
-
-  .FontSelectCollectionMobileView {
-    .fontSelect {
-      max-height: 13.3vh;
-      margin-top: -0.15em;
-      text-align: center;
-      overflow: auto;
-
-      > .fontSelectOption {
-        padding: 0.15em 0;
-        border: 1px solid transparent;
-        border-width: 1px 0;
-        font-size: 6vw;
-        white-space: nowrap;
-        overflow-y: hidden;
-
-        &.current {
-          border-color: $rgba-light-dark;
-        }
-      }
     }
-  }
-  .ArtboardDirectionMobileView {
-    .artboardOptions {
-      display: flex;
-      max-width: 100%;
-      margin: 0 1.5em 2em 1.5em;
-      border: 1px solid $gray-light-dark;
 
-      > div {
-        position: relative;
-        flex-grow: 1;
-        padding: 4.3em 1em 1em 1em;
-        background: $white;
-        font-size: 1.75em;
-        text-align: center;
-        transition: 0.3s all ease;
-        cursor: pointer;
-        &:before {
-          @include icon-font;
-          content: '\e801';
-          position: absolute;
-          top: .3em;
-          left: 0;
-          width: 100%;
-          font-size: 3em;
-        }
-        &:hover {
-          background: $gray-lighter;
-        }
-        &.selected {
-          background: $gray;
-        }
-        &.vertical {
-          &:before {
-            content: '\E827';
-          }
-        }
-        &.horizontal {
-          &:before {
-            content: '\E828';
-          }
-        }
-      }
-    }
-  }
-
-  .CustomizationTool_popup {
-    position: absolute;
-    top: 0;
-    left: 0;
-    height: 100%;
-    width: 100%;
-    background: $rgba-light-white;
-    z-index: 6666;
-    .popupContainer {
-      max-width: 30em;
-      margin: 0 auto;
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      background: $white;
-      display: flex;
-      flex-direction: column;
-      padding: 2em 3em;
-      border: 1px solid $black;
-      .content {
-        font-size: 1.46em;
-        text-align: center;
-      }
-
-      .notice {
-        text-align: center;
-        margin-bottom: 2em;
-      }
-
-      .popupControls {
-        display: flex;
-        flex-direction: row;
-        width: 100%;
-        justify-content: center;
-
-        .popup_confirm,
-        .popup_cancel {
-          font-size: 1.26em;
-          padding: 0.5em 3em;
-          display: flex;
-          align-items: center;
-
-          &:last-child {
-            margin-left: 1em;
-          }
-        }
-      }
-    }
-  }
-  .slider {
-    height: 100%;
-    width: 100%;
-    margin: 0 0 2em;
-    cursor: default;
-    min-height: 7em;
-    position: relative;
-    font-size: 1.56em;
-    touch-action: none;
-
-    .sliderInput {
-      width: calc(100% - 4em);
-      height: 0.19em;
-      display: inline-block;
-      background: #D7D7D7;
-      border: 1px solid transparent;
-      border-radius: 0.25em;
-      cursor: pointer;
-      transition: 0.3s background-color ease;
-      position: absolute;
-      bottom: 2em;
-      left: 50%;
-      transform: translateX(-50%);
-
-      .sliderHandler {
-        border: 1em solid $black;
-        border-radius: 666px;
+    .fileInput_hidden {
+        width: 0;
+        height: 0;
         position: absolute;
-        bottom: -0.94em;
-        left: 0;
-        box-shadow: 0 0 1px transparent;
-        width: 1em;
-        height: 1em;
-        .sliderValue {
-          display: block;
-          position: absolute;
-          bottom: 100%;
-          transform: translate(-50%, -50%);
-          width: 3.25em;
-          max-width: none;
-          height: 3.25em;
-          padding: 0.5em;
-          border: 1px solid black;
-          font-size: 1em;
-          text-align: center;
-          &.fontSizeSliderValue {
-            width: 4.25em
-          }
-        }
-
-      }
+        top: -9999px;
+        left: -9999px;
+        border: none;
+        background: rgba(0, 0, 0, 0);
+        outline: none;
+        visibility: hidden;
     }
-    &.verticalSlider {
 
-      .sliderInput {
+    .CustomizationTool_popup {
+        position: absolute;
+        top: 0;
+        left: 0;
         height: 100%;
-        width: 0.19em;
-        bottom: 0;
-        left: 50%;
-        transform: translateX(-50%);
-        .sliderHandler {
-          background: $black;
-          border: .64em solid $black;
-          left: -0.59em;
-          bottom: 0;
-          touch-action: pan-y;
-          -ms-touch-action: pan-y;
-        }
-      }
-    }
-  }
-  .weirdSubMenuControls {
-    width: 100%;
-    display: flex;
-    flex-direction: row;
-    > div {
-      background: $gray-dark;
-      color: $white;
-      padding: 1em;
-      text-align: center;
-      flex-grow: 1;
-    }
-    .weirdSubMenuDone {
-
-    }
-    .weirdSubMenuCancel {
-      background:$gray-lighter;
-      color: $black;
-    }
-  }
-  .subMenuList {
-    display: flex;
-    width: 100%;
-    flex-wrap: nowrap;
-    justify-content: space-between;
-    overflow-x: auto;
-    > * {
-      position: relative;
-      flex-basis: 20%;
-      flex-grow: 1;
-      width: calc(50% - 1em);
-      margin: 0 0 1em 1em;
-      padding: 4em 1em 1em 1em;
-      border: 1px solid $gray-dark;
-      border-radius: 5px;
-      text-align: center;
-      white-space: nowrap;
-      transition: 0.3s ease border-color;
-      cursor: pointer;
-      &:first-child {
-        margin: 0 0 1em 0;
-      }
-      &.selected {
-        background: $gray;
-      }
-      &:before {
-        @include icon-font;
-        content: '\e801';
-        font-size: 2.5em;
-        position: absolute;
-        top: 1rem;
         width: 100%;
-        left: 0;
-      }
+        background: $rgba-light-white;
+        z-index: 6666;
 
-      &:hover {
-        border-color: $black;
-      }
-      &.fit:before {
-        content: '\E803';
-      }
-      &.fill:before {
-        content: '\E804';
-      }
-      &.changeImage:before {
-        content: '\E80D';
-      }
-      &.deleteImage:before {
-        content: '\E810';
-        color: $red;
-      }
-      &.textOrientationLeftToRight:before {
-        content: '\E81A';
-      }
-      &.textOrientationUpToDown:before {
-        content: '\E819';
-      }
-      &.resetImage:before {
-        content: '\E811';
-        transform: scale(-1, 1);
-      }
+        .popupContainer {
+            max-width: 30em;
+            margin: 0 auto;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            background: $white;
+            display: flex;
+            flex-direction: column;
+            padding: 2em 3em;
+            border: 1px solid $black;
+
+            .content {
+                font-size: 1.46em;
+                text-align: center;
+            }
+
+            .notice {
+                text-align: center;
+                margin-bottom: 2em;
+            }
+
+            .popupControls {
+                display: flex;
+                flex-direction: row;
+                width: 100%;
+                justify-content: center;
+
+                .popup_confirm,
+                .popup_cancel {
+                    font-size: 1.26em;
+                    padding: 0.5em 3em;
+                    display: flex;
+                    align-items: center;
+
+                    &:last-child {
+                        margin-left: 1em;
+                    }
+                }
+            }
+        }
     }
-  }
 
-  .spinner {
-    position: relative;
-    display: inline-block;
-    width: 2em;
-    height: 2em;
-    margin-top: -0.25em;
-    background: url("../images/ajax-loader.gif") no-repeat center;
-    background-size: contain;
-    line-height: 1em;
-  }
+
+    .spinner {
+        position: relative;
+        display: inline-block;
+        width: 2em;
+        height: 2em;
+        margin-top: -0.25em;
+        background: url("../images/ajax-loader.gif") no-repeat center;
+        background-size: contain;
+        line-height: 1em;
+    }
+}
+
+/*--- Desktop only ---*/
+@include media-breakpoint-up($desktop-breakpoint) {
+    .CustomizationTool {
+        .bct_main {
+            &.bct_main_with_tabs {
+                & ~ .bct_faq_canvas_tools,
+                .bct_clearButton {
+                    margin-bottom: 11em;
+                }
+            }
+        }
+
+        .bct_sidebar {
+            .bct_items {
+                .bct_sidebar_header,
+                .bct_sidebar_footer {
+                    flex: 0 0 auto;
+                }
+                .bct_sidebar_footer {
+                    margin-top: auto;
+                }
+
+                .bct_sidebar_main {
+                    flex: 0 1 auto;
+                    overflow-y: auto;
+                }
+            }
+        }
+    }
 }
