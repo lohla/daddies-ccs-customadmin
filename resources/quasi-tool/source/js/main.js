@@ -606,5 +606,6 @@ export class Main {
         app.router = null;
 
         this.el.innerHTML = '';
+        document.body.classList.remove(BaseEnums.BODY_CSS_CLASS);
     }
 }
