@@ -114,9 +114,17 @@
 
     // Layers
     .layersList {
+        min-height: 3em;
         max-height: 10.7em;
         padding: 0 1em 0.2em 1em;
         overflow-y: auto;
+
+        &:empty:before {
+            content: 'No layers for now...';
+            display: block;
+            text-align: center;
+            padding-top: 1em;
+        }
 
         .bct_layers_item {
             display: flex;

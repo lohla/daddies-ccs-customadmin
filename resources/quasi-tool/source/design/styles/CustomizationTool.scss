@@ -26,7 +26,7 @@
 
     .bct_main {
         flex-grow: 1;
-        background: $gray;
+        background: $bright-gray;
         position: relative;
         overflow: auto;
         overflow-x: hidden;
@@ -164,8 +164,8 @@
                     align-items: center;
                     justify-content: flex-start;
                     padding: 10px;
-                    background: $gray-lighter;
-                    border: 1px solid $gray-lighter;
+                    background: $moon-gray;
+                    border: 1px solid $moon-gray;
                     cursor: pointer;
 
                     &:first-child {
@@ -260,7 +260,7 @@
                 .bct_tools_info {
                     .bct_admin_info {
                         padding: 10px;
-                        border: 1px dashed $gray-light-dark;
+                        border: 1px dashed $aged-gray;
 
                         p {
                             margin: 8px 0 0 0;

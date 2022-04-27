@@ -17,7 +17,7 @@
         text-align: center;
         line-height: 1;
         cursor: pointer;
-        transition: background-color 0.3s ease;
+        transition: all 0.3s ease;
 
         &.bct_primary {
             background-color: $black;
@@ -25,19 +25,18 @@
             color: $white;
 
             &:hover {
-                background-color: $gray-more-dark;
-                border-color: $gray-more-dark;
+                opacity: 0.9;
             }
         }
 
         &.bct_secondary,
         &.btn_gray {
-            background-color: $gray;
-            border: 1px solid $gray;
+            background-color: $bright-gray;
+            border: 1px solid $bright-gray;
 
             &:hover {
-                background-color: $gray-lighter;
-                border-color: $gray-lighter;
+                background-color: $moon-gray;
+                border-color: $moon-gray;
             }
         }
 
