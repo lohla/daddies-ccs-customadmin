@@ -282,6 +282,7 @@ export const BaseEnums = Object.freeze({
         COLOR: 'color',
         PATTERN: 'pattern'
     },
+    BODY_CSS_CLASS: 'quasi_tool_opened',
     MOBILE_BREAKPOINT: 992,
     IMAGE_CONTROLS_BLOCK: {
         fill: true,
@@ -323,6 +324,7 @@ export class Main {
                                     function () { };
 
         this.initApp(options.config);
+        document.body.classList.add(BaseEnums.BODY_CSS_CLASS);
 
         this.navigateAfterInit();
     }
@@ -504,7 +506,7 @@ export class Main {
             app.config.tools.backgroundSelector.defaultOptionId = data.id;
             app.artboard.background = app.artboard.getBackgroundObjectByConfig();
             app.artboard.setBackgroundColor(app.artboard.background);
-            app.router.uiResolver.adjustBgControl();
+            //app.router.uiResolver.adjustBgControl();
         }
     }
 
@@ -517,25 +519,6 @@ export class Main {
 
         elem.remove();
         return res;
-    }
-
-    openPopup (contentElem) {
-        let popup = document.createElement('div');
-        popup.classList.add('popup-wrap');
-        popup.innerHTML = '<div class="popup-content"></div>' +
-                '<div class="popup-buttons"><button class="popup-close-btn bct_button bct_green">OK</button></div>';
-
-        popup.querySelector('div.popup-content').appendChild(contentElem);
-
-        let overlay = document.createElement('div');
-        overlay.classList.add('popup-overlay');
-        overlay.appendChild(popup);
-
-        popup.querySelector('.popup-close-btn').addEventListener('click', function (e) {
-            overlay.remove();
-        }.bind(this));
-
-        this.el.querySelector('.CustomizationTool').appendChild(overlay);
     }
 
     toggleOverlay (show) {
@@ -600,6 +583,7 @@ export class Main {
         if (modalElement) {
             modalElement.remove();
         }
+        document.body.classList.remove(BaseEnums.BODY_CSS_CLASS);
     }
 
     destroy () {
