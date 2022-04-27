@@ -26,6 +26,8 @@
                     }
 
                     .bct_dropdown_content {
+                        @include animation-fadeIn;
+
                         .bct_canvas_tool_title {
                             padding: 1em;
                             text-align: center;

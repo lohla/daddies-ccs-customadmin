@@ -13,7 +13,7 @@ export class LayersCollectionView extends View {
         this.dropdown = null;
 
         this.render().then(() => {
-            this.collection.on('add', this.addOne, this);
+            //this.collection.on('add', this.addOne, this);
             this.collection.on('reset', this.render, this);
             this.collection.on('update', this.updateCount, this);
         });
@@ -24,14 +24,20 @@ export class LayersCollectionView extends View {
         return this.template('LayersCollectionView').then((html) => {
             this.cleanAppendNodesToThisEl(this.parseHtmlString(html));
 
-            this.collection.models.forEach(this.appendOne, this);
-            this.updateCount();
             this.initDropdown();
         }, console.error.bind(console));
     }
 
     initDropdown () {
-        this.dropdown = new UiDropdown(this.el, {});
+        this.dropdown = new UiDropdown(this.el, {
+            onOpen: () => {
+                this.collection.models.forEach(this.appendOne, this);
+                this.updateCount();
+            },
+            onClose: () => {
+                this.removeViews();
+            }
+        });
     }
 
     updateCount () {
