@@ -90,26 +90,45 @@ export class DragAndDrop {
     }
 
     _bind () {
-        this.element.addEventListener('dragenter', this._onDragStart.bind(this), false);
+        this.element.addEventListener('dragenter', this._onDragEnter.bind(this), false);
+        this.element.addEventListener('dragstart', this._onDragStart.bind(this), false);
         this.element.addEventListener('drag', this._onDragProgress.bind(this), false);
         this.element.addEventListener('dragend', this._onDragEnd.bind(this), false);
     }
 
+    _onDragEnter (event) {
+        if (!window._bct_dragging) {
+            window._bct_dragging = true;
+
+            this._cleanCssClasses(true);
+            this.element.classList.add(this.classes.dragStart);
+
+            this._updateDragCoords(event);
+
+            //this._onDragStart(event);
+        }
+    }
+
     _onDragStart (event) {
-        this._cleanCssClasses(true);
-        this.element.classList.add(this.classes.dragStart);
+        const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
+        if (!isSafari && event.dataTransfer && event.dataTransfer.setData) {
+            const image = this.element.tagName === 'IMG' ? event.currentTarget : event.currentTarget.querySelector('img');
+            if (image) {
+                try {
+                    event.dropEffect = 'linkMove';
+                    event.dataTransfer.setData('text/uri-list', image.src);
+                    event.dataTransfer.setData('text/plain', image.src);
+                } catch (error) {
+                    //this._createGhostElement(this._lastCoords);
 
-        this._updateDragCoords(event);
-
-        this._createGhostElement(this._lastCoords);
-
-        if (this._ghostElem && this._ghostElem.tagName === 'IMG') {
-            // Mage HTML5 Drag&Drop image invisible
-            if (event.dataTransfer && event.dataTransfer.setDragImage) {
-                let img = new Image();
-                img.src = 'data:image/gif;base64,R0lGODlhAQABAIAAAAUEBAAAACwAAAAAAQABAAACAkQBADs=';
-                event.dataTransfer.setDragImage(img, window.outerWidth, window.outerHeight);
+                    // Mage HTML5 Drag&Drop image invisible
+                    let img = new Image();
+                    img.src = 'data:image/gif;base64,R0lGODlhAQABAIAAAAUEBAAAACwAAAAAAQABAAACAkQBADs=';
+                    event.dataTransfer.setDragImage(img, window.outerWidth, window.outerHeight);
+                }
             }
+        } else {
+            this._createGhostElement(this._lastCoords);
         }
     }
 
@@ -135,25 +154,28 @@ export class DragAndDrop {
         }
 
         this.clear();
+        window._bct_dragging = false;
     }
 
     _createGhostElement (coords) {
-        const image = this.element.tagName === 'IMG' ? event.currentTarget : event.currentTarget.querySelector('img');
+        if (!this._ghostElem) {
+            const image = this.element.tagName === 'IMG' ? event.currentTarget : event.currentTarget.querySelector('img');
 
-        if (image) {
-            this._ghostElem = image.cloneNode(false);
-            this._ghostElem.style.width = Math.min(this.element.clientWidth, 150) + "px";
-        } else {
-            this.ghostImage = this.element.cloneNode(false);
+            if (image) {
+                this._ghostElem = image.cloneNode(false);
+                this._ghostElem.style.width = Math.min(this.element.clientWidth, 150) + "px";
+            } else {
+                this.ghostImage = this.element.cloneNode(false);
+            }
+
+            this._ghostElem.style.position = "fixed";
+            this._ghostElem.style.top = "0";
+            this._ghostElem.style.left = "0";
+            this._ghostElem.style.opacity = 0.9;
+            this._ghostElem.style.visibility = 'hidden';
+            this._ghostElem.style.zIndex = -1;
+            this.container.appendChild(this._ghostElem);
         }
-
-        this._ghostElem.style.position = "fixed";
-        this._ghostElem.style.top = "0";
-        this._ghostElem.style.left = "0";
-        this._ghostElem.style.opacity = 0.9;
-        this._ghostElem.style.visibility = 'hidden';
-        this._ghostElem.style.zIndex = -1;
-        this.container.appendChild(this._ghostElem);
 
         if (coords) {
             this._updateGhostElement(coords);

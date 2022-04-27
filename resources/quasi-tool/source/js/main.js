@@ -368,10 +368,14 @@ export class Main {
 
         if (open) {
             document.body.classList.add(BaseEnums.BODY_CSS_CLASS);
-            metaViewport.setAttribute('content', 'width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=0, minimal-ui');
+            if (this.isMobile()) {
+                metaViewport.setAttribute('content', 'width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=0, minimal-ui');
+            }
         } else {
             document.body.classList.remove(BaseEnums.BODY_CSS_CLASS);
-            metaViewport.setAttribute('content', window._quasi_meta_viewport_orig);
+            if (this.isMobile()) {
+                metaViewport.setAttribute('content', window._quasi_meta_viewport_orig);
+            }
         }
     }
 
