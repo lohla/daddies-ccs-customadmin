@@ -324,13 +324,14 @@ export class Main {
                                     function () { };
 
         this.initApp(options.config);
-        document.body.classList.add(BaseEnums.BODY_CSS_CLASS);
 
         this.navigateAfterInit();
     }
 
     initMainElem () {
         this.el.innerHTML = html;
+        this.updateBodyAndMeta(true);
+
         /**
          * Binding to have proper state management based on links
          * */
@@ -350,14 +351,28 @@ export class Main {
     }
 
     /**
-     * Check if itemsLibrary has navigateAfterInit = true
-     * It's a workaround for views which do not have models
-     */
-    navigateAfterInit() {
-        if (app.config.tools.itemsLibrary && app.config.tools.itemsLibrary.navigateAfterInit) {
-            app.router.navigate(app.router.ROUTE_PATH.ADD_ITEMS);
+     * Responsible for adding/removing specific class to the body tag
+     * and making sure <meta name="viewport" /> is accurate for mobile devices
+     * */
+    updateBodyAndMeta (open) {
+        let metaViewport = document.head.querySelector('meta[name=viewport]');
+        if (!metaViewport) {
+            metaViewport = document.createElement('meta');
+            metaViewport.name = 'viewport';
+            metaViewport.setAttribute('content', 'width=device-width');
+            document.head.appendChild(metaViewport);
         }
-        return this;
+        if (!window._quasi_meta_viewport_orig) {
+            window._quasi_meta_viewport_orig = metaViewport.getAttribute('content');
+        }
+
+        if (open) {
+            document.body.classList.add(BaseEnums.BODY_CSS_CLASS);
+            metaViewport.setAttribute('content', 'width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=0, minimal-ui');
+        } else {
+            document.body.classList.remove(BaseEnums.BODY_CSS_CLASS);
+            metaViewport.setAttribute('content', window._quasi_meta_viewport_orig);
+        }
     }
 
     initApp (config) {
@@ -501,6 +516,17 @@ export class Main {
         });
     }
 
+    /**
+     * Check if itemsLibrary has navigateAfterInit = true
+     * It's a workaround for views which do not have models
+     */
+    navigateAfterInit() {
+        if (app.config.tools.itemsLibrary && app.config.tools.itemsLibrary.navigateAfterInit) {
+            app.router.navigate(app.router.ROUTE_PATH.ADD_ITEMS);
+        }
+        return this;
+    }
+
     updateCustomBackground (data) {
         if (app.config.tools.backgroundSelector.type === BaseEnums.BACKGROUND_SELECTOR_TYPE.CUSTOM) {
             app.config.tools.backgroundSelector.defaultOptionId = data.id;
@@ -583,7 +609,7 @@ export class Main {
         if (modalElement) {
             modalElement.remove();
         }
-        document.body.classList.remove(BaseEnums.BODY_CSS_CLASS);
+        this.updateBodyAndMeta(false);
     }
 
     destroy () {
@@ -606,6 +632,6 @@ export class Main {
         app.router = null;
 
         this.el.innerHTML = '';
-        document.body.classList.remove(BaseEnums.BODY_CSS_CLASS);
+        this.updateBodyAndMeta(false);
     }
 }
