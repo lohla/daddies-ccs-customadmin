@@ -137,6 +137,16 @@
                 border-bottom: 1px solid $pearl-gray;
             }
 
+            &[data-animate="moveUp"] {
+                @include animation-moveUp;
+            }
+            &[data-animate="moveDown"] {
+                @include animation-moveDown;
+            }
+            &[data-animate="fadeOut"] {
+                @include animation-fadeOut;
+            }
+
             &.hideDrag {
                 & > * {
                     opacity: 0.25;

@@ -186,7 +186,6 @@
     -ms-animation: slideBottomMob 0.5s;
 }
 
-
 // Slide bottom animation
 @keyframes slideBottom {
     0% { bottom: -100vh; }
@@ -214,4 +213,62 @@
     -moz-animation: slideBottom 0.5s;
     -o-animation: slideBottom 0.5s;
     -ms-animation: slideBottom 0.5s;
+}
+
+// Move down animation
+@keyframes moveDown {
+    0% { transform: none; }
+    100% { transform: translateY(100%); }
+}
+@-moz-keyframes moveDown {
+    0% { transform: none; }
+    100% { transform: translateY(100%); }
+}
+@-webkit-keyframes moveDown {
+    0% { transform: none; }
+    100% { transform: translateY(100%); }
+}
+@-o-keyframes moveDown {
+    0% { transform: none; }
+    100% { transform: translateY(100%); }
+}
+@-ms-keyframes moveDown {
+    0% { transform: none; }
+    100% { transform: translateY(100%); }
+}
+@mixin animation-moveDown {
+    animation: moveDown 0.3s;
+    -webkit-animation: moveDown 0.3s;
+    -moz-animation: moveDown 0.3s;
+    -o-animation: moveDown 0.3s;
+    -ms-animation: moveDown 0.3s;
+}
+
+// Move up animation
+@keyframes moveUp {
+    0% { transform: none; }
+    100% { transform: translateY(-100%); }
+}
+@-moz-keyframes moveUp {
+    0% { transform: none; }
+    100% { transform: translateY(-100%); }
+}
+@-webkit-keyframes moveUp {
+    0% { transform: none; }
+    100% { transform: translateY(-100%); }
+}
+@-o-keyframes moveUp {
+    0% { transform: none; }
+    100% { transform: translateY(-100%); }
+}
+@-ms-keyframes moveUp {
+    0% { transform: none; }
+    100% { transform: translateY(-100%); }
+}
+@mixin animation-moveUp {
+    animation: moveUp 0.3s;
+    -webkit-animation: moveUp 0.3s;
+    -moz-animation: moveUp 0.3s;
+    -o-animation: moveUp 0.3s;
+    -ms-animation: moveUp 0.3s;
 }
