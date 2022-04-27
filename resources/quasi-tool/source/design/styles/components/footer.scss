@@ -11,22 +11,17 @@
 
     .bct_sidebar_footer_controls {
         display: flex;
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
         margin: 1em 0 0 0;
         min-height: 3em;
         position: relative;
 
         > div.bct_button {
-            flex-grow: 1;
+            flex-basis: 50%;
 
             &.exportResult {
-                margin-right: .75em;
+                margin-left: .75em;
             }
-        }
-
-        .bct_close-btn {
-            flex-basis: 100%;
-            margin-top: .75em;
         }
     }
 }
@@ -41,17 +36,20 @@
 
         .bct_sidebar_footer_controls {
             margin: 0;
-            font-size: 2em;
 
             > div.bct_button {
                 margin: 0;
 
                 &.exportResult {
-                    margin-right: 0;
+                    flex-basis: 100%;
+                    margin-left: 0;
+                    background-color: $blue-vivid;
+                    border: 1px solid $blue-vivid;
+                    color: $white;
 
                     &:hover {
-                        background-color: $blue;
-                        border-color: $blue;
+                        background-color: $blue-pacific;
+                        border-color: $blue-vivid;
                     }
                 }
             }
