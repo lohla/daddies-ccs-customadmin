@@ -944,34 +944,6 @@
                 border-top: 1px solid $white;
             }
 
-            .collapse-btn {
-                position: relative;
-                padding: 1em;
-                background: $steel-gray;
-                color: $white;
-                font-size: 0.95em;
-                text-align: center;
-                line-height: 1.2;
-
-                &:before,
-                &:after {
-                    @include icon-font;
-                    content: $icon-up;
-                    position: absolute;
-                    top: 50%;
-                    transform: translateY(-50%);
-                    font-size: 0.8em;
-                    line-height: 1;
-                }
-
-                &:before {
-                    left: 1.25em;
-                }
-                &:after {
-                    right: 1.25em;
-                }
-            }
-
             .bg-color-swatches {
                 flex-wrap: wrap;
                 padding: 0.75em 0.5em;
