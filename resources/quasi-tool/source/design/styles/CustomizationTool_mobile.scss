@@ -130,7 +130,7 @@
                 align-items: flex-end;
                 margin-bottom: $tabs-height-mobile;
 
-                & > div.bct_clearButton {
+                & ~ div.bct_clearButton {
                     bottom: calc(#{$sidebar-height} + #{$tabs-height-mobile});
                 }
             }

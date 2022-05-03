@@ -7,7 +7,7 @@ import template from '/{{%VERSION%}}/html/templates/Controls/ClearButton/ClearBu
 export class ClearButtonView extends View {
     initialize () {
         this.importTemplate = template;
-        this.className = 'bct_clearButton';
+        this.className = 'bct_canvas_tools_wrap bct_clearButton';
         this.events = {
             'click' : 'openPopup'
         };
