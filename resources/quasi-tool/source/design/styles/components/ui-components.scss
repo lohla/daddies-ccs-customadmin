@@ -258,3 +258,17 @@
         }
     }
 }
+
+
+/*--- Desktop ---*/
+@include media-breakpoint-up($desktop-breakpoint) {
+    .CustomizationTool {
+
+        // Popup
+        .bct_popup_overlay {
+            .bct_popup_wrap {
+                left: calc(50% - #{$sidebar-width} / 2);
+            }
+        }
+    }
+}
