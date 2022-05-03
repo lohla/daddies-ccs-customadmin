@@ -23,6 +23,7 @@ export class LayersCollectionView extends View {
     render () {
         return this.template('LayersCollectionView').then((html) => {
             this.cleanAppendNodesToThisEl(this.parseHtmlString(html));
+            this.updateCount();
 
             this.initDropdown();
         }, console.error.bind(console));

@@ -40,29 +40,6 @@
                     }
 
                     &.LayersView {
-                        .bct_canvas_tool_icon {
-                            span[class^='icon-'] {
-                                position: relative;
-
-                                &:after {
-                                    content: attr(data-count);
-                                    position: absolute;
-                                    top: 0;
-                                    left: 50%;
-                                    transform: translateX(-50%);
-                                    display: block;
-                                    width: 1em;
-                                    height: 1em;
-                                    background: $steel-gray;
-                                    border-radius: 50%;
-                                    font-size: 10px;
-                                    font-weight: bold;
-                                    text-align: center;
-                                    line-height: 1;
-                                }
-                            }
-                        }
-
                         .bct_dropdown_content {
                             background: rgba(70, 70, 70, 0.8);
 
@@ -139,6 +116,40 @@
     }
 
     // Layers
+    .LayersView {
+        .bct_canvas_tool_icon {
+            span[class^='icon-'] {
+                position: relative;
+
+                &:after {
+                    content: attr(data-count);
+                    position: absolute;
+                    top: 0;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    display: block;
+                    width: 1em;
+                    height: 1em;
+                    background: $bright-gray;
+                    border-radius: 50%;
+                    color: $steel-gray;
+                    font-size: 10px;
+                    font-weight: bold;
+                    text-align: center;
+                    line-height: 1;
+                }
+            }
+        }
+
+        &.bct_dropdown_opened {
+            .bct_canvas_tool_icon {
+                span[class^='icon-']:after {
+                    background: $steel-gray;
+                    color: $white;
+                }
+            }
+        }
+    }
     .layersList {
         min-height: 3em;
         max-height: 10.7em;
@@ -146,10 +157,12 @@
         overflow-y: auto;
 
         &:empty:before {
-            content: 'No layers for now...';
+            content: 'No layers for now. Start from adding one of the the tool available in sidebar';
             display: block;
+            font-style: italic;
             text-align: center;
             padding-top: 1em;
+            padding-bottom: 1em;
         }
 
         .bct_layers_item {
@@ -470,6 +483,15 @@
 
                 & > span {
                     margin: 0 0.25em 0 0;
+                }
+            }
+        }
+
+        // Layers
+        .LayersView {
+            .bct_canvas_tool_icon {
+                span[class^='icon-']:after {
+                    background: $white;
                 }
             }
         }
