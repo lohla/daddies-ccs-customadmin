@@ -86,7 +86,7 @@ export class ItemsLibraryView extends View {
                                 imgModel.set('path', content);
                                 imgModel.fitToSize(maxSize);
                                 imgModel.centerElement();
-                                //imgModel.editElement();
+                                imgModel.selectElement();
                             });
                         });
 
