@@ -851,12 +851,12 @@
             }
 
             .RotateControlView {
-                .rotate-icon {
+                div.rotate-icon {
                     flex-basis: 27.5%;
                     font-size: 0.85em;
                     cursor: pointer;
                 }
-                .rotate-value {
+                div.rotate-value {
                     flex-basis: 45%;
 
                     input {
@@ -966,16 +966,16 @@
 
             .bct_tool_buttons {
                 display: flex;
+                flex-direction: row-reverse;
                 align-items: flex-start;
                 justify-content: flex-start;
 
                 .bct_button {
-                    flex-grow: 0;
-                    min-width: 8em;
+                    flex-basis: 50%;
                     margin: 0;
 
                     &.nextStep {
-                        margin-left: 0.8em;
+                        margin-right: .8em;
                     }
                 }
             }
