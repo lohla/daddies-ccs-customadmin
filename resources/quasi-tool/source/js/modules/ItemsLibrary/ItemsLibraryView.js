@@ -3,6 +3,7 @@ import {app} from '/{{%VERSION%}}/js/app';
 import {View} from '/{{%VERSION%}}/js/core/core';
 import {DragAndDrop} from '/{{%VERSION%}}/js/ui/drag-and-drop';
 import template from '/{{%VERSION%}}/html/templates/ItemsLibrary/ItemsLibraryView.html';
+import { throttle } from 'underscore';
 
 export class ItemsLibraryView extends View {
     initialize (options) {
@@ -13,7 +14,7 @@ export class ItemsLibraryView extends View {
         this.importTemplate = template;
         this.className = 'itemsLibrary bct_tool_wrap';
         this.events = {
-            'click .bct_done' : 'done'
+            'click .bct_done': 'done'
         };
 
         this.render();
@@ -31,8 +32,16 @@ export class ItemsLibraryView extends View {
         };
         this.template(this.constructor.name, model, false).then((html) => {
             this.appendNodesToThisEl(this.parseHtmlString(html));
-            this.bindAddToEvents();
             app.sidebarHeaderView.title = this.sidebarConf.title || 'Drag & Drop Tool';
+
+            this.bindAddToEvents();
+
+            if (!this.mobile) {
+                this.el.querySelector('.itemsLibraryList').addEventListener('scroll', throttle(() => {
+                    this.onScroll();
+                }, 20, {leading: false}));
+                this.onScroll();
+            }
         }, console.error.bind(console));
     }
 
@@ -103,6 +112,27 @@ export class ItemsLibraryView extends View {
 
     isArtboardHorizontal () {
         return app.artboard.direction === app.enums.DIRECTION.HORIZONTAL;
+    }
+
+    onScroll () {
+        if (this.mobile)
+            return;
+
+        const listElem = this.el.querySelector('.itemsLibraryList'),
+            hasScroll = listElem.scrollHeight > listElem.clientHeight,
+            scrollPos = listElem.scrollTop,
+            scrollTopClass = 'shadowTop',
+            scrollBottonClass = 'shadowBottom';
+
+        this.el.classList.remove(scrollTopClass);
+        this.el.classList.remove(scrollBottonClass);
+
+        if (hasScroll && scrollPos > 0) {
+            this.el.classList.add(scrollTopClass);
+        }
+        if (hasScroll && (scrollPos + listElem.offsetHeight) < listElem.scrollHeight) {
+            this.el.classList.add(scrollBottonClass);
+        }
     }
 
     done () {

@@ -1060,17 +1060,57 @@
         }
 
         // Items Library
+        .itemsLibrary {
+            position: relative;
+
+            &.shadowTop:before {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: 2px;
+                right: 2px;
+                height: 1.5em;
+                background: $bright-gray;
+                background: linear-gradient(180deg, $bright-gray 0%, rgba(235,235,235, 0.5) 35%, transparent 100%);
+                z-index: 1;
+            }
+            &.shadowBottom:after {
+                content: "";
+                position: absolute;
+                top: calc(100% - 5.65em);
+                left: 2px;
+                right: 2px;
+                height: 1.5em;
+                background: $bright-gray;
+                background: linear-gradient(0deg, $bright-gray 0%, rgba(235,235,235, 0.5) 35%, transparent 100%);
+                z-index: 1;
+            }
+        }
         .itemsLibraryList {
             display: flex;
             align-items: stretch;
             justify-content: stretch;
             flex-wrap: wrap;
-            margin: 0 1px 1em 0;
+            max-height: calc(100vh - 8.65em);
+            margin: 0 0 1em 0;
+            padding: 0 2px 2px 0;
+            overflow: auto;
 
             .bct_tile {
-                margin: 0 -1px -1px 0;
-                padding: .5em;
+                position: relative;
+                height: 0;
+                margin: 0 -2px -2px 0;
+                padding-bottom: 100%;
+                border: 2px solid $bright-gray;
                 border-radius: 0;
+
+                img {
+                    position: absolute;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+                    padding: .5em;
+                }
 
                 &.bct_draggable {
                     img {
@@ -1083,6 +1123,7 @@
                 .bct_tile {
                     width: 100%;
                     height: 7.85em;
+                    padding-bottom: 0;
 
                     /*&.bct_tile_with_info {
                         margin-bottom: 1.75em;
@@ -1098,23 +1139,33 @@
             &[data-columns="2"] {
                 .bct_tile {
                     width: 50%;
+                    padding-bottom: 40%;
                 }
             }
             &[data-columns="3"] {
                 .bct_tile {
                     width: 33.33%;
+                    padding-bottom: 26.67%;
                 }
             }
             &[data-columns="4"] {
                 .bct_tile {
                     width: 25%;
-                    padding: 0.2em;
+                    padding-bottom: 20%;
+
+                    img {
+                        padding: 0.2em;
+                    }
                 }
             }
             &[data-columns="5"] {
                 .bct_tile {
                     width: 20%;
-                    padding: 0.1em;
+                    padding-bottom: 16%;
+
+                    img {
+                        padding: 0.1em;
+                    }
                 }
             }
         }
