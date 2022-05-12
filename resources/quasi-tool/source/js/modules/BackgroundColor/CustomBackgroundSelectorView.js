@@ -14,7 +14,12 @@ export class CustomBackgroundSelectorView extends View {
         this.label = options.label || 'Background Color';
         this.itemsList = options.itemsList || [];
         this.defaultOptionId = options.defaultOptionId || null;
+        this.selectedOptionId = options.selectedOptionId || options.defaultOptionId;
         this.selectedClassName = 'icon-check';
+
+        if (!this.selectedOptionId && this.itemsList.length > 0) {
+            this.selectedOptionId = this.itemsList[0].id;
+        }
 
         this.events = {
             'click .bg-color-swatch': 'setActiveElement',
@@ -30,8 +35,8 @@ export class CustomBackgroundSelectorView extends View {
         this.template(this.templateName, { label: this.label, itemsList: this.itemsList }).then((html) => {
             this.cleanAppendNodesToThisEl(this.parseHtmlString(html));
 
-            if (this.defaultOptionId) {
-                this.setDefaultItem(this.defaultOptionId);
+            if (this.selectedOptionId) {
+                this.setDefaultItem(this.selectedOptionId);
             }
 
             this.initDropwdown();

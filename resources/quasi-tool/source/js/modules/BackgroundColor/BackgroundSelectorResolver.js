@@ -26,18 +26,22 @@ export class BackgroundSelector extends View {
     }
 
     createBackgroundSelector() {
+        const defaultColorData = app.artboard.getBackgroundObjectByConfig();
+
         switch (this.type) {
             case app.enums.BACKGROUND_SELECTOR_TYPE.CUSTOM:
                 this.backgroundComponent = new CustomBackgroundSelectorView({
                     itemsList: app.config.tools.backgroundSelector.colors || [],
-                    defaultOptionId: app.artboard.background.id || '',
+                    defaultOptionId: defaultColorData.id || null,
+                    selectedOptionId: app.artboard.background.id || null,
                     label: app.config.tools.backgroundSelector.label || ''
                 });
                 break;
 
             default:
                 this.backgroundComponent = new BackgroundSelectorView({
-                    color: app.artboard.background.hex,
+                    defaultColor: defaultColorData.hex || app.artboard.frontStage.defaultFillColor,
+                    color: app.artboard.background.hex || app.artboard.frontStage.defaultFillColor,
                     label: app.config.tools.backgroundSelector.label || ''
                 });
         }

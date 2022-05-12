@@ -6,18 +6,23 @@ import template from '/{{%VERSION%}}/html/templates/BackgroundColor/CustomBackgr
 export class CustomBackgroundSelectorMobileView extends CustomBackgroundSelectorView {
 
     initialize(options) {
-        this.itemsList = options.itemsList || [];
         this.importTemplate = template;
         this.templateName = 'CustomBackgroundSelectorView';
         this.className = 'CustomBackgroundSelectorMobileView backgroundColorWrap bct_tool_wrap';
-        this.selectedClassName = 'icon-check';
+        this.itemsList = options.itemsList || [];
         this.defaultOptionId = options.defaultOptionId || null;
+        this.selectedOptionId = options.selectedOptionId || options.defaultOptionId;
+        this.selectedClassName = 'icon-check';
+
+        if (!this.selectedOptionId && this.itemsList.length > 0) {
+            this.selectedOptionId = this.itemsList[0].id;
+        }
 
         this.events = {
             'click .bg-color-swatch': 'setActiveElement',
             'click .weirdSubMenuDone': 'back'
         };
-        this.globalListener = void 0;
+
         this.render();
 
         return this;
@@ -27,8 +32,8 @@ export class CustomBackgroundSelectorMobileView extends CustomBackgroundSelector
         this.template(this.templateName, {itemsList: this.itemsList}).then((html) => {
             this.cleanAppendNodesToThisEl(this.parseHtmlString(html));
 
-            if (this.defaultOptionId) {
-                this.setDefaultItem(this.defaultOptionId);
+            if (this.selectedOptionId) {
+                this.setDefaultItem(this.selectedOptionId);
             }
         }, console.error.bind(console));
     }

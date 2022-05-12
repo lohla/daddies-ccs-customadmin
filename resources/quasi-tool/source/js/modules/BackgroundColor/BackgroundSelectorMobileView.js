@@ -6,7 +6,7 @@ import template from '/{{%VERSION%}}/html/templates/BackgroundColor/BackgroundSe
 export class BackgroundSelectorMobileView extends ColorSelectorView {
     initialize (options) {
         super.initialize({
-            defaultColor: '#FFFFFF',
+            defaultColor: options.defaultColor || '#FFFFFF',
             color: options.color
         });
 
@@ -16,8 +16,7 @@ export class BackgroundSelectorMobileView extends ColorSelectorView {
 
         this.events = {
             'click .weirdSubMenuCancel' : 'cancel',
-            'click .weirdSubMenuDone' : 'done',
-            //'click .color-picker_reset' : 'resetToDefaultColor'
+            'click .weirdSubMenuDone' : 'done'
         };
         this.on('colorChanged', this.changeBackgroundColor.bind(this));
 

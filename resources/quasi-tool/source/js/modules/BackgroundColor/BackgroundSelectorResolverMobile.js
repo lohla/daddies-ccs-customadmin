@@ -7,13 +7,16 @@ import {CustomBackgroundSelectorMobileView} from './CustomBackgroundSelectorMobi
 
 export class BackgroundSelectorMobile extends BackgroundSelector {
     createBackgroundSelector() {
+        const defaultColorData = app.artboard.getBackgroundObjectByConfig();
+
         switch (this.type) {
             case app.enums.BACKGROUND_SELECTOR_TYPE.CUSTOM:
-                app.sidebarHeaderView.title = app.config.tools.backgroundSelector.label|| '';
+                app.sidebarHeaderView.title = app.config.tools.backgroundSelector.label || '';
 
                 this.backgroundComponent = new CustomBackgroundSelectorMobileView({
                     itemsList: app.config.tools.backgroundSelector.colors || [],
-                    defaultOptionId: app.artboard.background.id || ''
+                    defaultOptionId: defaultColorData.id || null,
+                    selectedOptionId: app.artboard.background.id || null
                 });
                 break;
 
@@ -21,7 +24,8 @@ export class BackgroundSelectorMobile extends BackgroundSelector {
                 app.sidebarHeaderView.title = 'Background Color';
 
                 this.backgroundComponent = new BackgroundSelectorMobileView({
-                    color: app.artboard.background.hex || '#FFFFFF'
+                    defaultColor: defaultColorData.hex || app.artboard.frontStage.defaultFillColor,
+                    color: app.artboard.background.hex || app.artboard.frontStage.defaultFillColor
                 });
         }
     }

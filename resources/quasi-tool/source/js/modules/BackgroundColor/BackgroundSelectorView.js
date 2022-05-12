@@ -7,7 +7,7 @@ import template from '/{{%VERSION%}}/html/templates/BackgroundColor/BackgroundSe
 export class BackgroundSelectorView extends ColorSelectorView {
     initialize (options) {
         super.initialize({
-            defaultColor: '#FFFFFF',
+            defaultColor: options.defaultColor || '#FFFFFF',
             color: options.color
         });
         this.importTemplate = template;
@@ -15,7 +15,7 @@ export class BackgroundSelectorView extends ColorSelectorView {
         this.className = 'backgroundColorTool backgroundColorWrap hidden-mobile';
 
         this.on('colorChanged', this.changeBackgroundColor.bind(this));
-        app.artboard.on('background:cleared', this.setPickerColor, this);
+        app.artboard.on('background:cleared', this.onClear, this);
 
         this.dropdown = null;
         this.render();
@@ -37,8 +37,12 @@ export class BackgroundSelectorView extends ColorSelectorView {
         });
     }
 
+    onClear (colorData) {
+        this.setPickerColor(colorData.hex);
+    }
+
     remove () {
-        app.artboard.off('background:cleared', this.setPickerColor);
+        app.artboard.off('background:cleared', this.onClear);
         if (this.dropdown) {
             this.dropdown.destroy();
         }
