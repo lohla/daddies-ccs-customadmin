@@ -1,13 +1,12 @@
 'use strict';
 import { app } from '/{{%VERSION%}}/js/app.js';
 import { View } from '/{{%VERSION%}}/js/core/core.js';
-import ColorPicker from '/{{%VERSION%}}/lib/pickr.min.js';
+import { UiColorPicker } from '/{{%VERSION%}}/js/ui/color-picker.js';
 
 export class ColorSelectorView extends View {
     initialize (options) {
         this.defaultColor = options.defaultColor || '#FFFFFF';
         this.currentColor = options.color || this.defaultColor;
-        this.colorInput = null;
         this.picker = null;
 
         return this;
@@ -15,56 +14,31 @@ export class ColorSelectorView extends View {
 
     /**
      * Init color picker instance
-     * @param {HTMLElement} colorInput
      * @param {HTMLElement} container
+     * @param {HTMLElement|null} colorInput
      * @param {bool} isMobile
      */
-    initColorPicker (colorInput, container, isMobile) {
+    initColorPicker (container, colorInput, isMobile) {
         if (!this.picker) {
-            this.colorInput = colorInput;
-            this.picker = new ColorPicker({
-                el: colorInput,
-                useAsButton: false,
-                showAlways: true,
-                autoReposition: false,
-                lockOpacity: true,
-                container: container,
-                default: this.currentColor,
-                theme: 'classic',
-
-                swatches: null,
-
-                components: {
-                    palette: true,
-                    hue: true,
-                    preview: false,
-                    opacity: false,
-
-                    interaction: {
-                        hex: false,
-                        rgba: false,
-                        hsva: false,
-                        input: true,
-                        save: false,
-                        cancel: true
-                    }
+            this.picker = new UiColorPicker({
+                parent: container,
+                color: this.currentColor,
+                defaultColor: this.defaultColor,
+                sampleElement: colorInput,
+                editor: true,
+                resetButton: {
+                    enabled: true,
+                    title: isMobile ? 'Reset' : 'Reset to Default'
                 },
 
-                // Translations, these are the default values.
-                i18n: {
-                    'btn:cancel': isMobile ? 'Reset' : 'Reset to Default',
-                }
-            })
-            .on('init', () => this.setColorInputValue())
-            .on('change', color => {
-                const rgbColor = color.toHEXA().toString();
-                this.setPickerColor(rgbColor);
-                this.onChange();
-            })
-            .on('cancel', () => this.resetToDefaultColor() );
-        } else {
-            this.setColorInputValue();
+                onChange: (color) => {
+                    if (this.picker) {
+                        this.onChange();
+                    }
+                },
+            });
         }
+
         this.setPickerColor(this.currentColor);
     }
 
@@ -72,18 +46,13 @@ export class ColorSelectorView extends View {
         if (!this.picker)
             return null;
 
-        return this.picker.getSelectedColor().toHEXA().toString();
+        return this.picker.color.printHex(false);
     }
 
     setPickerColor (color) {
         if (this.picker) {
-            this.picker.setColor(color);
-            this.setColorInputValue();
+            this.picker.setColor(color, false);
         }
-    }
-
-    setColorInputValue () {
-        this.colorInput.value = this.getPickerColor();
     }
 
     onChange () {

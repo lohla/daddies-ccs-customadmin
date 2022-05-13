@@ -527,10 +527,6 @@
 
         // Color picker styles
         .colorPickerMobileWrapper {
-            .pickr {
-                display: none;
-            }
-
             .color-picker-box {
                 height: 100%;
             }
@@ -892,7 +888,7 @@
 
             .TextColorWrapper {
                 .bct_dropdown_trigger {
-                    .pickr {
+                    .color-input {
                         position: absolute;
                         top: 50%;
                         right: 1.25em;
@@ -928,8 +924,7 @@
             .bct_backgroundColor_tool {
                 margin-bottom: 0;
 
-                .bg-color-icon,
-                .pickr {
+                .bg-color-icon {
                     position: absolute;
                     top: 50%;
                     right: 1.25em;

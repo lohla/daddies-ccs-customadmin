@@ -23,7 +23,7 @@ export class TextColorSelectorView extends ColorSelectorView {
         this.template(this.templateName).then((html) => {
             this.cleanAppendNodesToThisEl(this.parseHtmlString(html));
 
-            this.initColorPicker(this.el.querySelector('.color-input'), this.el.querySelector('.color-picker-box'));
+            this.initColorPicker(this.el.querySelector('.color-picker-box'), this.el.querySelector('.color-input'));
             this.initDropwdown();
         }, console.error.bind(console));
     }

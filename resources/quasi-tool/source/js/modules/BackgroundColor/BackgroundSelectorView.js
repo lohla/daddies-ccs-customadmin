@@ -26,7 +26,7 @@ export class BackgroundSelectorView extends ColorSelectorView {
         this.template(this.templateName).then((html) => {
             this.cleanAppendNodesToThisEl(this.parseHtmlString(html));
 
-            this.initColorPicker(this.el.querySelector('.color-input'), this.el.querySelector('.color-picker-box'));
+            this.initColorPicker(this.el.querySelector('.color-picker-box'), this.el.querySelector('.bg-color-icon'));
             this.initDropwdown();
         }, console.error.bind(console));
     }

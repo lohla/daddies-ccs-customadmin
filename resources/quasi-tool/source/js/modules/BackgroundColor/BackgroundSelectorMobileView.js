@@ -27,7 +27,7 @@ export class BackgroundSelectorMobileView extends ColorSelectorView {
     render () {
         this.template(this.templateName).then((html) => {
             this.cleanAppendNodesToThisEl(this.parseHtmlString(html));
-            this.initColorPicker(this.el.querySelector('.color-input'), this.el.querySelector('.color-picker-box'), true);
+            this.initColorPicker(this.el.querySelector('.color-picker-box'), null,true);
         }, console.error.bind(console));
     }
 
