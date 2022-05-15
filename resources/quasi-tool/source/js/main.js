@@ -5,7 +5,6 @@
  * */
 'use strict';
 import mainStyle from '/{{%VERSION%}}/design/styles/main.scss';
-import fontSelector from '/{{%VERSION%}}/design/styles/FontSelector.scss'; /*fixme should be dynamically loaded*/
 import { app } from '/{{%VERSION%}}/js/app';
 import Router from '/{{%VERSION%}}/js/router';
 import { Artboard } from '/{{%VERSION%}}/js/modules/Artboard/Artboard';
