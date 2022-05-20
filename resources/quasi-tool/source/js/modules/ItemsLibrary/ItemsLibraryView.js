@@ -160,7 +160,7 @@ export class ItemsLibraryView extends View {
         }
 
         // Take into consideration image size
-        const itemSize = BaseHelper.getRotatedScaledSize(imgModel.attributes.backStageItem.size(), container.zoom, 0);
+        const itemSize = BaseHelper.getRotatedScaledSize(imgModel.attributes.backStageItem.size(), container.zoom, imgModel.getRotation());
         const itemCoords = {
             x: (topLeftCoords.x - itemSize.width / 2) / container.zoom,
             y: (topLeftCoords.y - (rotated ? -1 : 1) * itemSize.height / 2) / container.zoom
