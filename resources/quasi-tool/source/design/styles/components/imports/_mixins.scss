@@ -157,6 +157,36 @@
     -ms-animation: fadeOut 0.5s;
 }
 
+
+// Slide top mobile animation
+@keyframes slideTopMob {
+    0% { top: calc(-100% + #{$main-controls-height-mobile}); opacity: 0; }
+    100% { top: $main-controls-height-mobile; opacity: 1; }
+}
+@-moz-keyframes slideTopMob {
+    0% { top: calc(-100% + #{$main-controls-height-mobile}); opacity: 0; }
+    100% { top: $main-controls-height-mobile; opacity: 1; }
+}
+@-webkit-keyframes slideTopMob {
+    0% { top: calc(-100% + #{$main-controls-height-mobile}); opacity: 0; }
+    100% { top: $main-controls-height-mobile; opacity: 1; }
+}
+@-o-keyframes slideTopMob {
+    0% { top: calc(-100% + #{$main-controls-height-mobile}); opacity: 0; }
+    100% { top: $main-controls-height-mobile; opacity: 1; }
+}
+@-ms-keyframes slideTopMob {
+    0% { top: calc(-100% + #{$main-controls-height-mobile}); opacity: 0; }
+    100% { top: $main-controls-height-mobile; opacity: 1; }
+}
+@mixin animation-slideTopMob {
+    animation: slideTopMob 0.3s;
+    -webkit-animation: slideTopMob 0.3s;
+    -moz-animation: slideTopMob 0.3s;
+    -o-animation: slideTopMob 0.3s;
+    -ms-animation: slideTopMob 0.3s;
+}
+
 // Slide bottom mobile animation
 @keyframes slideBottomMob {
     0% { bottom: -100vh; }
@@ -208,11 +238,11 @@
     100% { bottom: 0; }
 }
 @mixin animation-slideBottom {
-    animation: slideBottom 0.5s;
-    -webkit-animation: slideBottom 0.5s;
-    -moz-animation: slideBottom 0.5s;
-    -o-animation: slideBottom 0.5s;
-    -ms-animation: slideBottom 0.5s;
+    animation: slideBottom 0.3s;
+    -webkit-animation: slideBottom 0.3s;
+    -moz-animation: slideBottom 0.3s;
+    -o-animation: slideBottom 0.3s;
+    -ms-animation: slideBottom 0.3s;
 }
 
 // Move down animation

@@ -237,6 +237,7 @@
                 min-width: 85%;
                 max-width: 90%;
                 max-height: calc(100% - #{$sidebar-height} - #{$main-controls-height-mobile});
+                margin-top: calc((-#{$sidebar-height} + #{$main-controls-height-mobile}) / 2);
             }
         }
 

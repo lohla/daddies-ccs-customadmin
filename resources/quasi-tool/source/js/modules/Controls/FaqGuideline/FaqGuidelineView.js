@@ -1,18 +1,17 @@
 'use strict';
 import { View } from '/{{%VERSION%}}/js/core/core.js';
 import { UiPopup } from '/{{%VERSION%}}/js/ui/popup';
-import { FaqGuidelineContentView } from './FaqGuidelineContentView.js';
 import template from '/{{%VERSION%}}/html/templates/Controls/FaqGuideline/FaqGuidelineView.html';
 
 export class FaqGuidelineView extends View {
-    initialize () {
+    initialize (options) {
         this.importTemplate = template;
-        this.className = 'GuidelineFaqView bct_canvas_tool';
+        this.className = 'GuidelineFaqView bct_canvas_tool hidden-mobile';
         this.events = {
             'click' : 'openPopup'
         };
         this.popup = null;
-        this.contentView = new FaqGuidelineContentView();
+        this.content = options.content;
         this.render();
         return this;
     }
@@ -22,7 +21,7 @@ export class FaqGuidelineView extends View {
             this.appendNodesToThisEl(this.parseHtmlString(html));
             this.popup = new UiPopup({
                 cssClass: 'guidelinePopup',
-                content: this.contentView.el.outerHTML
+                content: this.content
             });
         }, console.error.bind(console));
     }

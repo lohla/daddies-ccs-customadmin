@@ -10,7 +10,6 @@ import { ArtboardTabsView } from '/{{%VERSION%}}/js/modules/ArtboardTabs/Artboar
 import { ArtboardDirectionView } from '/{{%VERSION%}}/js/modules/Controls/ArtboardDirection/ArtboardDirectionView';
 import { ZoomView } from '/{{%VERSION%}}/js/modules/Controls/Zoom/ZoomView';
 import { FaqView } from '/{{%VERSION%}}/js/modules/Controls/Faq/FaqView';
-import { FaqGuidelineView } from '/{{%VERSION%}}/js/modules/Controls/FaqGuideline/FaqGuidelineView';
 import { ClearButtonView } from '/{{%VERSION%}}/js/modules/Controls/ClearButton/ClearButtonView';
 import { UploadImageView } from '/{{%VERSION%}}/js/modules/Controls/Image/UploadImageView';
 import { SidebarHeaderView } from '/{{%VERSION%}}/js/modules/Sidebar/SidebarHeaderView';
@@ -273,11 +272,29 @@ class UiResolver {
      * @returns {UiResolver}
      */
     initializeFaqGuideline() {
-        let nodes = app.main.el.querySelectorAll('.GuidelineFaqView');
+        const desktopEl = app.main.el.querySelector('.GuidelineFaqView.hidden-mobile');
+        const mobileEl = app.main.el.querySelector('.GuidelineFaqView.hidden-desktop');
+        let nodes = [desktopEl, mobileEl];
 
         if (app.config.type === app.enums.TYPE.SKATEBOARD || app.config.type === app.enums.TYPE.GRIPTAPE) {
-            const faqGuidelineView = new FaqGuidelineView();
-            this.replaceNodes(nodes, faqGuidelineView.el);
+            const promises = [
+                import('/{{%VERSION%}}/js/modules/Controls/FaqGuideline/FaqGuidelineView'),
+                import('/{{%VERSION%}}/js/modules/Controls/FaqGuideline/FaqGuidelineMobileView'),
+                import('/{{%VERSION%}}/html/templates/Controls/FaqGuideline/FaqGuidelineContentView.html')
+            ];
+            Promise.all(promises).then((loader) => {
+                const faqGuidelineContent = loader[2].default;
+
+                const faqGuidelineView = new loader[0].FaqGuidelineView({
+                    content: faqGuidelineContent
+                });
+                this.replaceNodes([desktopEl], faqGuidelineView.el);
+
+                const faqGuidelineMobileView = new loader[1].FaqGuidelineMobileView({
+                    content: faqGuidelineContent
+                });
+                this.replaceNodes([mobileEl], faqGuidelineMobileView.el);
+            }, console.warn.bind(console));
         } else {
             this.removeNodesFromDom(nodes);
         }
