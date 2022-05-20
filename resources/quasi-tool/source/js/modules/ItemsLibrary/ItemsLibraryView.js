@@ -1,18 +1,24 @@
 'use strict';
-import {app} from '/{{%VERSION%}}/js/app';
-import {View} from '/{{%VERSION%}}/js/core/core';
-import {DragAndDrop} from '/{{%VERSION%}}/js/ui/drag-and-drop';
+import { app } from '/{{%VERSION%}}/js/app';
+import { View } from '/{{%VERSION%}}/js/core/core';
+import { DragAndDrop } from '/{{%VERSION%}}/js/ui/drag-and-drop';
+import { BaseHelper } from '/{{%VERSION%}}/js/modules/Base/Helper.js';
 import template from '/{{%VERSION%}}/html/templates/ItemsLibrary/ItemsLibraryView.html';
 import { throttle } from 'underscore';
 
 export class ItemsLibraryView extends View {
     initialize (options) {
+        this.importTemplate = template;
+        this.className = 'itemsLibrary bct_tool_wrap';
         this.items = options.items || [];
         this.maxItemSize = options.maxItemSize;
         this.sidebarConf = Object.assign({ columnsNum: 2, showInfo: false }, options.sidebarConf);
         this.mobile = options.mobile;
-        this.importTemplate = template;
-        this.className = 'itemsLibrary bct_tool_wrap';
+        this.dragDropElements = {
+            dropzone: app.artboard.frontImgElem,
+            container: app.main.el
+        };
+
         this.events = {
             'click .bct_done': 'done'
         };
@@ -55,10 +61,14 @@ export class ItemsLibraryView extends View {
             } else {
                 // Init drag&drop
                 const dragDrop = new DragAndDrop(itemElem, {
-                    dropzone: app.artboard.frontImgElem,
-                    container: app.main.el,
-                    onDrop: (elem) => {
-                        this.addItemToArtboard(elem);
+                    container: this.dragDropElements.container,
+                    dropzone: this.dragDropElements.dropzone,
+                    onDrop: (event, elem) => {
+                        const coords = {
+                            x: event.x,
+                            y: event.y
+                        };
+                        this.addItemToArtboard(elem, coords);
                     }
                 });
                 this.dragDrops.push(dragDrop);
@@ -71,7 +81,7 @@ export class ItemsLibraryView extends View {
         this.addItemToArtboard(e.currentTarget);
     }
 
-    addItemToArtboard (itemElem) {
+    addItemToArtboard (itemElem, coords) {
         const type = itemElem.dataset.type || app.enums.TOOL_TYPE.IMAGE;
         const content = itemElem.dataset.content || '';
         const name = itemElem.dataset.name || 'Drag & drop item';
@@ -94,7 +104,11 @@ export class ItemsLibraryView extends View {
                                 imgModel.set('name', name);
                                 imgModel.set('path', content);
                                 imgModel.fitToSize(maxSize);
-                                imgModel.centerElement();
+                                if (coords) {
+                                    this.setItemPosition(imgModel, coords);
+                                } else {
+                                    imgModel.centerElement();
+                                }
                                 imgModel.selectElement();
                             });
                         });
@@ -108,6 +122,51 @@ export class ItemsLibraryView extends View {
                     break;
             }
         }
+    }
+
+    setItemPosition (imgModel, absoluteCoords) {
+        const container = app.artboard;
+
+        // Calc drop position relative to the container
+        const containerRect = this.dragDropElements.container.getBoundingClientRect();
+        const dropzoneRect = this.dragDropElements.dropzone.getBoundingClientRect();
+
+        const dropzonePosDiff = {
+            x: containerRect.left - dropzoneRect.left,
+            y: containerRect.top - dropzoneRect.top
+        };
+        const dropRelativeCoords = {
+            x: absoluteCoords.x + dropzonePosDiff.x,
+            y: absoluteCoords.y + dropzonePosDiff.y
+        };
+
+        // Calc drop position relative to the working area
+        const workingArea = container.frontStage.getWorkingArea();
+        const workingAreaPos = BaseHelper.getRotatedCoords(workingArea.x * container.zoom, workingArea.y * container.zoom, container.rotationAngle);
+
+        let topLeftCoords = {
+            x: (dropRelativeCoords.x - workingAreaPos.x),
+            y: (dropRelativeCoords.y - workingAreaPos.y)
+        };
+
+        // Make sure rotation is included into calculations
+        const rotated = this.isArtboardHorizontal();
+        if (rotated) {
+            const workingAreaSize = BaseHelper.getRotatedScaledSize(workingArea, container.zoom, container.rotationAngle);
+            topLeftCoords = {
+                x: topLeftCoords.y,
+                y: workingAreaSize.width - topLeftCoords.x
+            };
+        }
+
+        // Take into consideration image size
+        const itemSize = BaseHelper.getRotatedScaledSize(imgModel.attributes.backStageItem.size(), container.zoom, 0);
+        const itemCoords = {
+            x: (topLeftCoords.x - itemSize.width / 2) / container.zoom,
+            y: (topLeftCoords.y - (rotated ? -1 : 1) * itemSize.height / 2) / container.zoom
+        }
+
+        imgModel.setPosition(itemCoords);
     }
 
     isArtboardHorizontal () {

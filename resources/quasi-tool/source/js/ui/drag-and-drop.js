@@ -143,12 +143,12 @@ export class DragAndDrop {
         }
     }
 
-    _onDragEnd () {
+    _onDragEnd (event) {
         this._cleanCssClasses(false);
         this.element.classList.add(this.classes.dragEnd);
 
         if (this.dropzone && this._isInsideDropzone(this._lastCoords)) {
-            this.callbacks.onDrop(this.element, this._ghostElem);
+            this.callbacks.onDrop(event, this.element, this._ghostElem);
         } else {
             this.callbacks.onDropOutside(this.element, this._ghostElem);
         }

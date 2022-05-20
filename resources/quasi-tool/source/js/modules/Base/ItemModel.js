@@ -110,8 +110,7 @@ export class ItemModel extends Model {
             x: relative.width / 2 - scaledRelativeAngledMiddlePoint.x,
             y: relative.height / 2 - scaledRelativeAngledMiddlePoint.y
         };
-        this.attributes.backStageItem.position(position);
-        this.attributes.backStageItem.fire('customSync');
+        this.setPosition(position);
     }
 
     getRelativeSize() {
@@ -120,6 +119,11 @@ export class ItemModel extends Model {
 
     getScaledRelativeAngledMiddlePoint() {
         return BaseHelper.getNodeRelativeMiddlePoint(this.attributes.backStageItem);
+    }
+
+    setPosition(position) {
+        this.attributes.backStageItem.position(position);
+        this.attributes.backStageItem.fire('customSync');
     }
 
     redraw() {
