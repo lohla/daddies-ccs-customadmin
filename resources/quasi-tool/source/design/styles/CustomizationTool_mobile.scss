@@ -229,12 +229,37 @@
                 z-index: 5;
 
                 .ZoomView {
-                    width: 25vw;
-                    height: $main-controls-height-mobile;
+                    max-width: 3.2em;
+                    height: 3.2em;
+                    margin: 0.5em;
 
                     div.bct_canvas_tool_icon {
-                        background: transparent;
-                        border: none;
+                        background: rgba(255, 255, 255, 0.5);
+                        border: 1px solid $pearl-gray;
+                        border-radius: 0.25em;
+                    }
+
+                    .bct_canvas_tool_title {
+                        display: none;
+                    }
+
+                    .ZoomHandlerView {
+                        margin: 0.5em 0;
+                    }
+
+                    &.bct_dropdown_opened {
+                        div.bct_canvas_tool_icon {
+                            border-radius: 0.25em 0 0 0.25em;
+                        }
+
+                        div.bct_dropdown_content {
+                            top: 0.5em;
+                            left: 3.5em;
+                            right: 0.5em;
+                            margin-top: 0;
+                            min-height: 3.2em;
+                            border-radius: 0 0.25em 0.25em 0;
+                        }
                     }
                 }
             }
