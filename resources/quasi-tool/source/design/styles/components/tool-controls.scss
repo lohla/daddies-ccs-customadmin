@@ -1105,11 +1105,23 @@
                     left: 50%;
                     transform: translate(-50%, -50%);
                     padding: .5em;
+                    pointer-events: none;
                 }
 
                 &.bct_draggable {
-                    img {
-                        pointer-events: none;
+                    img.bct_draggable_ghost {
+                        background: transparent;
+                        opacity: 0;
+                        pointer-events: initial;
+                        cursor: move;
+                    }
+
+                    &.bct_drag_start,
+                    &.bct_dragging {
+                        img.bct_draggable_ghost {
+                            opacity: 0.75;
+                            transform: none;
+                        }
                     }
                 }
             }

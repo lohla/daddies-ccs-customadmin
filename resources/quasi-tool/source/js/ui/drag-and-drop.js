@@ -1,3 +1,5 @@
+import { throttle } from 'underscore';
+
 /**
  * Wrapper class that handles drag&drop functionality.
  */
@@ -5,6 +7,10 @@ export class DragAndDrop {
 
     static get ELEMENT_CLASS_NAME() {
         return "bct_draggable";
+    }
+
+    static get GHOST_CLASS_NAME() {
+        return "bct_draggable_ghost";
     }
 
     static get DRAG_START_CLASS_NAME() {
@@ -30,6 +36,7 @@ export class DragAndDrop {
             classes: {
                 element: DragAndDrop.ELEMENT_CLASS_NAME,
                 dropzone: '',
+                ghostElement: DragAndDrop.GHOST_CLASS_NAME,
                 dragStart: DragAndDrop.DRAG_START_CLASS_NAME,
                 dragProgress: DragAndDrop.DRAG_PROGRESS_CLASS_NAME,
                 dragEnd: DragAndDrop.DRAG_END_CLASS_NAME,
@@ -73,6 +80,7 @@ export class DragAndDrop {
             onDropOutside: options.onDropOutside
         };
 
+        this._draggableElem = null;
         this._ghostElem = null;
         this._lastCoords = { x: 0, y: 0 };
 
@@ -86,60 +94,59 @@ export class DragAndDrop {
             this.dropzone.classList.add(this.classes.dropzone);
         }
 
+        const isImage = this.element.tagName === 'IMG';
+        this._draggableElem = isImage ? this.element : this.element.querySelector('img');
+        if (!this._draggableElem) {
+            this._draggableElem = this.element;
+        }
+
+        this._createGhostElement();
+
         this._bind();
     }
 
     _bind () {
-        this.element.addEventListener('dragenter', this._onDragEnter.bind(this), false);
-        this.element.addEventListener('dragstart', this._onDragStart.bind(this), false);
-        this.element.addEventListener('drag', this._onDragProgress.bind(this), false);
-        this.element.addEventListener('dragend', this._onDragEnd.bind(this), false);
+        // Update ghost image size when the source image is loaded
+        if (this._draggableElem.tagName === 'IMG') {
+            this._draggableElem.addEventListener('load', this._updateGhostElementSize.bind(this), false);
+        }
+
+        // Handle drag progress & drag stop events
+        this._dragProgressHandler = throttle((event) => {
+            this._onDragProgress(event);
+        }, 10, { leading: false });
+        this._onDragEndHandler = this._onDragEnd.bind(this);
+
+        this.container.addEventListener('mousemove', this._dragProgressHandler, false);
+        this.container.addEventListener('mouseup', this._onDragEndHandler, false);
     }
 
-    _onDragEnter (event) {
+    _onDragStart (event) {
+        event.preventDefault();
+
         if (!window._bct_dragging) {
-            window._bct_dragging = true;
+            window._bct_dragging = this;
 
             this._cleanCssClasses(true);
             this.element.classList.add(this.classes.dragStart);
 
             this._updateDragCoords(event);
-
-            //this._onDragStart(event);
-        }
-    }
-
-    _onDragStart (event) {
-        const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
-        if (!isSafari && event.dataTransfer && event.dataTransfer.setData) {
-            const image = this.element.tagName === 'IMG' ? event.currentTarget : event.currentTarget.querySelector('img');
-            if (image) {
-                try {
-                    event.dropEffect = 'linkMove';
-                    event.dataTransfer.setData('text/uri-list', image.src);
-                    event.dataTransfer.setData('text/plain', image.src);
-                } catch (error) {
-                    //this._createGhostElement(this._lastCoords);
-
-                    // Mage HTML5 Drag&Drop image invisible
-                    let img = new Image();
-                    img.src = 'data:image/gif;base64,R0lGODlhAQABAIAAAAUEBAAAACwAAAAAAQABAAACAkQBADs=';
-                    event.dataTransfer.setDragImage(img, window.outerWidth, window.outerHeight);
-                }
-            }
-        } else {
-            this._createGhostElement(this._lastCoords);
+            this._updateGhostElementPos(this._lastCoords);
         }
     }
 
     _onDragProgress (event) {
-        this._cleanCssClasses(true);
+        if (!window._bct_dragging)
+            return;
 
-        this._updateDragCoords(event);
-        this._updateGhostElement(this._lastCoords)
+        const instance = window._bct_dragging;
+        instance._cleanCssClasses(true);
 
-        if (this._isInsideDropzone(this._lastCoords)) {
-            this.dropzone.classList.add(this.classes.dropzoneActive);
+        instance._updateDragCoords(event);
+        instance._updateGhostElementPos(instance._lastCoords);
+
+        if (instance._isInsideDropzone(instance._lastCoords)) {
+            instance.dropzone.classList.add(instance.classes.dropzoneActive);
         }
     }
 
@@ -155,38 +162,37 @@ export class DragAndDrop {
 
         this.clear();
         window._bct_dragging = false;
+
+        this._createGhostElement();
     }
 
     _createGhostElement (coords) {
         if (!this._ghostElem) {
-            const image = this.element.tagName === 'IMG' ? event.currentTarget : event.currentTarget.querySelector('img');
+            this._ghostElem = this._draggableElem.cloneNode(false);
+            this._ghostElem.classList.add(this.classes.ghostElement);
+            this._ghostElem.addEventListener('mousedown', this._onDragStart.bind(this), false);
 
-            if (image) {
-                this._ghostElem = image.cloneNode(false);
-                this._ghostElem.style.width = Math.min(this.element.clientWidth, 150) + "px";
-            } else {
-                this.ghostImage = this.element.cloneNode(false);
-            }
-
-            this._ghostElem.style.position = "fixed";
-            this._ghostElem.style.top = "0";
-            this._ghostElem.style.left = "0";
-            this._ghostElem.style.opacity = 0.9;
-            this._ghostElem.style.visibility = 'hidden';
-            this._ghostElem.style.zIndex = -1;
-            this.container.appendChild(this._ghostElem);
+            this.element.appendChild(this._ghostElem);
+            this._updateGhostElementSize();
         }
 
         if (coords) {
-            this._updateGhostElement(coords);
+            this._updateGhostElementPos(coords);
         }
     }
 
-    _updateGhostElement (coords) {
+    _updateGhostElementSize () {
+        if (this._ghostElem) {
+            this._ghostElem.style.width = this._draggableElem.clientWidth + "px";
+            this._ghostElem.style.height = this._draggableElem.clientHeight + "px";
+        }
+    }
+
+    _updateGhostElementPos (coords) {
         if (this._ghostElem && coords.x && coords.y) {
+            this._ghostElem.style.position = "fixed";
             this._ghostElem.style.left = (this._lastCoords.x - this._ghostElem.clientWidth / 2) + "px";
             this._ghostElem.style.top = (this._lastCoords.y - this._ghostElem.clientHeight / 2) + "px";
-            this._ghostElem.style.visibility = 'visible';
             this._ghostElem.style.zIndex = 1000;
         }
     }
@@ -244,64 +250,7 @@ export class DragAndDrop {
             this.dropzone.classList.remove(this.classes.dropzone);
         }
 
-        this.element.removeEventListener('dragstart', this._onDragStart.bind(this));
-        this.element.removeEventListener('drag', this._onDragProgress.bind(this));
-        this.element.removeEventListener('dragend', this._onDragEnd.bind(this));
+        this.container.removeEventListener('mousemove', this._dragProgressHandler);
+        this.container.removeEventListener('mouseup', this._onDragEndHandler);
     }
 }
-
-// Fix for Firefox 'DragEvent' - source https://bugzilla.mozilla.org/show_bug.cgi?id=505521#c87
-if(!window.__ffDragEventFixApplied
-    && /Firefox\/\d+[\d\.]*/.test(navigator.userAgent)
-    && typeof window.DragEvent === 'function'
-    && typeof window.addEventListener === 'function') (function(){
-    // patch for Firefox bug https://bugzilla.mozilla.org/show_bug.cgi?id=505521
-    var cx, cy, px, py, ox, oy, sx, sy, lx, ly;
-    function update(e) {
-        cx = e.clientX; cy = e.clientY;
-        px = e.pageX;   py = e.pageY;
-        ox = e.offsetX; oy = e.offsetY;
-        sx = e.screenX; sy = e.screenY;
-        lx = e.layerX;  ly = e.layerY;
-    }
-    function assign(e) {
-        e._ffix_cx = cx; e._ffix_cy = cy;
-        e._ffix_px = px; e._ffix_py = py;
-        e._ffix_ox = ox; e._ffix_oy = oy;
-        e._ffix_sx = sx; e._ffix_sy = sy;
-        e._ffix_lx = lx; e._ffix_ly = ly;
-    }
-    window.addEventListener('mousemove', update, true);
-    window.addEventListener('dragover', update, true);
-    // bug #505521 identifies these three listeners as problematic:
-    // (although tests show 'dragstart' seems to work now, keep to be compatible)
-    window.addEventListener('dragstart', assign, true);
-    window.addEventListener('drag', assign, true);
-    window.addEventListener('dragend', assign, true);
-
-    var me = Object.getOwnPropertyDescriptors(window.MouseEvent.prototype),
-        ue = Object.getOwnPropertyDescriptors(window.UIEvent.prototype);
-    function getter(prop,repl) {
-        return function() {return me[prop] && me[prop].get.call(this) || Number(this[repl]) || 0};
-    }
-    function layerGetter(prop,repl) {
-        return function() {return this.type === 'dragover' && ue[prop] ? ue[prop].get.call(this) : (Number(this[repl]) || 0)};
-    }
-    Object.defineProperties(window.DragEvent.prototype,{
-        clientX: {get: getter('clientX', '_ffix_cx')},
-        clientY: {get: getter('clientY', '_ffix_cy')},
-        pageX:   {get: getter('pageX', '_ffix_px')},
-        pageY:   {get: getter('pageY', '_ffix_py')},
-        offsetX: {get: getter('offsetX', '_ffix_ox')},
-        offsetY: {get: getter('offsetY', '_ffix_oy')},
-        screenX: {get: getter('screenX', '_ffix_sx')},
-        screenY: {get: getter('screenY', '_ffix_sy')},
-        x:       {get: getter('x', '_ffix_cx')},
-        y:       {get: getter('y', '_ffix_cy')},
-        layerX:  {get: layerGetter('layerX', '_ffix_lx')},
-        layerY:  {get: layerGetter('layerY', '_ffix_ly')}
-    });
-
-    window.__ffDragEventFixApplied = true;
-})();
-// END Fix for Firefox 'DragEvent'
