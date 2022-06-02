@@ -234,9 +234,10 @@
                     margin: 0.5em;
 
                     div.bct_canvas_tool_icon {
-                        background: rgba(255, 255, 255, 0.5);
-                        border: 1px solid $pearl-gray;
-                        border-radius: 0.25em;
+                        min-width: 2.2em;
+                        background: $bright-gray;
+                        border: 1px solid $bright-gray;
+                        border-radius: 1em;
                     }
 
                     .bct_canvas_tool_title {
@@ -249,16 +250,17 @@
 
                     &.bct_dropdown_opened {
                         div.bct_canvas_tool_icon {
-                            border-radius: 0.25em 0 0 0.25em;
+                            border-radius: 25px 0 0 25px;
                         }
 
                         div.bct_dropdown_content {
                             top: 0.5em;
                             left: 3.5em;
                             right: 0.5em;
-                            margin-top: 0;
                             min-height: 3.2em;
-                            border-radius: 0 0.25em 0.25em 0;
+                            margin-top: 0;
+                            padding-right: 0.5em;
+                            border-radius: 0 25px 25px 0;
                         }
                     }
                 }
