@@ -93,9 +93,6 @@
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            min-width: 25em;
-            max-width: calc(100% - 2 * #{$sidebar-width});
-            max-height: 50%;
             margin: 0 auto;
             display: flex;
             flex-direction: column;
@@ -269,6 +266,9 @@
         .bct_popup_overlay {
             .bct_popup_wrap {
                 left: calc(50% - #{$sidebar-width} / 2);
+                min-width: 25em;
+                max-width: calc(0.9 * (100% - #{$sidebar-width}));
+                max-height: 50%;
             }
         }
     }

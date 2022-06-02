@@ -702,12 +702,13 @@
             border-radius: 1.5em;
         }
 
-
         .faqPopup.bct_popup_wrap,
         .guidelinePopup.bct_popup_wrap {
+            width: 42em;
+
             .bct_popup_actions {
                 button {
-                    flex-basis: 35%;
+                    max-width: 6em;
                 }
             }
         }
