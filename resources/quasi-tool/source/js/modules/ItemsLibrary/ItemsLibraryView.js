@@ -20,6 +20,7 @@ export class ItemsLibraryView extends View {
         };
 
         this.events = {
+            'click .bct_tile': 'itemClickHandler',
             'click .bct_done': 'done'
         };
 
@@ -40,7 +41,7 @@ export class ItemsLibraryView extends View {
             this.appendNodesToThisEl(this.parseHtmlString(html));
             app.sidebarHeaderView.title = this.sidebarConf.title || 'Drag & Drop Tool';
 
-            this.bindAddToEvents();
+            this.bindDragEvents();
 
             if (!this.mobile) {
                 this.el.querySelector('.itemsLibraryList').addEventListener('scroll', throttle(() => {
@@ -51,24 +52,25 @@ export class ItemsLibraryView extends View {
         }, console.error.bind(console));
     }
 
-    bindAddToEvents() {
+    bindDragEvents() {
         this.dragDrops = [];
 
         Array.from(this.el.querySelectorAll('.itemsLibraryList > .bct_tile')).forEach(itemElem => {
-            if (this.mobile) {
-                // Add item on click
-                itemElem.addEventListener('click', this.itemClickHandler.bind(this), false);
-            } else {
+            if (!this.mobile) {
                 // Init drag&drop
                 const dragDrop = new DragAndDrop(itemElem, {
                     container: this.dragDropElements.container,
                     dropzone: this.dragDropElements.dropzone,
+                    draggableElement: 'img',
                     onDrop: (event, elem) => {
                         const coords = {
                             x: event.x,
                             y: event.y
                         };
                         this.addItemToArtboard(elem, coords);
+                    },
+                    onClick: (event, elem) => {
+                        this.addItemToArtboard(elem);
                     }
                 });
                 this.dragDrops.push(dragDrop);
@@ -76,51 +78,42 @@ export class ItemsLibraryView extends View {
         });
     }
 
-    itemClickHandler(e) {
+    itemClickHandler(e, target) {
         e.preventDefault();
-        this.addItemToArtboard(e.currentTarget);
+
+        if (this.mobile) {
+            this.addItemToArtboard(target);
+        }
     }
 
     addItemToArtboard (itemElem, coords) {
-        const type = itemElem.dataset.type || app.enums.TOOL_TYPE.IMAGE;
         const content = itemElem.dataset.content || '';
         const name = itemElem.dataset.name || 'Drag & drop item';
 
         if (content) {
-            switch (type) {
-                case app.enums.TOOL_TYPE.IMAGE:
-                    const additionalConfig = {
-                        rotation: this.isArtboardHorizontal() ? 270 : 0,
-                        controlsBlockEnabled: {
-                            fill: true,
-                            fit: true,
-                            change: false
+            const additionalConfig = {
+                rotation: this.isArtboardHorizontal() ? 270 : 0,
+                controlsBlockEnabled: {
+                    fill: true,
+                    fit: true,
+                    change: false
+                }
+            };
+            app.itemsCollection.initImageModel(content, additionalConfig)
+                .then((imgModel) => {
+                    imgModel.initialized.then((imgModel) => {
+                        const maxSize = this.maxItemSize ? this.maxItemSize : app.artboard.frontStage.getWorkingArea();
+                        imgModel.set('name', name);
+                        imgModel.set('path', content);
+                        imgModel.fitToSize(maxSize);
+                        if (coords) {
+                            this.setItemPosition(imgModel, coords);
+                        } else {
+                            imgModel.centerElement();
                         }
-                    };
-                    app.itemsCollection.initImageModel(content, additionalConfig)
-                        .then((imgModel) => {
-                            imgModel.initialized.then((imgModel) => {
-                                const maxSize = this.maxItemSize ? this.maxItemSize : app.artboard.frontStage.getWorkingArea();
-                                imgModel.set('name', name);
-                                imgModel.set('path', content);
-                                imgModel.fitToSize(maxSize);
-                                if (coords) {
-                                    this.setItemPosition(imgModel, coords);
-                                } else {
-                                    imgModel.centerElement();
-                                }
-                                imgModel.selectElement();
-                            });
-                        });
-
-                    break;
-
-                case app.enums.TOOL_TYPE.TEXT:
-                    app.itemsCollection.parseText(content)
-                        .then(model => model.editElement(app.router.ROUTE_PATH.ADD_TEXT));
-
-                    break;
-            }
+                        imgModel.selectElement();
+                    });
+                });
         }
     }
 

@@ -33,6 +33,7 @@ export class DragAndDrop {
         return {
             dropzone: null,
             container: document.body,
+            draggableElement: null,
             classes: {
                 element: DragAndDrop.ELEMENT_CLASS_NAME,
                 dropzone: '',
@@ -43,7 +44,8 @@ export class DragAndDrop {
                 dropzoneActive: DragAndDrop.DROPZONE_ACTIVE_CLASS_NAME
             },
             onDrop: () => {},
-            onDropOutside: () => {}
+            onDropOutside: () => {},
+            onClick: () => {}
         };
     }
 
@@ -60,11 +62,16 @@ export class DragAndDrop {
      * @param {HTMLElement|String} config.container The HTMLElement or CSS selector that specifies the
      *  container element.
      *
+     * @param {HTMLElement|String|null} config.draggableElement The HTMLElement or CSS selector that specifies the
+     *  container element.
+     *
      * @param {Array} config.classes CSS-classes added to the element and drop zone
      *
      * @param {Function} config.onDrop Called when the element is dropped.
      *
      * @param {Function} config.onDropOutside Called when the element is dropped outside drop zone.
+     *
+     * @param {Function} config.onClick Called when the element is clicked.
      */
     constructor(elem, config) {
         const options = Object.assign(DragAndDrop.DEFAULT_CONFIG, config);
@@ -77,10 +84,18 @@ export class DragAndDrop {
         this.classes = options.classes;
         this.callbacks = {
             onDrop: options.onDrop,
-            onDropOutside: options.onDropOutside
+            onDropOutside: options.onDropOutside,
+            onClick: options.onClick
         };
 
-        this._draggableElem = null;
+        let draggableElem = null;
+        if (options.draggableElement) {
+            draggableElem = typeof (options.draggableElement) === 'string'
+                ? elem.querySelector(options.draggableElement) : options.draggableElement;
+        }
+        this.draggableElem = draggableElem || elem;
+
+        this._isMouseDowned = false;
         this._ghostElem = null;
         this._lastCoords = { x: 0, y: 0 };
 
@@ -100,25 +115,41 @@ export class DragAndDrop {
             this._draggableElem = this.element;
         }
 
-        this._createGhostElement();
-
         this._bind();
     }
 
     _bind () {
-        // Update ghost image size when the source image is loaded
-        if (this._draggableElem.tagName === 'IMG') {
-            this._draggableElem.addEventListener('load', this._updateGhostElementSize.bind(this), false);
-        }
-
-        // Handle drag progress & drag stop events
+        this._mouseDownHandler = this._onMouseDown.bind(this);
+        this._mouseUpHandler = this._onMouseUp.bind(this);
         this._dragProgressHandler = throttle((event) => {
             this._onDragProgress(event);
         }, 10, { leading: false });
-        this._onDragEndHandler = this._onDragEnd.bind(this);
 
-        this.container.addEventListener('mousemove', this._dragProgressHandler, false);
-        this.container.addEventListener('mouseup', this._onDragEndHandler, false);
+        // Attach drag start & drag end event listeners
+        this.element.addEventListener('mousedown', this._mouseDownHandler, false);
+        this.element.addEventListener('mouseup', this._mouseUpHandler, false);
+    }
+
+    _onMouseDown (event) {
+        event.preventDefault();
+        this._isMouseDowned = true;
+
+        // Start actual dragging in 200 ms in order to differentiate `click` vs `drag`
+        window.setTimeout(() => {
+            if (this._isMouseDowned) {
+                this._onDragStart(event);
+            }
+        }, 200);
+    }
+
+    _onMouseUp (event) {
+        this._isMouseDowned = false;
+
+        if (window._bct_dragging) {
+            this._onDragEnd(event);
+        } else {
+            this.callbacks.onClick(event, this.element);
+        }
     }
 
     _onDragStart (event) {
@@ -126,12 +157,13 @@ export class DragAndDrop {
 
         if (!window._bct_dragging) {
             window._bct_dragging = this;
+            this.container.addEventListener('mousemove', this._dragProgressHandler, false);
 
             this._cleanCssClasses(true);
             this.element.classList.add(this.classes.dragStart);
 
             this._updateDragCoords(event);
-            this._updateGhostElementPos(this._lastCoords);
+            this._createGhostElement(this._lastCoords);
         }
     }
 
@@ -157,23 +189,21 @@ export class DragAndDrop {
         if (this.dropzone && this._isInsideDropzone(this._lastCoords)) {
             this.callbacks.onDrop(event, this.element, this._ghostElem);
         } else {
-            this.callbacks.onDropOutside(this.element, this._ghostElem);
+            this.callbacks.onDropOutside(event, this.element, this._ghostElem, this._lastCoords);
         }
 
         this.clear();
         window._bct_dragging = false;
-
-        this._createGhostElement();
+        this.container.removeEventListener('mousemove', this._dragProgressHandler);
     }
 
     _createGhostElement (coords) {
         if (!this._ghostElem) {
-            this._ghostElem = this._draggableElem.cloneNode(false);
+            this._ghostElem = this.draggableElem.cloneNode(false);
             this._ghostElem.classList.add(this.classes.ghostElement);
-            this._ghostElem.addEventListener('mousedown', this._onDragStart.bind(this), false);
+            this._updateGhostElementSize();
 
             this.element.appendChild(this._ghostElem);
-            this._updateGhostElementSize();
         }
 
         if (coords) {
@@ -183,8 +213,8 @@ export class DragAndDrop {
 
     _updateGhostElementSize () {
         if (this._ghostElem) {
-            this._ghostElem.style.width = this._draggableElem.clientWidth + "px";
-            this._ghostElem.style.height = this._draggableElem.clientHeight + "px";
+            this._ghostElem.style.width = this.draggableElem.clientWidth + "px";
+            this._ghostElem.style.height = this.draggableElem.clientHeight + "px";
         }
     }
 
@@ -249,8 +279,10 @@ export class DragAndDrop {
         if (this.dropzone && this.classes.dropzone) {
             this.dropzone.classList.remove(this.classes.dropzone);
         }
+        this._isMouseDowned = false;
 
+        this.element.removeEventListener('mousedown', this._mouseDownHandler);
+        this.element.removeEventListener('mouseup', this._mouseUpHandler);
         this.container.removeEventListener('mousemove', this._dragProgressHandler);
-        this.container.removeEventListener('mouseup', this._onDragEndHandler);
     }
 }
