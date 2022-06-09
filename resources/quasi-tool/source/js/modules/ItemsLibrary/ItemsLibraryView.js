@@ -92,6 +92,7 @@ export class ItemsLibraryView extends View {
 
         if (content) {
             const additionalConfig = {
+                isImageLibrary: true,
                 rotation: this.isArtboardHorizontal() ? 270 : 0,
                 controlsBlockEnabled: {
                     fill: true,
