@@ -30,16 +30,7 @@ export class ZoomView extends View {
         }
         this.singleStepValue = (this.maximumScale - this.minimumScale) * this.percentFactor / 100; // single step - 5% zoom
 
-        this.sliderView = new SliderView({
-            enableSliderInput : false,
-            maximumValue : this.maximumScale * this.percentFactor,
-            minimumValue : this.minimumScale * this.percentFactor,
-            currentValue : (1) * this.percentFactor, //100% - normal zoom
-            singleStepValue : this.singleStepValue * this.percentFactor
-        });
-        this.listenTo(this.sliderView, 'change:currentValue', throttle((zoom) => { this.setZoom(zoom); }, 20, { leading: false}) );
-        this.sliderView.el.addEventListener('wheel', this.wheelHandler.bind(this));
-
+        this.sliderView = null;
         this.dropdown = null;
         this.isNotActiveSlider = true;
         this.lastDistance = null;
@@ -54,7 +45,6 @@ export class ZoomView extends View {
     render () {
         return this.template('ZoomView').then((html) => {
             this.appendNodesToThisEl(this.parseHtmlString(html));
-            this.el.querySelector('.ZoomHandlerView').appendChild(this.sliderView.el);
             this.initDropdown();
         }, console.error.bind(console));
     }
@@ -62,14 +52,34 @@ export class ZoomView extends View {
     initDropdown () {
         this.dropdown = new UiDropdown(this.el, {
             onOpen: () => {
-                this.sliderView.render();
+                if (!this.sliderView) {
+                    this.initZoomSlider();
+                } else {
+                    this.sliderView.render();
+                }
                 this.isNotActiveSlider = false;
             },
             onClose: () => {
-                this.sliderView.destroySlider();
+                if (this.sliderView) {
+                    this.sliderView.destroySlider();
+                }
                 this.isNotActiveSlider = true;
             }
         });
+    }
+
+    initZoomSlider () {
+        this.sliderView = new SliderView({
+            enableSliderInput : false,
+            maximumValue : this.maximumScale * this.percentFactor,
+            minimumValue : this.minimumScale * this.percentFactor,
+            currentValue : this.targetObj.zoom * this.percentFactor, //100% - normal zoom
+            singleStepValue : this.singleStepValue * this.percentFactor
+        });
+        this.el.querySelector('.ZoomHandlerView').appendChild(this.sliderView.el);
+
+        this.listenTo(this.sliderView, 'change:currentValue', throttle((zoom) => { this.setZoom(zoom); }, 20, { leading: false}) );
+        this.sliderView.el.addEventListener('wheel', this.wheelHandler.bind(this));
     }
 
     wheelHandler (e) {
@@ -86,7 +96,9 @@ export class ZoomView extends View {
     }
 
     getZoom () {
-        return this.sliderView.currentValue / this.percentFactor;
+        return this.sliderView ?
+            this.sliderView.currentValue / this.percentFactor :
+            this.targetObj.zoom;
     }
 
     fitToScreen () {
@@ -99,11 +111,18 @@ export class ZoomView extends View {
             properScale = this.maximumScale;
         }
 
-        this.sliderView.currentValue = properScale * this.percentFactor;
+        const zoom = properScale * this.percentFactor;
+        if (this.sliderView) {
+            this.sliderView.currentValue = zoom;
+        } else {
+            this.setZoom(zoom)
+        }
     }
 
     remove () {
-        this.sliderView.el.removeEventListener('wheel', this.wheelHandler.bind(this));
+        if (this.sliderView) {
+            this.sliderView.el.removeEventListener('wheel', this.wheelHandler.bind(this));
+        }
         if (this.dropdown) {
             this.dropdown.destroy();
         }
