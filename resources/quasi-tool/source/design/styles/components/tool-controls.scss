@@ -527,8 +527,12 @@
 
         // Color picker styles
         .colorPickerMobileWrapper {
+            display: flex;
+            align-items: stretch;
+            justify-content: stretch;
+
             .color-picker-box {
-                height: 100%;
+                flex-grow: 1;
             }
         }
 
@@ -549,6 +553,21 @@
                         width: auto;
                         height: 100%;
                     }
+                }
+            }
+        }
+
+        // Add Text
+        .addTextView,
+        .changeTextView {
+            .textareaWrapper {
+                display: flex;
+                align-items: stretch;
+                justify-content: stretch;
+
+                textarea {
+                    flex-grow: 1;
+                    height: inherit;
                 }
             }
         }

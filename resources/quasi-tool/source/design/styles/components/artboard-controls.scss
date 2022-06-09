@@ -504,7 +504,7 @@
                 }
 
                 .bct_dropdown_content {
-                    max-height: 50vh;
+                    max-height: calc(100% - #{$main-controls-height-mobile});
                     padding: 1.25em;
                 }
             }

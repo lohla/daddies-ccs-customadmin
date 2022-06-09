@@ -189,7 +189,7 @@ class UiResolver {
             minimumScale : (app.enums.STAGE[app.artboard.type].ZOOM || {}).min || 0.6,
             maximumScale : (app.enums.STAGE[app.artboard.type].ZOOM || {}).max || 6
         });
-        let nodes = app.main.el.querySelectorAll('.bct_main + .bct_main_canvas_tools .ZoomView');
+        let nodes = app.main.el.querySelectorAll('.bct_main ~ .bct_main_canvas_tools .ZoomView');
         this.replaceNodes(nodes, app.zoomView.el);
 
         app.itemsCollection.minZoom = app.zoomView.minimumScale;
