@@ -215,12 +215,7 @@ export class ItemModel extends Model {
             this.listenTo(transformer1, 'delete', () => {
                 this.collection.removeTransformers();
                 this.deleteElement();
-                
-                // do not navigate to the 'Home' from the Items Library screen
-                const isImageLibScreen = [app.router.ROUTE_PATH.ADD_ITEMS, app.router.ROUTE_PATH.ARTIST_SERIES].includes(app.router.currentRoute);
-                if (!(this.additionalConfig || {}).isImageLibrary || !isImageLibScreen) {
-                    app.main.navigateHome();
-                }
+                this.onDeleteElement();
                 //app.itemsCollection.redrawCanvas();
             });
             this.listenTo(transformer1, 'customDestroy', () => {
@@ -242,6 +237,13 @@ export class ItemModel extends Model {
             this.selectElement();
         }
         app.router.navigate(path, { silent: false }, this);
+    }
+
+    /**
+     * Callback fired after element is deleted
+     */
+    onDeleteElement() {
+        app.main.navigateHome();
     }
 
     /**

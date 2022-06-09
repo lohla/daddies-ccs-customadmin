@@ -139,6 +139,19 @@ export class ImageModel extends ItemModel {
         super.editElement(app.router.ROUTE_PATH.ADD_IMAGE);
     }
 
+    /**
+     * Callback fired after element is deleted
+     */
+    onDeleteElement() {
+        // do not navigate to the 'Home' from the Items Library screen
+        const isImageLibItem = (this.additionalConfig || {}).isImageLibrary;
+        const isImageLibScreen = [app.router.ROUTE_PATH.ADD_ITEMS, app.router.ROUTE_PATH.ARTIST_SERIES].includes(app.router.currentRoute);
+        if (isImageLibItem && isImageLibScreen)
+            return;
+
+        super.onDeleteElement();
+    }
+
     convertToJSON () {
         let res = super.convertToJSON();
         res.name = this.get('name');
