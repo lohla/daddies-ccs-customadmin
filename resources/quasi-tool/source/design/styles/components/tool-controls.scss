@@ -240,7 +240,7 @@
                     border: 1px dashed $black;
                     color: $black;
                     font-weight: bold;
-                    font-size: 3em;
+                    font-size: 3em !important;
                     text-align: center;
                     line-height: 1;
                     vertical-align: middle;
@@ -609,7 +609,7 @@
 
                     input {
                         max-height: 1.2em;
-                        font-size: 2.5em;
+                        font-size: 2.5em !important;
                     }
 
                     a.bct_custom_text_btn {
