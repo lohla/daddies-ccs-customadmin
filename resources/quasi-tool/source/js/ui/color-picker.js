@@ -9,8 +9,7 @@ String.prototype.padStart = (String.prototype.padStart || function (len, pad) {
     let str = this;
     while (str.length < len) {
         str = pad + str;
-    }
-    ;
+    };
     return str;
 });
 
@@ -34,8 +33,8 @@ class Color {
                 that.hsla = [h, s, l, a];
             }
 
-                //RGB string. Examples:
-                //	rgb(51, 170, 51)
+            //RGB string. Examples:
+            //	rgb(51, 170, 51)
             //	rgba(51, 170, 51, .7)
             else if (input.startsWith('rgb')) {
                 let [r, g, b, a] = input.match(/([\-\d\.e]+)/g).map(Number);
@@ -587,8 +586,8 @@ export class UiColorPicker {
                 </div>
             </div>
             <div class="color-pcr-interaction">
-                <label>Hex</label>
-                <input type="text" class="color-pcr-result" aria-label="Type a color name or hex value" />
+                <label>Hex #</label>
+                <input type="text" class="color-pcr-result" aria-label="Type color hex value" />
                 <input type="button" class="color-pcr-reset" value="Reset to Default" aria-label="Reset to Default" />
             </div>
         </div>`);
@@ -672,8 +671,22 @@ export class UiColorPicker {
         //Always init the editor, for accessibility and screen readers (we'll hide it with CSS if `!settings.editor`)
         const editInput = this._domEdit;
         if (editInput) {
+            addEvent(editInput, 'keypress', function (e) {
+                var regex = new RegExp("^[a-fA-F0-9]+$");
+                var str = String.fromCharCode(!e.charCode ? e.which : e.charCode);
+
+                if (!regex.test(str)) {
+                    e.preventDefault();
+                    return false;
+                }
+
+                return true;
+            });
             addEvent(editInput, 'input', function (e) {
-                that._setColor(this.value, {fromEditor: true, failSilently: true});
+                if (this.value.length >= 6) {
+                    this.value = this.value.substring(0, 6);
+                }
+                that._setColor('#' + this.value, {fromEditor: true, failSilently: true});
             });
             //Select all text on focus:
             addEvent(editInput, 'focus', function (e) {
@@ -794,7 +807,7 @@ export class UiColorPicker {
                 default:
                     value = col.printHex(false);
             }
-            this._domEdit.value = value;
+            this._domEdit.value = (value || '').replace("#", "");
         }
 
         /* Sample swatch */
