@@ -721,9 +721,9 @@
                 display: flex;
                 align-items: center;
                 justify-content: stretch;
-                min-height: 3.75em;
+                min-height: 50px;
                 margin: 5px 0;
-                padding: 0 1.25em;
+                padding: 0 18px;
                 background-color: $white;
                 border: 1px solid $light-gray;
                 border-radius: 5px;
@@ -745,6 +745,24 @@
                         margin-left: auto;
                         font-size: 0.9em;
                         line-height: 1;
+                    }
+
+                    & + .bct_dropdown_content {
+                        max-height: 35vh;
+                        overflow-y: auto;
+                        box-shadow: 1px 3px 5px -1px rgba(0, 0, 0, 0.15);
+                        /* Fix for blur-effect in Chrome */
+                        will-change: transform;
+                        -webkit-backface-visibility: hidden;
+                        -webkit-transform: translate3d(0.1%, 0.1%, 0) scale(1.0, 1.0);
+                        -webkit-perspective: 1px;
+                        left: -0.1%;
+                        /* End fix for blur-effect in Chrome */
+
+                        .bct_dropdown_option {
+                            padding: 10px 18px;
+                            line-height: 18px;
+                        }
                     }
                 }
 

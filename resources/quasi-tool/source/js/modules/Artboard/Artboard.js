@@ -13,7 +13,7 @@ export class Artboard extends Abstract {
     constructor (options) {
         super(options);
 
-        Konva.pixelRatio = window.devicePixelRatio;
+        Konva.pixelRatio = Math.max(2, window.devicePixelRatio);
         Konva.hitOnDragEnabled = false;
         Konva.captureTouchEventsEnabled = false;
 
