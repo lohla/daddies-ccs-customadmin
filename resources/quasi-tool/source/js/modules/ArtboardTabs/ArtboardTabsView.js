@@ -9,7 +9,7 @@ export class ArtboardTabsView extends View {
     initialize (options) {
         this.tabs = options.tabs || [];
         this.importTemplate = template;
-        this.className = 'bct_artboard_tabs_wrapper';
+        this.className = 'bct_artboard_tabs';
         this.activeClass = 'active';
 
         this.events = {
@@ -26,19 +26,29 @@ export class ArtboardTabsView extends View {
     }
 
     render () {
-        let viewModel = this.tabs.reduce((res, item) => {
-            res[item.group] = [...res[item.group] || [], item];
-            return res;
-        }, {});
-
-        this.template('ArtboardTabsView', { tabs: viewModel }).then((html) => {
+        this.template('ArtboardTabsView', { tabs: this.tabs }).then((html) => {
             this.appendNodesToThisEl(this.parseHtmlString(html));
             this.refreshTabsView();
 
-            if (app.main.isMobile()) {
-                this.initTabsCarousel();
-            }
+            this.initTabsCarousel();
         }, console.error.bind(console));
+    }
+
+    initTabsCarousel () {
+        const tabElems = this.el.querySelectorAll('.tab-item');
+        this.carousel = new UiCarousel(this.el, {
+            slides: tabElems,
+            prevButton: '.tab-prev-btn',
+            nextButton: '.tab-next-btn',
+            onChanged: (slideElem) => {
+                this.collection.changeActiveTab(slideElem.getAttribute('data-name'));
+                this.refreshTabsView();
+            }
+        });
+
+        // set `min-width` for desktop view (depends on tabs title)
+        const minWidth = ('Editing: ' + this.tabs[0].title + ' Clear').length;
+        this.el.querySelector('.tabs-section').style.minWidth = minWidth + 'ex';
     }
 
     refreshTabsView () {
@@ -56,16 +66,8 @@ export class ArtboardTabsView extends View {
 
             const active = model.get('active');
             const itemRes = ((model.get('savedData') || {}).items || []).length;
-            const resultEl = elem.querySelector('div.tab-item-result');
 
             elem.classList.toggle(this.activeClass, active);
-
-            if (active) {
-                resultEl.innerHTML = 'Editing';
-            } else {
-                resultEl.innerHTML = itemRes ? ('<img src="' + model.get('preview') + '" alt="" />') : 'Add Artwork';
-            }
-
             elem.querySelector('a.tab-item-clear-btn').classList.toggle('hiddenCustomizationTool', !itemRes);
         });
     }
@@ -77,19 +79,6 @@ export class ArtboardTabsView extends View {
 
         this.collection.changeActiveTab(target.getAttribute('data-name'));
         this.refreshTabsView();
-    }
-
-    initTabsCarousel () {
-        const tabElems = this.el.querySelectorAll('.tab-item');
-        this.carousel = new UiCarousel(this.el, {
-            slides: tabElems,
-            prevButton: '.tab-prev-btn',
-            nextButton: '.tab-next-btn',
-            onChanged: (slideElem) => {
-                this.collection.changeActiveTab(slideElem.getAttribute('data-name'));
-                this.refreshTabsView();
-            }
-        })
     }
 
     clearTab (e, target) {

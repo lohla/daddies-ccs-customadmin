@@ -108,8 +108,6 @@ class UiResolver {
      * Building main controls visible on all pages
      * */
 	initMainControls () {
-        let nodes = null;
-
         // Main tools
         this.initializeZoom();
         this.initializeLayers();
@@ -321,7 +319,7 @@ class UiResolver {
      * @returns {UiResolver}
      */
     initializeArtboardTabs () {
-        let wrapper = app.main.el.querySelector('.bct_artboard_tabs_wrapper');
+        const wrapper = app.main.el.querySelector('.bct_artboard_tabs');
 
 	    if ((app.config.tabs || []).length > 1) {
             app.artboardTabsView = new ArtboardTabsView({
@@ -331,7 +329,7 @@ class UiResolver {
 
             this.replaceNodes([wrapper], app.artboardTabsView.el);
         } else {
-	        this.cleanNode(wrapper);
+	        this.removeNodesFromDom([wrapper]);
         }
 
         return this;
