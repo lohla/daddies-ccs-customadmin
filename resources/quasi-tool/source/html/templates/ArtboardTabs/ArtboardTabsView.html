@@ -1,15 +1,22 @@
-<span class="tab-prev-btn icon-left"></span>
-<div class="tabs-section" data-name="<%=tabs.name%>" title="<%= tabs.title %>">
-    <%for(var i = 0; i < tabs.length; i++){%>
-        <div class="tab-item tab-item-<%= tabs[i].name %>" data-name="<%= tabs[i].name %>" title="<%= tabs[i].title %>">
-            <div class="tab-item-info">
-                <div class="tab-item-label">Editing:</div>
-                <div class="tab-item-title">
-                    <%= tabs[i].title %>
+<span class="tab-prev-btn icon-left hidden-desktop"></span>
+<%for(var group in tabs){%>
+    <div class="tab-section" data-name="<%=tabs[group].name%>" title="<%=tabs[group].title%>">
+        <div class="tab-section-title hidden-mobile"><%=(tabs[group][0].groupTitle || '')%></div>
+        <div class="tab-section-items">
+        <%for(var i = 0; i < tabs[group].length; i++){%>
+            <div class="tab-item tab-item-<%=tabs[group][i].name%>" data-name="<%=tabs[group][i].name%>" title="<%=tabs[group][i].fullTitle%>">
+                <img src="<%=tabs[group][i].image%>" alt="" />
+                <div class="tab-item-info">
+                    <div class="tab-item-title">
+                        <span class="hidden-mobile"><%=tabs[group][i].title%></span>
+                        <span class="hidden-desktop"><%=tabs[group][i].fullTitle%></span>
+                    </div>
+                    <div class="tab-item-result"></div>
+                    <a href="#" class="tab-item-clear-btn">Clear</a>
                 </div>
-                <a href="#" class="tab-item-clear-btn">Clear</a>
             </div>
+        <%}%>
         </div>
-    <%}%>
-</div>
-<span class="tab-next-btn icon-right"></span>
+    </div>
+<%}%>
+<span class="tab-next-btn icon-right hidden-desktop"></span>

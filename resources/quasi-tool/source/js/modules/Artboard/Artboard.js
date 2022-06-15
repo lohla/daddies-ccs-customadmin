@@ -81,12 +81,10 @@ export class Artboard extends Abstract {
     }
 
     getTabsElementSize () {
-        const tabsElem = this.hasTabs && app.artboardTabsView ?
-            app.artboardTabsView.el :
-            null;
+        const tabsElem = this.hasTabs ? this.mainElem.querySelector('.bct_artboard_tabs_wrapper') : null;
 
-        if (!tabsElem || !app.main.isMobile()) {
-            return { width: 0, height: 0 };
+        if (!tabsElem) {
+            return { width: 0, height: 0 }
         }
 
         return {

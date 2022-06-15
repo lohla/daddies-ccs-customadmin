@@ -126,6 +126,113 @@
                 transform: translate3d(-50%, -50%, 0) rotate(90deg);
             }
         }
+
+        .bct_artboard_tabs_wrapper {
+            position: fixed;
+            left: 0;
+            right: $sidebar-width;
+            bottom: 0;
+            display: flex;
+            align-items: stretch;
+            justify-content: stretch;
+            padding: 1em 0.5em;
+            visibility: hidden;
+            overflow-x: auto;
+            z-index: 1;
+
+            .tab-section {
+                flex-grow: 1;
+                max-width: 50%;
+                margin: 0 auto;
+                padding: 0 15px;
+                text-align: center;
+
+                .tab-section-title {
+                    margin-bottom: 5px;
+                    font-weight: bold;
+                }
+            }
+
+            .tab-section-items {
+                display: flex;
+                align-items: stretch;
+                justify-content: stretch;
+
+                .tab-item {
+                    flex-grow: 1;
+                    display: flex;
+                    align-items: center;
+                    justify-content: flex-start;
+                    padding: 10px;
+                    background: $moon-gray;
+                    border: 1px solid $moon-gray;
+                    cursor: pointer;
+
+                    &:first-child {
+                        border-top-left-radius: 10px;
+                        border-bottom-left-radius: 10px;
+                    }
+
+                    &:last-child {
+                        border-top-right-radius: 10px;
+                        border-bottom-right-radius: 10px;
+                    }
+
+                    & + .tab-item {
+                        border-left: 1px dashed $white;
+                        margin-left: -1px;
+                    }
+
+                    & > img {
+                        display: block;
+                        max-width: 100px;
+                        max-height: 80px;
+                    }
+
+                    .tab-item-info {
+                        min-width: 85px;
+                        margin-left: 10px;
+
+                        .tab-item-title {
+                            font-weight: bold;
+                        }
+
+                        .tab-item-result {
+                            img {
+                                max-width: 85px;
+                                max-height: 40px;
+                            }
+                        }
+
+                        .tab-item-clear-btn {
+                            display: none;
+                            border-bottom: 1px solid $black;
+                            text-transform: uppercase;
+                        }
+                    }
+
+                    &.active {
+                        background: $white;
+
+                        .tab-item-info {
+                            .tab-item-result {
+                                color: $green;
+                            }
+
+                            .tab-item-clear-btn {
+                                display: initial;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        &.bct_main_with_tabs {
+            .bct_artboard_tabs_wrapper {
+                visibility: visible;
+            }
+        }
     }
 
     .bct_sidebar {
@@ -281,6 +388,7 @@
         }
     }
 
+
     .spinner {
         position: relative;
         display: inline-block;
@@ -296,6 +404,15 @@
 /*--- Desktop only ---*/
 @include media-breakpoint-up($desktop-breakpoint) {
     .CustomizationTool {
+        .bct_main {
+            &.bct_main_with_tabs {
+                & ~ .bct_faq_canvas_tools,
+                & ~ .bct_clearButton {
+                    margin-bottom: 9em;
+                }
+            }
+        }
+
         .bct_sidebar {
             .bct_items {
                 .bct_sidebar_header,

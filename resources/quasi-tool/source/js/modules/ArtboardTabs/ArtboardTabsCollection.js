@@ -22,7 +22,8 @@ export class ArtboardTabsCollection extends Collection {
         tabs.forEach((tab) => {
             this.add(new Model({
                 name: tab.name,
-                title: tab.title,
+                title: tab.fullTitle,
+                group: tab.group,
                 preview: tab.preview || null,
                 savedData: savedData[tab.name],
                 active: false
