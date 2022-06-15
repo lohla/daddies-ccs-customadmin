@@ -26,12 +26,7 @@ export class ArtboardTabsView extends View {
     }
 
     render () {
-        let viewModel = this.tabs.reduce((res, item) => {
-            res[item.group] = [...res[item.group] || [], item];
-            return res;
-        }, {});
-
-        this.template('ArtboardTabsView', { tabs: viewModel }).then((html) => {
+        this.template('ArtboardTabsView', { tabs: this.tabs }).then((html) => {
             this.appendNodesToThisEl(this.parseHtmlString(html));
             this.refreshTabsView();
 
@@ -63,10 +58,10 @@ export class ArtboardTabsView extends View {
             if (active) {
                 resultEl.innerHTML = 'Editing';
             } else {
-                resultEl.innerHTML = itemRes ? ('<img src="' + model.get('preview') + '" alt="" />') : 'Add Artwork';
+                resultEl.innerHTML = itemRes ? 'Edit' : 'Add Artwork';
             }
 
-            elem.querySelector('a.tab-item-clear-btn').classList.toggle('hiddenCustomizationTool', !itemRes);
+            //elem.querySelector('a.tab-item-clear-btn').classList.toggle('hiddenCustomizationTool', !itemRes);
         });
     }
 

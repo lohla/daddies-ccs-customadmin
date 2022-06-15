@@ -129,85 +129,57 @@
 
         .bct_artboard_tabs_wrapper {
             position: fixed;
-            left: 0;
-            right: $sidebar-width;
-            bottom: 0;
-            display: flex;
-            align-items: stretch;
-            justify-content: stretch;
-            padding: 1em 0.5em;
+            padding: 0;
             visibility: hidden;
-            overflow-x: auto;
             z-index: 1;
 
-            .tab-section {
-                flex-grow: 1;
-                max-width: 50%;
-                margin: 0 auto;
-                padding: 0 15px;
-                text-align: center;
-
-                .tab-section-title {
-                    margin-bottom: 5px;
-                    font-weight: bold;
-                }
-            }
-
-            .tab-section-items {
-                display: flex;
+            .tab-items {
+                display: inline-flex;
                 align-items: stretch;
-                justify-content: stretch;
+                justify-content: center;
 
                 .tab-item {
                     flex-grow: 1;
                     display: flex;
                     align-items: center;
                     justify-content: flex-start;
-                    padding: 10px;
-                    background: $moon-gray;
-                    border: 1px solid $moon-gray;
+                    padding: 15px 20px;
+                    background: $white-smoke;
+                    border: none;
                     cursor: pointer;
 
-                    &:first-child {
-                        border-top-left-radius: 10px;
-                        border-bottom-left-radius: 10px;
-                    }
+                    .tab-item-image {
+                        width: 45px;
+                        margin-right: 20px;
 
-                    &:last-child {
-                        border-top-right-radius: 10px;
-                        border-bottom-right-radius: 10px;
-                    }
-
-                    & + .tab-item {
-                        border-left: 1px dashed $white;
-                        margin-left: -1px;
-                    }
-
-                    & > img {
-                        display: block;
-                        max-width: 100px;
-                        max-height: 80px;
+                        img {
+                            display: block;
+                            max-width: 100%;
+                            max-height: 45px;
+                            margin: 0 auto;
+                        }
                     }
 
                     .tab-item-info {
-                        min-width: 85px;
-                        margin-left: 10px;
-
                         .tab-item-title {
                             font-weight: bold;
+                            white-space: nowrap;
                         }
 
                         .tab-item-result {
-                            img {
+                            display: inline-block;
+                            border-bottom: 1px solid $pearl-gray;
+                            white-space: nowrap;
+
+                            /*img {
                                 max-width: 85px;
-                                max-height: 40px;
-                            }
+                                max-height: 30px;
+                            }*/
                         }
 
                         .tab-item-clear-btn {
                             display: none;
-                            border-bottom: 1px solid $black;
-                            text-transform: uppercase;
+                            border-bottom: 1px solid $pearl-gray;
                         }
                     }
 
@@ -216,11 +188,11 @@
 
                         .tab-item-info {
                             .tab-item-result {
-                                color: $green;
+                                display: none;
                             }
 
                             .tab-item-clear-btn {
-                                display: initial;
+                                display: inline-block;
                             }
                         }
                     }
@@ -388,7 +360,6 @@
         }
     }
 
-
     .spinner {
         position: relative;
         display: inline-block;
@@ -405,10 +376,41 @@
 @include media-breakpoint-up($desktop-breakpoint) {
     .CustomizationTool {
         .bct_main {
-            &.bct_main_with_tabs {
-                & ~ .bct_faq_canvas_tools,
-                & ~ .bct_clearButton {
-                    margin-bottom: 9em;
+            .bct_artboard_tabs_wrapper {
+                left: calc(5.5em + 1.6em + 1em);  // FAQ width + it's left pos + small space
+                right: calc(#{$sidebar-width} + 5.5em + 1.6em + 1em);  // FAQ width + it's left pos + sidebar + small space
+                bottom: 1em;
+                text-align: center;
+                overflow-x: auto;
+
+                .tab-items {
+                    max-width: 875px;
+                    height: $tabs-height-desktop;
+                    margin: 0 auto;
+
+                    .tab-item {
+                        flex-basis: 100%;
+                        margin: 0 4px;
+                        border-radius: .5em;
+                        line-height: 1;
+
+                        .tab-item-info {
+                            min-width: 100px;
+                            text-align: left;
+
+                            .tab-item-title {
+                                margin: 0 0 5px;
+                            }
+                        }
+
+                        &:not(.active) {
+                            .tab-item-image {
+                                img {
+                                    filter: grayscale(1);
+                                }
+                            }
+                        }
+                    }
                 }
             }
         }
