@@ -1,10 +1,10 @@
 'use strict';
 import { TextControlsView } from '/{{%VERSION%}}/js/modules/AddText/TextControlsView.js';
-import template from '/{{%VERSION%}}/html/templates/TextStyleView.html';
+import template from '/{{%VERSION%}}/html/templates/Controls/Text/TextStyleView.html';
 
 export class TextStyleView extends TextControlsView {
     initialize () {
-        this.className = 'imageOptions textStyleView bct_tool_wrap';
+        this.className = 'textStyleView bct_tool_wrap';
         this.importTemplate = template;
         this.events = {
             'click .weirdSubMenuDone' : 'done',

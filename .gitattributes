@@ -1,5 +1,2 @@
-* binary
-*.css linguist-vendored
-*.scss linguist-vendored
-*.js linguist-vendored
+* diff
 CHANGELOG.md export-ignore

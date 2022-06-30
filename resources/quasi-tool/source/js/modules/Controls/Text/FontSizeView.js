@@ -1,12 +1,11 @@
 'use strict';
-import { EditTextView } from '/{{%VERSION%}}/js/modules/AddText/EditTextView.js';
 import { View } from '/{{%VERSION%}}/js/core/core.js';
 import { SliderView } from '/{{%VERSION%}}/js/modules/Controls/Slider/SliderView.js';
-import template from '/{{%VERSION%}}/html/templates/FontSizeView.html';
+import template from '/{{%VERSION%}}/html/templates/Controls/Text/FontSizeView.html';
 
 export class FontSizeView extends View {
     initialize () {
-        this.className = 'imageOptions fontSizeView bct_tool_wrap';
+        this.className = 'fontSizeView bct_tool_wrap';
         this.importTemplate = template;
         this.events = {
             'mousedown .fontSize_input_handler' : 'mouseMove',

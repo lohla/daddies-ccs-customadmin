@@ -6,13 +6,13 @@ import template from '/{{%VERSION%}}/html/templates/ColorByArea/SwatchesListView
 export class ColorByNumberView extends ColorByAreaBaseView {
     initialize (options) {
         super.initialize(options);
-        this.className = 'bct_color_by_number bct_tool_wrap';
+        this.className = 'colorByNumber bct_color_by_number bct_tool_wrap';
         this.importTemplate = template;
-        
+
         this.events = {
             'click .swatch-item' : 'selectSwatch',
             'click .bct_color_areas_reset': 'reset',
-            'click .weirdSubMenuDone' : 'back'
+            'click .bct_done' : 'back'
         };
         this.render();
         return this;

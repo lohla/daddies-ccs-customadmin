@@ -2,7 +2,7 @@
 import { app } from '/{{%VERSION%}}/js/app';
 import { ImageControlsView } from './ImageControlsView.js';
 import { ReplaceImageView, ImageFittingView, RotateView, ScaleView } from '/{{%VERSION%}}/js/modules/Controls/Image/_mixin';
-import template from '/{{%VERSION%}}/html/templates/AddImageMobileView.html';
+import template from '/{{%VERSION%}}/html/templates/AddImage/AddImageMobileView.html';
 
 export class AddImageMobileView extends ImageControlsView {
     initialize () {
@@ -10,9 +10,9 @@ export class AddImageMobileView extends ImageControlsView {
         this.importTemplate = template;
         this.rotationSnaps = [0, 45, 90, 135, 180, 225, 270, 315, 360];
         this.events = {
-            'click .change' : 'goToChange',
-            'click .rotate' : 'goToRotate',
-            'click .scale' : 'goToScale',
+            'click .changeImage' : 'goToChange',
+            'click .changeScale' : 'goToScale',
+            'click .changeRotation' : 'goToRotate',
             'click .centerImage' : 'centerElement',
             'click .fitting' : 'goToFitting',
             'click .weirdSubMenuDone' : 'back'
@@ -30,7 +30,7 @@ export class AddImageMobileView extends ImageControlsView {
 
         this.template('AddImageView', config, false).then((html) => {
             this.cleanAppendNodesToThisEl(this.parseHtmlString(html));
-            app.sidebarHeaderView.title = 'Image tool';
+            app.sidebarHeaderView.title = 'Image Tool';
             app.main.refreshBoardView();
         }, console.error.bind(console));
     }
@@ -38,7 +38,7 @@ export class AddImageMobileView extends ImageControlsView {
         const replaceImageView = new ReplaceImageView({ model: this.model });
         this.cleanNode(this.el);
         this.el.appendChild(replaceImageView.el);
-        app.sidebarHeaderView.title = 'Change image';
+        app.sidebarHeaderView.title = 'Change Image';
     }
     goToRotate () {
         const rotateView = new RotateView({
@@ -47,13 +47,13 @@ export class AddImageMobileView extends ImageControlsView {
         });
         this.cleanNode(this.el);
         this.el.appendChild(rotateView.el);
-        app.sidebarHeaderView.title = 'Rotate image';
+        app.sidebarHeaderView.title = 'Rotate';
     }
     goToScale () {
         const scaleView = new ScaleView({ model: this.model });
         this.cleanNode(this.el);
         this.el.appendChild(scaleView.el);
-        app.sidebarHeaderView.title = 'Scale image';
+        app.sidebarHeaderView.title = 'Scale';
     }
     goToFitting () {
         const imageFittingView = new ImageFittingView({ model: this.model });

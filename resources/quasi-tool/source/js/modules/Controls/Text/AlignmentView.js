@@ -1,10 +1,10 @@
 'use strict';
 import { TextControlsView } from '/{{%VERSION%}}/js/modules/AddText/TextControlsView.js';
-import template from '/{{%VERSION%}}/html/templates/AlignmentView.html';
+import template from '/{{%VERSION%}}/html/templates/Controls/Text/AlignmentView.html';
 
 export class AlignmentView extends TextControlsView {
     initialize () {
-        this.className = 'imageOptions alignmentView bct_tool_wrap';
+        this.className = 'alignmentView bct_tool_wrap';
         this.importTemplate = template;
         this.events = {
             'click .weirdSubMenuDone' : 'done',

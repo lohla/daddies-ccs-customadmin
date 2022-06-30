@@ -1,12 +1,13 @@
 'use strict';
 import { View } from '/{{%VERSION%}}/js/core/core.js';
 import { app } from '/{{%VERSION%}}/js/app.js';
-import template from '/{{%VERSION%}}/html/templates/UploadImageView.html';
+import template from '/{{%VERSION%}}/html/templates/Controls/Image/UploadImageView.html';
+
 export class UploadImageView extends View {
     initialize () {
         this.importTemplate = template;
         this._internal = {};
-        this.className = 'bct_tile UploadImage bct_addImage_tool';
+        this.className = 'bct_tool_item UploadImage bct_addImage_tool';
         this.tagName = 'label';
         this.for = 'uploadImageInp';
         this.events = {

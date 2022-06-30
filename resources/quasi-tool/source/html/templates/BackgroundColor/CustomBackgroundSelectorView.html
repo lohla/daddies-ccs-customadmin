@@ -1,0 +1,15 @@
+<div class="bct_backgroundColor_tool bct_tool_item bct_dropdown_trigger">
+    <span class="custom-bg-label"><%= label %></span>
+    <div class="bg-color-icon"></div>
+</div>
+<div class="bct_dropdown_content">
+    <div class="bg-color-swatches">
+        <%for(var i = 0; i < itemsList.length; i++){%>
+        <div class="bg-color-swatch swatch-<%= itemsList[i].id %>"
+             data-id="<%- itemsList[i].id%>"
+             title="<%- itemsList[i].title %>">
+            <img src="<%=itemsList[i].img%>" alt="<%- itemsList[i].title %>" />
+        </div>
+        <%}%>
+    </div>
+</div>

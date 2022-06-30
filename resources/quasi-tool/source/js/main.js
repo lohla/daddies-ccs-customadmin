@@ -5,7 +5,6 @@
  * */
 'use strict';
 import mainStyle from '/{{%VERSION%}}/design/styles/main.scss';
-import fontSelector from '/{{%VERSION%}}/design/styles/FontSelector.scss'; /*fixme should be dynamically loaded*/
 import { app } from '/{{%VERSION%}}/js/app';
 import Router from '/{{%VERSION%}}/js/router';
 import { Artboard } from '/{{%VERSION%}}/js/modules/Artboard/Artboard';
@@ -282,6 +281,7 @@ export const BaseEnums = Object.freeze({
         COLOR: 'color',
         PATTERN: 'pattern'
     },
+    BODY_CSS_CLASS: 'quasi_tool_opened',
     MOBILE_BREAKPOINT: 992,
     IMAGE_CONTROLS_BLOCK: {
         fill: true,
@@ -329,6 +329,8 @@ export class Main {
 
     initMainElem () {
         this.el.innerHTML = html;
+        this.updateBodyAndMeta(true);
+
         /**
          * Binding to have proper state management based on links
          * */
@@ -348,14 +350,32 @@ export class Main {
     }
 
     /**
-     * Check if itemsLibrary has navigateAfterInit = true
-     * It's a workaround for views which do not have models
-     */
-    navigateAfterInit() {
-        if (app.config.tools.itemsLibrary && app.config.tools.itemsLibrary.navigateAfterInit) {
-            app.router.navigate(app.router.ROUTE_PATH.ADD_ITEMS);
+     * Responsible for adding/removing specific class to the body tag
+     * and making sure <meta name="viewport" /> is accurate for mobile devices
+     * */
+    updateBodyAndMeta (open) {
+        let metaViewport = document.head.querySelector('meta[name=viewport]');
+        if (!metaViewport) {
+            metaViewport = document.createElement('meta');
+            metaViewport.name = 'viewport';
+            metaViewport.setAttribute('content', 'width=device-width');
+            document.head.appendChild(metaViewport);
         }
-        return this;
+        if (!window._quasi_meta_viewport_orig) {
+            window._quasi_meta_viewport_orig = metaViewport.getAttribute('content');
+        }
+
+        if (open) {
+            document.body.classList.add(BaseEnums.BODY_CSS_CLASS);
+            if (this.isMobile()) {
+                metaViewport.setAttribute('content', 'width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=0, minimal-ui');
+            }
+        } else {
+            document.body.classList.remove(BaseEnums.BODY_CSS_CLASS);
+            if (this.isMobile()) {
+                metaViewport.setAttribute('content', window._quasi_meta_viewport_orig);
+            }
+        }
     }
 
     initApp (config) {
@@ -499,12 +519,23 @@ export class Main {
         });
     }
 
+    /**
+     * Check if itemsLibrary has navigateAfterInit = true
+     * It's a workaround for views which do not have models
+     */
+    navigateAfterInit() {
+        if (app.config.tools.itemsLibrary && app.config.tools.itemsLibrary.navigateAfterInit) {
+            app.router.navigate(app.router.ROUTE_PATH.ADD_ITEMS);
+        }
+        return this;
+    }
+
     updateCustomBackground (data) {
         if (app.config.tools.backgroundSelector.type === BaseEnums.BACKGROUND_SELECTOR_TYPE.CUSTOM) {
             app.config.tools.backgroundSelector.defaultOptionId = data.id;
             app.artboard.background = app.artboard.getBackgroundObjectByConfig();
             app.artboard.setBackgroundColor(app.artboard.background);
-            app.router.uiResolver.adjustBgControl();
+            //app.router.uiResolver.adjustBgControl();
         }
     }
 
@@ -517,25 +548,6 @@ export class Main {
 
         elem.remove();
         return res;
-    }
-
-    openPopup (contentElem) {
-        let popup = document.createElement('div');
-        popup.classList.add('popup-wrap');
-        popup.innerHTML = '<div class="popup-content"></div>' +
-                '<div class="popup-buttons"><button class="popup-close-btn bct_button bct_green">OK</button></div>';
-
-        popup.querySelector('div.popup-content').appendChild(contentElem);
-
-        let overlay = document.createElement('div');
-        overlay.classList.add('popup-overlay');
-        overlay.appendChild(popup);
-
-        popup.querySelector('.popup-close-btn').addEventListener('click', function (e) {
-            overlay.remove();
-        }.bind(this));
-
-        this.el.querySelector('.CustomizationTool').appendChild(overlay);
     }
 
     toggleOverlay (show) {
@@ -600,6 +612,7 @@ export class Main {
         if (modalElement) {
             modalElement.remove();
         }
+        this.updateBodyAndMeta(false);
     }
 
     destroy () {
@@ -622,5 +635,6 @@ export class Main {
         app.router = null;
 
         this.el.innerHTML = '';
+        this.updateBodyAndMeta(false);
     }
 }

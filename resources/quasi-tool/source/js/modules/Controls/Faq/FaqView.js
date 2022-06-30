@@ -1,26 +1,30 @@
 'use strict';
 import { View } from '/{{%VERSION%}}/js/core/core.js';
 import { app } from '/{{%VERSION%}}/js/app.js';
+import { UiPopup } from '/{{%VERSION%}}/js/ui/popup';
 import { FaqContentView } from './FaqContentView.js';
-import template from '/{{%VERSION%}}/html/templates/FaqView.html';
+import template from '/{{%VERSION%}}/html/templates/Controls/Faq/FaqView.html';
 
 export class FaqView extends View {
     initialize (options) {
         this.importTemplate = template;
         this.className = 'FaqView bct_canvas_tool';
         this.events = {
-            'click' : 'toggleVisibility'
+            'click' : 'openPopup'
         };
 
         this.contentBaseUrl = options.contentBaseUrl || '';
-        this.globalListener = void 0;
-        this.render();
+        this.popup = null;
+
+            this.render();
         return this;
     }
+
     render () {
         this.loadContent().then((content) => {
             if (!content) {
                 console.warn('FAQ Content was not found or empty');
+                this.el.style.display = 'none';
                 return;
             }
 
@@ -30,12 +34,20 @@ export class FaqView extends View {
 
             this.template('FaqView').then((html) => {
                 this.appendNodesToThisEl(this.parseHtmlString(html));
-                let node = this.el.querySelector('.FaqExtendView');
-                node.parentNode.replaceChild(this.contentView.el, node);
-                this.initMobileEvents();
+                this.popup = new UiPopup({
+                    cssClass: 'faqPopup',
+                    title: 'Frequently Asked Questions',
+                    content: this.contentView.el.outerHTML,
+                    onOpen: (elem) => {
+                        this.contentView.setSectionsEvents(elem);
+                    }
+                });
+
+                this.initMobileTool();
             }, console.error.bind(console));
         }, console.warn.bind(console));
     }
+
     loadContent () {
         const contentUrl = this.contentBaseUrl + '/' + app.config.type.toLowerCase() + '.html';
 
@@ -47,31 +59,18 @@ export class FaqView extends View {
             console.warn(err)
         });
     }
-    initMobileEvents () {
-        document.querySelector('.bct_faq_tool.hidden-desktop').addEventListener('click', function (e) {
-            e.preventDefault();
-            e.stopPropagation();
 
-            const contentCopy = this.contentView.el.cloneNode(true);
-            this.contentView.setSectionsEvents(contentCopy);
-            app.main.openPopup(contentCopy);
-        }.bind(this));
+    initMobileTool () {
+        const tool = document.querySelector('.bct_faq_tool.hidden-desktop');
+        tool.classList.remove('hiddenCustomizationTool');
+        tool.addEventListener('click', this.openPopup.bind(this));
     }
-    toggleVisibility (e, target, forceHide) {
+
+    openPopup (e) {
         e.preventDefault();
-        e.stopPropagation();
-        let flag = forceHide ? false : !target.classList.contains('active');
-        target.classList.toggle('active', flag);
-        //this.faqExtendView.toggleHidden(!flag);
 
-        if ( this.globalListener ) {
-            document.body.removeEventListener('click', this.globalListener);
-            this.globalListener = void 0;
-        }
-
-        if (flag) {
-            this.globalListener = this.toggleVisibility.bind(this, e, target, true);
-            document.body.addEventListener('click', this.globalListener);
+        if (this.contentView && this.contentView.el) {
+            this.popup.open(e);
         }
     }
 }

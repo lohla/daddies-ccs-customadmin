@@ -7,17 +7,16 @@ import swatchesTmpl from '/{{%VERSION%}}/html/templates/ColorByArea/SwatchesList
 export class ColorByAreaView extends ColorByAreaBaseView {
     initialize (options) {
         super.initialize(options);
-        this.className += ' bct_color_by_area';
+        this.className += ' colorByNumber bct_color_by_area';
         this.importTemplate = areasTmpl + '<div class="bct_color_by_area_step2 bct_tool_wrap">' + swatchesTmpl + '</div>';
         this.selectedArea = null;
-        
+
         this.events = {
             'click .bct_color_by_area_step1 .area-item' : 'selectArea',
             'click .bct_color_by_area_step1 .bct_color_areas_reset': 'reset',
-            'click .bct_color_by_area_step1 .weirdSubMenuDone' : 'back',
+            'click .bct_color_by_area_step1 .bct_done' : 'back',
             'click .bct_color_by_area_step2 .swatch-item' : 'selectSwatch',
-            'click .bct_color_by_area_step2 .bct_done' : 'backStep1',
-            'click .bct_color_by_area_step2 .weirdSubMenuDone' : 'backStep1'
+            'click .bct_color_by_area_step2 .bct_done' : 'backStep1'
         };
 
         this.render();

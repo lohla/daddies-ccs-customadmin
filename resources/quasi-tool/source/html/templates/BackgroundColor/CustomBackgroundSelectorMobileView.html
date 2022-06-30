@@ -1,0 +1,15 @@
+<div class="bg-color-swatches bct_tool_content bct_tool_tiles_list">
+    <%for(var i = 0; i < itemsList.length; i++){%>
+    <div class="bg-color-swatch-wrap">
+        <div class="bg-color-swatch swatch-<%= itemsList[i].id %>"
+             data-id="<%-itemsList[i].id%>"
+             title="<%-itemsList[i].title%>">
+            <img src="<%=itemsList[i].img%>" alt="<%-itemsList[i].title%>" />
+        </div>
+        <div class="bg-color-swatch-label"><%-itemsList[i].title%></div>
+    </div>
+    <%}%>
+</div>
+<div class="weirdSubMenuControls bct_tool_buttons">
+    <div class="weirdSubMenuDone bct_button bct_primary">Done</div>
+</div>

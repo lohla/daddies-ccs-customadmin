@@ -4,23 +4,15 @@
 .CustomizationTool {
     .bct_sidebar {
         .bct_sidebar_header {
-            border-bottom: 1px solid $gray;
-            display: flex;
-            justify-content: space-between;
-            align-content: center;
-            align-items: center;
             flex-grow: 0;
             position: relative;
-            min-height: 4em;
+            padding: 1.2em 1em;
 
             .bct_custom_header_bg {
                 position: absolute;
-                left: 0;
-                right: 0;
-                top: 0;
 
                 img {
-                    width: 100%;
+                    display: block;
                 }
             }
 
@@ -43,16 +35,42 @@
             }
 
             h2 {
-                text-transform: uppercase;
+                font-size: 1em;
                 font-weight: bold;
-                font-size: 1.15em;
                 padding: 0;
                 margin: 0;
+                text-align: center;
+            }
+        }
+    }
+}
+
+/*--- Desktop ---*/
+@include media-breakpoint-up($desktop-breakpoint) {
+    .CustomizationTool {
+        .bct_sidebar .bct_sidebar_header {
+            .bct_custom_header_bg {
+                left: 0;
+                right: 0;
+                top: 0;
+
+                img {
+                    width: 100%;
+                    height: auto;
+                }
+            }
+
+            .bct_skin_img_mobile {
+                display: none;
+            }
+
+            .bct_skin_img_title_mobile {
+                display: none;
             }
 
             &.bct_desktop_collab_header {
                 .indention-block {
-                    padding-bottom: 4.5em;
+                    padding-bottom: 5.5em;
                 }
 
                 h2 {
@@ -63,61 +81,42 @@
     }
 }
 
-
-@include media-breakpoint-up($desktop-breakpoint) {
-
-    .CustomizationTool {
-        .bct_sidebar .bct_sidebar_header {
-            .bct_skin_img_mobile {
-                display: none;
-            }
-
-            .bct_skin_img_title_mobile {
-                display: none;
-            }
-        }
-    }
-}
-
+/*--- Mobile ---*/
 @include media-breakpoint-down($desktop-breakpoint) {
     .CustomizationTool {
-        .bct_sidebar {
+        .bct_sidebar .bct_sidebar_header {
+            .bct_custom_header_bg {
+                left: 0;
+                top: -1em;
+                bottom: 3.5em;
 
-            .bct_items {
-                position: relative;
+                img {
+                    width: auto;
+                    height: 100%;
+                }
             }
 
-            .bct_sidebar_header {
+            .bct_skin_img_title_desktop {
+                display: none;
+            }
 
-                .bct_custom_header_bg {
-                    top: -0.5em;
-                    bottom: 6.7em;
+            &.bct_mobile_collab_header {
+                position: initial;
 
-                    img {
-                        width: auto;
-                        height: 100%;
-                    }
-                }
-
-                .bct_skin_img_title_desktop {
+                .indention-block {
                     display: none;
                 }
 
-                &.bct_mobile_collab_header {
-                    padding-bottom: 1em;
-                    position: initial;
+                + .bct_sidebar_main {
+                    z-index: 1;
 
-                    + .bct_sidebar_main {
-                        z-index: 1;
-
-                        .bct_tools {
-                            padding-left: 14em;
-                        }
+                    .bct_tools {
+                        padding-left: 9em;
                     }
+                }
 
-                    .bct_close-btn {
-                        position: fixed;
-                    }
+                .bct_close-btn {
+                    position: fixed;
                 }
             }
         }

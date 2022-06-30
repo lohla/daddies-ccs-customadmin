@@ -13,7 +13,7 @@ export class Artboard extends Abstract {
     constructor (options) {
         super(options);
 
-        Konva.pixelRatio = 1;
+        Konva.pixelRatio = Math.max(2, window.devicePixelRatio);
         Konva.hitOnDragEnabled = false;
         Konva.captureTouchEventsEnabled = false;
 
@@ -67,10 +67,13 @@ export class Artboard extends Abstract {
         };
 
         if (app.config.tools.backgroundSelector && app.config.tools.backgroundSelector.type === app.enums.BACKGROUND_SELECTOR_TYPE.CUSTOM) {
-            const item = BaseHelper.findById(app.config.tools.backgroundSelector.colors, app.config.tools.backgroundSelector.defaultOptionId);
+            const colorItems = app.config.tools.backgroundSelector.colors;
+            const item = BaseHelper.findById(colorItems, app.config.tools.backgroundSelector.defaultOptionId);
 
             if (item) {
                 bgObj = { id: item.id, hex: item.hex };
+            } else if (colorItems.length) {
+                bgObj = { id: colorItems[0].id, hex: colorItems[0].hex };
             }
         }
 
@@ -187,11 +190,15 @@ export class Artboard extends Abstract {
     }
 
     clearBackgroundColor () {
-        if (app.config.tools.backgroundSelector && app.config.tools.backgroundSelector.type === app.enums.BACKGROUND_SELECTOR_TYPE.SIMPLE) {
-            const colorData = { id: this.frontStage.defaultFillColor, hex: this.frontStage.defaultFillColor };
-            this.setBackgroundColor(colorData);
-            this.trigger('background:cleared', colorData.hex);
+        let colorData = this.getBackgroundObjectByConfig();
+        if (!colorData.id && !colorData.hex) {
+            colorData = {
+                id: app.config.background || this.frontStage.defaultFillColor,
+                hex: app.config.background || this.frontStage.defaultFillColor
+            };
         }
+        this.setBackgroundColor(colorData);
+        this.trigger('background:cleared', colorData);
     }
 
     getAbsolutePixelRatio () {

@@ -2,11 +2,11 @@
 import { SharedControlsView } from "/{{%VERSION%}}/js/modules/Controls/SharedContolsView.js";
 import { SliderView } from '/{{%VERSION%}}/js/modules/Controls/Slider/SliderView.js';
 import { BaseHelper } from '/{{%VERSION%}}/js/modules/Base/Helper.js';
-import template from '/{{%VERSION%}}/html/templates/RotateView.html';
+import template from '/{{%VERSION%}}/html/templates/Controls/Rotate/RotateView.html';
 
 export class RotateView extends SharedControlsView {
     initialize (options) {
-        this.className = 'imageOptions rotateView bct_tool_wrap';
+        this.className = 'rotateView bct_tool_wrap';
         this.importTemplate = template;
         this.events = {
             'click .weirdSubMenuCancel' : 'cancel',
@@ -72,7 +72,7 @@ export class RotateView extends SharedControlsView {
     changeRotation (degree) {
         this.model.changeRotation(this.calculateSnaps(degree));
     }
-    
+
     updateRotateValue () {
         const degree = this.model.getRotation();
         this.sliderView.currentValue = BaseHelper.normalizeRotationAngle(degree);

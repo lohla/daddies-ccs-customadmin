@@ -110,8 +110,7 @@ export class ItemModel extends Model {
             x: relative.width / 2 - scaledRelativeAngledMiddlePoint.x,
             y: relative.height / 2 - scaledRelativeAngledMiddlePoint.y
         };
-        this.attributes.backStageItem.position(position);
-        this.attributes.backStageItem.fire('customSync');
+        this.setPosition(position);
     }
 
     getRelativeSize() {
@@ -120,6 +119,11 @@ export class ItemModel extends Model {
 
     getScaledRelativeAngledMiddlePoint() {
         return BaseHelper.getNodeRelativeMiddlePoint(this.attributes.backStageItem);
+    }
+
+    setPosition(position) {
+        this.attributes.backStageItem.position(position);
+        this.attributes.backStageItem.fire('customSync');
     }
 
     redraw() {
@@ -211,7 +215,7 @@ export class ItemModel extends Model {
             this.listenTo(transformer1, 'delete', () => {
                 this.collection.removeTransformers();
                 this.deleteElement();
-                app.main.navigateHome();
+                this.onDeleteElement();
                 //app.itemsCollection.redrawCanvas();
             });
             this.listenTo(transformer1, 'customDestroy', () => {
@@ -233,6 +237,13 @@ export class ItemModel extends Model {
             this.selectElement();
         }
         app.router.navigate(path, { silent: false }, this);
+    }
+
+    /**
+     * Callback fired after element is deleted
+     */
+    onDeleteElement() {
+        app.main.navigateHome();
     }
 
     /**

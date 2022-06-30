@@ -1,19 +1,27 @@
 'use strict';
-import {app} from '/{{%VERSION%}}/js/app';
-import {View} from '/{{%VERSION%}}/js/core/core';
+import { app } from '/{{%VERSION%}}/js/app';
+import { View } from '/{{%VERSION%}}/js/core/core';
+import { DragAndDrop } from '/{{%VERSION%}}/js/ui/drag-and-drop';
+import { BaseHelper } from '/{{%VERSION%}}/js/modules/Base/Helper.js';
 import template from '/{{%VERSION%}}/html/templates/ItemsLibrary/ItemsLibraryView.html';
+import { throttle } from 'underscore';
 
 export class ItemsLibraryView extends View {
     initialize (options) {
+        this.importTemplate = template;
+        this.className = 'itemsLibrary bct_tool_wrap';
         this.items = options.items || [];
         this.maxItemSize = options.maxItemSize;
         this.sidebarConf = Object.assign({ columnsNum: 2, showInfo: false }, options.sidebarConf);
         this.mobile = options.mobile;
-        this.importTemplate = template;
-        this.className = 'bct_text bct_tool_wrap';
+        this.dragDropElements = {
+            dropzone: app.artboard.frontImgElem,
+            container: app.main.el
+        };
+
         this.events = {
-            'click .bct_itemsLibrary_list > .bct_tile': 'initializeModel',
-            'click .weirdSubMenuDone' : 'done'
+            'click .bct_tile': 'itemClickHandler',
+            'click .bct_done': 'done'
         };
 
         this.render();
@@ -31,57 +39,164 @@ export class ItemsLibraryView extends View {
         };
         this.template(this.constructor.name, model, false).then((html) => {
             this.appendNodesToThisEl(this.parseHtmlString(html));
-            app.sidebarHeaderView.title = this.sidebarConf.title || 'Add Items';
+            app.sidebarHeaderView.title = this.sidebarConf.title || 'Drag & Drop Tool';
 
+            this.bindDragEvents();
+
+            if (!this.mobile) {
+                this.el.querySelector('.itemsLibraryList').addEventListener('scroll', throttle(() => {
+                    this.onScroll();
+                }, 20, {leading: false}));
+                this.onScroll();
+            }
         }, console.error.bind(console));
+    }
+
+    bindDragEvents() {
+        this.dragDrops = [];
+
+        Array.from(this.el.querySelectorAll('.itemsLibraryList > .bct_tile')).forEach(itemElem => {
+            if (!this.mobile) {
+                // Init drag&drop
+                const dragDrop = new DragAndDrop(itemElem, {
+                    container: this.dragDropElements.container,
+                    dropzone: this.dragDropElements.dropzone,
+                    draggableElement: 'img',
+                    onDrop: (event, elem) => {
+                        const coords = {
+                            x: event.x,
+                            y: event.y
+                        };
+                        this.addItemToArtboard(elem, coords);
+                    },
+                    onClick: (event, elem) => {
+                        this.addItemToArtboard(elem);
+                    }
+                });
+                this.dragDrops.push(dragDrop);
+            }
+        });
+    }
+
+    itemClickHandler(e, target) {
+        e.preventDefault();
+
+        if (this.mobile) {
+            this.addItemToArtboard(target);
+        }
+    }
+
+    addItemToArtboard (itemElem, coords) {
+        const content = itemElem.dataset.content || '';
+        const name = itemElem.dataset.name || 'Drag & drop item';
+
+        if (content) {
+            const additionalConfig = {
+                isImageLibrary: true,
+                rotation: this.isArtboardHorizontal() ? 270 : 0,
+                controlsBlockEnabled: {
+                    fill: true,
+                    fit: true,
+                    change: false
+                }
+            };
+            app.itemsCollection.initImageModel(content, additionalConfig)
+                .then((imgModel) => {
+                    imgModel.initialized.then((imgModel) => {
+                        const maxSize = this.maxItemSize ? this.maxItemSize : app.artboard.frontStage.getWorkingArea();
+                        imgModel.set('name', name);
+                        imgModel.set('path', content);
+                        imgModel.fitToSize(maxSize);
+                        if (coords) {
+                            this.setItemPosition(imgModel, coords);
+                        } else {
+                            imgModel.centerElement();
+                        }
+                        imgModel.selectElement();
+                    });
+                });
+        }
+    }
+
+    setItemPosition (imgModel, absoluteCoords) {
+        const container = app.artboard;
+
+        // Calc drop position relative to the container
+        const containerRect = this.dragDropElements.container.getBoundingClientRect();
+        const dropzoneRect = this.dragDropElements.dropzone.getBoundingClientRect();
+
+        const dropzonePosDiff = {
+            x: containerRect.left - dropzoneRect.left,
+            y: containerRect.top - dropzoneRect.top
+        };
+        const dropRelativeCoords = {
+            x: absoluteCoords.x + dropzonePosDiff.x,
+            y: absoluteCoords.y + dropzonePosDiff.y
+        };
+
+        // Calc drop position relative to the working area
+        const workingArea = container.frontStage.getWorkingArea();
+        const workingAreaPos = BaseHelper.getRotatedCoords(workingArea.x * container.zoom, workingArea.y * container.zoom, container.rotationAngle);
+
+        let topLeftCoords = {
+            x: (dropRelativeCoords.x - workingAreaPos.x),
+            y: (dropRelativeCoords.y - workingAreaPos.y)
+        };
+
+        // Make sure rotation is included into calculations
+        const rotated = this.isArtboardHorizontal();
+        if (rotated) {
+            const workingAreaSize = BaseHelper.getRotatedScaledSize(workingArea, container.zoom, container.rotationAngle);
+            topLeftCoords = {
+                x: topLeftCoords.y,
+                y: workingAreaSize.width - topLeftCoords.x
+            };
+        }
+
+        // Take into consideration image size
+        const itemSize = BaseHelper.getRotatedScaledSize(imgModel.attributes.backStageItem.size(), container.zoom, imgModel.getRotation());
+        const itemCoords = {
+            x: (topLeftCoords.x - itemSize.width / 2) / container.zoom,
+            y: (topLeftCoords.y - (rotated ? -1 : 1) * itemSize.height / 2) / container.zoom
+        }
+
+        imgModel.setPosition(itemCoords);
     }
 
     isArtboardHorizontal () {
         return app.artboard.direction === app.enums.DIRECTION.HORIZONTAL;
     }
 
-    initializeModel (e, target) {
-        e.preventDefault();
+    onScroll () {
+        if (this.mobile)
+            return;
 
-        const type = target.dataset.type || app.enums.TOOL_TYPE.IMAGE;
-        const content = target.dataset.content || '';
-        const name = target.dataset.name || '';
+        const listElem = this.el.querySelector('.itemsLibraryList'),
+            hasScroll = listElem.scrollHeight > listElem.clientHeight,
+            scrollPos = listElem.scrollTop,
+            scrollTopClass = 'shadowTop',
+            scrollBottonClass = 'shadowBottom';
 
-        if (content) {
-            switch (type) {
-                case app.enums.TOOL_TYPE.IMAGE:
-                    const additionalConfig = {
-                        rotation: this.isArtboardHorizontal() ? 270 : 0,
-                        controlsBlockEnabled: {
-                            fill: true,
-                            fit: true,
-                            change: false
-                        }
-                    };
-                    app.itemsCollection.initImageModel(content, additionalConfig)
-                        .then((imgModel) => {
-                            imgModel.initialized.then((imgModel) => {
-                                const maxSize = this.maxItemSize ? this.maxItemSize : app.artboard.frontStage.getWorkingArea();
-                                imgModel.set('name', name);
-                                imgModel.set('path', content);
-                                imgModel.fitToSize(maxSize);
-                                imgModel.centerElement();
-                                imgModel.editElement();
-                            });
-                        });
+        this.el.classList.remove(scrollTopClass);
+        this.el.classList.remove(scrollBottonClass);
 
-                    break;
-
-                case app.enums.TOOL_TYPE.TEXT:
-                    app.itemsCollection.parseText(content)
-                        .then(model => model.editElement(app.router.ROUTE_PATH.ADD_TEXT));
-
-                    break;
-            }
+        if (hasScroll && scrollPos > 0) {
+            this.el.classList.add(scrollTopClass);
+        }
+        if (hasScroll && (scrollPos + listElem.offsetHeight) < listElem.scrollHeight) {
+            this.el.classList.add(scrollBottonClass);
         }
     }
 
     done () {
         app.router.navigate(app.router.ROUTE_PATH.MAIN);
+    }
+
+    remove () {
+        (this.dragDrops || []).forEach(obj => {
+            obj.destroy();
+        });
+
+        super.remove();
     }
 }

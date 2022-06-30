@@ -3,658 +3,74 @@
 @import "./imports/colors";
 @import "./imports/variables";
 
+/*--- Common ---*/
 .CustomizationTool {
-    .bct_tools {
-        display: flex;
-        width: 100%;
-        flex-wrap: wrap;
-        justify-content: flex-start;
 
-        .bct_tile {
+    // Main sidebar with tools list
+    .bct_tools {
+        .bct_tool_item {
             &:before {
                 @include icon-font;
-                content: '\e801';
-                font-size: 2.5em;
-                position: absolute;
-                top: 1rem;
-                width: 100%;
-                left: 0;
+                content: '';
+                display: inline-block;
+                width: 30px;
+                margin-right: 10px;
+                font-size: 25px;
+                line-height: 1;
             }
 
-            &:hover {
-                border-color: $black;
+            &.bct_addImage_tool:before {
+                content: $icon-add-image;
+                font-size: 22px;
             }
 
             &.bct_addText_tool:before {
-                content: '\e801';
+                content: $icon-add-text;
             }
 
-            &.bct_customImageChange_tool:before,
-            &.bct_addImage_tool:before {
-                content: '\e80D';
-            }
-
-            &.bct_colorByNumber_tool:before {
-                content: '\E82B';
-            }
-
-            &.bct_artboardDirection_tool:before {
-                content: '\e823';
-            }
-
-            &.bct_layers_tool:before {
-                content: '\E800';
+            &.bct_customImageChange_tool:before {
+                content: $icon-change-image;
             }
 
             &.bct_customText_tool:before,
             &.bct_adminCustomText_tool:before {
-                content: '\e815';
+                content: $icon-change-text;
+            }
+
+            &.bct_colorByNumber_tool:before {
+                content: $icon-color-palette;
+            }
+
+            &.bct_itemsLibrary_tool:before,
+            &.bct_artistSeries_tool:before {
+                content: $icon-add-items;
+            }
+
+            &.bct_backgroundColor_tool:before {
+                content: $icon-color-fill;
             }
 
             &.bct_faq_tool:before {
-                content: '\E826';
-                top: 1.2rem;
-                font-size: 3em;
-            }
-
-            &.bct_itemsLibrary_tool:before {
-                content: '\e82f';
-            }
-
-            &.bct_artistSeries_tool:before {
-                content: '\e82e';
+                content: $icon-faq-bubble;
             }
         }
     }
 
-    .bct_itemsLibrary_list {
-        margin-bottom: 1em;
-        max-height: calc(100vh - 280px);
-        overflow: auto;
-
-        .bct_tile {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            height: 110px;
-            padding: 5px;
-
-            img {
-                max-width: 100%;
-                max-height: 100%;
-                object-fit: contain;
-            }
-
-            .bct_tile_info {
-                display: none;
-            }
-
-            &.bct_tile_with_info {
-                margin-bottom: 3em;
-
-                .bct_tile_info {
-                    position: absolute;
-                    left: 0;
-                    right: 0;
-                    top: 100%;
-                    display: block;
-                    padding-top: 0.1em;
-                    text-align: left;
-                    text-overflow: ellipsis;
-                    overflow: hidden;
-
-                    & > span {
-                        display: block;
-                        text-overflow: ellipsis;
-                        overflow: hidden;
-                    }
-
-                    .bct_tile_title {
-                        font-size: 1.1em;
-                        font-weight: 500;
-                    }
-                    .bct_tile_desc {
-                        color: $gray-light-dark;
-                        font-style: italic;
-                    }
-                }
-            }
-        }
-
-        &[data-columns="1"] {
-            .bct_tile {
-                width: 100%;
-                height: auto;
-                max-height: 110px;
-                margin: 0 0 0.75em 0;
-
-                &.bct_tile_with_info {
-                    margin-bottom: 1.75em;
-
-                    .bct_tile_info {
-                        & > span {
-                            display: inline;
-                        }
-                    }
-                }
-            }
-        }
-
-        &.bct_artistSeries {
-            .bct_tile {
-                padding: 0;
-            }
-        }
-    }
-
+    // Tool sidebar
     .bct_tools_wrapper {
+        flex-grow: 1;
+        position: relative;
         display: flex;
         flex-direction: column;
-        position: relative;
-        flex-grow: 1;
-
-        .bct_image {
-            .bct_image_preview {
-                display: flex;
-                flex-direction: row;
-                height: 6em;
-                width: 100%;
-
-                .bct_image_preview_wrapper {
-                    height: 100%;
-                    flex-basis: 75%;
-                    flex-grow: 1;
-
-                    img {
-                        height: 100%;
-                        width: auto;
-                        max-width: 100%;
-                        object-fit: contain;
-                    }
-                }
-
-                .bct_image_preview_controls {
-                    display: flex;
-                    flex-direction: column;
-                    flex-basis: 25%;
-                    justify-content: space-around;
-
-                    .bct_image_preview_controls__change {
-                        font-weight: bold;
-                        text-decoration: underline;
-                        cursor: pointer;
-                        padding: 0.5em;
-
-                        &:hover {
-                            text-decoration: none;
-                        }
-                    }
-
-                    .bct_image_preview_controls__delete {
-                        font-weight: bold;
-                        text-decoration: underline;
-                        cursor: pointer;
-                        padding: 0.5em;
-                        color: $red;
-
-                        &:hover {
-                            text-decoration: none;
-                        }
-                    }
-                }
-            }
-
-            .bct_image_fitting {
-                margin: 1em 0;
-
-                h3 {
-                    text-transform: uppercase;
-                    margin: 0 0 0.5em 0;
-                }
-
-                .image_fittings {
-                    display: flex;
-                    width: 100%;
-
-                    > div {
-                        cursor: pointer;
-                        border: 1px solid $gray-lighter;
-                        border-left: none;
-                        text-align: center;
-                        flex-grow: 1;
-                        padding: 1em;
-                        transition: 0.3s ease;
-                        font-weight: 500;
-                        user-select: none;
-
-                        &:hover {
-                            background-color: $gray-lighter;
-                        }
-
-                        &.active {
-                            background-color: $black;
-                            color: $white;
-                            border-color: $black;
-                        }
-                    }
-
-                    > div:first-child {
-                        border-left: 1px solid $gray-lighter;
-                    }
-                }
-            }
-        }
-
-        .bct_image_mobile {
-            .imageToolOptionList {
-                display: flex;
-                width: 100%;
-                flex-wrap: nowrap;
-                justify-content: space-between;
-                overflow-x: auto;
-
-                > div {
-                    border: 1px solid $gray-dark;
-                    border-radius: 5px;
-                    padding: 4em 1em 1em 1em;
-                    position: relative;
-                    text-align: center;
-                    width: calc(50% - 1em);
-                    cursor: pointer;
-                    transition: 0.3s ease border-color;
-                    margin: 0 0 1em 1em;
-                    white-space: nowrap;
-                    flex-basis: 20%;
-                    flex-grow: 1;
-                    min-width: 10em;
-
-                    &:first-child {
-                        margin: 0 0 1em 0;
-                    }
-
-                    &:before {
-                        @include icon-font;
-                        content: '\e801';
-                        font-size: 2.5em;
-                        position: absolute;
-                        top: 1rem;
-                        width: 100%;
-                        left: 0;
-                    }
-
-                    &:hover {
-                        border-color: $black;
-                    }
-
-                    &.change:before {
-                        content: '\E820';
-                    }
-
-                    &.rotate:before {
-                        content: '\E811';
-                    }
-
-                    &.scale:before {
-                        content: '\E814';
-                    }
-
-                    &.centerImage:before {
-                        content: '\e807';
-                    }
-
-                    &.fitting:before {
-                        content: '\E800';
-                    }
-                }
-            }
-        }
-
-        .bct_text {
-            .textareaWrapper {
-                height: 6em;
-                margin-bottom: 0.5em;
-
-                textarea {
-                    display: block;
-                    width: 100%;
-                    height: 100%;
-                    min-height: auto;
-                    border: 1px solid $gray-dark;
-                }
-            }
-
-            .addTextView {
-                .bct_tool_buttons {
-                    display: flex;
-                    align-items: flex-start;
-                    justify-content: flex-start;
-
-                    .bct_button {
-                        flex-grow: 0;
-                        min-width: 8em;
-                        margin: 0;
-
-                        &.nextStep {
-                            margin-right: 0.8em;
-                        }
-                    }
-                }
-            }
-
-            .addTextOptions {
-                h4 {
-                    text-transform: capitalize;
-                }
-
-                .textInputWrapper {
-                    margin-bottom: 1em;
-
-                    > label {
-                        display: block;
-                        position: relative;
-                        height: 100%;
-                        width: 100%;
-
-                        input {
-                            font-size: 1.17em;
-                            padding: 0.5em;
-                            border: 1px solid #bebebe;
-                            width: 100%;
-                        }
-
-                        &.disabled {
-                            input {
-                                background-color: $gray;
-                            }
-                        }
-                    }
-
-                    .textInputWrapper_controls {
-                        margin-top: 0.5em;
-                        font-size: 1.17em;
-                        text-align: right;
-
-                        > span {
-                            cursor: pointer;
-                            margin-left: 0.5em;
-                            text-decoration: underline;
-
-                            &:hover {
-                                text-decoration: none;
-                            }
-                        }
-
-                        .delete {
-                            color: $red;
-                        }
-                    }
-                }
-
-                .fontSelectorWrapper {
-                    margin: 0 0 1em 0;
-
-                    .fontSelect {
-                        width: 100%;
-                        z-index: 666;
-
-                        .fontSelectExpandable {
-                            bottom: unset !important;
-                            top: 100%;
-                            max-height: 10em;
-                            overflow: auto;
-
-                            > div {
-                                cursor: pointer;
-                                text-align: center;
-                            }
-                        }
-                    }
-                }
-
-                .textStyling {
-                    display: flex;
-
-                    > div {
-                        display: flex;
-                        flex-direction: column;
-                        justify-content: flex-start;
-                        align-items: stretch;
-                        margin: 0 5% 0 0;
-
-                        &:last-child {
-                            margin: 0;
-                        }
-                    }
-
-                    .SizeChange {
-                        flex-basis: 50%;
-
-                        select {
-                            height: 100%;
-                            width: 100%;
-                            font-size: 1.16em;
-                        }
-
-                        input[type="number"] {
-                            position: relative;
-                            height: 3em;
-                            padding: 0.5em;
-                            border: 1px solid $gray-lighter;
-                            cursor: pointer;
-
-                            &:hover {
-                                border-color: $black;
-                            }
-                        }
-                    }
-
-                    .textOrientationWrapper {
-                        flex-basis: 50%;
-                    }
-                }
-
-                .textOrientation {
-                    .current {
-                        > span {
-                            font-size: 2em;
-                        }
-                    }
-
-                    .textOrientationExtend {
-                        z-index: 777;
-
-                        > div {
-                            text-align: center;
-
-                            > span {
-                                font-size: 2em;
-                            }
-                        }
-                    }
-                }
-
-                .sizeSelect {
-                    .sizeSelectExtend {
-                        max-height: 10em;
-                        overflow: auto;
-                        z-index: 777;
-                        text-align: center;
-                    }
-                }
-
-                .fontParameters {
-                    display: flex;
-                    justify-content: space-between;
-                    margin: 1em 0;
-
-                    .fontProperties,
-                    .fontAlignment {
-                        display: flex;
-
-                        > div {
-                            padding: .75em 0.5em .25em;
-                            border: 1px solid $gray-lighter;
-                            transition: 0.3s ease;
-                            cursor: pointer;
-
-                            &:not(:first-child) {
-                                border-left: none;
-                            }
-
-                            &.active,
-                            &:hover {
-                                background: $black;
-                                color: $white;
-                                border-color: $black;
-                            }
-
-                            span {
-                                font-size: 1.46em;
-                            }
-                        }
-
-                    }
-
-                    .fontProperties {
-                        > .fontOption {
-                            padding: .75em .5em .25em;
-
-                            &:first-child {
-                                border-radius: 66em 0 0 66em;
-                            }
-
-                            &:last-child {
-                                border-radius: 0 66em 66em 0;
-                            }
-                        }
-                    }
-                }
-            }
-        }
-
-        .bct_color_by_number,
-        .bct_color_by_area {
-            .bct_color_swatches {
-                .swatch-row {
-                    display: flex;
-                    flex-wrap: wrap;
-                    margin: 14px -14px 14px 0;
-                }
-
-                .swatch-item {
-                    position: relative;
-                    display: block;
-                    width: 42px;
-                    height: 42px;
-                    border: 1px solid transparent;
-                    margin: 0 14px 14px 0;
-                    border-radius: 50%;
-                    background-size: contain;
-                    background-repeat: no-repeat;
-                    background-position: center;
-                    cursor: pointer;
-
-                    &.selected:after {
-                        @include icon-font;
-                        content: '\E824';
-                        position: absolute;
-                        top: 50%;
-                        left: 50%;
-                        transform: translate(-50%, -50%);
-                        color: $white;
-                        font-size: 20px;
-                        text-shadow: 1px 1px 3px $rgba-dark;
-                    }
-
-                    &.swatch-item-white {
-                        border-color: $rgba-light-dark;
-
-                        &.selected:after {
-                            color: $gray-light-dark;
-                        }
-                    }
-                }
-            }
-
-            .bct_editor_bottom {
-                .bct_color_areas_reset {
-                    display: block;
-                    margin: 0 0 1em 0;
-                }
-            }
-        }
-
-        .bct_color_by_area {
-            .bct_tool_wrap.hiddenCustomizationTool {
-                display: none !important;
-            }
-
-            .bct_color_areas {
-                display: flex;
-                flex-wrap: wrap;
-                align-items: flex-start;
-                justify-content: space-between;
-                max-height: calc(100vh - 325px);
-                overflow: auto;
-
-                .area-item {
-                    width: calc(50% - 0.5em);
-                    margin: 0 0 1em 0;
-                    padding: 1em 0.5em;
-                    background: $gray;
-                    border: 1px solid $gray-lighter;
-                    border-radius: 5px;
-                    font-size: 15px;
-                    text-align: center;
-                    line-height: normal;
-                    white-space: nowrap;
-                    cursor: pointer;
-
-                    .area-color {
-                        width: 2.5em;
-                        height: 2.5em;
-                        margin: .5em auto 0 auto;
-                        border-radius: 50%;
-                        box-shadow: 0 0 2px rgba(0, 0, 0, 0.3);
-                    }
-
-                    .area-change-btn {
-                        display: block;
-                        margin: .6em auto 0 auto;
-                        padding: 0.4em 0.5em;
-                        border-radius: 1.5em;
-                        text-align: center;
-                    }
-                }
-            }
-
-            .bct_color_by_area_step2 {
-                .bct_editor_bottom,
-                .bct_tool_buttons {
-                    .bct_color_areas_reset {
-                        display: none;
-                    }
-                }
-            }
-        }
-
-        .bct_layers {
-            flex-grow: 1;
-            min-height: 9em;
-            position: relative;
-            height: 100%;
-            width: 100%;
-
-            > .layersWrapper {
-                display: flex;
-                flex-direction: column;
-                position: absolute;
-                top: 0;
-                left: 0;
-                bottom: 0;
-                height: 100%;
-                width: 100%;
-            }
+        align-items: stretch;
+        justify-content: flex-start;
+
+        .bct_tile {
+            display: block;
+            background: $tiles-background;
+            border: 1px solid $tiles-border-color;
+            border-radius: $tiles-border-radius;
+            text-align: center;
         }
 
         .bct_editor_bottom {
@@ -667,394 +83,257 @@
                 }
             }
         }
+    }
 
-        .bct_custom_text {
-            .bct_custom_text_items {
-                display: flex;
-                flex-wrap: wrap;
-                align-items: flex-start;
-                justify-content: space-between;
+    // Background Color tool
+    .backgroundColorWrap {
+        .bg-color-icon {
+            @include color-icon;
+        }
 
-                .bct_custom_text_item {
-                    width: calc(50% - 0.5em);
-                    margin: 0 0 1em 0;
-                    padding: 1.5em 0.5em 1em 0.5em;
-                    background: $gray;
-                    border: 1px solid $gray-lighter;
-                    border-radius: 5px;
-                    text-align: center;
-                    line-height: normal;
-                    white-space: nowrap;
+        .bg-color-swatches {
+            display: flex;
+            align-items: flex-start;
+            justify-content: flex-start;
+            width: 100%;
 
-                    input {
-                        display: block;
-                        max-width: 70px;
-                        max-height: 55px;
-                        margin: 0 auto;
-                        padding: 8px 0 0 0;
-                        background: $white;
-                        border: 1px dashed $black;
-                        color: $black;
-                        font-family: $main-font;
-                        font-weight: bold;
-                        font-size: 42px;
-                        text-align: center;
-                        vertical-align: middle;
-                        outline: none;
+            .bg-color-swatch {
+                text-align: center;
+                cursor: pointer;
 
-                        &[disabled="disabled"] {
-                            background: transparent;
-                            border-color: transparent;
-                        }
-                    }
-
-                    a.bct_custom_text_btn {
-                        display: block;
-                        margin: 1.5em auto 0 auto;
-                        padding: 0.5em;
-                        border-radius: 5px;
-                        text-align: center;
-                    }
+                img {
+                    max-width: 100%;
+                    max-height: 100%;
                 }
-            }
 
-            .addTextOptions {
-                margin: 0 0 1em 0;
+                &.icon-check {
+                    position: relative;
 
-                .textStyling {
-                    > div {
-                        margin: 0 3% 0 0;
+                    &:before {
+                        position: absolute;
+                        right: 50%;
+                        top: 50%;
+                        transform: translate(50%, -50%);
+                        margin: 0;
+                        color: $white;
+                        font-size: 24px;
+                        text-shadow: 0 0 3px $black;
                     }
                 }
             }
         }
     }
-}
 
-
-@include media-breakpoint-down($desktop-breakpoint) {
-    .CustomizationTool {
-        .bct_tools_wrapper {
-            min-height: unset;
-            flex-grow: 0;
-
-            .bct_tool_wrap {
-                display: flex !important;
-                flex-direction: column;
-                justify-content: space-between;
-                flex-grow: 1;
+    // Add Text
+    .addTextView,
+    .changeTextView {
+        .textareaWrapper {
+            textarea {
+                display: block;
+                width: 100%;
                 height: 100%;
-
-                .bct_tool_content {
-                    flex-grow: 1;
-                    width: 100%;
-                    overflow: auto;
-                }
             }
+        }
+    }
 
-            .bct_image,
-            .bct_text {
+    // Color By Number
+    .colorByNumber {
+        .bct_color_swatches {
+            .swatch-row {
                 display: flex;
-                flex-direction: column;
-                flex-grow: 1;
-                height: 100%;
-
-                .textToolOptionList,
-                .imageToolOptionList {
-                    width: auto;
-                    margin: 0 .5em .4em 1.5em;
-                    align-items: center;
-                }
-
-                .slider {
-                    margin: 0;
-                    height: auto;
-                    min-height: 5em;
-                }
-
-                .fontSize_input,
-                .rotate_input {
-                    display: flex;
-                    flex-direction: column;
-                    flex-grow: 1;
-
-                    > .slider {
-                        flex-grow: 1;
-                    }
-                }
+                align-items: flex-start;
+                justify-content: flex-start;
             }
 
-            .bct_text {
-                .textareaWrapper {
-                    display: flex;
-                    flex-direction: column;
-                    padding: 0 1.5em 1em 1.5em;
+            .swatch-item {
+                position: relative;
+                display: block;
+                border: 1px solid transparent;
+                border-radius: 50%;
+                background-size: contain;
+                background-repeat: no-repeat;
+                background-position: center;
+                cursor: pointer;
 
-                    textarea {
-                        flex-grow: 1;
-                    }
+                &.selected:after {
+                    @include icon-font;
+                    content: $icon-check;
+                    position: absolute;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+                    color: $white;
+                    font-size: 20px;
+                    text-shadow: 1px 1px 3px $rgba-dark;
                 }
 
-                .addTextView {
-                    .bct_tool_buttons {
-                        flex-direction: row-reverse;
-                        font-size: 2em;
+                &.swatch-item-white {
+                    border-color: $rgba-light-dark;
 
-                        .bct_button {
-                            flex-grow: 1;
-
-                            &.nextStep {
-                                margin-right: 0;
-                            }
-                        }
+                    &.selected:after {
+                        color: $aged-gray;
                     }
                 }
-
-                .textToolOptionList {
-                    display: flex;
-                    width: auto;
-                    flex-wrap: nowrap;
-                    justify-content: space-between;
-                    overflow-x: auto;
-
-                    > div {
-                        border: 1px solid $gray-dark;
-                        border-radius: 5px;
-                        padding: 4em 1em 1em 1em;
-                        position: relative;
-                        text-align: center;
-                        width: calc(50% - 1em);
-                        cursor: pointer;
-                        transition: 0.3s ease border-color;
-                        margin: 0 1em 0 0;
-                        white-space: nowrap;
-                        flex-basis: 20%;
-                        flex-grow: 1;
-                        min-width: 10em;
-                        font-size: 1.76em;
-
-                        &:before {
-                            @include icon-font;
-                            content: '\e801';
-                            position: absolute;
-                            top: .26em;
-                            left: 0;
-                            width: 100%;
-                            font-size: 2.5em;
-                        }
-
-                        &:hover {
-                            border-color: $black;
-                        }
-
-                        &.change:before {
-                            content: '\E815';
-                        }
-
-                        &.changeFont:before {
-                            content: '\E81B';
-                        }
-
-                        &.changeColor:before {
-                            content: '\E80C';
-                        }
-
-                        &.changeSize:before {
-                            content: '\E81C';
-                        }
-
-                        &.changeOrientation:before {
-                            content: '\E81A';
-                        }
-
-                        &.changeStyle:before {
-                            content: '\E81D';
-                        }
-
-                        &.changeAlignment:before {
-                            content: '\E817';
-                        }
-
-                        &.changeScale:before {
-                            content: '\E814';
-                        }
-
-                        &.changeRotation:before {
-                            content: '\E811';
-                        }
-
-                        &.centerImage:before {
-                            content: '\e807';
-                        }
-                    }
-                }
-
-                .fontAlignment {
-                    display: flex;
-                    max-width: calc(100% - 3em);
-                    max-height: 10em;
-                    margin: 1em 1.5em;
-                    border: 1px solid $black;
-                    text-align: center;
-
-                    .fonAlignmentOption {
-                        display: flex;
-                        flex-direction: column;
-                        align-items: center;
-                        justify-content: center;
-                        flex-grow: 1;
-                        padding: 1em;
-
-                        &.active,
-                        &:hover {
-                            background: $gray-lighter;
-                        }
-
-                        > span {
-                            &:before {
-                                font-size: 4em;
-                            }
-                        }
-                    }
-                }
-
-                .textStyleView {
-                    .styles {
-                        display: flex;
-                        align-items: center;
-                        justify-content: space-between;
-                        padding: 0 4em;
-                        margin: 0 0 1em 0;
-
-                        > span {
-                            &.active {
-                                color: $blue;
-                            }
-
-                            &:before {
-                                font-size: 4em;
-                            }
-                        }
-                    }
-                }
-
-                .FontSelectCollectionMobileView {
-                    .fontSelect {
-                        max-height: 14em;
-                    }
-                }
-            }
-
-            .bct_color_by_number,
-            .bct_color_by_area {
-                .bct_color_swatches {
-                    .swatch-row {
-                        flex-wrap: nowrap;
-                        margin: 0.5em 0 0 0;
-                    }
-
-                    .swatch-item {
-                        width: 3em;
-                        height: 3em;
-                        min-width: 4.5em;
-                        min-height: 4.5em;
-                        margin: 0 0 1.5em 1.5em;
-                    }
-
-                    .swatch-break {
-                        flex-basis: 100%;
-                        height: 0;
-                    }
-                }
-            }
-
-            .bct_color_by_area {
-                .bct_color_areas {
-                    flex-wrap: nowrap;
-                    align-items: stretch;
-                    width: auto;
-
-                    .area-item {
-                        width: auto;
-                        min-width: 36%;
-                        max-height: calc(100% - 3em);
-                        margin: 1em 0 2em 1.5em;
-                        padding-top: 2em;
-                        background: $white;
-                        border-color: $gray-dark;
-                        font-size: 1.08em;
-
-                        .area-color {
-                            width: 3em;
-                            height: 3em;
-                            margin: 0 auto;
-                        }
-
-                        .area-change-btn {
-                            margin-top: 0;
-                            border-color: $white;
-                            font-size: 1.5em;
-                        }
-                    }
-                }
-            }
-
-            .bct_custom_text {
-                .bct_custom_text_items {
-                    flex-wrap: nowrap;
-                    align-items: stretch;
-                    width: auto;
-
-                    .bct_custom_text_item {
-                        width: auto;
-                        min-width: 36%;
-                        max-height: calc(100% - 3em);
-                        margin: 1em 0 2em 1.5em;
-                        padding-top: 2em;
-                        background: $white;
-                        border-color: $gray-dark;
-
-                        input {
-                            max-width: 1.67em;
-                            max-height: 1.3em;
-                            padding: .2em 0 0 0;
-                            background: #efefef;
-                            border-style: dotted;
-                            font-size: 3em;
-                            opacity: 1;
-                        }
-
-                        a.bct_custom_text_btn {
-                            display: inline-block;
-                            padding: 0 0.25em;
-                            margin: 0.5em auto 0 auto;
-                            border: none;
-                            border-radius: 0;
-                            font-size: 1.72em;
-                            line-height: 1.2;
-
-                            &.btn_gray {
-                                background: $white;
-                                color: $black;
-                                border-bottom: 1px solid $black;
-                            }
-                        }
-                    }
-                }
-            }
-
-            .colorPickerMobileWrapper {
-                margin: -0.86em 0;
             }
         }
 
+        .bct_color_areas {
+            display: flex;
+            overflow: auto;
+
+            .area-item {
+                padding: 1em 0.5em;
+                line-height: normal;
+                white-space: nowrap;
+                cursor: pointer;
+
+                .area-title {
+                    font-size: 1.1em;
+                }
+
+                .area-color {
+                    width: 2.5em;
+                    height: 2.5em;
+                    margin: .5em auto 0 auto;
+                    border-radius: 50%;
+                    box-shadow: 0 0 2px rgba(0, 0, 0, 0.3);
+                }
+
+                .area-change-btn {
+                    display: block;
+                    margin: .6em auto 0 auto;
+                    padding: 0.5em;
+                    text-align: center;
+                    white-space: nowrap;
+                    text-overflow: ellipsis;
+                    overflow: hidden;
+                }
+            }
+        }
+
+        .bct_color_by_area_step2 {
+            .bct_editor_bottom,
+            .bct_tool_buttons {
+                .bct_color_areas_reset {
+                    display: none;
+                }
+            }
+        }
+    }
+
+    // Change Text
+    .customTextView {
+        .bct_custom_text_items {
+            display: flex;
+
+            .bct_custom_text_item {
+                line-height: normal;
+                white-space: nowrap;
+
+                input {
+                    display: block;
+                    max-width: 60%;
+                    max-height: 1.4em;
+                    margin: 0 auto;
+                    padding: 0;
+                    background: $white-smoke;
+                    border: 1px dashed $black;
+                    color: $black;
+                    font-weight: bold;
+                    font-size: 3em !important;
+                    text-align: center;
+                    line-height: 1;
+                    vertical-align: middle;
+                    outline: none;
+
+                    &[disabled="disabled"] {
+                        background: transparent;
+                        border-color: transparent;
+                    }
+                }
+
+                a.bct_custom_text_btn {
+                    padding: 0.5em;
+                    text-align: center;
+                }
+            }
+        }
+    }
+
+    // Image Library
+    .itemsLibraryList {
+        .bct_tile {
+            display: flex;
+            align-items: stretch;
+            justify-content: stretch;
+
+            img {
+                display: block;
+                max-width: 100%;
+                max-height: 100%;
+                margin: auto;
+                object-fit: contain;
+            }
+
+            .bct_tile_info {
+                display: none;
+            }
+
+            /*&.bct_tile_with_info {
+                position: relative;
+                margin-bottom: 3em;
+
+                .bct_tile_info {
+                    position: absolute;
+                    left: 0;
+                    right: 0;
+                    top: 100%;
+                    display: block;
+                    padding-top: 0.1em;
+                    text-align: left;
+                    white-space: nowrap;
+                    text-overflow: ellipsis;
+                    overflow: hidden;
+
+                    & > span {
+                        display: block;
+                        text-overflow: ellipsis;
+                        overflow: hidden;
+                    }
+
+                    .bct_tile_title {
+                        font-size: 1.1em;
+                        font-weight: bold;
+                    }
+                    .bct_tile_desc {
+                        color: $aged-gray;
+                        font-style: italic;
+                    }
+                }
+            }*/
+        }
+
+        /*&.bct_artistSeries {
+            .bct_tile {
+                padding: 0;
+            }
+        }*/
+    }
+}
+
+/*--- Mobile ---*/
+@include media-breakpoint-down($desktop-breakpoint) {
+    .CustomizationTool {
+
+        // Main sidebar with tools list
         .bct_tools {
-            flex-wrap: nowrap;
-            overflow-x: auto;
-            padding-bottom: 1em;
-            margin-left: 1.5em;
             flex-grow: 1;
-            align-items: center;
+            display: flex;
+            flex-wrap: nowrap;
+            align-items: stretch;
+            margin-left: 1em;
+            padding: 1em 0;
+            overflow-x: auto;
 
             &.hiddenCustomizationTool {
                 + .bct_tools_wrapper {
@@ -1063,65 +342,315 @@
                 }
             }
 
-            .bct_artboardDirection_tool {
-                min-width: 11em;
-            }
-
-           .bct_tile {
-                flex-basis: 20%;
+            .bct_tool_item {
                 flex-grow: 0;
+                flex-basis: 20%;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
                 width: auto;
-                min-width: 10em;
-                margin: 0 0 0 1em;
-                font-size: 1.76em;
+                min-width: 10.5em;
+                margin: 0 0 0 0.5em;
+                padding: 1em;
+                background: $bright-gray;
                 border: none;
-                border-radius: 0;
-                background: $gray;
+                border-radius: 0.75em;
 
-                &:before {
-                    top: 0.4em;
+                &:first-child {
+                    margin-left: 0;
                 }
 
-                &:nth-child(odd) {
-                    margin: 0 0 0 1em;
+                &:before {
+                    width: auto;
+                    height: 1.2em;
+                    font-size: 2.2em;
+                    padding: 0;
+                    margin: 0;
+                }
 
-                    &:first-child {
-                        margin-left: 0;
+                &.bct_addImage_tool:before {
+                    font-size: 2em;
+                }
+            }
+        }
+
+        // Tool sidebar
+        .bct_tools_wrapper {
+            min-height: unset;
+            flex-grow: 0;
+
+            .bct_tile {
+                margin: 0 0.5em 0 0;
+                background: $tiles-mob-background;
+                border: 1px solid $tiles-mob-border-color;
+                border-radius: $tiles-mob-border-radius;
+            }
+
+            .bct_tool_wrap {
+                flex-grow: 1;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                height: 100%;
+            }
+
+            .bct_tool_content,
+            .bct_tool_edit_view {
+                flex-grow: 1;
+                width: 100%;
+                padding: 1em 0;
+                overflow: auto;
+            }
+
+            .bct_tool_content {
+                &.bct_tool_edit_view {
+                    padding-left: 1em;
+                    padding-right: 1em;
+                }
+            }
+
+            .bct_tool_tiles_list {
+                display: flex;
+                flex-wrap: nowrap;
+                align-items: stretch;
+                width: auto;
+                margin-left: 1em;
+                overflow-x: auto;
+
+                &.bct_tool_edit_view {
+                    margin-right: 0.5em;
+
+                    .bct_tool_tile {
+                        min-width: auto;
+                    }
+                }
+            }
+
+            .bct_tool_tile {
+                flex-basis: 20%;
+                flex-grow: 1;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                width: calc(50% - 0.5em);
+                min-width: 10.5em;
+                margin: 0 0.5em 0 0;
+                padding: 1em;
+                white-space: nowrap;
+                transition: 0.3s ease border-color;
+                cursor: pointer;
+
+                & > span {
+                    margin: 0.1em 0;
+
+                    &[class^=icon-] {
+                        font-size: 2.2em;
+                        line-height: 1;
+                    }
+                }
+
+                &.active {
+                    background-color: $bright-gray;
+                }
+            }
+
+            .bct_tool_buttons {
+                width: 100%;
+                display: flex;
+                justify-content: stretch;
+                align-items: center;
+                padding: 0 0.75em;
+
+                .bct_button {
+                    flex-grow: 1;
+                    margin: 0 0.25em;
+                }
+            }
+
+            // Text Tool styles
+            .fontSizeView,
+            .scaleView,
+            .rotateView {
+                .slider {
+                    margin-top: 4.5em;
+                }
+            }
+
+            .FontSelectCollectionMobileView {
+                position: relative;
+
+                &:before,
+                &:after {
+                    content: "";
+                    position: absolute;
+                    left: 0;
+                    right: 0;
+                    z-index: 1;
+                    box-shadow: 0 0 0.75em 1.25em $white;
+                }
+                &:before {
+                    top: 0;
+                }
+                &:after {
+                    top: 100%;
+                }
+
+                .fontSelect {
+                    max-height: 13.3vh;
+                    margin-top: -0.15em;
+                    text-align: center;
+                    overflow: auto;
+
+                    > .font-option {
+                        padding: 0.15em 0;
+                        border-bottom: 1px solid $silver-gray;
+                        font-size: 5.25vw;
+                        white-space: nowrap;
+                        overflow-y: hidden;
+
+                        &.current {
+                            background-color: $bright-gray;
+                        }
+                    }
+                }
+            }
+
+            // Image Tool styles
+            .changeImageView {
+                .icon-cancel {
+                    color: $red-ruby;
+                }
+            }
+        }
+
+        // Color picker styles
+        .colorPickerMobileWrapper {
+            display: flex;
+            align-items: stretch;
+            justify-content: stretch;
+
+            .color-picker-box {
+                flex-grow: 1;
+            }
+        }
+
+        // Background Color tool
+        .backgroundColorWrap {
+            .bg-color-swatch-wrap {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: space-between;
+                max-width: 25vw;
+                margin-right: 0.5em;
+
+                .bg-color-swatch {
+                    max-height: calc(100% - 1.5em);
+
+                    img {
+                        width: auto;
+                        height: 100%;
                     }
                 }
             }
         }
 
-        .bct_itemsLibrary_list {
-            flex-wrap: nowrap;
-            max-height: none;
+        // Add Text
+        .addTextView,
+        .changeTextView {
+            .textareaWrapper {
+                display: flex;
+                align-items: stretch;
+                justify-content: stretch;
 
+                textarea {
+                    flex-grow: 1;
+                    height: inherit;
+                }
+            }
+        }
+
+        // Color By Number
+        .colorByNumber {
+            .bct_color_swatches {
+                .swatch-row {
+                    flex-wrap: nowrap;
+                    margin: 0 0 0.75em 0;
+
+                    &:last-child {
+                        margin-bottom: 0;
+                    }
+                }
+
+                .swatch-item {
+                    width: 2em;
+                    height: 2em;
+                    min-width: 2.85em;
+                    min-height: 2.85em;
+                    margin: 0 0 0 1em;
+                }
+
+                .swatch-break {
+                    flex-basis: 100%;
+                    height: 0;
+                }
+            }
+
+            .bct_color_areas {
+                flex-wrap: nowrap;
+                align-items: stretch;
+                width: auto;
+
+                .area-item {
+                    min-width: 36%;
+
+                    .area-color {
+                        width: 2em;
+                        height: 2em;
+                        margin: 0 auto;
+                    }
+                }
+            }
+        }
+
+        // Change Text
+        .customTextView {
+            .bct_custom_text_items {
+                flex-wrap: nowrap;
+                align-items: stretch;
+                width: auto;
+
+                .bct_custom_text_item {
+                    min-width: 36%;
+                    padding-top: .5em;
+
+                    input {
+                        max-height: 1.2em;
+                        font-size: 2.5em !important;
+                    }
+
+                    a.bct_custom_text_btn {
+                        display: block;
+                        margin: 0.3em 0.5em 0 0.5em;
+                    }
+                }
+            }
+        }
+
+        // Items Library
+        .itemsLibraryList {
             .bct_tile {
-                position: relative;
                 flex-basis: 20%;
                 flex-grow: 1;
                 width: auto;
                 min-width: 10em;
-                height: 6em;
-                margin: 0 1em .15em 0;
-                padding: 0;
-                border: 1px solid #464646;
-                border-radius: 5px;
-                font-size: 1.76em;
-                text-align: center;
-                white-space: nowrap;
-                transition: 0.3s ease border-color;
+                max-height: 6.5em;
+                padding: 0.25em;
                 cursor: pointer;
 
-                &:nth-child(odd) {
-                    margin-bottom: .15em;
-
-                    &:first-child {
-                        margin-left: 0;
-                    }
-                }
-
-                &.bct_tile_with_info {
+                /*&.bct_tile_with_info {
                     height: 5em;
                     margin-bottom: 2.5em;
                     padding-bottom: 0;
@@ -1130,6 +659,557 @@
                         padding-top: 0.3em;
                         font-size: 0.9em;
                         line-height: 1;
+                    }
+                }*/
+            }
+        }
+
+    }
+}
+
+/*--- Desktop ---*/
+@include media-breakpoint-up($desktop-breakpoint) {
+    .CustomizationTool {
+
+        // Main sidebar with tools list
+        .bct_tools {
+            .bct_tool_item {
+                position: relative;
+                display: flex;
+                align-items: center;
+                justify-content: stretch;
+                width: 100%;
+                height: 5em;
+                background: $bright-gray;
+                margin: 0 0 10px 0;
+                padding: 5px 25px;
+                border-radius: 5px;
+                text-align: center;
+                line-height: normal;
+                white-space: nowrap;
+                cursor: pointer;
+
+                &:after {
+                    @include icon-font;
+                    content: $icon-right;
+                    display: inline-block;
+                    margin-left: auto;
+                    font-size: 0.9em;
+                    line-height: 1;
+                }
+
+                &:hover {
+                    background: $moon-gray;
+                }
+            }
+        }
+
+        // Tool sidebar
+        .bct_tools_wrapper {
+
+            // General styles for setting fields
+            .bct_tool_section {
+                margin: 18px 0;
+
+                &:first-child {
+                    margin-top: 0;
+                }
+            }
+
+            .bct_tool_field {
+                position: relative;
+                display: flex;
+                align-items: center;
+                justify-content: stretch;
+                min-height: 50px;
+                margin: 5px 0;
+                padding: 0 18px;
+                background-color: $white;
+                border: 1px solid $light-gray;
+                border-radius: 5px;
+                line-height: 1.3;
+
+                &:first-child {
+                    margin-top: 0;
+                }
+
+                &:hover {
+                    border-color: $silver-gray;
+                }
+
+                &.bct_dropdown_trigger {
+                    &:after {
+                        @include icon-font;
+                        content: $icon-down;
+                        display: inline-block;
+                        margin-left: auto;
+                        font-size: 0.9em;
+                        line-height: 1;
+                    }
+
+                    & + .bct_dropdown_content {
+                        max-height: 35vh;
+                        overflow-y: auto;
+                        box-shadow: 1px 3px 5px -1px rgba(0, 0, 0, 0.15);
+                        /* Fix for blur-effect in Chrome */
+                        will-change: transform;
+                        -webkit-backface-visibility: hidden;
+                        -webkit-transform: translate3d(0.1%, 0.1%, 0) scale(1.0, 1.0);
+                        -webkit-perspective: 1px;
+                        left: -0.1%;
+                        /* End fix for blur-effect in Chrome */
+
+                        .bct_dropdown_option {
+                            padding: 10px 18px;
+                            line-height: 18px;
+                        }
+                    }
+                }
+
+                // label
+                &[aria-label]:before {
+                    content: attr(aria-label) ':';
+                }
+
+                &[aria-label]:before,
+                .bct_tool_field_lbl {
+                    max-width: 50%;
+                    padding-right: 0.25em;
+                }
+
+                // options
+                .bct_tool_field_opts {
+                    position: absolute;
+                    right: 0;
+                    top: 0;
+                    bottom: 0;
+                    width: 50%;
+                    margin-left: auto;
+                    display: flex;
+                    align-items: stretch;
+                    justify-content: stretch;
+
+                    & > div {
+                        flex-basis: 50%;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        border-left: 1px solid $light-gray;
+                    }
+                }
+
+                // dark theme
+                &.bct_setting_gray {
+                    background-color: $bright-gray;
+                    border: none;
+
+                    .bct_tool_field_opts {
+                        top: 25%;
+                        bottom: 25%;
+
+                        & > div {
+                            border-color: $white;
+                        }
+                    }
+                }
+            }
+
+            .bct_tool_edit_block {
+                display: flex;
+                align-items: stretch;
+                justify-content: stretch;
+                height: 6.25em;
+                background-color: $white;
+                border: 1px solid $bright-gray;
+                border-radius: 5px;
+
+                .bct_tool_edit_item {
+                    flex-grow: 1;
+                    max-height: 100%;
+                    border-top-right-radius: 0;
+                    border-bottom-right-radius: 0;
+
+                    & > textarea {
+                        display: block;
+                        width: 100%;
+                        height: 100%;
+                        border: none;
+                    }
+                    & > img {
+                        display: block;
+                        max-width: 100%;
+                        max-height: 100%;
+                        margin: auto;
+                    }
+                }
+
+                .bct_tool_edit_controls {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    justify-content: center;
+                    background-color: $bright-gray;
+
+                    .bct_tool_edit_icon {
+                        padding: 0.2em 0.6em;
+                        font-size: 1.5em;
+                        cursor: pointer;
+
+                        &.delete {
+                            color: $red-ruby;
+                        }
+                    }
+                }
+            }
+
+            .bct_tool_section_bottom {
+                margin-top: 25px;
+
+                & > .bct_button {
+                    display: block;
+                    margin: 0 0 1em 0;
+
+                    &:last-child {
+                        margin-bottom: 0;
+                    }
+                }
+            }
+
+            // Common settings styles */
+            .ScaleControlView {
+                .scale-icon {
+                    flex-basis: 50%;
+                    font-size: 1.25em;
+                    cursor: pointer;
+                }
+            }
+
+            .RotateControlView {
+                div.rotate-icon {
+                    flex-basis: 27.5%;
+                    font-size: 0.85em;
+                    cursor: pointer;
+                }
+                div.rotate-value {
+                    flex-basis: 45%;
+
+                    input {
+                        width: 100%;
+                        border-color: transparent;
+                        background-color: transparent;
+                        padding-top: 0;
+                        padding-bottom: 0;
+                        text-align: center;
+                        outline: none;
+                    }
+                }
+            }
+
+            // Text Tool styles
+            .FontSelectWrapper {
+                .font-value {
+                    position: absolute;
+                    bottom: 40%;
+                    left: 16.5%;
+                    max-width: calc(100% - 6.5em);
+                    height: 25%;
+                    white-space: nowrap;
+                    line-height: 1;
+                }
+            }
+
+            .FontSizeWrapper {
+                .font-size-value {
+                    font-weight: bold;
+                }
+            }
+
+            .TextColorWrapper {
+                .bct_dropdown_trigger {
+                    .color-input {
+                        position: absolute;
+                        top: 50%;
+                        right: 1.25em;
+                        transform: translateY(-50%);
+                    }
+                }
+            }
+
+            .TextStyleWrapper {
+                .style-option {
+                    flex-basis: 33.333%;
+                    font-size: 1.25em;
+                }
+            }
+
+            .TextAlignWrapper {
+                .align-option {
+                    flex-basis: 33.333%;
+                    font-size: 1.5em;
+                }
+            }
+
+            .TextOrientationWrapper {
+                .orientation-option {
+                    flex-basis: 50%;
+                    font-size: 1.75em;
+                }
+            }
+        }
+
+        // Background Color tool
+        .backgroundColorWrap {
+            .bct_backgroundColor_tool {
+                margin-bottom: 0;
+
+                .bg-color-icon {
+                    position: absolute;
+                    top: 50%;
+                    right: 1.25em;
+                    transform: translateY(-50%);
+                }
+            }
+
+            .bct_dropdown_content {
+                position: static;
+                background: $bright-gray;
+                border: none;
+                border-top: 1px solid $white;
+            }
+
+            .bg-color-swatches {
+                flex-wrap: wrap;
+                padding: 0.75em 0.5em;
+
+                .bg-color-swatch {
+                    flex: 0 0 25%;
+                    height: auto;
+                    max-height: 7.5em;
+                    padding: 0.5em;
+                }
+            }
+        }
+
+        // Add Text
+        .addTextView {
+            .textareaWrapper {
+                height: 6em;
+                margin-bottom: 0.5em;
+            }
+
+            .bct_tool_buttons {
+                display: flex;
+                flex-direction: row-reverse;
+                align-items: flex-start;
+                justify-content: flex-start;
+
+                .bct_button {
+                    flex-basis: 50%;
+                    margin: 0;
+
+                    &.nextStep {
+                        margin-right: .8em;
+                    }
+                }
+            }
+        }
+
+        // Color By Number
+        .colorByNumber {
+            .bct_color_swatches {
+                .swatch-row {
+                    flex-wrap: wrap;
+                    margin: 1em -1em 1em 0;
+                }
+
+                .swatch-item {
+                    width: 3em;
+                    height: 3em;
+                    margin: 0 1em 1em 0;
+                }
+            }
+
+            .bct_color_areas {
+                flex-wrap: wrap;
+                align-items: flex-start;
+                justify-content: space-between;
+                max-height: calc(100vh - 325px);
+
+                .area-item {
+                    width: calc(50% - 0.5em);
+                    margin: 0 0 1em 0;
+                }
+            }
+
+            .bct_editor_bottom {
+                display: flex;
+                flex-direction: row-reverse;
+                align-items: flex-start;
+                justify-content: stretch;
+
+                .bct_button {
+                    flex-grow: 1;
+
+                    &:last-child {
+                        margin-right: 1em;
+                    }
+                }
+            }
+        }
+
+        // Change Text
+        .customTextView {
+            .bct_custom_text_items {
+                flex-wrap: wrap;
+                align-items: flex-start;
+                justify-content: space-between;
+
+                .bct_custom_text_item {
+                    width: calc(50% - 0.5em);
+                    margin: 0 0 1em 0;
+                    padding: 1em 0.5em;
+
+                    a.bct_custom_text_btn {
+                        display: block;
+                        margin: 1em auto 0 auto;
+                    }
+                }
+            }
+
+            .bct_editor_bottom {
+                display: flex;
+                flex-direction: row-reverse;
+                align-items: flex-start;
+                justify-content: stretch;
+
+                .bct_button {
+                    flex-grow: 1;
+
+                    &:last-child {
+                        margin-right: 1em;
+                    }
+                }
+            }
+        }
+
+        // Items Library
+        .itemsLibrary {
+            position: relative;
+
+            &.shadowTop:before {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: 2px;
+                right: 2px;
+                height: 1.5em;
+                background: $bright-gray;
+                background: linear-gradient(180deg, $bright-gray 0%, rgba(235,235,235, 0.5) 35%, transparent 100%);
+                z-index: 1;
+            }
+            &.shadowBottom:after {
+                content: "";
+                position: absolute;
+                top: calc(100% - 5.65em);
+                left: 2px;
+                right: 2px;
+                height: 1.5em;
+                background: $bright-gray;
+                background: linear-gradient(0deg, $bright-gray 0%, rgba(235,235,235, 0.5) 35%, transparent 100%);
+                z-index: 1;
+            }
+        }
+        .itemsLibraryList {
+            display: flex;
+            align-items: stretch;
+            justify-content: stretch;
+            flex-wrap: wrap;
+            max-height: calc(100vh - 8.65em);
+            margin: 0 0 1em 0;
+            padding: 0 2px 2px 0;
+            overflow: auto;
+
+            .bct_tile {
+                position: relative;
+                height: 0;
+                margin: 0 -2px -2px 0;
+                padding-bottom: 100%;
+                border: 2px solid $bright-gray;
+                border-radius: 0;
+
+                img {
+                    position: absolute;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+                    padding: .5em;
+                    pointer-events: none;
+                }
+
+                &.bct_draggable {
+                    img.bct_draggable_ghost {
+                        background: transparent;
+                        opacity: 0;
+                        pointer-events: initial;
+                        cursor: move;
+                    }
+
+                    &.bct_drag_start,
+                    &.bct_dragging {
+                        img.bct_draggable_ghost {
+                            opacity: 0.75;
+                            transform: none;
+                        }
+                    }
+                }
+            }
+
+            &[data-columns="1"] {
+                .bct_tile {
+                    width: 100%;
+                    height: 7.85em;
+                    padding-bottom: 0;
+
+                    /*&.bct_tile_with_info {
+                        margin-bottom: 1.75em;
+
+                        .bct_tile_info {
+                            & > span {
+                                display: inline;
+                            }
+                        }
+                    }*/
+                }
+            }
+            &[data-columns="2"] {
+                .bct_tile {
+                    width: 50%;
+                    padding-bottom: 40%;
+                }
+            }
+            &[data-columns="3"] {
+                .bct_tile {
+                    width: 33.33%;
+                    padding-bottom: 26.67%;
+                }
+            }
+            &[data-columns="4"] {
+                .bct_tile {
+                    width: 25%;
+                    padding-bottom: 20%;
+
+                    img {
+                        padding: 0.2em;
+                    }
+                }
+            }
+            &[data-columns="5"] {
+                .bct_tile {
+                    width: 20%;
+                    padding-bottom: 16%;
+
+                    img {
+                        padding: 0.1em;
                     }
                 }
             }

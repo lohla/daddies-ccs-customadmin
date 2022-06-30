@@ -1,7 +1,7 @@
 'use strict';
 import { View } from '/{{%VERSION%}}/js/core/core.js';
 import { app } from '/{{%VERSION%}}/js/app.js';
-import template from '/{{%VERSION%}}/html/templates/LayersView.html';
+import template from '/{{%VERSION%}}/html/templates/Controls/Layers/LayersView.html';
 
 export class LayersView extends View {
     initialize () {
@@ -13,13 +13,6 @@ export class LayersView extends View {
             'click .layerUp' : 'moveUp',
             'click .layerDown' : 'moveDown',
             'click .deleteLayer' : 'delete',
-            /*'mousedown' : 'startDrag',
-            'mouseup' : 'stopDrag',
-            'mouseleave' : 'stopDrag', /!*TODO reset drag?*!/
-            'mousemove' : 'handleDrag',
-            'touchstart' : 'startDrag', //TODO test mobile drag. Do scroll on drag up / bottom?
-            'touchend' : 'stopDrag',
-            'touchmove' : 'handleDragging',*/
             'dragstart' : 'startDrag',
             'dragend' : 'stopDrag',
             'drag' : 'handleDrag',
@@ -65,31 +58,57 @@ export class LayersView extends View {
     moveUp (e) {
         e.preventDefault();
         e.stopPropagation();
-        if(!this.isFirstModel()){
-            this.model.moveUp();
-            this.placeThisBeforeEl(this.el.previousSibling);
+        if (!this.isFirstModel()) {
+            this.el.setAttribute('data-animate', 'moveUp');
+            this.el.previousSibling.setAttribute('data-animate', 'moveDown');
+
+            window.setTimeout(() => {
+                this.el.setAttribute('data-animate', null);
+                this.el.previousSibling.setAttribute('data-animate', null);
+
+                this.model.moveUp();
+                this.placeThisBeforeEl(this.el.previousSibling);
+
+            }, 300);
         }
         return false;
     }
     moveDown (e) {
         e.preventDefault();
         e.stopPropagation();
-        if(!this.isLastModel()){
-            this.model.moveDown();
-            this.placeThisAfterEl(this.el.nextSibling);
+
+        if (!this.isLastModel()) {
+            this.el.setAttribute('data-animate', 'moveDown');
+            this.el.nextSibling.setAttribute('data-animate', 'moveUp');
+
+            window.setTimeout(() => {
+                this.el.setAttribute('data-animate', null);
+                this.el.nextSibling.setAttribute('data-animate', null);
+
+                this.model.moveDown();
+                this.placeThisAfterEl(this.el.nextSibling);
+
+            }, 300);
         }
         return false;
     }
     delete (e) {
         e.preventDefault();
         e.stopPropagation();
+
         if (!this.model.required) {
-            this.model.deleteElement();
-            
-            // Do not navigate to the main screen if "Layers" tool is enabled and still have items
-            if (app.router.currentRoute !== app.router.ROUTE_PATH.LAYERS || !this.model.collection.models.length) {
-                app.main.navigateHome();
-            }
+            this.el.setAttribute('data-animate', 'fadeOut');
+
+            window.setTimeout(() => {
+                this.el.setAttribute('data-animate', null);
+
+                this.model.deleteElement();
+                // Do not navigate to the main screen if "Layers" tool is enabled and still have items
+                //if (!this.model.collection.models.length) {
+                    app.main.navigateHome();
+                //}
+
+            }, 300);
         }
     }
     editElement () {
@@ -218,7 +237,7 @@ export class LayersView extends View {
         const items = e.dataTransfer.items;
         return items.length <= 0 || items[0].kind !== 'file';
     }
-    
+
     remove () {
         this.model.off('change', this.render);
         this.model.off('remove', this.remove);

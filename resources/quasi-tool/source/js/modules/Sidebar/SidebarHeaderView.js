@@ -9,7 +9,7 @@ export class SidebarHeaderView extends View {
         this.collaborationConfig = app.config.tools.collabConfig || null;
         this.className = this.getClassName();
         this._internal = {}; //Used for getters / setters and storing original values. Do not access directly.
-        this.defaultTitle = 'Add an Item';
+        this.defaultTitle = 'Customization Tools';
 
         this.render();
 

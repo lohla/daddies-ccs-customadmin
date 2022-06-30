@@ -1,10 +1,10 @@
 'use strict';
 import { ImageControlsView } from '/{{%VERSION%}}/js/modules/AddImage/ImageControlsView.js';
-import template from '/{{%VERSION%}}/html/templates/ImageFittingView.html';
+import template from '/{{%VERSION%}}/html/templates/Controls/Image/ImageFittingView.html';
 
 export class ImageFittingView extends ImageControlsView {
     initialize () {
-        this.className = 'imageOptions imageFittingView bct_tool_wrap';
+        this.className = 'imageFittingView bct_tool_wrap';
         this.importTemplate = template;
         this.events = {
             'click .fit' : 'fit',

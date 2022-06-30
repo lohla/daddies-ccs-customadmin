@@ -1,89 +1,85 @@
 @import "./imports/colors";
 
-button,
-.bct_button {
-  &:disabled,
-  .disabled {
-    opacity: .5;
-    cursor: default;
-  }
-}
-
-.bct_done {
-  display: block;
-
-  &:active {
-    color: $white;
-  }
-}
-
-.bct_button {
-  border: 1px solid;
-  padding: 0.75em;
-  text-align: center;
-  cursor: pointer;
-  height: auto;
-  line-height: 1.75em;
-
-  &.bct_primary {
-    background-color: $blue;
-    border-color: $blue;
-    color: $gray;
-    transition: background-color 0.3s  ease, border-color 0.3s ease;
-
-    &:hover {
-      background-color: $blue-darker;
-      border-color: $blue-darker;
+.CustomizationTool {
+    button,
+    .bct_button {
+        &:disabled,
+        &.disabled {
+            opacity: .5;
+            cursor: default;
+        }
     }
-  }
 
-  &.bct_secondary {
-    border-color: $gray-lighter;
-    transition: border-color 0.3s ease;
-    background: $white;
+    .bct_button {
+        height: auto;
+        padding: 15px 10px;
+        border-radius: 22px;
+        text-align: center;
+        line-height: 1;
+        cursor: pointer;
+        transition: all 0.3s ease;
 
-    &:hover {
-      border-color: $black;
+        &.bct_primary {
+            background-color: $black;
+            border: 1px solid $black;
+            color: $white;
+
+            &:hover {
+                opacity: 0.9;
+            }
+        }
+
+        &.bct_secondary,
+        &.btn_gray {
+            background-color: $bright-gray;
+            border: 1px solid $bright-gray;
+
+            &:hover {
+                background-color: $moon-gray;
+                border-color: $moon-gray;
+            }
+        }
+
+        &.btn_white {
+            background-color: $white;
+            border: 1px solid $white;
+            color: $black;
+
+            &:hover {
+                background-color: $white-smoke;
+                border-color: $white-smoke;
+            }
+        }
+
+        &.btn_blue {
+            background-color: $blue-vivid;
+            border: 1px solid $blue-vivid;
+            color: $white;
+
+            &:hover {
+                background-color: $blue-pacific;
+                border-color: $blue-vivid;
+            }
+        }
+
+        &.btn_outline {
+            background-color: $white;
+            border: 1px solid $dim-gray;
+            color: $dim-gray;
+
+            &:hover {
+                border-color: $steel-gray;
+            }
+        }
+
+        &.btn_white_outline {
+            background-color: transparent;
+            border: 1px solid $white;
+            color: $white;
+
+            &:hover {
+                border-color: $white-alabaster;
+            }
+        }
     }
-  }
-
-  &.btn_gray {
-    background: $gray-more-dark;
-    border: none;
-    color: $white;
-    text-align: left;
-  }
-
-  &.btn_light-gray {
-    background: $gray;
-    border: none;
-
-    &:hover {
-      border-color: $black;
-    }
-  }
-
-  &.bct_green {
-    background-color: $green;
-    border-color: $green;
-    color: $white;
-    transition: background-color 0.3s  ease, border-color 0.3s ease;
-
-    &:hover {
-      background-color: $green-darker;
-      border-color: $green-darker;
-    }
-  }
-
-  &.bct_red {
-    background-color: $red;
-    border-color: $red;
-    color: $white;
-    transition: background-color 0.3s  ease, border-color 0.3s ease;
-
-    &:hover {
-      background-color: $red-darker;
-      border-color: $red-darker;
-    }
-  }
 }

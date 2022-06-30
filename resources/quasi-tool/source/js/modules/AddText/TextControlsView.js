@@ -4,32 +4,32 @@ import { BaseHelper } from '/{{%VERSION%}}/js/modules/Base/Helper.js';
 import { SharedControlsView } from "/{{%VERSION%}}/js/modules/Controls/SharedContolsView.js";
 
 export class TextControlsView extends SharedControlsView {
-    changeText () {
-        const text = this.el.querySelector('.textInput').value;
+    changeText (e) {;
+        const text = e.target.value;
         this.model.setText(text);
     }
-    
+
     deleteText () {
         this.model.deleteElement();
         app.main.navigateHome();
     }
-    
+
     changeFont (model) {
         const family = model.get('fontFamily');
         this.model.setFont(family);
     }
-    
+
     getTextColor () {
         const hex = this.model.get('backStageItem').fill();
         return BaseHelper.isValidHex(hex) ? hex : null; // do not return 'black', 'white' etc. values
     }
-    
+
     changeColor (color) {
         if (this.model) {
             this.model.changeColor(color);
         }
     }
-    
+
     changeTextOrientation (e) {
         const target = this.nodeLookup(e.target, 'textOrientationOption');
         if (target) {
@@ -40,7 +40,7 @@ export class TextControlsView extends SharedControlsView {
             this.model.changeOrientationValue(orientationValue);
         }
     }
-    
+
     bold () {
         this.model.toggleBold();
     }
@@ -50,7 +50,7 @@ export class TextControlsView extends SharedControlsView {
     underline () {
         this.model.toggleUnderline();
     }
-    
+
     toggleFontAlignment (e) {
         const target = this.nodeLookup(e.target, 'fonAlignmentOption');
         if (target) {
@@ -66,7 +66,7 @@ export class TextControlsView extends SharedControlsView {
             node.classList.remove('active');
         });
     }
-    
+
     nodeLookup (target, containsToken) {
         let end = false;
         while (target && !end) {
@@ -81,7 +81,7 @@ export class TextControlsView extends SharedControlsView {
         }
         return target;
     }
-    
+
     setFocus(selector) {
         const input = this.el.querySelector(selector);
         if (input) {

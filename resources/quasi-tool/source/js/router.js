@@ -10,7 +10,7 @@ import { ArtboardTabsView } from '/{{%VERSION%}}/js/modules/ArtboardTabs/Artboar
 import { ArtboardDirectionView } from '/{{%VERSION%}}/js/modules/Controls/ArtboardDirection/ArtboardDirectionView';
 import { ZoomView } from '/{{%VERSION%}}/js/modules/Controls/Zoom/ZoomView';
 import { FaqView } from '/{{%VERSION%}}/js/modules/Controls/Faq/FaqView';
-import { FaqGuidelineView } from '/{{%VERSION%}}/js/modules/Controls/FaqGuideline/FaqGuidelineView';
+import { ClearButtonView } from '/{{%VERSION%}}/js/modules/Controls/ClearButton/ClearButtonView';
 import { UploadImageView } from '/{{%VERSION%}}/js/modules/Controls/Image/UploadImageView';
 import { SidebarHeaderView } from '/{{%VERSION%}}/js/modules/Sidebar/SidebarHeaderView';
 import { SidebarControlsView } from '/{{%VERSION%}}/js/modules/Sidebar/SidebarControlsView';
@@ -37,11 +37,10 @@ class UiResolver {
         this.handlers[routePathObj.CHANGE_IMAGE] = 'changeImage';
         this.handlers[routePathObj.COLOR_BY_NUMBER] = 'colorByNumber';
         this.handlers[routePathObj.COLOR_BY_AREA] = 'colorByArea';
-        this.handlers[routePathObj.ARTBOARD_DIRECTION] = 'artboardDirection';
-        this.handlers[routePathObj.LAYERS] = 'layers';
         this.handlers[routePathObj.BACKGROUND] = 'background';
 
         this.initMainControls();
+        this.initSidebarTools();
 	}
 
     changeTo (route, ...args) {
@@ -111,25 +110,32 @@ class UiResolver {
 	initMainControls () {
         let nodes = null;
 
-        this.initializeArtboardDirection();
-        this.initializeFaqGuideline();
+        // Main tools
         this.initializeZoom();
+        this.initializeLayers();
+        this.initializeArtboardDirection();
+
+        // Faq tools
+        this.initializeFaq();
+        this.initializeFaqGuideline();
+
+        // Clear button
+        this.initializeClearButton();
+
+        // Tabs
 	    this.initializeArtboardTabs();
 
-        /* Faq View */
-        if (!app.config.admin) {
-            const faqView = new FaqView({
-                contentBaseUrl: app.config.faqContentBaseUrl
-            });
-            nodes = app.main.el.querySelectorAll('.FaqView');
-            this.replaceNodes(nodes, faqView.el);
-        } else if (app.config.admin.instructions) {
-            document.querySelector('.bct_tools_info').innerHTML = '<div class="bct_admin_info">' + app.config.admin.instructions + '</div>';
-        }
+        return this;
+    }
 
+    /**
+     * Initialize Sidebar tools
+     * @returns {UiResolver}
+     */
+    initSidebarTools () {
         /* Sidebar Header */
         app.sidebarHeaderView = new SidebarHeaderView();
-        nodes = document.querySelectorAll('.bct_sidebar_header');
+        let nodes = document.querySelectorAll('.bct_sidebar_header');
         this.replaceNodes(nodes, app.sidebarHeaderView.el);
 
         /* Sidebar Done / Clear View */
@@ -147,21 +153,24 @@ class UiResolver {
         }
 
         this.mainToolsBox = document.querySelector('.bct_tools');
-	    this.toolsWrapper = document.querySelector('.bct_tools_wrapper');
-	    this.sidebarControls = sidebarControlsView.el;
+        this.toolsWrapper = document.querySelector('.bct_tools_wrapper');
+        this.sidebarControls = sidebarControlsView.el;
 
-	    if(app.config.tools.backgroundSelector) {
-	        this.adjustBgControl();
+        if(app.config.tools.backgroundSelector) {
+            this.initializeBackgroundDesktop();
+            //this.adjustBgControl();
         }
 
-	    // Check available tools in config
+        // Check available tools in config
         const toolElems = this.mainToolsBox.querySelectorAll('[data-tool]');
-	    for (let i = 0; i < toolElems.length; i++) {
-	        const toolKey = toolElems[i].getAttribute('data-tool');
-	        if (toolKey && !app.config.tools[toolKey]) {
-	            toolElems[i].remove();
+        for (let i = 0; i < toolElems.length; i++) {
+            const toolKey = toolElems[i].getAttribute('data-tool');
+            if (toolKey && !app.config.tools[toolKey]) {
+                toolElems[i].remove();
             }
         }
+
+        return this;
     }
 
     /**
@@ -180,7 +189,7 @@ class UiResolver {
             minimumScale : (app.enums.STAGE[app.artboard.type].ZOOM || {}).min || 0.6,
             maximumScale : (app.enums.STAGE[app.artboard.type].ZOOM || {}).max || 6
         });
-        let nodes = app.main.el.querySelectorAll('.bct_main_canvas_tool .ZoomView');
+        let nodes = app.main.el.querySelectorAll('.bct_main ~ .bct_main_canvas_tools .ZoomView');
         this.replaceNodes(nodes, app.zoomView.el);
 
         app.itemsCollection.minZoom = app.zoomView.minimumScale;
@@ -209,20 +218,99 @@ class UiResolver {
         return this;
     }
 
+
+    /**
+     * Initialize Layers control based on config.tools.layersList parameter
+     * otherwise delete the control
+     * @returns {UiResolver}
+     */
+    initializeLayers () {
+        let nodes = app.main.el.querySelectorAll('.LayersView');
+
+        if (app.config.tools.layersList) {
+            const promises = [
+                import('/{{%VERSION%}}/js/modules/Controls/Layers/LayersCollectionView')
+            ];
+            Promise.all(promises).then((loader) => {
+                /* Layers module */
+                const layersCollectionView = new loader[0].LayersCollectionView({
+                    collection: app.itemsCollection
+                });
+
+                this.replaceNodes(nodes, layersCollectionView.el);
+            }, console.warn.bind(console));
+        } else {
+            this.removeNodesFromDom(nodes);
+        }
+
+        return this;
+    }
+
+    /**
+     * Initialize Faq control if it's not Admin View
+     * otherwise insert admin instructions
+     * @returns {UiResolver}
+     */
+    initializeFaq() {
+        const nodes = app.main.el.querySelectorAll('.FaqView');
+        if (!app.config.admin) {
+            const faqView = new FaqView({
+                contentBaseUrl: app.config.faqContentBaseUrl
+            });
+            this.replaceNodes(nodes, faqView.el);
+        } else if (app.config.admin.instructions) {
+            nodes[0].remove();
+            document.querySelector('.bct_tools_info').innerHTML = '<div class="bct_admin_info">' + app.config.admin.instructions + '</div>';
+        }
+
+        return this;
+    }
+
     /**
      * Initialize FaqGuideline control if a type is "SKATEBOARD"
      * otherwise delete the control
      * @returns {UiResolver}
      */
     initializeFaqGuideline() {
-        let nodes = app.main.el.querySelectorAll('.GuidelineFaqView');
+        const desktopEl = app.main.el.querySelector('.GuidelineFaqView.hidden-mobile');
+        const mobileEl = app.main.el.querySelector('.GuidelineFaqView.hidden-desktop');
+        let nodes = [desktopEl, mobileEl];
 
         if (app.config.type === app.enums.TYPE.SKATEBOARD || app.config.type === app.enums.TYPE.GRIPTAPE) {
-            const faqGuidelineView = new FaqGuidelineView();
-            this.replaceNodes(nodes, faqGuidelineView.el);
+            const promises = [
+                import('/{{%VERSION%}}/js/modules/Controls/FaqGuideline/FaqGuidelineView'),
+                import('/{{%VERSION%}}/js/modules/Controls/FaqGuideline/FaqGuidelineMobileView'),
+                import('/{{%VERSION%}}/html/templates/Controls/FaqGuideline/FaqGuidelineContentView.html')
+            ];
+            Promise.all(promises).then((loader) => {
+                const faqGuidelineContent = loader[2].default;
+
+                const faqGuidelineView = new loader[0].FaqGuidelineView({
+                    content: faqGuidelineContent
+                });
+                this.replaceNodes([desktopEl], faqGuidelineView.el);
+
+                const faqGuidelineMobileView = new loader[1].FaqGuidelineMobileView({
+                    content: faqGuidelineContent
+                });
+                this.replaceNodes([mobileEl], faqGuidelineMobileView.el);
+            }, console.warn.bind(console));
         } else {
             this.removeNodesFromDom(nodes);
         }
+
+        return this;
+    }
+
+    /**
+     * Initialize Clear control
+     * @returns {UiResolver}
+     */
+    initializeClearButton() {
+        let nodes = app.main.el.querySelectorAll('.bct_clearButton');
+
+        const clearButtonView = new ClearButtonView();
+        this.replaceNodes(nodes, clearButtonView.el);
 
         return this;
     }
@@ -249,6 +337,40 @@ class UiResolver {
         return this;
     }
 
+    /**
+     * Initialize Background selector
+     * otherwise delete the control
+     * @returns {UiResolver}
+     */
+    initializeBackgroundDesktop () {
+        const bgElem = this.mainToolsBox.querySelector('div.backgroundColorTool');
+
+        if (!app.config.tools.backgroundSelector) {
+            this.cleanNode(bgElem);
+            return;
+        }
+
+        const promises = [
+            import('/{{%VERSION%}}/js/modules/BackgroundColor/BackgroundSelectorResolver')
+        ];
+        Promise.all(promises).then((loader) => {
+            /* Background select */
+            if (app.config.tools.backgroundSelector) {
+                const backgroundSelector = new loader[0].BackgroundSelector({
+                    type: app.config.tools.backgroundSelector.type || app.enums.BACKGROUND_SELECTOR_TYPE.SIMPLE
+                });
+
+                this.replaceNodes([bgElem], backgroundSelector.backgroundComponent.el);
+                //this.cleanAppend(this.toolsWrapper, backgroundSelector.backgroundComponent.el);
+            }
+
+        }, console.warn.bind(console));
+    }
+
+    /**
+     * Update Custom Background tool title & color icon
+     * @returns {UiResolver}
+     */
     adjustBgControl () {
         const label = app.config.tools.backgroundSelector.label || 'Background Color';
         const bgControl = this.mainToolsBox.querySelector('.bct_backgroundSelector_tool');
@@ -275,7 +397,7 @@ class UiResolver {
         const isMain = route === this.routePath.MAIN;
 
         this.mainToolsBox.classList.toggle('hiddenCustomizationTool', !isMain);
-        this.sidebarControls.classList.toggle('hidden-mobile', !isMain);
+        this.sidebarControls.classList.toggle('hiddenCustomizationTool', !isMain);
     }
 
     /*----------- HANDLERS -----------*/
@@ -283,49 +405,9 @@ class UiResolver {
      * The "home" of the tool - just a default state
      * */
 	main (mobile) {
-        const backgroundSelectorConfig = app.config.tools.backgroundSelector;
-
-        app.sidebarHeaderView.title = app.config.admin ? app.config.admin.title : 'Add an item';
+        app.sidebarHeaderView.title = app.config.admin ? app.config.admin.title : 'Customization Tools';
         app.itemsCollection.removeTransformers();
-
-	    if (mobile) {
-	        this.cleanNode(this.toolsWrapper);
-        } else {
-            if(!app.config.tools.backgroundSelector && !app.config.tools.layersList) {
-                this.cleanNode(this.toolsWrapper);
-
-                return;
-            }
-
-	        const promises = [
-                import('/{{%VERSION%}}/js/modules/Controls/BackgroundSelector/BackgroundSelectorResolver'),
-                import('/{{%VERSION%}}/js/modules/Controls/Layers/LayersCollectionView')
-            ];
-            Promise.all(promises).then((loader) => {
-                /* Background select */
-                if (app.config.tools.backgroundSelector) {
-                    const backgroundSelector = new loader[0].BackgroundSelector({
-                        type: app.config.tools.backgroundSelector.type || app.enums.BACKGROUND_SELECTOR_TYPE.SIMPLE
-                    });
-
-                    this.cleanAppend(this.toolsWrapper, backgroundSelector.backgroundComponent.el);
-                }
-
-                if (app.config.tools.layersList) {
-                    /* Layers module */
-                    const layersCollectionView = new loader[1].LayersCollectionView({
-                        collection: app.itemsCollection
-                    });
-
-                    if (backgroundSelectorConfig) {
-                        this.toolsWrapper.appendChild(layersCollectionView.el);
-                    } else{
-                        this.cleanAppend(this.toolsWrapper, layersCollectionView.el);
-                    }
-                }
-
-            }, console.warn.bind(console));
-        }
+        this.cleanNode(this.toolsWrapper);
     }
 
 	/**
@@ -337,7 +419,7 @@ class UiResolver {
             return;
         }
 
-        app.sidebarHeaderView.title = 'Edit image';
+        app.sidebarHeaderView.title = 'Image Tool';
         if (mobile) {
             const promises = [
                 import('/{{%VERSION%}}/js/modules/AddImage/AddImageMobileView.js')
@@ -372,7 +454,7 @@ class UiResolver {
             return;
         }
 
-        app.sidebarHeaderView.title = 'Add Items';
+        app.sidebarHeaderView.title = 'Drag & Drop Tool';
 
         const promises = [
             import('/{{%VERSION%}}/js/modules/ItemsLibrary/ItemsLibraryView')
@@ -398,7 +480,7 @@ class UiResolver {
             return;
         }
 
-        app.sidebarHeaderView.title = 'Artist Series';
+        app.sidebarHeaderView.title = 'Drag & Drop';
 
         const promises = [
             import('/{{%VERSION%}}/js/modules/ArtistSeries/ArtistSeriesView')
@@ -521,7 +603,7 @@ class UiResolver {
             return;
         }
 
-        app.sidebarHeaderView.title = app.config.admin ? 'Configure text styles' : 'Change Text in Each Field';
+        app.sidebarHeaderView.title = app.config.admin ? 'Configure Text Styles' : 'Change Text in Each Field';
         const promises = [
             import('/{{%VERSION%}}/js/modules/CustomText/' + viewName + '.js')
         ];
@@ -613,7 +695,7 @@ class UiResolver {
         }
 
         const promises = [
-            import('/{{%VERSION%}}/js/modules/Controls/BackgroundSelector/BackgroundSelectorResolverMobile'),
+            import('/{{%VERSION%}}/js/modules/BackgroundColor/BackgroundSelectorResolverMobile'),
         ];
         Promise.all(promises).then((loader) => {
             const backgroundSelector = new loader[0].BackgroundSelectorMobile({
@@ -621,47 +703,6 @@ class UiResolver {
             });
 
             this.cleanAppend(this.toolsWrapper, backgroundSelector.backgroundComponent.el);
-        }, console.warn.bind(console));
-    }
-
-    /**
-     * Artboard Direction mobile tool
-     * */
-    artboardDirection (mobile) {
-        if (!app.config.tools.artboardDirection || !mobile) {
-            app.router.navigate(this.routePath.MAIN);
-            return;
-        }
-
-        app.sidebarHeaderView.title = 'Artboard orientation';
-        const promises = [
-            import('/{{%VERSION%}}/js/modules/Controls/ArtboardDirection/ArtboardDirectionMobileView.js')
-        ];
-        window.Promise.all(promises).then((loader) => {
-            const view = new loader[0].ArtboardDirectionMobileView({
-                parentElement: app.artboard.mainElem,
-                direction: app.artboard.direction
-            });
-            this.cleanAppend(this.toolsWrapper, view.el);
-        }, console.warn.bind(console));
-    }
-
-    /**
-     * Layers mobile tool
-     * */
-    layers (mobile) {
-        if (!mobile) {
-            app.router.navigate(this.routePath.MAIN);
-            return;
-        }
-
-        app.sidebarHeaderView.title = 'Arrange layers';
-        const promises = [
-            import('/{{%VERSION%}}/js/modules/Controls/Layers/LayersCollectionMobileView.js')
-        ];
-        window.Promise.all(promises).then((loader) => {
-            const view = new loader[0].LayersCollectionMobileView({collection: app.itemsCollection});
-            this.cleanAppend(this.toolsWrapper, view.el);
         }, console.warn.bind(console));
     }
 }
@@ -679,8 +720,6 @@ export default class AppRouter extends Router {
             CUSTOM_TEXT: '/customText',
             COLOR_BY_NUMBER: '/colorByNumber',
             COLOR_BY_AREA: '/colorByArea',
-            ARTBOARD_DIRECTION: '/artboardDirection',
-            LAYERS: '/layers',
             BACKGROUND: '/background'
         });
 

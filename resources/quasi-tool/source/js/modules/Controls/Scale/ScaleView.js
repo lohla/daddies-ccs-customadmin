@@ -1,11 +1,11 @@
 'use strict';
 import { SharedControlsView } from "/{{%VERSION%}}/js/modules/Controls/SharedContolsView.js";
 import { SliderView } from '/{{%VERSION%}}/js/modules/Controls/Slider/SliderView.js';
-import template from '/{{%VERSION%}}/html/templates/ScaleView.html';
+import template from '/{{%VERSION%}}/html/templates/Controls/Scale/ScaleView.html';
 
 export class ScaleView extends SharedControlsView {
     initialize () {
-        this.className = 'imageOptions scaleView bct_tool_wrap';
+        this.className = 'scaleView bct_tool_wrap';
         this.importTemplate = template;
         this.events = {
             'mousedown .scale_input_handler' : 'mouseMove',

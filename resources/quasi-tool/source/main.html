@@ -5,37 +5,45 @@
             <div class="bct_canvas_front_img"></div>
             <div class="bct_canvas_front"></div>
         </div>
+
         <div class="bct_artboard_tabs_wrapper"></div>
     </div>
 
-    <div class="bct_canvas_tool bct_main_canvas_tool">
-        <div class="ArtboardDirectionView"></div>
-        <div class="ZoomView"></div>
-    </div>
-    <div class="bct_canvas_tool FaqView"></div>
-    <div class="bct_canvas_tool GuidelineFaqView"></div>
+    <!-- Main controls & FAQ buttons -->
+    <div class="bct_canvas_tools_wrap bct_clearButton"></div>
 
+    <div class="bct_canvas_tools_wrap bct_main_canvas_tools">
+        <div class="ZoomView"></div>
+        <div class="ArtboardDirectionView"></div>
+        <div class="LayersView"></div>
+        <div class="GuidelineFaqView hidden-desktop"></div>
+    </div>
+
+    <div class="bct_canvas_tools_wrap bct_faq_canvas_tools">
+        <div class="FaqView"></div>
+        <div class="GuidelineFaqView hidden-mobile"></div>
+    </div>
+
+    <!-- Sidebar -->
     <div class="bct_sidebar">
         <div class="bct_items">
             <div class="bct_sidebar_header">
 
             </div>
             <div class="bct_sidebar_main">
-                <div class="bct_tools bct_tile_list">
-                    <label for="CustomizationToolFileInput" class="bct_tile UploadImage bct_addImage_tool" data-tool="addImage"></label>
-                    <a href="/addText" class="bct_tile bct_addText_tool" data-tool="addText">Add Text</a>
-                    <a href="/customText" class="bct_tile bct_customText_tool" data-tool="customText">Change Text</a>
-                    <a href="/customText" class="bct_tile bct_adminCustomText_tool" data-tool="adminCustomText">Change Text Config</a>
-                    <a href="/itemsLibrary" class="bct_tile bct_itemsLibrary_tool" data-tool="itemsLibrary">Add Items</a>
-                    <a href="/artistSeries" class="bct_tile bct_artistSeries_tool" data-tool="artistSeries">Artist Series</a>
-                    <a href="/changeImage" class="bct_tile bct_customImageChange_tool" data-tool="customImageChange">Change Image</a>
-                    <a href="/colorByNumber" class="bct_tile bct_colorByNumber_tool" data-tool="colorByNumber">Color Areas</a>
-                    <a href="/colorByArea" class="bct_tile bct_colorByNumber_tool" data-tool="colorByArea">Color Areas</a>
-                    <a href="/background" class="bct_tile bct_backgroundSelector_tool hidden-desktop" data-tool="backgroundSelector">Background Color</a>
-                    <a href="/artboardDirection" class="bct_tile bct_artboardDirection_tool hidden-desktop" data-tool="artboardDirection">Artboard Direction</a>
-                    <a href="/faq" class="bct_tile bct_faq_tool hidden-desktop">FAQ</a>
-
-                    <div class="BackgroundSelectorView hidden-mobile"></div>
+                <div class="bct_tools">
+                    <label for="CustomizationToolFileInput" class="bct_tool_item UploadImage bct_addImage_tool" data-tool="addImage"></label>
+                    <a href="/addText" class="bct_tool_item bct_addText_tool" data-tool="addText">Add Text</a>
+                    <a href="/changeImage" class="bct_tool_item bct_customImageChange_tool" data-tool="customImageChange">Change Image</a>
+                    <a href="/customText" class="bct_tool_item bct_customText_tool" data-tool="customText">Change Text</a>
+                    <a href="/customText" class="bct_tool_item bct_adminCustomText_tool" data-tool="adminCustomText">Change Text Config</a>
+                    <a href="/colorByNumber" class="bct_tool_item bct_colorByNumber_tool" data-tool="colorByNumber">Color-Up</a>
+                    <a href="/colorByArea" class="bct_tool_item bct_colorByNumber_tool" data-tool="colorByArea">Color-Up</a>
+                    <a href="/itemsLibrary" class="bct_tool_item bct_itemsLibrary_tool" data-tool="itemsLibrary">Drag & Drop</a>
+                    <a href="/artistSeries" class="bct_tool_item bct_artistSeries_tool" data-tool="artistSeries">Drag & Drop</a>
+                    <a href="/background" class="bct_tool_item bct_backgroundColor_tool hidden-desktop" data-tool="backgroundSelector">Background Color</a>
+                    <a href="/faq" class="bct_tool_item bct_faq_tool hidden-desktop hiddenCustomizationTool">FAQ</a>
+                    <div class="backgroundColorTool hidden-mobile"></div>
                 </div>
                 <div class="bct_tools_wrapper">
                     <div class="bct_image"></div>
@@ -47,18 +55,24 @@
             </div>
         </div>
     </div>
+
+    <!-- Tool Instance Popup (used for ColorByNumber mobile) -->
     <div class="bct_tool_instance_popup" style="display: none">
         <div class="bct_tool_canvas_wrapper">
             <div class="bct_tool_canvas_back"></div>
             <div class="bct_tool_canvas_front"></div>
         </div>
-        <div class="bct_canvas_tool">
+        <div class="bct_canvas_tools_wrap bct_main_canvas_tools">
             <div class="ZoomView"></div>
         </div>
     </div>
+
+    <!-- Drag & drop placeholder -->
     <div class="DragOver">
         <span>Drop your images here to add them to your custom board</span>
     </div>
     <input type="file" id="CustomizationToolFileInput" class="fileInput_hidden" accept="image/*"/>
+
+    <!-- Overlay with loader -->
     <div class="bct_overlay"></div>
 </div>

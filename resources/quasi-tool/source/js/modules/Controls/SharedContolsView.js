@@ -21,15 +21,15 @@ export class SharedControlsView extends View {
         this.model.redraw();
     }
     changeRotation () {
-        let value = +this.el.querySelector('.bct_image_edit_rotate_value > input').value;
+        let value = +this.el.querySelector('input[name="rotation"]').value;
         this.model.changeRotation(value);
         this.model.redraw();
     }
     updateRotateValue () {
-        const elem = this.el.querySelector('.bct_image_edit_rotate_value > input');
+        const elem = this.el.querySelector('input[name="rotation"]');
         if (!elem)
             return;
-        
+
         const degree = this.model.getRotation();
         elem.value = BaseHelper.normalizeRotationAngle(degree);
     }

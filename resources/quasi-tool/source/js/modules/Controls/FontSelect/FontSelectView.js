@@ -1,10 +1,10 @@
 'use strict';
 import { View } from '/{{%VERSION%}}/js/core/core.js';
-import template from '/{{%VERSION%}}/html/templates/FontSelectView.html';
+import template from '/{{%VERSION%}}/html/templates/Controls/FontSelect/FontSelectView.html';
 export class FontSelectView extends View {
     initialize () {
         this.importTemplate = template;
-        this.className = 'fontSelectOption fontSelector-'+this.model.get('className');
+        this.className = 'font-option font-type-' + this.model.get('className');
         this.events = {
             'click' : 'selectFont',
         };
@@ -14,7 +14,6 @@ export class FontSelectView extends View {
 
     render () {
         this.template('FontSelectView').then((html) => {
-
             this.appendNodesToThisEl(this.parseHtmlString(html));
         }, console.error.bind(console));
     }
