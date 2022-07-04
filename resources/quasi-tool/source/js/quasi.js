@@ -1,0 +1,139 @@
+'use strict';
+
+import { app } from '/{{%VERSION%}}/js/app';
+import { Main } from '/{{%VERSION%}}/js/base/main';
+import { QuasiData } from '/{{%VERSION%}}/js/base/quasi/data';
+import Router from '/{{%VERSION%}}/js/base/quasi/router';
+import { CollabStageWrapper } from '/{{%VERSION%}}/js/modules/Collaboration/Collab';
+import { ToolInstancePopup } from "/{{%VERSION%}}/js/modules/ToolPopup/ToolInstancePopup";
+import html from '/{{%VERSION%}}/main.html';
+
+export const BaseEnums = Object.freeze(QuasiData.enums);
+
+export class Quasi extends Main {
+
+    /**
+     * Constructor for a Quasi Tool.
+     *
+     * @param {HTMLElement} el The HTMLElement object representing the Quasi Tool popup
+     *
+     * @param {Object} config The configuration information for the Quasi Tool
+     * @param {String}      config.type                 Product type
+     * @param {String}      config.direction            Artboard direction (vertical orr horizontal)
+     * @param {String|null} config.background           Product background color
+     * @param {Boolean}     config.exportWithBackground Flag controls result image background transparency
+     * @param {String|null} config.preview              Preview image URL
+     * @param {String|null} config.faqContentBaseUrl    URL to load product specific FAQ
+     * @param {Object}      config.tools                List of available tools
+     * @param {Array|null}  config.tabs                 List of tabs
+     * @param {Array|null}  config.items                Previously saved data
+     *
+     * @param {Function|null} exportResult Called when Done button is clicked.
+     *
+     * @param {Function|null} closeTool Called when Cancel button is clicked.
+     *
+     * @param {Function|null} onBackgroundChanged Called when background color is changed.
+     */
+    constructor (options) {
+        super(options, QuasiData, html, Router);
+
+        if (options.config.tools.addImage) {
+            this.initFileUploader();
+        }
+    }
+
+    initRequiredTools () {
+        if (this.isMobile()) {
+            app.toolPopup = new ToolInstancePopup({
+                el: this.el.querySelector('.bct_tool_instance_popup')
+            });
+        }
+
+        if (app.config.tools.collabConfig) {
+            new CollabStageWrapper();
+        }
+
+        if (app.config.tools.colorByNumber && app.config.tools.colorByNumber.required) {
+            app.itemsCollection.initColorByNumber();
+        }
+
+        if (app.config.tools.colorByArea && app.config.tools.colorByArea.required) {
+            app.itemsCollection.initColorByArea();
+        }
+
+        if (app.config.tools.customText && app.config.tools.customText.required) {
+            app.itemsCollection.initCustomText();
+        }
+
+        if (app.config.tools.customImageChange && app.config.tools.customImageChange.required) {
+            app.itemsCollection.initChangeImage();
+        }
+    }
+
+    initAdminTools () {
+        if (!app.config.admin)
+            return;
+
+        if (app.config.tools.adminImages) {
+            app.itemsCollection.initAdminImages(app.config.tools.adminImages);
+        }
+
+        if (app.config.tools.adminCustomText) {
+            app.itemsCollection.initAdminCustomText(app.config.tools.adminCustomText);
+        }
+    }
+
+    /**
+     * The file uploader stuff.
+     * Handles drag'n'drop of the files and change on the file input
+    * */
+    initFileUploader () {
+        const fileElem = this.el.querySelector('#CustomizationToolFileInput');
+        if (!fileElem)
+            return;
+
+        const toggleDragOver = ((flag) => {
+            let el = this.el.querySelector('.DragOver');
+            if (el) {
+                flag = typeof flag === 'boolean' ? flag : !el.classList.contains('active');
+                el.classList.toggle('active', flag);
+            }
+        });
+        const onFileDragDropComplete = ((files) => {
+            let regExp = /image\/.*/;
+            for (let i = 0, length = files.length; i < length; i++) {
+                if (regExp.test(files[i].type)) {
+                    app.itemsCollection.initImageModel(files[i]);
+                } else {
+                    //TODO show some note about not accepting other file types?
+                }
+            }
+        });
+
+        this.el.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            const items = e.dataTransfer.items;
+            if (items.length > 0 && items[0].kind === 'file') {
+                toggleDragOver(true);
+            }
+        });
+        this.el.addEventListener('drop', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            let files = e.dataTransfer.files;
+            onFileDragDropComplete(files);
+            toggleDragOver(false);
+        });
+        this.el.addEventListener('dragleave', (e) => {
+            if (!e.currentTarget.contains(e.relatedTarget)) {
+                toggleDragOver(false);
+            }
+        });
+
+        fileElem.addEventListener('change', (e) => {
+            let files = e.target.files;
+            onFileDragDropComplete(files);
+            e.target.value = '';
+        });
+    }
+}

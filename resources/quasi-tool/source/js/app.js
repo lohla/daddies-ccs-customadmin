@@ -8,8 +8,15 @@
 export const app = {
     allowRotateOnTouch: false,
     allowScaleOnTouch: true,
+    config: {},
+    enums: {},
+    data: {},
     main : null,
+    artboard: null,
     router : null,
     itemsCollection : null,
+    tabsCollection: null,
+    zoomView: null,
+    toolPopup: null,
     fontApiKey : 'AIzaSyDVr3RCi9Nuw9eStgkfBpZqtY074C5iYRM'
 };
