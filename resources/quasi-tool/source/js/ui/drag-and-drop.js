@@ -25,10 +25,6 @@ export class DragAndDrop {
         return "bct_drag_end";
     }
 
-    static get DROPZONE_ACTIVE_CLASS_NAME() {
-        return "bct_dropzone_active";
-    }
-
     static get DEFAULT_CONFIG() {
         return {
             dropzone: null,
@@ -40,12 +36,13 @@ export class DragAndDrop {
                 ghostElement: DragAndDrop.GHOST_CLASS_NAME,
                 dragStart: DragAndDrop.DRAG_START_CLASS_NAME,
                 dragProgress: DragAndDrop.DRAG_PROGRESS_CLASS_NAME,
-                dragEnd: DragAndDrop.DRAG_END_CLASS_NAME,
-                dropzoneActive: DragAndDrop.DROPZONE_ACTIVE_CLASS_NAME
+                dragEnd: DragAndDrop.DRAG_END_CLASS_NAME
             },
-            onDrop: () => {},
-            onDropOutside: () => {},
-            onClick: () => {}
+            onDrop: (event, element, dropzone, coords, ghostElem) => {},
+            onDropOutside: (event, element, coords, ghostElem) => {},
+            onClick: (event, element) => {},
+            onDropzoneEnter: (dropzone) => {},
+            onDropzoneExit: (dropzone) => {}
         };
     }
 
@@ -67,25 +64,31 @@ export class DragAndDrop {
      *
      * @param {Array} config.classes CSS-classes added to the element and drop zone
      *
-     * @param {Function} config.onDrop Called when the element is dropped.
+     * @param {Function<Event, HTMLElement, HTMLElement|Konva.Node, Object, HTMLElement>} config.onDrop Called when the element is dropped.
      *
-     * @param {Function} config.onDropOutside Called when the element is dropped outside drop zone.
+     * @param {Function<Event, HTMLElement, Object, HTMLElement>} config.onDropOutside Called when the element is dropped outside drop zone.
      *
-     * @param {Function} config.onClick Called when the element is clicked.
+     * @param {Function<Event, HTMLElement>} config.onClick Called when the element is clicked.
+     *
+     * @param {Function<HTMLElement|Konva.Node>} config.onDropzoneEnter Called when the element is dragged over dropzone.
+     *
+     * @param {Function<HTMLElement|Konva.Node>} config.onDropzoneExit Called when the element is dragged out from dropzone.
      */
     constructor(elem, config) {
         const options = Object.assign(DragAndDrop.DEFAULT_CONFIG, config);
 
         this.element = elem;
         this.dropzone = typeof (options.dropzone) === 'string'
-            ? elem.querySelector(options.dropzone) : options.dropzone;
+            ? elem.querySelectorAll(options.dropzone) : options.dropzone;
         this.container = typeof (options.container) === 'string'
             ? elem.querySelector(options.container) : options.container;
         this.classes = options.classes;
         this.callbacks = {
             onDrop: options.onDrop,
             onDropOutside: options.onDropOutside,
-            onClick: options.onClick
+            onClick: options.onClick,
+            onDropzoneEnter: options.onDropzoneEnter,
+            onDropzoneExit: options.onDropzoneExit
         };
 
         let draggableElem = null;
@@ -98,6 +101,7 @@ export class DragAndDrop {
         this._isMouseDowned = false;
         this._ghostElem = null;
         this._lastCoords = { x: 0, y: 0 };
+        this._activeDropzone = null;
 
         this._setup();
     }
@@ -106,7 +110,7 @@ export class DragAndDrop {
         this.element.classList.add(this.classes.element);
 
         if (this.dropzone && this.classes.dropzone) {
-            this.dropzone.classList.add(this.classes.dropzone);
+            this._toggleElementClass(this.dropzone, this.classes.dropzone);
         }
 
         const isImage = this.element.tagName === 'IMG';
@@ -128,6 +132,18 @@ export class DragAndDrop {
         // Attach drag start & drag end event listeners
         this.element.addEventListener('mousedown', this._mouseDownHandler, false);
         this.element.addEventListener('mouseup', this._mouseUpHandler, false);
+    }
+
+    _toggleElementClass (element, className, remove = false) {
+        if (element instanceof HTMLElement) {
+            element.classList[remove ? 'remove' : 'add'](className);
+        } else if (element instanceof Konva.Node) {
+            element.setAttr('dragAndDropClass', remove ? '' : className)
+        } else if (element instanceof NodeList || Array.isArray(element)) {
+            Array.from(element).forEach((elem) => {
+                this._toggleElementClass(elem, className, remove);
+            });
+        }
     }
 
     _onMouseDown (event) {
@@ -162,6 +178,7 @@ export class DragAndDrop {
             this._cleanCssClasses(true);
             this.element.classList.add(this.classes.dragStart);
 
+            this._activeDropzone = null;
             this._updateDragCoords(event);
             this._createGhostElement(this._lastCoords);
         }
@@ -177,19 +194,26 @@ export class DragAndDrop {
         instance._updateDragCoords(event);
         instance._updateGhostElementPos(instance._lastCoords);
 
-        if (instance._isInsideDropzone(instance._lastCoords)) {
-            instance.dropzone.classList.add(instance.classes.dropzoneActive);
+        const activeDropzone = instance._getActiveDropzone(instance._lastCoords);
+        if (activeDropzone && this._activeDropzone !== activeDropzone) {
+            this.callbacks.onDropzoneEnter(activeDropzone);
+        } else if (!activeDropzone && this._activeDropzone) {
+            this.callbacks.onDropzoneExit(this._activeDropzone);
         }
+        this._activeDropzone = activeDropzone;
     }
 
     _onDragEnd (event) {
         this._cleanCssClasses(false);
         this.element.classList.add(this.classes.dragEnd);
 
-        if (this.dropzone && this._isInsideDropzone(this._lastCoords)) {
-            this.callbacks.onDrop(event, this.element, this._ghostElem);
+        const activeDropzone = this._getActiveDropzone(this._lastCoords);
+
+        if (activeDropzone) {
+            this.callbacks.onDropzoneExit(activeDropzone);
+            this.callbacks.onDrop(event, this.element, activeDropzone, this._lastCoords, this._ghostElem);
         } else {
-            this.callbacks.onDropOutside(event, this.element, this._ghostElem, this._lastCoords);
+            this.callbacks.onDropOutside(event, this.element, this._lastCoords, this._ghostElem);
         }
 
         this.clear();
@@ -244,11 +268,42 @@ export class DragAndDrop {
         }
     }
 
-    _isInsideDropzone (coords) {
+    _getActiveDropzone (coords) {
         if (!this.dropzone)
+            return null;
+
+        let dropzones = [];
+        if (this.dropzone instanceof HTMLElement || this.dropzone instanceof Konva.Node) {
+            dropzones = [ this.dropzone ];
+        } else if (this.dropzone instanceof NodeList) {
+            dropzones = Array.from(this.dropzone);
+        } else if (Array.isArray(this.dropzone)) {
+            dropzones = this.dropzone;
+        }
+
+        return dropzones.find((dropzone) => {
+            return this._isInsideDropzone(dropzone, coords);
+        });
+    }
+
+    _isInsideDropzone (dropzone, coords) {
+        if (!dropzone)
             return false;
 
-        const dropzonePos = this.dropzone.getBoundingClientRect();
+        let dropzonePos = null;
+        if (dropzone instanceof HTMLElement) {
+            dropzonePos = dropzone.getBoundingClientRect();
+        } else if (dropzone instanceof Konva.Node) {
+            const stage = dropzone.getStage();
+            const stagePos = stage.container().getBoundingClientRect();
+            const nodePos = dropzone.getClientRect();
+            dropzonePos = {
+                left: nodePos.x + stagePos.x,
+                top: nodePos.y + stagePos.y,
+                right: nodePos.x + stagePos.x + nodePos.width,
+                bottom: nodePos.y + stagePos.y + nodePos.height
+            };
+        }
 
         return (coords.x >= dropzonePos.left && coords.x <= dropzonePos.right
             && coords.y >= dropzonePos.top && coords.y <= dropzonePos.bottom);
@@ -258,9 +313,6 @@ export class DragAndDrop {
         this.element.classList.remove(this.classes.dragStart);
         this.element.classList.remove(this.classes.dragProgress);
         this.element.classList.remove(this.classes.dragEnd);
-        if (this.dropzone) {
-            this.dropzone.classList.remove(this.classes.dropzoneActive);
-        }
 
         if (inProgress) {
             this.element.classList.add(this.classes.dragProgress);
@@ -271,13 +323,14 @@ export class DragAndDrop {
         this._cleanCssClasses(false);
         this._removeGhostElement();
         this._lastCoords = { x: 0, y: 0 };
+        this._activeDropzone = null;
     }
 
     destroy () {
         this.clear();
         this.element.classList.remove(this.classes.element);
         if (this.dropzone && this.classes.dropzone) {
-            this.dropzone.classList.remove(this.classes.dropzone);
+            this._toggleElementClass(this.dropzone, this.classes.dropzone, true);
         }
         this._isMouseDowned = false;
 

@@ -14,10 +14,13 @@ export class ItemsLibraryView extends View {
         this.maxItemSize = options.maxItemSize;
         this.sidebarConf = Object.assign({ columnsNum: 2, showInfo: false }, options.sidebarConf);
         this.mobile = options.mobile;
-        this.dragDropElements = {
+        this.dragDropConfig = Object.assign({
+            container: app.main.el,
             dropzone: app.artboard.frontImgElem,
-            container: app.main.el
-        };
+            draggableElement: 'img',
+            onDrop: (event, elem, dropzone, coords) => this.itemDropHandler(event, elem, dropzone, coords),
+            onClick: (event, elem) => this.addItemToArtboard(elem)
+        }, options.dragDropConfig);
 
         this.events = {
             'click .bct_tile': 'itemClickHandler',
@@ -58,24 +61,14 @@ export class ItemsLibraryView extends View {
         Array.from(this.el.querySelectorAll('.itemsLibraryList > .bct_tile')).forEach(itemElem => {
             if (!this.mobile) {
                 // Init drag&drop
-                const dragDrop = new DragAndDrop(itemElem, {
-                    container: this.dragDropElements.container,
-                    dropzone: this.dragDropElements.dropzone,
-                    draggableElement: 'img',
-                    onDrop: (event, elem) => {
-                        const coords = {
-                            x: event.x,
-                            y: event.y
-                        };
-                        this.addItemToArtboard(elem, coords);
-                    },
-                    onClick: (event, elem) => {
-                        this.addItemToArtboard(elem);
-                    }
-                });
+                const dragDrop = new DragAndDrop(itemElem, this.dragDropConfig);
                 this.dragDrops.push(dragDrop);
             }
         });
+    }
+
+    itemDropHandler(event, elem, dropzone, coords) {
+        this.addItemToArtboard(elem, coords, dropzone);
     }
 
     itemClickHandler(e, target) {
@@ -86,7 +79,7 @@ export class ItemsLibraryView extends View {
         }
     }
 
-    addItemToArtboard (itemElem, coords) {
+    addItemToArtboard (itemElem, coords, dropzone) {
         const content = itemElem.dataset.content || '';
         const name = itemElem.dataset.name || 'Drag & drop item';
 
@@ -108,7 +101,7 @@ export class ItemsLibraryView extends View {
                         imgModel.set('path', content);
                         imgModel.fitToSize(maxSize);
                         if (coords) {
-                            this.setItemPosition(imgModel, coords);
+                            this.setItemPosition(imgModel, coords, dropzone);
                         } else {
                             imgModel.centerElement();
                         }
@@ -118,12 +111,12 @@ export class ItemsLibraryView extends View {
         }
     }
 
-    setItemPosition (imgModel, absoluteCoords) {
+    setItemPosition (imgModel, absoluteCoords, dropzone) {
         const container = app.artboard;
 
         // Calc drop position relative to the container
-        const containerRect = this.dragDropElements.container.getBoundingClientRect();
-        const dropzoneRect = this.dragDropElements.dropzone.getBoundingClientRect();
+        const dropzoneRect = dropzone.getBoundingClientRect();
+        const containerRect = this.dragDropConfig.container.getBoundingClientRect();
 
         const dropzonePosDiff = {
             x: containerRect.left - dropzoneRect.left,
