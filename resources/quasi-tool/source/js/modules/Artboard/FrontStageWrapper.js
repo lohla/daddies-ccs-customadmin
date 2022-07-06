@@ -1,6 +1,7 @@
 'use strict';
-import { app } from '/{{%VERSION%}}/js/app.js';
-import { BaseStageWrapper } from './BaseStageWrapper.js';
+import { app } from '/{{%VERSION%}}/js/app';
+import { BaseStageWrapper } from './BaseStageWrapper';
+import { FrontStagePlacement } from './FrontStagePlacement';
 import { Stage, Layer, Rect } from 'konva';
 
 export class FrontStageWrapper extends BaseStageWrapper {
@@ -22,10 +23,28 @@ export class FrontStageWrapper extends BaseStageWrapper {
         return stage;
     }
     initLayer () {
-        return new Layer({
-            clipFunc: (ctx) => { this.setStageShape(ctx); }
+        this.placements = {};
+        const area = this.getWorkingArea();
+
+        const layer = new Layer({
+            clipFunc: (ctx) => {
+                this.setStageShape(ctx, area);
+            }
         });
+
+        if ((area.placements || []).length) {
+            area.placements.forEach((placeConfig) => {
+                const placement = new FrontStagePlacement(placeConfig, {
+                    backgroundColor: this.fillColor
+                });
+                layer.add(placement);
+                this.placements[placeConfig.name] = placement;
+            });
+        }
+
+        return layer;
     }
+
     getWorkingArea () {
         const activeTab = app.config.tabs && app.tabsCollection ? app.tabsCollection.activeTabModel.get('name') : null;
         let obj = app.data.getWorkingArea(this.type, this.size, activeTab);
@@ -36,18 +55,8 @@ export class FrontStageWrapper extends BaseStageWrapper {
 
         return obj;
     }
-    getBackgroundShape () {
-        const area = this.getWorkingArea();
-        return new Rect({
-            x: 0,
-            y: 0,
-            fill: this.fillColor,
-            width: area.width,
-            height: area.height
-        });
-    }
-    setStageShape (ctx) {
-        const area = this.getWorkingArea();
+
+    setStageShape (ctx, area) {
         if (typeof (area.clipFunc) === 'function') {
             area.clipFunc(ctx, this);
         } else {
@@ -55,6 +64,34 @@ export class FrontStageWrapper extends BaseStageWrapper {
             ctx.fillStyle = 'rgba(0, 0, 0, 0)';
             ctx.rect(0, 0, area.width, area.height);
             ctx.fill();
+        }
+    }
+
+    getBackgroundShape () {
+        // No background for product patches
+        if (Object.keys(this.placements).length)
+            return null;
+
+        const area = this.getWorkingArea();
+        return new Rect({
+            x: 0,
+            y: 0,
+            width: area.width,
+            height: area.height,
+            fill: this.fillColor
+        });
+    }
+
+    setBackgroundColor (color) {
+        if (this.background) {
+            super.setBackgroundColor(color);
+        } else if (Object.keys(this.placements).length) {
+            // Set background color for each placement
+            Object.values(this.placements).forEach((placement) => {
+                placement.setBackgroundColor(color);
+            });
+            this.fillColor = color;
+            this.layer.batchDraw();
         }
     }
 }

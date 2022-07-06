@@ -55,44 +55,32 @@ export const PatchesData = {
                         case 'back':
                             break;
                         default:
-
                             obj = {
-                                x: 0.105 * size.width,
-                                y: 0.168 * size.height,
-                                width: 0.751 * size.width,
-                                height: 0.104 * size.height
+                                x: 0,   //0.105 * size.width,
+                                y: 0,   //0.168 * size.height,
+                                width: size.width, //0.751 * size.width,
+                                height: size.height //0.104 * size.height
                             };
 
-                            obj.layers = [
+                            obj.placements = [
                                 {
                                     name: 'left1',
                                     x: 0.105 * size.width - obj.x,
                                     y: 0.168 * size.height - obj.y,
-                                    width: 0.323 * size.width,
-                                    height: 0.104 * size.height,
+                                    width: 0.3235 * size.width,
+                                    height: 0.1045 * size.height,
                                     skew: { x: -0.05, y: 0 }
                                 }, {
                                     name: 'right1',
                                     x: 0.57 * size.width - obj.x,
                                     y: 0.168 * size.height - obj.y,
-                                    width: 0.323 * size.width,
-                                    height: 0.104 * size.height,
+                                    width: 0.3235 * size.width,
+                                    height: 0.105 * size.height,
                                     skew: { x: 0.05, y: 0 }
                                 }
                             ];
                             break;
                     };
-
-
-                    /*obj = {
-                        x: 0,
-                        y: 0,
-                        width: size.width,
-                        height: size.height
-                    }*/
-                    /*obj.clipFunc = (ctx, stage) => {
-                        this._drawPantsFrontPlaceholders(ctx, stage);
-                    }*/
                     break;
             }
         }
