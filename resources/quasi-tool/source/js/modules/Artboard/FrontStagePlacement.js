@@ -15,6 +15,7 @@ export class FrontStagePlacement extends Group {
 
         this.backgroundColor = options.backgroundColor;
         this.backgroundNode = null;
+        this.items = [];
 
         this.initBackgroundNode();
 
@@ -62,6 +63,24 @@ export class FrontStagePlacement extends Group {
     }
 
     /**
+     * Return information about the placement size and its position relative to the viewport
+     * @return {{top: *, left: *, bottom: *, right: *}}
+     */
+    getBoundingClientRect () {
+        const stage = this.getStage();
+        const stagePos = stage.container().getBoundingClientRect();
+        const nodePos = this.getClientRect();
+        return {
+            left: nodePos.x + stagePos.x,
+            top: nodePos.y + stagePos.y,
+            right: nodePos.x + stagePos.x + nodePos.width,
+            bottom: nodePos.y + stagePos.y + nodePos.height,
+            width: nodePos.width,
+            height: nodePos.height
+        };
+    }
+
+    /**
      * Highlight placeholder with dashed border
      * @param {String} color Dashed border color
      */
@@ -78,11 +97,40 @@ export class FrontStagePlacement extends Group {
     }
 
     /**
-     * Append new element to the placeholder
-     * @param {Konva.Node} element
+     * Add new element to the placeholder
+     * @param {ItemModel} item
      */
-    addElement (element) {
-        this.add(element);
+    addItem (item) {
+        this.items.push(item);
+
+        return true;
+    }
+
+    /**
+     * Remove element from the placeholder
+     * @param {ItemModel} item
+     */
+    removeItem (item) {
+        var itemToRemove = this.items.find((data) => {
+            return data.get('frontStageItem') === item.get('frontStageItem');
+        });
+        if (itemToRemove) {
+            const index = this.items.indexOf(itemToRemove);
+            if (index > -1) {
+                this.items.splice(index, 1);
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Check placement doesn't contain any items
+     * @return {boolean}
+     */
+    isEmpty () {
+        return !this.items.length;
     }
 
     /**

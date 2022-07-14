@@ -56,6 +56,19 @@ export class FrontStageWrapper extends BaseStageWrapper {
         return obj;
     }
 
+    /**
+     * Get available placements
+     * @param {boolean} emptyOnly
+     * @return {FrontStagePlacement[]}
+     */
+    getPlacements (emptyOnly = false) {
+        const placements = Object.values(this.placements || {});
+
+        return emptyOnly ?
+            placements.filter((p) => { return !p.isEmpty(); }) :
+            placements;
+    }
+
     setStageShape (ctx, area) {
         if (typeof (area.clipFunc) === 'function') {
             area.clipFunc(ctx, this);
