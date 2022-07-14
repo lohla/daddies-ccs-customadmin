@@ -8,6 +8,7 @@ import { CustomTextModel } from '/{{%VERSION%}}/js/modules/CustomText/CustomText
 import { ChangeImageModel } from '/{{%VERSION%}}/js/modules/ChangeImage/ChangeImageModel';
 import { ColorByNumberModel } from '/{{%VERSION%}}/js/modules/ColorByNumber/ColorByNumberModel';
 import { ColorByAreaModel } from '/{{%VERSION%}}/js/modules/ColorByArea/ColorByAreaModel';
+import { PatchModel } from '/{{%VERSION%}}/js/modules/Patches/PatchModel';
 
 export class ItemsCollection extends Collection {
     initialize (models, options) {
@@ -54,6 +55,11 @@ export class ItemsCollection extends Collection {
                 break;
             case app.enums.TOOL_TYPE.CHANGE_IMAGE:
                 this.renderedComponents.push(this.initChangeImage(data));
+                break;
+            case app.enums.TOOL_TYPE.PATCHES_LIBRARY:
+                if (data.path || data.src) {
+                    this.renderedComponents.push(this.initPatchModel(data.path || data.src, data));
+                }
                 break;
         }
     }
@@ -159,7 +165,7 @@ export class ItemsCollection extends Collection {
                 if (type === app.enums.TOOL_TYPE.COLOR_BY_NUMBER && area.defaultFill) {
                     area.defaultFill = null;
                 }
-                
+
                 const saved = (additionalConfig.areas || []).find(a => a.id === area.id);
                 if (saved && saved.fill) {
                     area.fill = (toolConfig.swatches || []).find(s => s.id === saved.fill);
@@ -187,7 +193,7 @@ export class ItemsCollection extends Collection {
             backStageItem : null,
             frontStageItem : null
         };
-        
+
         return {
             attributes: attributes,
             data: data,
@@ -201,7 +207,7 @@ export class ItemsCollection extends Collection {
 
         if (!model) {
             const modelData = this.getColorByAreaModelData(app.enums.TOOL_TYPE.COLOR_BY_NUMBER, app.config.tools.colorByNumber, additionalConfig);
-            
+
             model = new ColorByNumberModel(modelData.attributes, {
                 collection : this,
                 data : modelData.data,
@@ -220,7 +226,7 @@ export class ItemsCollection extends Collection {
 
         if (!model) {
             const modelData = this.getColorByAreaModelData(app.enums.TOOL_TYPE.COLOR_BY_AREA, app.config.tools.colorByArea, additionalConfig);
-            
+
             model = new ColorByAreaModel(modelData.attributes, {
                 collection : this,
                 data : modelData.data,
@@ -252,7 +258,7 @@ export class ItemsCollection extends Collection {
                 initConfig.params.offset.x = 0;
             if (initConfig.params.offset.y === null)
                 initConfig.params.offset.y = 0;
-            
+
             let items = [];
             initConfig.items.forEach((item, i) => {
                 items.push({
@@ -286,6 +292,25 @@ export class ItemsCollection extends Collection {
         return model;
     }
 
+    initPatchModel (image, additionalConfig = null) {
+        return ImageHelper.parseImage(image)
+            .then(attributes => {
+                Object.assign(attributes, {
+                    backStageItem : null,
+                    frontStageItem : null,
+                    selectedSwatch: null
+                });
+                const model = new PatchModel(attributes, {
+                    collection : this,
+                    type: additionalConfig.type,
+                    additionalConfig,
+                    navigateAfterInit: false
+                });
+
+                return this.add(model);
+            });
+    }
+
     initAdminImages (imagesConf = null) {
         (imagesConf || []).forEach((imageConf) => {
             let additionalConfig = {
@@ -317,7 +342,7 @@ export class ItemsCollection extends Collection {
                 selectedSwatch: null
             };
 
-            const imgPromise = ImageHelper.readImageFromUrl(imageConf.path).then(target => {//debugger;
+            const imgPromise = ImageHelper.readImageFromUrl(imageConf.path).then(target => {
                 attributes.image = target.result;
 
                 const model = new ImageModel(attributes, {
@@ -349,7 +374,7 @@ export class ItemsCollection extends Collection {
         if (model) {
             return model;
         }
-        
+
         const addImage = (imageConf) => {
             let additionalConfig = {
                 controlsBlockEnabled: {
@@ -365,7 +390,7 @@ export class ItemsCollection extends Collection {
             } else {
                 additionalConfig.center = true;
             }
-            
+
             const attributes = {
                 name : "Change Text image",
                 type : app.enums.TOOL_TYPE.IMAGE,
@@ -390,15 +415,15 @@ export class ItemsCollection extends Collection {
                 },
                 navigateAfterInit: false
             });
-            
+
             this.add(imageModel);
             return imageModel;
         };
-        
+
         if (config.image && config.image.path) {
             const imgModel = addImage(config.image);
         }
-        
+
         return this.initCustomText();
     }
 
@@ -481,7 +506,7 @@ export class ItemsCollection extends Collection {
 
     destroy () {
         this.backStage.stage.off('click tap');
-        
+
         super.destroy();
     }
 }

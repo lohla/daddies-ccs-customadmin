@@ -54,11 +54,11 @@ export default class PatchesUiResolver extends UiResolver {
         app.sidebarHeaderView.title = 'Premade Patches';
 
         const promises = [
-            import('/{{%VERSION%}}/js/modules/ItemsLibrary/ItemsLibraryView')
+            import('/{{%VERSION%}}/js/modules/Patches/Premade/PremedePatchesView')
         ];
 
         Promise.all(promises).then((loader) => {
-            const view = new loader[0].ItemsLibraryView({
+            const view = new loader[0].PremadePatchesView({
                 mobile: mobile,
                 items: app.config.tools.patchesLibrary.items || [],
                 sidebarConf: app.config.tools.patchesLibrary.sidebar,

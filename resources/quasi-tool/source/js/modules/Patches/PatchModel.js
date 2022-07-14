@@ -1,0 +1,147 @@
+'use strict';
+import { app } from '/{{%VERSION%}}/js/app';
+import { ItemModel } from '/{{%VERSION%}}/js/modules/Base/ItemModel';
+import { Image } from 'konva';
+
+export class PatchModel extends ItemModel {
+    initialize (options) {
+        super.initialize({
+            type: options.type || app.enums.TOOL_TYPE.CUSTOM_PATCH,
+            transformer: {
+                enabled: true,
+                config: {
+                    rotateEnabled: false,
+                    resizeEnabled: false,
+                    removeEnabled: true
+                }
+            },
+            draggable: false,
+            required: false
+        });
+
+        this.placement = options.placement || null;
+        this.additionalConfig = options.additionalConfig;
+        this.navigateAfterInit = false;
+
+        this.initialized = this.addToCanvas().then(() => {
+            this.afterInitialization();
+            return this;
+        });
+
+        return this;
+    }
+
+    /**
+     * Load patch image and add it to the canvas
+     * @returns {Promise<unknown>}
+     */
+    addToCanvas () {
+        if (!!this.additionalConfig) {
+            this.updateFromJSON(this.additionalConfig || {});
+        }
+
+        return new Promise( (resolve, reject) => {
+            if (!this.placement) {
+                console.warn('Need to select placement in order to add patch');
+                reject();
+            }
+
+            Image.fromURL(this.get('image'), (mainImage) => {
+                this.setNewItems(mainImage);
+                this.placement.addItem(this);
+
+                resolve();
+            });
+        });
+    }
+
+    /**
+     * Set Patch model attributes based on JSON-object
+     * @param config
+     */
+    updateFromJSON (config) {
+        if (config.placement) {
+            this.placement = this.collection.frontStage.getPlacements().find((p) => {
+                return p.name() === config.placement;
+            });
+        }
+
+        if (config.name) {
+            this.set('name', config.name);
+        }
+        if (config.path) {
+            this.set('path', config.path);
+        }
+    }
+
+    /**
+     * Callback fired after element is initialized and added
+     */
+    afterInitialization() {
+        this.adjustPatchPlacement();
+        this.updateStageItems();
+        this.syncElements();
+        this.redraw();
+
+        return this;
+    }
+
+    /**
+     * Update StageItems position and size to fit into placement area
+     */
+    adjustPatchPlacement() {
+        this.fitToSize(this.placement.size());
+        this.centerElement(this.placement);
+    }
+
+    /**
+     * Center Patch inside placement area
+     * @param {FrontStagePlacement} placement
+     */
+    centerElement (placement) {
+        const placementPos = placement.position();
+        const placementSize = placement.size();
+        const scaledRelativeAngledMiddlePoint = this.getScaledRelativeAngledMiddlePoint();
+        let position = {
+            x: placementPos.x + placementSize.width / 2 - scaledRelativeAngledMiddlePoint.x,
+            y: placementPos.y + placementSize.height / 2 - scaledRelativeAngledMiddlePoint.y
+        };
+        this.setPosition(position);
+    }
+
+    /**
+     * Edit element action
+     */
+    editElement () {
+        this.selectElement();
+        //super.editElement(app.router.ROUTE_PATH.ADD_IMAGE);
+    }
+
+    /**
+     * Callback fired after element is deleted
+     */
+    onDeleteElement() {
+        this.placement.removeItem(this);
+        super.onDeleteElement();
+    }
+
+    /**
+     * Converts Patch model into JSON-object
+     * @return {Object}
+     */
+    convertToJSON () {
+        let res = {
+            type: this.type,
+            name: this.get('name'),
+            placement: this.placement ? this.placement.name() : null
+        }
+
+        if (this.get('path')) { // this image is added from ItemsLibrary and already has server-side path
+            res.path = this.get('path');
+        } else {
+            res.src = this.get('image');
+        }
+
+        return res;
+    }
+}
