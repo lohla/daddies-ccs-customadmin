@@ -23,7 +23,6 @@ export class ArtboardTabsCollection extends Collection {
             this.add(new Model({
                 name: tab.name,
                 title: tab.fullTitle,
-                preview: tab.preview || null,
                 savedData: savedData[tab.name],
                 active: false
             }, {
@@ -42,7 +41,7 @@ export class ArtboardTabsCollection extends Collection {
 
         app.main.toggleOverlay(true);
 
-        // Save current tab json & preview
+        // Save current tab json & image
         if (this.activeTabModel) {
             this.saveActiveTabData();
             this.activeTabModel.set('active', false);
@@ -61,15 +60,6 @@ export class ArtboardTabsCollection extends Collection {
     saveActiveTabData () {
         const data = app.artboard.getArtboardDataToSave();
         this.activeTabModel.set('savedData', data);
-
-        /*const tabData = app.itemsCollection.convertToJSON();
-        const tabPreview = app.artboard.convertToPreview({ width: 200, height: 200 });
-        const tabImages = app.artboard.convertToImage(false, this.activeTabModel.get('name'));
-        this.activeTabModel.set('savedData', {
-            items: tabData,
-            images: tabImages
-        });
-        this.activeTabModel.set('preview', tabPreview);*/
     }
 
     setActiveTab (tabModel) {
@@ -89,7 +79,6 @@ export class ArtboardTabsCollection extends Collection {
             return;
 
         model.set('savedData', null);
-        model.set('preview', null);
 
         if (this.activeTabModel.get('name') === model.get('name')) {
             app.itemsCollection.clear();
@@ -104,7 +93,6 @@ export class ArtboardTabsCollection extends Collection {
         const models = this.getModelsArray();
         models.forEach((model) => {
             model.set('savedData', null);
-            model.set('preview', null);
         });
 
         this.changeActiveTab(models[0].get('name'));
