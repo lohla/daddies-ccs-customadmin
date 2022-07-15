@@ -144,4 +144,20 @@ export class PatchModel extends ItemModel {
 
         return res;
     }
+
+    /**
+     * Converts Patch into result image
+     * @return {String}
+     */
+    convertToImage () {
+        const node = this.get('frontStageItem');
+        const image = node.getImage();
+        const scale = node.getAbsoluteScale();
+        const origSize = { width: image.naturalWidth, height: image.naturalHeight };
+        const pixelRatio = Math.max(origSize.width / node.width() / scale.x, origSize.height / node.height() / scale.y);
+
+        return node.toDataURL({
+            pixelRatio: pixelRatio
+        });
+    }
 }

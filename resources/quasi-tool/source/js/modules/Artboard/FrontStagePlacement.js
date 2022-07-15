@@ -1,4 +1,5 @@
 'use strict';
+import { app } from '/{{%VERSION%}}/js/app';
 import { Group, Rect } from 'konva';
 
 export class FrontStagePlacement extends Group {
@@ -134,23 +135,6 @@ export class FrontStagePlacement extends Group {
     }
 
     /**
-     * Converts placement items to the result image(s)
-     * @param {Number} pixelRatio Quality (or pixel ratio) of the result image
-     * @param {Boolean} final Flag defines artboard will be destroyed after convert
-     * @return {Array<String>}
-     */
-    convertToImage (pixelRatio, final = false) {
-        if (this.isEmpty())
-            return null;
-
-        return this.items.map((item) => {
-            return item.get('frontStageItem').toDataURL({
-                pixelRatio: pixelRatio
-            });
-        });
-    }
-
-    /**
      * Clear all placeholder elements (except background)
      */
     clear () {
@@ -161,6 +145,35 @@ export class FrontStagePlacement extends Group {
         });
         this.items = [];
         this.getLayer().batchDraw();
+    }
+
+    /**
+     * Converts placement items to the result image(s)
+     * @param {String} guid Unique identifier
+     * @param {Number} pixelRatio Quality (or pixel ratio) of the result image
+     * @param {Boolean} final Flag defines artboard will be destroyed after convert
+     * @return {Array<Object>}
+     */
+    convertToImage ( guid, pixelRatio, final = false) {
+        if (this.isEmpty())
+            return null;
+
+        const tabName = app.artboard.getActiveTabName();
+        return this.items.map((item) => {
+            let result = {
+                name: (tabName ? (tabName + '-') : '') + this.name() + '-' + guid + '.png',
+                src: ''
+            }
+            if (typeof item.convertToImage === 'function') {
+                result.src = item.convertToImage();
+            } else {
+                result.src = item.get('frontStageItem').toDataURL({
+                    pixelRatio: pixelRatio
+                });
+            }
+
+            return result;
+        });
     }
 
     /**

@@ -203,12 +203,21 @@ export class Artboard extends Abstract {
     }
 
     /**
+     * Get active tab name
+     * @return {String|null}
+     */
+    getActiveTabName () {
+        return app.config.tabs && app.tabsCollection ?
+            app.tabsCollection.activeTabModel.get('name') :
+            null
+    }
+
+    /**
      * Get data to be saved
      * @return {{images: (Array<String>), items: Object}}
      */
     getArtboardDataToSave () {
         const data = app.itemsCollection.convertToJSON();
-        //const tabPreview = app.artboard.convertToPreview({ width: 200, height: 200 });
         const images = app.artboard.convertToImage(false);
 
         return {
@@ -295,21 +304,12 @@ export class Artboard extends Abstract {
 
         const placements = this.frontStage.getPlacements();
         if (placements.length) {
-            const tabName = app.config.tabs && app.tabsCollection ? app.tabsCollection.activeTabModel.get('name') : null;
             placements.forEach((placement) => {
                 if (placement.isEmpty())
                     return;
 
-                if (typeof(result) !== 'object' || !result)
-                    result = {};
-
-                const images = placement.convertToImage(pixelRatio, final);
-                result = result.concat(images.map((img) => {
-                    return {
-                        name: (tabName ? (tabName + '-') : '') + placement.name() + '-' + guid + '.png',
-                        src: img
-                    }
-                }));
+                const images = placement.convertToImage(guid, pixelRatio, final);
+                result = result.concat(images);
             });
         } else {
             const area = this.frontStage.getWorkingArea();
