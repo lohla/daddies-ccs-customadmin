@@ -159,6 +159,7 @@ export class FrontStagePlacement extends Group {
                 child.destroy();
             }
         });
+        this.items = [];
         this.getLayer().batchDraw();
     }
 

@@ -59,29 +59,25 @@ export class ArtboardTabsCollection extends Collection {
     }
 
     saveActiveTabData () {
-        const tabData = app.itemsCollection.convertToJSON();
+        const data = app.artboard.getArtboardDataToSave();
+        this.activeTabModel.set('savedData', data);
+
+        /*const tabData = app.itemsCollection.convertToJSON();
         const tabPreview = app.artboard.convertToPreview({ width: 200, height: 200 });
         const tabImages = app.artboard.convertToImage(false, this.activeTabModel.get('name'));
         this.activeTabModel.set('savedData', {
             items: tabData,
             images: tabImages
         });
-        this.activeTabModel.set('preview', tabPreview);
+        this.activeTabModel.set('preview', tabPreview);*/
     }
 
     setActiveTab (tabModel) {
-        // clear artboard
-        app.itemsCollection.clear();
-
-        // refresh artboard view based on new tab
-        this.activeTabModel = tabModel;
-        app.artboard.refreshArtboardFrontBack();
-
-        // restore new tab data
         const newData = tabModel.get('savedData');
-        if (newData && newData.items && (newData.items || []).length) {
-            app.itemsCollection.restoreSavedData(newData.items);
-        }
+
+        app.artboard.changeArtboardScreenView(() => {
+            this.activeTabModel = tabModel;
+        }, newData);
 
         // set new tab active
         tabModel.set('active', true);

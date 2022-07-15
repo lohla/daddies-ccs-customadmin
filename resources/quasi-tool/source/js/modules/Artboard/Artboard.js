@@ -202,6 +202,40 @@ export class Artboard extends Abstract {
         this.trigger('background:cleared', colorData);
     }
 
+    /**
+     * Get data to be saved
+     * @return {{images: (Array<String>), items: Object}}
+     */
+    getArtboardDataToSave () {
+        const data = app.itemsCollection.convertToJSON();
+        //const tabPreview = app.artboard.convertToPreview({ width: 200, height: 200 });
+        const images = app.artboard.convertToImage(false);
+
+        return {
+            items: data,
+            images: images
+        };
+    }
+
+    /**
+     * Change Main screen view - used for Tabs and Patches
+     * @param {Function} changeScreenAction Callback which sets new screen parameters
+     * @param {Object|null} newData Data to be loaded on the new screen
+     */
+    changeArtboardScreenView (changeScreenAction, newData = null) {
+        // clear artboard
+        app.itemsCollection.clear();
+
+        // refresh artboard view
+        changeScreenAction();
+        app.artboard.refreshArtboardFrontBack();
+
+        // restore new tab data
+        if (newData && newData.items && (newData.items || []).length) {
+            app.itemsCollection.restoreSavedData(newData.items);
+        }
+    }
+
     getAbsolutePixelRatio () {
         const sizeOrig = app.enums.STAGE[this.type].SIZE_ORIG;
         const sizeInit = app.enums.STAGE[this.type].SIZE_INIT;
@@ -222,10 +256,9 @@ export class Artboard extends Abstract {
     /**
      * Converts artboard to the result image(s)
      * @param {Boolean} final Flag defines artboard will be destroyed after convert
-     * @param {String|null} tabName Tab name
      * @return {Array<String>}
      */
-    convertToImage (final = false, tabName = null) {
+    convertToImage (final = false) {
         const initDir = this.direction;
         const initZoom = this.zoom;
         const initBg = this.background.hex;
@@ -257,10 +290,12 @@ export class Artboard extends Abstract {
 
         // convert to image
         const pixelRatio = this.getPixelRatio();
+        const guid = uuid();
         let result = [];
 
         const placements = this.frontStage.getPlacements();
         if (placements.length) {
+            const tabName = app.config.tabs && app.tabsCollection ? app.tabsCollection.activeTabModel.get('name') : null;
             placements.forEach((placement) => {
                 if (placement.isEmpty())
                     return;
@@ -271,7 +306,7 @@ export class Artboard extends Abstract {
                 const images = placement.convertToImage(pixelRatio, final);
                 result = result.concat(images.map((img) => {
                     return {
-                        name: (tabName ? (tabName + '-') : '') + placement.name() + '-' + uuid() + '.png',
+                        name: (tabName ? (tabName + '-') : '') + placement.name() + '-' + guid + '.png',
                         src: img
                     }
                 }));
@@ -286,7 +321,7 @@ export class Artboard extends Abstract {
                 pixelRatio: pixelRatio
             });
             result.push({
-                name: uuid() + '.png',
+                name: guid + '.png',
                 src: img
             });
         }

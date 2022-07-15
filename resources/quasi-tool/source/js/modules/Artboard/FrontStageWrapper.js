@@ -107,4 +107,15 @@ export class FrontStageWrapper extends BaseStageWrapper {
             this.layer.batchDraw();
         }
     }
+
+    clear () {
+        const placements = this.getPlacements();
+        if (placements.length) {
+            placements.forEach((placement) => {
+                placement.clear();
+            });
+        }
+
+        super.clear();
+    }
 }
