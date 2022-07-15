@@ -41,6 +41,8 @@ export class ItemModel extends Model {
         if (this.collection) {
             this.collection.remove(this);
         }
+
+        this.onDeleteElement();
     }
 
     destroyItems() {
@@ -197,7 +199,7 @@ export class ItemModel extends Model {
         if (this.transformer.enabled) {
             const transformer1 = new Transformer({
                 node: this.get('backStageItem'),
-                addTo: this.collection.backStage.layer,
+                addTo: this.get('backStageItem').getLayer(),
                 draggable: this.draggable,
                 rotateEnabled: this.transformer.config.rotateEnabled,
                 resizeEnabled: this.transformer.config.resizeEnabled,
@@ -205,7 +207,7 @@ export class ItemModel extends Model {
             });
             const transformer2 = new Transformer({
                 node: this.get('frontStageItem'),
-                addTo: this.collection.frontStage.layer,
+                addTo: this.get('frontStageItem').getLayer(),
                 doNotListen: true,
                 draggable: this.draggable,
                 rotateEnabled: this.transformer.config.rotateEnabled,
@@ -215,7 +217,6 @@ export class ItemModel extends Model {
             this.listenTo(transformer1, 'delete', () => {
                 this.collection.removeTransformers();
                 this.deleteElement();
-                this.onDeleteElement();
                 //app.itemsCollection.redrawCanvas();
             });
             this.listenTo(transformer1, 'customDestroy', () => {

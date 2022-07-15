@@ -4,7 +4,6 @@ import { Artboard } from '/{{%VERSION%}}/js/modules/Artboard/Artboard';
 import { ItemModel } from '/{{%VERSION%}}/js/modules/Base/ItemModel';
 import { ItemsCollection } from '/{{%VERSION%}}/js/modules/Base/ItemsCollection';
 import { ArtboardTabsCollection } from "/{{%VERSION%}}/js/modules/ArtboardTabs/ArtboardTabsCollection";
-import uuid from 'uuid';
 import mainStyle from '/{{%VERSION%}}/design/styles/main.scss';
 
 export class Main {
@@ -87,7 +86,7 @@ export class Main {
         app.data = data;
         app.enums = data.enums;
         app.main = this;
-        app.export = this.export;
+        //app.export = this.export;
 
         /**
          * Konva canvas initializing
@@ -238,10 +237,7 @@ export class Main {
         } else {
             data = [{
                 tab: null,
-                image: {
-                    src: app.artboard.convertToImage(true),
-                    name: uuid() + '.png'
-                },
+                images: app.artboard.convertToImage(true),
                 model: {
                     background: app.artboard.frontStage.fillColor,
                     items: app.itemsCollection.convertToJSON()

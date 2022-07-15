@@ -61,13 +61,10 @@ export class ArtboardTabsCollection extends Collection {
     saveActiveTabData () {
         const tabData = app.itemsCollection.convertToJSON();
         const tabPreview = app.artboard.convertToPreview({ width: 200, height: 200 });
-        const tabImage = app.artboard.convertToImage();
+        const tabImages = app.artboard.convertToImage(false, this.activeTabModel.get('name'));
         this.activeTabModel.set('savedData', {
             items: tabData,
-            image: {
-                src: tabImage,
-                name: uuid() + '.png'
-            }
+            images: tabImages
         });
         this.activeTabModel.set('preview', tabPreview);
     }
@@ -142,7 +139,7 @@ export class ArtboardTabsCollection extends Collection {
                     name: model.get('name'),
                     title: model.get('title')
                 },
-                image: savedData.image,
+                images: savedData.images,
                 model: {
                     items: savedData.items
                 }

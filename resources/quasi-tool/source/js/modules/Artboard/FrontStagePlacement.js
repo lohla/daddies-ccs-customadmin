@@ -134,6 +134,23 @@ export class FrontStagePlacement extends Group {
     }
 
     /**
+     * Converts placement items to the result image(s)
+     * @param {Number} pixelRatio Quality (or pixel ratio) of the result image
+     * @param {Boolean} final Flag defines artboard will be destroyed after convert
+     * @return {Array<String>}
+     */
+    convertToImage (pixelRatio, final = false) {
+        if (this.isEmpty())
+            return null;
+
+        return this.items.map((item) => {
+            return item.get('frontStageItem').toDataURL({
+                pixelRatio: pixelRatio
+            });
+        });
+    }
+
+    /**
      * Clear all placeholder elements (except background)
      */
     clear () {

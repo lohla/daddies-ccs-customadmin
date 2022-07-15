@@ -5,6 +5,7 @@ import { BackStageWrapper } from '/{{%VERSION%}}/js/modules/Artboard/BackStageWr
 import { FrontStageWrapper } from '/{{%VERSION%}}/js/modules/Artboard/FrontStageWrapper.js';
 import { BaseHelper } from '/{{%VERSION%}}/js/modules/Base/Helper.js';
 import { throttle } from 'underscore';
+import uuid from "uuid";
 
 import Hammer from '/{{%VERSION%}}/lib/hammer-konva.js';
 import Konva from 'konva/konva';
@@ -218,7 +219,13 @@ export class Artboard extends Abstract {
         return Math.max(pixelRatioW, pixelRatioH);
     }
 
-    convertToImage (final = false) {
+    /**
+     * Converts artboard to the result image(s)
+     * @param {Boolean} final Flag defines artboard will be destroyed after convert
+     * @param {String|null} tabName Tab name
+     * @return {Array<String>}
+     */
+    convertToImage (final = false, tabName = null) {
         const initDir = this.direction;
         const initZoom = this.zoom;
         const initBg = this.background.hex;
@@ -249,14 +256,40 @@ export class Artboard extends Abstract {
         });
 
         // convert to image
-        const area = this.frontStage.getWorkingArea();
-        const res = this.frontStage.stage.toDataURL({
-            x: area.x * this.zoom,
-            y: area.y * this.zoom,
-            width: area.width * this.zoom,
-            height: area.height * this.zoom,
-            pixelRatio: this.getPixelRatio()
-        });
+        const pixelRatio = this.getPixelRatio();
+        let result = [];
+
+        const placements = this.frontStage.getPlacements();
+        if (placements.length) {
+            placements.forEach((placement) => {
+                if (placement.isEmpty())
+                    return;
+
+                if (typeof(result) !== 'object' || !result)
+                    result = {};
+
+                const images = placement.convertToImage(pixelRatio, final);
+                result = result.concat(images.map((img) => {
+                    return {
+                        name: (tabName ? (tabName + '-') : '') + placement.name() + '-' + uuid() + '.png',
+                        src: img
+                    }
+                }));
+            });
+        } else {
+            const area = this.frontStage.getWorkingArea();
+            const img = this.frontStage.stage.toDataURL({
+                x: area.x * this.zoom,
+                y: area.y * this.zoom,
+                width: area.width * this.zoom,
+                height: area.height * this.zoom,
+                pixelRatio: pixelRatio
+            });
+            result.push({
+                name: uuid() + '.png',
+                src: img
+            });
+        }
 
         if (!final) {
             if (initDir !== this.direction) {
@@ -276,7 +309,7 @@ export class Artboard extends Abstract {
             }
         }
 
-        return res;
+        return result;
     }
 
     convertToPreview (previewSize) {
