@@ -434,7 +434,7 @@ export class ItemsCollection extends Collection {
             app.artboard.trigger('destroyPinch');
 
             if(app.router.currentRoute !== app.router.ROUTE_PATH.MAIN) {
-                app.router.navigate(app.router.ROUTE_PATH.MAIN);
+                app.main.navigateHome();
             }
         }
     }

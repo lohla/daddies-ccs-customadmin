@@ -182,7 +182,7 @@ export class ItemsLibraryView extends View {
     }
 
     done () {
-        app.router.navigate(app.router.ROUTE_PATH.MAIN);
+        app.main.navigateHome();
     }
 
     remove () {

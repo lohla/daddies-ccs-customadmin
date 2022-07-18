@@ -62,7 +62,7 @@ export class AddImageMobileView extends ImageControlsView {
         app.sidebarHeaderView.title = 'Fitting';
     }
     back () {
-        app.router.navigate(app.router.ROUTE_PATH.MAIN);
+        app.main.navigateHome();
     }
     remove () {
         this.model.off('done', this.render);

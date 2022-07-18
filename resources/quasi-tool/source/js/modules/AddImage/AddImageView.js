@@ -59,7 +59,7 @@ export class AddImageView extends ImageControlsView {
     }
 
     navigateHome () {
-        app.router.navigate(app.router.ROUTE_PATH.MAIN);
+        app.main.navigateHome();
     }
     refreshBoardView () {
         app.main.refreshBoardView();

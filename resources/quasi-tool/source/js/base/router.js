@@ -36,4 +36,8 @@ export default class AppRouter extends Router {
             }
         }
     }
+
+    navigateHome () {
+        this.navigate(app.router.ROUTE_PATH.MAIN);
+    }
 }

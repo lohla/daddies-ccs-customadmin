@@ -45,7 +45,7 @@ export class AddTextView extends View {
     }
 
     navigateHome () {
-        app.router.navigate(app.router.ROUTE_PATH.MAIN);
+        app.main.navigateHome();
     }
 
     getElementBySelector(selector) {

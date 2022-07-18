@@ -52,6 +52,6 @@ export class CustomBackgroundSelectorMobileView extends CustomBackgroundSelector
      * Close tool from edit mode
      */
     back() {
-        app.router.navigate(app.router.ROUTE_PATH.MAIN);
+        app.main.navigateHome();
     }
 }
