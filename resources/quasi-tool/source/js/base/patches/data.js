@@ -1,10 +1,12 @@
 'use strict';
+import { app } from "/{{%VERSION%}}/js/app";
 import { BaseData } from '/{{%VERSION%}}/js/base/data';
 
 export const PatchesData = {
     enums: BaseData.mergeDeep({
         TYPE: {
-            PANTS_FRONT_BACK: 'PANTS-FRONT-BACK'
+            PANTS_FRONT_BACK: 'PANTS-FRONT-BACK',
+            PATCH: 'PATCH'
         },
         STAGE: {
             'PANTS-FRONT-BACK': {
@@ -13,18 +15,33 @@ export const PatchesData = {
                     height: 6150
                 },
                 SIZE_INIT: {
-                    width: 220,
-                    height: 6150 / (2736 / 220)
+                    width: 285,
+                    height: 6150 / (2736 / 285)
                 },
                 ZOOM: {
-                    min: 0.8,
-                    max: 5
+                    min: 0.6,
+                    max: 4
+                }
+            },
+            'PATCH': {
+                SIZE_ORIG: {
+                    width: 625,
+                    height: 625
+                },
+                SIZE_INIT: {
+                    width: 625,
+                    height: 625
+                },
+                ZOOM: {
+                    min: 0.6,
+                    max: 4
                 }
             }
         },
-        SCREEN_TYPE: {
-            DEFAULT: 'default',
-            PATCH: 'patch'
+        STAGE_SHAPE_TYPE: {
+            CIRCLE: 'circle',
+            SQUARE: 'square',
+            RECTANGLE: 'rectangle'
         },
         TOOL_TYPE: {
             CUSTOM_PATCH: 'customPatch',
@@ -41,47 +58,108 @@ export const PatchesData = {
      * @return {Object|Array}
      */
     getWorkingArea (type, size, ...args) {
-        let obj;
+        let obj = {
+            x: 0,
+            y: 0,
+            width: size.width,
+            height: size.height
+        };
+        const activeTab = args.length ? args.shift() : null;
 
-        const screen = args.length > 1 ? args[1] : null;
-        if (screen === this.enums.SCREEN_TYPE.PATCH) {
-            const model = args.length > 2 ? args[2] : null;
-        } else {
-            const activeTab = args.length ? args.shift() : null;
+        switch (type) {
+            case this.enums.TYPE.PANTS_FRONT_BACK:
+                switch (activeTab) {
+                    case 'back':
+                        obj.placements = [
+                            {
+                                name: 'left-1',
+                                x: 0.092 * size.width - obj.x,
+                                y: 0.284 * size.height - obj.y,
+                                width: 0.3235 * size.width,
+                                height: 0.1045 * size.height,
+                                skew: { x: -0.05, y: 0 }
+                            }, {
+                                name: 'right-1',
+                                x: 0.583 * size.width - obj.x,
+                                y: 0.284 * size.height - obj.y,
+                                width: 0.3235 * size.width,
+                                height: 0.105 * size.height,
+                                skew: { x: 0.05, y: 0 }
+                            }
+                        ];
+                        break;
+                    default:
+                        obj.placements = [
+                            {
+                                name: 'right-1',
+                                x: 0.105 * size.width - obj.x,
+                                y: 0.168 * size.height - obj.y,
+                                width: 0.3235 * size.width,
+                                height: 0.1045 * size.height,
+                                skew: { x: -0.05, y: 0 }
+                            }, {
+                                name: 'left-1',
+                                x: 0.57 * size.width - obj.x,
+                                y: 0.168 * size.height - obj.y,
+                                width: 0.3235 * size.width,
+                                height: 0.105 * size.height,
+                                skew: { x: 0.05, y: 0 }
+                            }
+                        ];
+                        break;
+                };
+                break;
 
-            switch (type) {
-                case this.enums.TYPE.PANTS_FRONT_BACK:
-                    switch (activeTab) {
-                        case 'back':
+            case this.enums.TYPE.PATCH: {
+                // activeTab represents stage shape for this type
+                switch (activeTab) {
+                    case this.enums.STAGE_SHAPE_TYPE.RECTANGLE:
+                        // 600 x 375
+                        obj = {
+                            x: (1 - 0.96) / 2 * size.width,
+                            y: (1 - 0.6) / 2 * size.height,
+                            width: 0.96 * size.width,
+                            height: 0.6 * size.height
+                        }
+                        break;
+                    case this.enums.STAGE_SHAPE_TYPE.SQUARE:
+                    case this.enums.STAGE_SHAPE_TYPE.CIRCLE:
+                    default:
+                        // 450x450
+                        obj = {
+                            x: (1 - 0.72) / 2 * size.width,
+                            y: (1 - 0.72) / 2 * size.height,
+                            width: 0.72 * size.width,
+                            height: 0.72 * size.height
+                        }
+                        break;
+                }
+                obj.clipFunc = (ctx, stage) => {
+                    const stageSize = stage.size;
+                    const shape = app.main.getActiveTabName();
+
+                    ctx.strokeStyle = 'rgba(0, 0, 0, 0)';
+                    ctx.beginPath();
+
+                    switch (shape) {
+                        case this.enums.STAGE_SHAPE_TYPE.SQUARE:
+                        case this.enums.STAGE_SHAPE_TYPE.RECTANGLE:
+                            ctx.rect(0, 0, stageSize.width, stageSize.height);
                             break;
+                        case this.enums.STAGE_SHAPE_TYPE.CIRCLE:
                         default:
-                            obj = {
-                                x: 0,   //0.105 * size.width,
-                                y: 0,   //0.168 * size.height,
-                                width: size.width, //0.751 * size.width,
-                                height: size.height //0.104 * size.height
-                            };
-
-                            obj.placements = [
-                                {
-                                    name: 'left1',
-                                    x: 0.105 * size.width - obj.x,
-                                    y: 0.168 * size.height - obj.y,
-                                    width: 0.3235 * size.width,
-                                    height: 0.1045 * size.height,
-                                    skew: { x: -0.05, y: 0 }
-                                }, {
-                                    name: 'right1',
-                                    x: 0.57 * size.width - obj.x,
-                                    y: 0.168 * size.height - obj.y,
-                                    width: 0.3235 * size.width,
-                                    height: 0.105 * size.height,
-                                    skew: { x: 0.05, y: 0 }
-                                }
-                            ];
+                            // 450x450
+                            const radius = Math.min(0.72 * stageSize.width, 0.72 * stageSize.height) / 2;
+                            const cx = 0.72 * stageSize.width / 2;
+                            const cy = 0.72 * stageSize.height / 2;
+                            ctx.arc(cx, cy, radius, 0, 2 * Math.PI, false);
                             break;
-                    };
-                    break;
+                    }
+
+                    ctx.stroke();
+                };
+
+                break;
             }
         }
 
@@ -109,37 +187,20 @@ export const PatchesData = {
                         break;
                 }
                 break;
+            case this.enums.TYPE.PATCH:
+                backImg = "url(\"data:image/svg+xml,%3Csvg version='1.0' encoding='UTF-8' xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600' %3E%3Ccircle cx='300' cy='300' r='220' fill='" + encodeURIComponent(color) + "' stroke-width='8' stroke='%23000'/%3E%3C/svg%3E\")";
+
+                switch (activeTab) {
+                    case this.enums.STAGE_SHAPE_TYPE.SQUARE:
+                        backImg = "url(\"data:image/svg+xml,%3Csvg version='1.0' encoding='UTF-8' xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600' %3E%3Crect x='80' y='80' width='440' height='440' fill='" + encodeURIComponent(color) + "' stroke-width='8' stroke='%23000'/%3E%3C/svg%3E\")";
+                        break;
+                    case this.enums.STAGE_SHAPE_TYPE.RECTANGLE:
+                        backImg = "url(\"data:image/svg+xml,%3Csvg version='1.0' encoding='UTF-8' xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600' %3E%3Crect x='8' y='116' width='584' height='368' fill='" + encodeURIComponent(color) + "' stroke-width='8' stroke='%23000'/%3E%3C/svg%3E\")";
+                        break;
+                }
+                break;
         }
 
         return backImg;
-    },
-
-    /**
-     * Skateboard clip function
-     * @param {CanvasRenderingContext2D} ctx
-     * @param {BaseStageWrapper} stage
-     */
-    _drawPantsFrontPlaceholders (ctx, stage) {
-        const size = stage.size; //2736 x 6150
-
-        ctx.strokeStyle = 'rgba(0, 0, 0, 0.5)';
-        ctx.beginPath();
-
-        // left 1
-        ctx.moveTo(0.1 * size.width, 0.168 * size.height);
-        ctx.lineTo(0.435 * size.width, 0.168 * size.height);
-        ctx.lineTo(0.42 * size.width, 0.275 * size.height);
-        ctx.lineTo(0.085 * size.width, 0.275 * size.height);
-        ctx.lineTo(0.1 * size.width, 0.168 * size.height);
-        ctx.stroke();
-
-        // right 1
-        ctx.moveTo(0.567 * size.width, 0.168 * size.height);
-        ctx.lineTo(0.895 * size.width, 0.168 * size.height);
-        ctx.lineTo(0.91 * size.width, 0.275 * size.height);
-        ctx.lineTo(0.58 * size.width, 0.275 * size.height);
-        ctx.lineTo(0.567 * size.width, 0.168 * size.height);
-        ctx.stroke();
-
     }
 }
