@@ -115,6 +115,21 @@
         }
     }
 
+    // Artboard Direction
+    .ArtboardShapeOpts {
+        display: flex;
+        align-items: center;
+        justify-content: stretch;
+        padding: 0 1em;
+
+        .shape-option {
+            flex-basis: 33.333%;
+            display: flex;
+            align-items: center;
+            line-height: 1;
+        }
+    }
+
     // Layers
     .LayersView {
         .bct_canvas_tool_icon {
@@ -487,6 +502,28 @@
             }
         }
 
+        // Artboard Shape
+        .ArtboardShapeOpts {
+            padding: 0 0.5em 1em 0.5em;
+
+            .shape-option {
+                justify-content: center;
+                margin: 0.75em 0.5em;
+                padding: 0.75em;
+                border: 1px solid $white;
+                border-radius: 2em;
+
+                &.selected {
+                    background-color: $white;
+                    color: $steel-gray;
+                }
+
+                & > span {
+                    display: none;
+                }
+            }
+        }
+
         // Layers
         .LayersView {
             .bct_canvas_tool_icon {
@@ -574,7 +611,7 @@
     .CustomizationTool {
         .bct_canvas_tools_wrap {
 
-            // Zoom | Direction | Layers
+            // Zoom | Direction | Shape | Layers
             &.bct_main_canvas_tools {
                 top: 0;
                 right: $sidebar-width;
@@ -689,8 +726,44 @@
                     color: $white;
                 }
             }
+        }
 
+        // Artboard Shape
+        .ArtboardShapeOpts {
+            .shape-option {
+                padding: 1em 0;
+                color: $aged-gray;
 
+                & > span {
+                    width: 1em;
+                    height: 1em;
+                    margin: 0 0.5em;
+                    background-color: $aged-gray;
+                    line-height: 1em;
+
+                    &.shape-icon-circle {
+                        border-radius: 50%;
+                    }
+                    &.shape-icon-rectangle {
+                        width: 1.5em;
+                    }
+                }
+
+                &:first-child {
+                    & > span {
+                        margin-left: 0;
+                    }
+                }
+
+                &.selected {
+                    background: transparent;
+                    color: $white;
+
+                    & > span {
+                        background-color: $white;
+                    }
+                }
+            }
         }
 
         // Faq
