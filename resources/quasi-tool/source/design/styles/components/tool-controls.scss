@@ -46,6 +46,18 @@
                 content: $icon-add-items;
             }
 
+            &.bct_customPatch_tool:before {
+                content: $icon-plus-squared;
+            }
+
+            &.bct_customEmbroidery_tool:before {
+                content: $icon-embroidery;
+            }
+
+            &.bct_patchesLibrary_tool:before {
+                content: $icon-premade;
+            }
+
             &.bct_backgroundColor_tool:before {
                 content: $icon-color-fill;
             }
