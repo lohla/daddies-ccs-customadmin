@@ -228,11 +228,9 @@ export class ToolInstancePopup extends Abstract {
             this.itemsCollection = null;
         }
         if (this.frontStage && this.backStage) {
-            this.frontStage.stage.destroy();
-            this.frontStage.layer.destroy();
+            this.frontStage.destroy();
             this.frontStage = null;
-            this.backStage.stage.destroy();
-            this.backStage.layer.destroy();
+            this.backStage.destroy();
             this.backStage = null;
         }
 

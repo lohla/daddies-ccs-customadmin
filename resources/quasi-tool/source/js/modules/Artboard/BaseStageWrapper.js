@@ -11,7 +11,7 @@ export class BaseStageWrapper extends Abstract {
         this.size = options.size;
         this.defaultFillColor = options.defaultFillColor || '#FFFFFF';
         this.fillColor = options.fillColor || this.defaultFillColor;
-        this.placements = {};
+        this.placements = [];
 
         this.stage = this.initStage(this.size);
         this.layer = this.initLayer();
@@ -68,5 +68,12 @@ export class BaseStageWrapper extends Abstract {
     clear () {
         this.layer.destroyChildren();
         this.layer.batchDraw();
+    }
+
+    destroy() {
+        this.stage.destroy();
+        this.layer.destroy();
+
+        super.destroy();
     }
 }

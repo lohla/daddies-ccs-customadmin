@@ -23,24 +23,16 @@ export class FrontStageWrapper extends BaseStageWrapper {
         return stage;
     }
     initLayer () {
-        this.placements = {};
-        const area = this.getWorkingArea();
+        this.placements = [];
+        const workingArea = this.getWorkingArea();
 
         const layer = new Layer({
             clipFunc: (ctx) => {
-                this.setStageShape(ctx, area);
+                this.setStageShape(ctx, workingArea);
             }
         });
 
-        if ((area.placements || []).length) {
-            area.placements.forEach((placeConfig) => {
-                const placement = new FrontStagePlacement(placeConfig, {
-                    backgroundColor: this.fillColor
-                });
-                layer.add(placement);
-                this.placements[placeConfig.name] = placement;
-            });
-        }
+        this.setPlacements(workingArea, layer);
 
         return layer;
     }
@@ -56,41 +48,28 @@ export class FrontStageWrapper extends BaseStageWrapper {
         return obj;
     }
 
-    /**
-     * Get available placements
-     * @param {boolean} emptyOnly
-     * @return {FrontStagePlacement[]}
-     */
-    getPlacements (emptyOnly = false) {
-        const placements = Object.values(this.placements || {});
-
-        return emptyOnly ?
-            placements.filter((p) => { return !p.isEmpty(); }) :
-            placements;
-    }
-
-    setStageShape (ctx, area) {
-        if (typeof (area.clipFunc) === 'function') {
-            area.clipFunc(ctx, this);
+    setStageShape (ctx, workingArea) {
+        if (typeof (workingArea.clipFunc) === 'function') {
+            workingArea.clipFunc(ctx, this);
         } else {
             // Draw full working area size clip path
             ctx.fillStyle = 'rgba(0, 0, 0, 0)';
-            ctx.rect(0, 0, area.width, area.height);
+            ctx.rect(0, 0, workingArea.width, workingArea.height);
             ctx.fill();
         }
     }
 
     getBackgroundShape () {
         // No background for product patches
-        if (Object.keys(this.placements).length)
+        if (this.placements.length)
             return null;
 
-        const area = this.getWorkingArea();
+        const workingArea = this.getWorkingArea();
         return new Rect({
             x: 0,
             y: 0,
-            width: area.width,
-            height: area.height,
+            width: workingArea.width,
+            height: workingArea.height,
             fill: this.fillColor
         });
     }
@@ -98,14 +77,65 @@ export class FrontStageWrapper extends BaseStageWrapper {
     setBackgroundColor (color) {
         if (this.background) {
             super.setBackgroundColor(color);
-        } else if (Object.keys(this.placements).length) {
+        } else if (this.placements.length) {
             // Set background color for each placement
-            Object.values(this.placements).forEach((placement) => {
+            this.placements.forEach((placement) => {
                 placement.setBackgroundColor(color);
             });
             this.fillColor = color;
             this.layer.batchDraw();
         }
+    }
+
+    /**
+     * Get available placements
+     * @param {boolean} emptyOnly
+     * @return {FrontStagePlacement[]}
+     */
+    getPlacements (emptyOnly = false) {
+        const placements = this.placements || [];
+
+        return emptyOnly ?
+            placements.filter((p) => { return p.isEmpty(); }) :
+            placements;
+    }
+
+    setPlacements (workingArea, layer) {
+        const placements = this.getPlacements();
+        debugger;
+        if (placements.length) {
+            placements.forEach((placement) => {
+                placement.destroy();
+            });
+            this.placements = [];
+        }
+
+        if ((workingArea.placements || []).length) {
+            workingArea.placements.forEach((placeConfig) => {
+                const placement = new FrontStagePlacement(placeConfig, {
+                    backgroundColor: this.fillColor
+                });
+                layer.add(placement);
+                this.placements.push(placement);
+            });
+        }
+    }
+
+    refresh () {
+        const workingArea = this.getWorkingArea();
+
+        // refresh working area background & size
+        if (this.background) {
+            this.background.size({
+                width: workingArea.width,
+                height: workingArea.height
+            });
+        }
+
+        // refresh placements
+        this.setPlacements(workingArea, this.layer);
+
+        this.trigger('refresh');
     }
 
     clear () {
@@ -117,5 +147,18 @@ export class FrontStageWrapper extends BaseStageWrapper {
         }
 
         super.clear();
+    }
+
+    destroy () {
+        const placements = this.getPlacements();
+
+        if (placements.length) {
+            placements.forEach((placement) => {
+                placement.destroy();
+            });
+            this.placements = [];
+        }
+
+        super.destroy();
     }
 }

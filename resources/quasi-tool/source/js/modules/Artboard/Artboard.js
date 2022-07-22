@@ -274,8 +274,7 @@ export class Artboard extends Abstract {
 
         // destroy backStage
         if (final) {
-            this.backStage.stage.destroy();
-            this.backStage.layer.destroy();
+            this.backStage.destroy();
             this.backStage = null;
         }
 
@@ -571,13 +570,11 @@ export class Artboard extends Abstract {
         this.destroyPinchInstance();
 
         if (this.frontStage) {
-            this.frontStage.stage.destroy();
-            this.frontStage.layer.destroy();
+            this.frontStage.destroy();
             this.frontStage = null;
         }
         if (this.backStage) {
-            this.backStage.stage.destroy();
-            this.backStage.layer.destroy();
+            this.backStage.destroy();
             this.backStage = null;
         }
 
