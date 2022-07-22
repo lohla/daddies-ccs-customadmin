@@ -53,7 +53,7 @@ export class DragAndDrop {
      *
      * @param {Object} config The configuration information for the new UiButtonsGroup.
      *
-     * @param {HTMLElement|String} config.dropzone The HTMLElement or CSS selector that specifies the
+     * @param {HTMLElement|String|Function} config.dropzone The HTMLElement or CSS selector that specifies the
      *  Drop Zone element.
      *
      * @param {HTMLElement|String} config.container The HTMLElement or CSS selector that specifies the
@@ -109,7 +109,7 @@ export class DragAndDrop {
     _setup () {
         this.element.classList.add(this.classes.element);
 
-        if (this.dropzone && this.classes.dropzone) {
+        if (this.dropzone && typeof (this.dropzone) !== 'function' && this.classes.dropzone) {
             this._toggleElementClass(this.dropzone, this.classes.dropzone);
         }
 
@@ -272,13 +272,15 @@ export class DragAndDrop {
         if (!this.dropzone)
             return null;
 
+        const dropzoneElem = typeof (this.dropzone) === 'function' ? this.dropzone() : this.dropzone;
+console.log(dropzoneElem);
         let dropzones = [];
-        if (this.dropzone instanceof HTMLElement || this.dropzone instanceof Konva.Node) {
-            dropzones = [ this.dropzone ];
-        } else if (this.dropzone instanceof NodeList) {
-            dropzones = Array.from(this.dropzone);
-        } else if (Array.isArray(this.dropzone)) {
-            dropzones = this.dropzone;
+        if (dropzoneElem instanceof HTMLElement || dropzoneElem instanceof Konva.Node) {
+            dropzones = [ dropzoneElem ];
+        } else if (dropzoneElem instanceof NodeList) {
+            dropzones = Array.from(dropzoneElem);
+        } else if (Array.isArray(dropzoneElem)) {
+            dropzones = dropzoneElem;
         }
 
         return dropzones.find((dropzone) => {
@@ -291,21 +293,11 @@ export class DragAndDrop {
             return false;
 
         let dropzonePos = null;
-        if (dropzone instanceof HTMLElement) {
+        if (typeof (dropzone.getBoundingClientRect) === 'function') {
             dropzonePos = dropzone.getBoundingClientRect();
-        } else if (dropzone instanceof Konva.Node) {
-            const stage = dropzone.getStage();
-            const stagePos = stage.container().getBoundingClientRect();
-            const nodePos = dropzone.getClientRect();
-            dropzonePos = {
-                left: nodePos.x + stagePos.x,
-                top: nodePos.y + stagePos.y,
-                right: nodePos.x + stagePos.x + nodePos.width,
-                bottom: nodePos.y + stagePos.y + nodePos.height
-            };
         }
 
-        return (coords.x >= dropzonePos.left && coords.x <= dropzonePos.right
+        return dropzonePos && (coords.x >= dropzonePos.left && coords.x <= dropzonePos.right
             && coords.y >= dropzonePos.top && coords.y <= dropzonePos.bottom);
     }
 
@@ -329,7 +321,7 @@ export class DragAndDrop {
     destroy () {
         this.clear();
         this.element.classList.remove(this.classes.element);
-        if (this.dropzone && this.classes.dropzone) {
+        if (this.dropzone && typeof (this.dropzone) !== 'function' && this.classes.dropzone) {
             this._toggleElementClass(this.dropzone, this.classes.dropzone, true);
         }
         this._isMouseDowned = false;
