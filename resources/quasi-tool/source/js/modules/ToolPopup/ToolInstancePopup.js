@@ -220,7 +220,7 @@ export class ToolInstancePopup extends Abstract {
     destroy () {
         if (this.itemsCollection) {
             if (this.itemsCollection.models.length) {
-                this.itemsCollection.at(0).deleteElement();
+                this.itemsCollection.at(0).deleteElement({ silent: true });
                 this.origToolModel = null;
             }
 

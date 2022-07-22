@@ -35,14 +35,18 @@ export class ItemModel extends Model {
         return this;
     }
 
-    deleteElement() {
+    deleteElement(options) {
        this.destroyItems();
 
         if (this.collection) {
             this.collection.remove(this);
         }
 
-        this.onDeleteElement();
+        if ((options || {}).silent) {
+            // do not execute callback
+        } else {
+            this.onDeleteElement();
+        }
     }
 
     destroyItems() {

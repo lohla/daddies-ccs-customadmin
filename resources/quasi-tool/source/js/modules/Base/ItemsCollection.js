@@ -491,7 +491,7 @@ export class ItemsCollection extends Collection {
             if(model.required) {
                 model.resetElement(true);
             } else {
-                model.deleteElement();
+                model.deleteElement({ silent: true });
             }
         });
     }
