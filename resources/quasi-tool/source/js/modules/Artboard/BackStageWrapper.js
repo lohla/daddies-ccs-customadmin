@@ -76,7 +76,7 @@ export class BackStageWrapper extends BaseStageWrapper {
     getBackgroundImageFunc () {//app.main.el.querySelector('.bct_canvas_front_img');
         return (color) => {
             const imgElem = app.main.wrappers.frontImg;
-            const activeTab = app.config.tabs && app.tabsCollection ? app.tabsCollection.activeTabModel.get('name') : null;
+            const activeTab = app.main.getActiveTabName();
 
             const backImg = app.data.getBackgroundImage(this.type, color, activeTab);
             imgElem.style.backgroundImage = backImg;

@@ -158,7 +158,7 @@ export class FrontStagePlacement extends Group {
         if (this.isEmpty())
             return null;
 
-        const tabName = app.artboard.getActiveTabName();
+        const tabName = app.main.getActiveTabName();
         return this.items.map((item) => {
             let result = {
                 name: (tabName ? (tabName + '-') : '') + this.name() + '-' + guid + '.png',
@@ -181,6 +181,10 @@ export class FrontStagePlacement extends Group {
      */
     destroy () {
         this.destroyChildren();
+        this.backgroundColor = null;
+        this.backgroundNode = null;
+        this.items = [];
+
         super.destroy();
     }
 }

@@ -6,14 +6,18 @@ import { SidebarHeaderView } from '/{{%VERSION%}}/js/modules/Sidebar/SidebarHead
 import { SidebarControlsView } from '/{{%VERSION%}}/js/modules/Sidebar/SidebarControlsView';
 
 export class UiResolver {
-    constructor (routes) {
+    /**
+     * @param {AppRouter} router
+     */
+    constructor (router) {
         const mobilePoint = app.enums.MOBILE_BREAKPOINT;
         this.mediaQueries = {
             mobile: 'only screen and (max-width: ' + mobilePoint + 'px)',
             desktop: 'only screen and (min-width: ' + (mobilePoint + 1) + 'px)'
         };
 
-        this.routePath = routes;
+        this.router = router;
+        this.routePath = router.ROUTE_PATH;
         this.handlers = this.getHandlers();
 
         this.mainToolsBox = app.main.el.querySelector('.bct_tools');
@@ -25,7 +29,12 @@ export class UiResolver {
 
     getHandlers () {
         const handlers = {};
-        handlers['/'] = this.main.bind(this);
+        handlers[this.routePath.MAIN] = this.main.bind(this);
+        handlers[this.routePath.ADD_TEXT] = this.addText.bind(this);
+        handlers[this.routePath.EDIT_TEXT] = this.editText.bind(this);
+        handlers[this.routePath.ADD_IMAGE] = this.addImage.bind(this);
+        handlers[this.routePath.ADD_ITEMS] = this.itemsLibrary.bind(this);
+        handlers[this.routePath.BACKGROUND] = this.background.bind(this);
 
         return handlers;
     }
@@ -98,7 +107,7 @@ export class UiResolver {
 
         /* Sidebar Done / Clear View */
         const sidebarControlsView = new SidebarControlsView({
-            router : app.router
+            router : this.router
         });
         nodes = app.main.el.querySelectorAll('.CanvasSidebarControlsView');
         DomHelper.replaceNodes(nodes, sidebarControlsView.el);
@@ -124,6 +133,7 @@ export class UiResolver {
 
         return this;
     }
+
     /**
      * Initialize artboard Zoom control
      * otherwise delete the control
@@ -177,7 +187,6 @@ export class UiResolver {
 
         return this;
     }
-
 
     /**
      * Initialize Layers control based on config.tools.layersList parameter
@@ -367,10 +376,127 @@ export class UiResolver {
     /*----------- HANDLERS -----------*/
     /**
      * The "home" of the tool - just a default state
+     * @param {Boolean} mobile
+     * @param {Object} config
      * */
-    main (mobile) {
-        app.sidebarHeaderView.title = app.config.admin ? app.config.admin.title : 'Customization Tools';
+    main (mobile, config) {
+        app.sidebarHeaderView.title = config.title || 'Customization Tools';
         app.itemsCollection.removeTransformers();
         DomHelper.cleanNode(this.toolsWrapper);
+    }
+
+    /**
+     * Background mobile tool
+     * @param {Boolean} mobile
+     * @param {Object} config
+     * */
+    background (mobile, config) {
+        const promises = [
+            import('/{{%VERSION%}}/js/modules/BackgroundColor/BackgroundSelectorResolverMobile'),
+        ];
+        Promise.all(promises).then((loader) => {
+            const backgroundSelector = new loader[0].BackgroundSelectorMobile({
+                type: config.type || app.enums.BACKGROUND_SELECTOR_TYPE.SIMPLE
+            });
+
+            DomHelper.cleanAppend(this.toolsWrapper, backgroundSelector.backgroundComponent.el);
+        }, console.warn.bind(console));
+    }
+
+    /**
+     * Add Text tool
+     * */
+    addText () {
+        app.sidebarHeaderView.title = 'Add Text';
+        const promises = [
+            import('/{{%VERSION%}}/js/modules/AddText/AddTextView.js')
+        ];
+
+        window.Promise.all(promises).then((loader) => {
+            const view = new loader[0].AddTextView({
+                attachedElement: app.artboard.mainElem
+            });
+            DomHelper.cleanAppend(this.toolsWrapper, view.el);
+        }, console.warn.bind(console));
+    }
+
+    /**
+     * Edit Text tool
+     * */
+    editText (mobile, model) {
+        app.sidebarHeaderView.title = 'Edit text';
+        if (mobile) {
+            const promises = [
+                import('/{{%VERSION%}}/js/modules/AddText/EditTextMobileView.js')
+            ];
+            window.Promise.all(promises).then((loader) => {
+                const mobileView = new loader[0].EditTextMobileView({
+                    model: model
+                });
+                DomHelper.cleanAppend(this.toolsWrapper, mobileView.el);
+            }, console.warn.bind(console));
+        } else {
+            const promises = [
+                import('/{{%VERSION%}}/js/modules/AddText/EditTextView.js')
+            ];
+            window.Promise.all(promises).then((loader) => {
+                const view = new loader[0].EditTextView({
+                    model: model
+                });
+                DomHelper.cleanAppend(this.toolsWrapper, view.el);
+            }, console.warn.bind(console));
+        }
+    }
+
+    /**
+     * Add/Edit Image tool
+     * */
+    addImage (mobile, model) {
+        app.sidebarHeaderView.title = 'Image Tool';
+        if (mobile) {
+            const promises = [
+                import('/{{%VERSION%}}/js/modules/AddImage/AddImageMobileView.js')
+            ];
+            window.Promise.all(promises).then((loader) => {
+                const mobileView = new loader[0].AddImageMobileView({
+                    model: model
+                });
+                DomHelper.cleanAppend(this.toolsWrapper, mobileView.el);
+                //node.appendChild(mobileView.el);
+            }, console.warn.bind(console));
+        } else {
+            const promises = [
+                import('/{{%VERSION%}}/js/modules/AddImage/AddImageView.js')
+            ];
+            window.Promise.all(promises).then((loader) => {
+                const view = new loader[0].AddImageView({
+                    model: model
+                });
+                DomHelper.cleanAppend(this.toolsWrapper, view.el);
+            }, console.warn.bind(console));
+        }
+    }
+
+    /**
+     * Items Library tool
+     * @param {Boolean} mobile
+     * @param {Object} config
+     * */
+    itemsLibrary (mobile, config) {
+        app.sidebarHeaderView.title = 'Drag & Drop Tool';
+
+        const promises = [
+            import('/{{%VERSION%}}/js/modules/ItemsLibrary/ItemsLibraryView')
+        ];
+
+        Promise.all(promises).then((loader) => {
+            const view = new loader[0].ItemsLibraryView({
+                mobile: mobile,
+                items: config.items || [],
+                sidebarConf: config.sidebar,
+                maxItemSize: config.maxItemSize
+            });
+            DomHelper.cleanAppend(this.toolsWrapper, view.el);
+        }, console.warn.bind(console));
     }
 }

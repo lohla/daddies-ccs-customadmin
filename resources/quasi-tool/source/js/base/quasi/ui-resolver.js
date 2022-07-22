@@ -7,87 +7,103 @@ export default class QuasiUiResolver extends UiResolver {
 
     getHandlers () {
         const handlers = super.getHandlers();
-        handlers[this.routePath.ADD_TEXT] = this.addText.bind(this);
-        handlers[this.routePath.EDIT_TEXT] = this.editText.bind(this);
-        handlers[this.routePath.ADD_IMAGE] = this.addImage.bind(this);
         handlers[this.routePath.CUSTOM_TEXT] = this.customText.bind(this);
-        handlers[this.routePath.ADD_ITEMS] = this.itemsLibrary.bind(this);
         handlers[this.routePath.ARTIST_SERIES] = this.artistSeries.bind(this);
         handlers[this.routePath.CHANGE_IMAGE] = this.changeImage.bind(this);
         handlers[this.routePath.COLOR_BY_NUMBER] = this.colorByNumber.bind(this);
         handlers[this.routePath.COLOR_BY_AREA] = this.colorByArea.bind(this);
-        handlers[this.routePath.BACKGROUND] = this.background.bind(this);
 
         return handlers;
     }
 
     /*----------- HANDLERS -----------*/
     /**
-     * Add/Edit Image tool
+     * The "home" of the tool - just a default state
+     * @param {Boolean} mobile
+     * @param {Object} config
      * */
-    addImage (mobile, model) {
-        if (!app.config.tools.addImage && !app.config.tools.itemsLibrary && !app.config.tools.adminImages && !app.config.tools.adminCustomText) {
-            app.router.navigate(this.routePath.MAIN);
+    main (mobile, config) {
+        const title = app.config.admin ? app.config.admin.title : 'Customization Tools';
+        super.main(mobile, { title: title });
+    }
+
+    /**
+     * Background mobile tool
+     * @param {Boolean} mobile
+     * @param {Object} config
+     * */
+    background (mobile, config) {
+        const backgroundSelector = app.config.tools.backgroundSelector;
+
+        if (!backgroundSelector || !mobile) {
+            this.router.navigateHome();
             return;
         }
 
-        app.sidebarHeaderView.title = 'Image Tool';
-        if (mobile) {
-            const promises = [
-                import('/{{%VERSION%}}/js/modules/AddImage/AddImageMobileView.js')
-            ];
-            window.Promise.all(promises).then((loader) => {
-                const mobileView = new loader[0].AddImageMobileView({
-                    model : model
-                });
-                DomHelper.cleanAppend(this.toolsWrapper, mobileView.el);
-                //node.appendChild(mobileView.el);
-            }, console.warn.bind(console));
-        } else {
-            const promises = [
-                import('/{{%VERSION%}}/js/modules/AddImage/AddImageView.js')
-            ];
-            window.Promise.all(promises).then((loader) => {
-                const view = new loader[0].AddImageView({
-                    model : model
-                });
-                DomHelper.cleanAppend(this.toolsWrapper, view.el);
-            }, console.warn.bind(console));
+        super.background(mobile, app.config.tools.backgroundSelector);
+    }
+
+    /**
+     * Add Text tool
+     * */
+    addText () {
+        if (!app.config.tools.addText) {
+            this.router.navigateHome();
+            return;
         }
+
+        super.addText();
+    }
+
+    /**
+     * Edit Text tool
+     * @param {Boolean} mobile
+     * @param {Object} model
+     * */
+    editText (mobile, model) {
+        if (!app.config.tools.addText) {
+            this.router.navigateHome();
+            return;
+        }
+
+        super.editText(mobile, model);
+    }
+
+    /**
+     * Add/Edit Image tool
+     * @param {Boolean} mobile
+     * @param {Object} model
+     * */
+    addImage (mobile, model) {
+        if (!app.config.tools.addImage && !app.config.tools.itemsLibrary && !app.config.tools.adminImages && !app.config.tools.adminCustomText) {
+            this.router.navigateHome();
+            return;
+        }
+
+        super.addImage(mobile, model);
     }
 
     /**
      * Items Library tool
+     * @param {Boolean} mobile
+     * @param {Object} config
      * */
-    itemsLibrary (mobile) {
+    itemsLibrary (mobile, config) {
         if (!app.config.tools.itemsLibrary) {
-            app.router.navigate(this.routePath.MAIN);
+            this.router.navigateHome();
             return;
         }
 
-        app.sidebarHeaderView.title = 'Drag & Drop Tool';
-
-        const promises = [
-            import('/{{%VERSION%}}/js/modules/ItemsLibrary/ItemsLibraryView')
-        ];
-
-        Promise.all(promises).then((loader) => {
-            const view = new loader[0].ItemsLibraryView({
-                mobile: mobile,
-                items: app.config.tools.itemsLibrary.items || [],
-                sidebarConf: app.config.tools.itemsLibrary.sidebar,
-                maxItemSize: app.config.tools.itemsLibrary.maxItemSize
-            });
-            DomHelper.cleanAppend(this.toolsWrapper, view.el);
-        }, console.warn.bind(console));
+        super.itemsLibrary(mobile, app.config.tools.itemsLibrary);
     }
 
     /**
      * Artist Series tool
+     * @param {Boolean} mobile
      * */
     artistSeries (mobile) {
         if (!app.config.tools.artistSeries) {
-            app.router.navigate(this.routePath.MAIN);
+            this.router.navigateHome();
             return;
         }
 
@@ -110,10 +126,11 @@ export default class QuasiUiResolver extends UiResolver {
 
     /**
      * Change Image tool
+     * @param {Boolean} mobile
      * */
     changeImage (mobile) {
         if (!app.config.tools.customImageChange) {
-            app.router.navigate(this.routePath.MAIN);
+            this.router.navigateHome();
             return;
         }
 
@@ -149,68 +166,14 @@ export default class QuasiUiResolver extends UiResolver {
     }
 
     /**
-     * Add Text tool
-     * */
-    addText () {
-        if (!app.config.tools.addText) {
-            app.router.navigate(this.routePath.MAIN);
-            return;
-        }
-
-        app.sidebarHeaderView.title = 'Add Text';
-        const promises = [
-            import('/{{%VERSION%}}/js/modules/AddText/AddTextView.js')
-        ];
-
-        window.Promise.all(promises).then((loader) => {
-            const view = new loader[0].AddTextView({
-                attachedElement: app.artboard.mainElem
-            });
-            DomHelper.cleanAppend(this.toolsWrapper, view.el);
-        }, console.warn.bind(console));
-    }
-
-    /**
-     * Edit Text tool
-     * */
-    editText (mobile, model) {
-        if (!app.config.tools.addText) {
-            app.router.navigate(this.routePath.MAIN);
-            return;
-        }
-
-        app.sidebarHeaderView.title = 'Edit text';
-        if (mobile) {
-            const promises = [
-                import('/{{%VERSION%}}/js/modules/AddText/EditTextMobileView.js')
-            ];
-            window.Promise.all(promises).then((loader) => {
-                const mobileView = new loader[0].EditTextMobileView({
-                    model : model
-                });
-                DomHelper.cleanAppend(this.toolsWrapper, mobileView.el);
-            }, console.warn.bind(console));
-        } else {
-            const promises = [
-                import('/{{%VERSION%}}/js/modules/AddText/EditTextView.js')
-            ];
-            window.Promise.all(promises).then((loader) => {
-                const view = new loader[0].EditTextView({
-                    model : model
-                });
-                DomHelper.cleanAppend(this.toolsWrapper, view.el);
-            }, console.warn.bind(console));
-        }
-    }
-
-    /**
      * Change Text tool
+     * @param {Boolean} mobile
      * */
     customText (mobile) {
         const toolConf = app.config.admin ? app.config.tools.adminCustomText : app.config.tools.customText;
         const viewName = app.config.admin ? 'CustomTextAdminView' : 'CustomTextView';
         if (!toolConf) {
-            app.router.navigate(this.routePath.MAIN);
+            this.router.navigateHome();
             return;
         }
 
@@ -232,10 +195,11 @@ export default class QuasiUiResolver extends UiResolver {
 
     /**
      * Color By Number tool
+     * @param {Boolean} mobile
      * */
     colorByNumber (mobile) {
         if (!app.config.tools.colorByNumber) {
-            app.router.navigate(this.routePath.MAIN);
+            this.router.navigateHome();
             return;
         }
 
@@ -263,10 +227,11 @@ export default class QuasiUiResolver extends UiResolver {
 
     /**
      * Color By Area tool
+     * @param {Boolean} mobile
      * */
     colorByArea (mobile) {
         if (!app.config.tools.colorByArea) {
-            app.router.navigate(this.routePath.MAIN);
+            this.router.navigateHome();
             return;
         }
 
@@ -291,29 +256,6 @@ export default class QuasiUiResolver extends UiResolver {
                 });
                 DomHelper.cleanAppend(this.toolsWrapper, view.el);
             });
-        }, console.warn.bind(console));
-    }
-
-    /**
-     * Background mobile tool
-     * */
-    background (mobile) {
-        const backgroundSelector = app.config.tools.backgroundSelector;
-
-        if (!backgroundSelector || !mobile) {
-            app.router.navigate(this.routePath.MAIN);
-            return;
-        }
-
-        const promises = [
-            import('/{{%VERSION%}}/js/modules/BackgroundColor/BackgroundSelectorResolverMobile'),
-        ];
-        Promise.all(promises).then((loader) => {
-            const backgroundSelector = new loader[0].BackgroundSelectorMobile({
-                type: app.config.tools.backgroundSelector.type || app.enums.BACKGROUND_SELECTOR_TYPE.SIMPLE
-            });
-
-            DomHelper.cleanAppend(this.toolsWrapper, backgroundSelector.backgroundComponent.el);
         }, console.warn.bind(console));
     }
 }

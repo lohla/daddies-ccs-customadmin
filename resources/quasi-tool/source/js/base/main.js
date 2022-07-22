@@ -88,39 +88,22 @@ export class Main {
         app.main = this;
         //app.export = this.export;
 
-        /**
-         * Konva canvas initializing
-         * */
-        app.artboard = new Artboard({
-            mainElem: this.wrappers.main,
-            parentElem: this.wrappers.parent,
-            backStageElem: this.wrappers.backStage,
-            frontStageElem: this.wrappers.frontStage,
-            frontImgElem: this.wrappers.frontImg,
-            type: config.type || data.enums.TYPE.UNDEFINED,
-            direction: config.direction || data.enums.DIRECTION.VERTICAL,
-            hasTabs: (config.tabs || []).length > 1
-        });
+        // Konva canvas initializing
+        this.initArtboard(config);
 
-        /**
-         * Global modules
-         * */
-        app.itemsCollection = new ItemsCollection([], {
-            model: ItemModel,
-            backStage: app.artboard.backStage,
-            frontStage: app.artboard.frontStage
-        });
+        // Global modules
+        this.initItemsCollection();
 
-        if ((config.tabs || []).length > 1) {
+        if (app.artboard.hasTabs) {
             app.tabsCollection = new ArtboardTabsCollection([], {
                 tabs: config.tabs,
                 items: config.items || {}
             });
         } else {
-            const savedConf = config.items[0] || {};
-            app.itemsCollection.restoreSavedData(savedConf.items || []);
+            this.restoreSavedData(config.items);
         }
 
+        // TODO: move to Quasi????
         if (!config.admin) {
             this.initRequiredTools();
         } else {
@@ -131,6 +114,47 @@ export class Main {
          * Kickstart the app
          * */
         app.router = new Router();
+    }
+
+    /**
+     * Initialize main Artboard canvas
+     * @param {Object} config
+     */
+    initArtboard (config) {
+        app.artboard = new Artboard({
+            mainElem: this.wrappers.main,
+            parentElem: this.wrappers.parent,
+            backStageElem: this.wrappers.backStage,
+            frontStageElem: this.wrappers.frontStage,
+            frontImgElem: this.wrappers.frontImg,
+            type: config.type || app.enums.TYPE.UNDEFINED,
+            direction: config.direction || app.enums.DIRECTION.VERTICAL,
+            hasTabs: (config.tabs || []).length > 1
+        });
+    }
+
+    /**
+     * Initialize Artboard Items collection
+     */
+    initItemsCollection () {
+        app.itemsCollection = new ItemsCollection([], {
+            model: ItemModel,
+            backStage: app.artboard.backStage,
+            frontStage: app.artboard.frontStage
+        });
+    }
+
+    /**
+     * Restore data from JSON-object
+     * @param {Object|Array} data
+     */
+    restoreSavedData (data) {
+        if (app.artboard.hasTabs) {
+            app.tabsCollection.populateFromData(app.config.tabs, data || {});
+        } else {
+            const savedConf = data[0] || {};
+            app.itemsCollection.restoreSavedData(savedConf.items || []);
+        }
     }
 
     /**
@@ -211,6 +235,16 @@ export class Main {
         return res;
     }
 
+    /**
+     * Get active tab name
+     * @return {String|null}
+     */
+    getActiveTabName () {
+        return app.config.tabs && app.tabsCollection ?
+            app.tabsCollection.activeTabModel.get('name') :
+            null
+    }
+
     toggleOverlay (show) {
         // TODO: move to uiResolver ???
         this.el.querySelector('.bct_overlay').style.display = show ? 'block' : 'none';
@@ -225,7 +259,7 @@ export class Main {
     }
 
     navigateHome () {
-        app.router.navigate(app.router.ROUTE_PATH.MAIN);
+        app.router.navigateHome();
     }
 
     exportResult () {
@@ -266,7 +300,7 @@ export class Main {
         const modalElement = document.querySelector('.customPopup');
 
         app.itemsCollection.removeTransformers();
-        app.router.navigate(app.router.ROUTE_PATH.MAIN);
+        this.navigateHome();
 
         if (modalElement) {
             modalElement.remove();

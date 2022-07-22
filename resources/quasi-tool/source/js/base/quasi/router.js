@@ -4,22 +4,20 @@ import QuasiUiResolver from '/{{%VERSION%}}/js/base/quasi/ui-resolver';
 
 export default class QuasiRouter extends AppRouter {
     getRoutes () {
-        return {
-            MAIN: '/',
-            ADD_TEXT: '/addText',
-            EDIT_TEXT: '/editText',
-            ADD_IMAGE: '/addImage',
-            ADD_ITEMS: '/itemsLibrary',
+        const routes = super.getRoutes();
+        return Object.assign(routes, {
             ARTIST_SERIES: '/artistSeries',
             CHANGE_IMAGE: '/changeImage',
             CUSTOM_TEXT: '/customText',
             COLOR_BY_NUMBER: '/colorByNumber',
-            COLOR_BY_AREA: '/colorByArea',
-            BACKGROUND: '/background'
-        };
+            COLOR_BY_AREA: '/colorByArea'
+        });
     }
 
+    /**
+     * @return {QuasiUiResolver}
+     */
     initUiResolver () {
-        return new QuasiUiResolver(this.ROUTE_PATH);
+        return new QuasiUiResolver(this);
     }
 }

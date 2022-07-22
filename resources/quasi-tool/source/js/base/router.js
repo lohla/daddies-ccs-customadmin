@@ -9,23 +9,53 @@ export default class AppRouter extends Router {
         this.routeToGo = null;
 
         this.ROUTE_PATH = Object.freeze(routes);
+        this.homeRoutePath = this.ROUTE_PATH.MAIN;
         this.uiResolver = this.initUiResolver();
 
-        this.navigate(this.ROUTE_PATH.MAIN);
+        this.navigateHome();
 
         return this;
     }
 
+    /**
+     * @return {Object}
+     */
     getRoutes () {
         return {
-            MAIN: '/'
+            MAIN: '/',
+            BACKGROUND: '/background',
+            ADD_TEXT: '/addText',
+            EDIT_TEXT: '/editText',
+            ADD_IMAGE: '/addImage',
+            ADD_ITEMS: '/itemsLibrary'
         };
     }
 
+    /**
+     * @return {*|null}
+     */
     initUiResolver () {
         return null;
     }
 
+    /**
+     * @param {String} newHomeRoutePath
+     */
+    setHomeRoutePath (newHomeRoutePath) {
+        if (Object.values(this.ROUTE_PATH).indexOf(newHomeRoutePath) !== -1) {
+            this.homeRoutePath = newHomeRoutePath;
+        }
+    }
+
+    navigateHome () {
+        this.navigate(this.homeRoutePath);
+    }
+
+    /**
+     * @param {String} route
+     * @param {Object|null} options
+     * @param {Array} args
+     */
     navigate (route, options, ...args) {
         if (route && !(options || {}).silent) {
             this.routeToGo = route;
@@ -35,9 +65,5 @@ export default class AppRouter extends Router {
                 this.routeToGo = null;
             }
         }
-    }
-
-    navigateHome () {
-        this.navigate(app.router.ROUTE_PATH.MAIN);
     }
 }

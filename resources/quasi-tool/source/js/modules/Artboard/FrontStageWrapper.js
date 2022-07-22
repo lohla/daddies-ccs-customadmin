@@ -38,7 +38,7 @@ export class FrontStageWrapper extends BaseStageWrapper {
     }
 
     getWorkingArea () {
-        const activeTab = app.config.tabs && app.tabsCollection ? app.tabsCollection.activeTabModel.get('name') : null;
+        const activeTab = app.main.getActiveTabName();
         let obj = app.data.getWorkingArea(this.type, this.size, activeTab);
 
         if (!obj) {
