@@ -116,7 +116,7 @@ export class CustomBackgroundSelectorView extends View {
     updateArtboard(colorInfo) {
         const {id, hex} = colorInfo;
 
-        app.artboard.setBackgroundColor({id, hex});
+        app.artboard.setBackgroundColor(hex);
     }
 
     remove () {

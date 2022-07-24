@@ -340,7 +340,9 @@ export class UiResolver {
             /* Background select */
             if (app.config.tools.backgroundSelector) {
                 const backgroundSelector = new loader[0].BackgroundSelector({
-                    type: app.config.tools.backgroundSelector.type || app.enums.BACKGROUND_SELECTOR_TYPE.SIMPLE
+                    type: app.config.tools.backgroundSelector.type || app.enums.BACKGROUND_SELECTOR_TYPE.SIMPLE,
+                    config: app.config.tools.backgroundSelector,
+                    colorData: app.artboard.background
                 });
 
                 DomHelper.replaceNodes([bgElem], backgroundSelector.backgroundComponent.el);
@@ -386,21 +388,42 @@ export class UiResolver {
     }
 
     /**
-     * Background mobile tool
+     * Background color mobile tool
      * @param {Boolean} mobile
      * @param {Object} config
+     * @param {Object} colorData
      * */
-    background (mobile, config) {
+    backgroundColor (mobile, config, colorData) {
         const promises = [
-            import('/{{%VERSION%}}/js/modules/BackgroundColor/BackgroundSelectorResolverMobile'),
+            import('/{{%VERSION%}}/js/modules/BackgroundColor/BackgroundSelectorResolver' + (mobile ? 'Mobile' : '')),
         ];
         Promise.all(promises).then((loader) => {
-            const backgroundSelector = new loader[0].BackgroundSelectorMobile({
-                type: config.type || app.enums.BACKGROUND_SELECTOR_TYPE.SIMPLE
+            const viewName = 'BackgroundSelector' + (mobile ? 'Mobile' : '');
+            const backgroundSelector = new loader[0][viewName]({
+                type: config.type || app.enums.BACKGROUND_SELECTOR_TYPE.SIMPLE,
+                config: config,
+                colorData: colorData
             });
 
             DomHelper.cleanAppend(this.toolsWrapper, backgroundSelector.backgroundComponent.el);
         }, console.warn.bind(console));
+    }
+
+    /**
+     * Background mobile tool
+     * @param {Boolean} mobile
+     * @param {Object} config
+     * @param {Object} colorData
+     * */
+    background (mobile) {
+        const backgroundSelector = app.config.tools.backgroundSelector;
+
+        if (!backgroundSelector || !mobile) {
+            this.router.navigateHome();
+            return;
+        }
+
+        this.backgroundColor(mobile, app.config.tools.backgroundSelector, app.artboard.background);
     }
 
     /**

@@ -24,7 +24,10 @@ export class Artboard extends Abstract {
         this.parentElem = options.parentElem;
         this.hasTabs = options.hasTabs;
         this.frontImgElem = options.frontImgElem;
-        this.background = this.getBackgroundObjectByConfig();
+        this.background = {
+            default: options.background || app.config.background,
+            current: options.background || app.config.background
+        };
 
         if (options.hasTabs) {
             this.mainElem.classList.add('bct_main_with_tabs');
@@ -34,13 +37,13 @@ export class Artboard extends Abstract {
             type: this.type,
             el: options.backStageElem,
             size: this.stageSize,
-            fillColor: this.background.hex
+            fillColor: this.background.current
         });
         this.frontStage = new FrontStageWrapper({
             type: this.type,
             el: options.frontStageElem,
             size: this.stageSize,
-            fillColor: this.background.hex
+            fillColor: this.background.current
         });
         this.frontImgElem.classList.add('bct_' + this.type.toLowerCase() + '_front_img');
 
@@ -176,30 +179,27 @@ export class Artboard extends Abstract {
 
     /**
      * Set "front" & "back" background color
-     * @param {Object} colorData
+     * @param {String} color
      */
-    setBackgroundColor (colorData) {
+    setBackgroundColor (color) {
         [this.backStage, this.frontStage].forEach((obj) => {
             if (!obj) return;
-            obj.setBackgroundColor(colorData.hex);
+            obj.setBackgroundColor(color);
         });
 
-        if (this.background !== colorData) {
-            this.background = colorData;
-            app.main.onBackgroundChanged(colorData);
+        if (this.background.current !== color) {
+            this.background.current = color;
+            app.main.onBackgroundChanged(color);
         }
     }
 
     clearBackgroundColor () {
-        let colorData = this.getBackgroundObjectByConfig();
-        if (!colorData.id && !colorData.hex) {
-            colorData = {
-                id: app.config.background || this.frontStage.defaultFillColor,
-                hex: app.config.background || this.frontStage.defaultFillColor
-            };
+        let defaultColor = this.background.default;
+        if (!defaultColor) {
+            defaultColor = app.config.background || this.frontStage.defaultFillColor;
         }
-        this.setBackgroundColor(colorData);
-        this.trigger('background:cleared', colorData);
+        this.setBackgroundColor(defaultColor);
+        this.trigger('background:cleared', defaultColor);
     }
 
     /**
@@ -270,7 +270,7 @@ export class Artboard extends Abstract {
     convertToImage (final = false) {
         const initDir = this.direction;
         const initZoom = this.zoom;
-        const initBg = this.background.hex;
+        const initBg = this.background.current;
 
         // destroy backStage
         if (final) {
@@ -284,7 +284,7 @@ export class Artboard extends Abstract {
 
         // clear background if necessary
         if (!app.config.exportWithBackground) {
-            this.setBackgroundColor({ id: this.background.id, hex: null });
+            this.setBackgroundColor(null);
             if (app.config.tools.collabConfig) {
                 this.frontStage.background.visible(false);
                 this.frontStage.background.clearCache();
@@ -332,8 +332,8 @@ export class Artboard extends Abstract {
             if (initZoom !== this.zoom) {
                 this.setZoom(initZoom);
             }
-            if (initBg !== this.background.hex) {
-                this.setBackgroundColor({ id: this.background.id, hex: initBg });
+            if (initBg !== this.background.current) {
+                this.setBackgroundColor(initBg);
             }
             if (!app.config.exportWithBackground && app.config.tools.collabConfig) {
                 this.frontStage.background.visible(true);
@@ -376,23 +376,18 @@ export class Artboard extends Abstract {
     }
 
     refreshArtboardFrontBack () {
-        // refresh guideline image
-        this.backStage.setBackgroundColor(this.background.hex);
+        // refresh background image
+        this.backStage.setBackgroundColor(this.background.current);
+
+        // refresh working area background & size
+        this.frontStage.refresh();
 
         // refresh working area size & position
         this.centerStageAfterRotation(this.frontStage);
         const newSize = BaseHelper.getRotatedScaledSize(this.stageSize, this.zoom, this.rotationAngle);
         this.frontStage.stage.size(newSize);
 
-        // refresh working area background
-        if (this.frontStage.background) {
-            const workingArea = this.frontStage.getWorkingArea();
-            this.frontStage.background.size({
-                width: workingArea.width,
-                height: workingArea.height
-            });
-        }
-
+        // update canvas size & position
         this.refreshArtboardView();
     }
 

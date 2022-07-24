@@ -6,17 +6,21 @@ import {BackgroundSelectorMobileView} from '/{{%VERSION%}}/js/modules/Background
 import {CustomBackgroundSelectorMobileView} from './CustomBackgroundSelectorMobileView';
 
 export class BackgroundSelectorMobile extends BackgroundSelector {
-    createBackgroundSelector() {
-        const defaultColorData = app.artboard.getBackgroundObjectByConfig();
-
+    /**
+     * Initialize mobile background tool instance
+     */
+    createBackgroundSelector () {
         switch (this.type) {
             case app.enums.BACKGROUND_SELECTOR_TYPE.CUSTOM:
                 app.sidebarHeaderView.title = app.config.tools.backgroundSelector.label || '';
 
+                const defaultColorData = this.getDefaultBackgroundColor(this.config, this.colorData.default || '#FFFFFF');
+                const selectedColorData = this.getSelectedBackgroundColor(this.config, this.colorData.current);
+
                 this.backgroundComponent = new CustomBackgroundSelectorMobileView({
-                    itemsList: app.config.tools.backgroundSelector.colors || [],
+                    itemsList: this.config.colors || [],
                     defaultOptionId: defaultColorData.id || null,
-                    selectedOptionId: app.artboard.background.id || null
+                    selectedOptionId: selectedColorData ? selectedColorData.id : defaultColorData.id
                 });
                 break;
 
@@ -24,8 +28,8 @@ export class BackgroundSelectorMobile extends BackgroundSelector {
                 app.sidebarHeaderView.title = 'Background Color';
 
                 this.backgroundComponent = new BackgroundSelectorMobileView({
-                    defaultColor: defaultColorData.hex || app.artboard.frontStage.defaultFillColor,
-                    color: app.artboard.background.hex || app.artboard.frontStage.defaultFillColor
+                    defaultColor: this.colorData.default,
+                    color: this.colorData.current
                 });
         }
     }

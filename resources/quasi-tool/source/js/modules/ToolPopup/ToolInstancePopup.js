@@ -39,13 +39,13 @@ export class ToolInstancePopup extends Abstract {
                 type: this.stageType,
                 el: this.backStageElem,
                 size: { width: 0, height: 0 },
-                fillColor: app.artboard.background.hex
+                fillColor: app.artboard.background.current
             });
             this.frontStage = new FrontStageWrapper({
                 type: this.stageType,
                 el: this.frontStageElem,
                 size: this.stageSize,
-                fillColor: app.artboard.background.hex
+                fillColor: app.artboard.background.current
             });
 
             this.initScrollEvents();
@@ -66,7 +66,7 @@ export class ToolInstancePopup extends Abstract {
         // add tool to canvas
         this.addToolInstance(toolModel);
 
-        this.el.style.backgroundColor = app.artboard.background.hex;
+        this.el.style.backgroundColor = app.artboard.background.current;
         this.el.style.display = 'block';
         this.opened = true;
     }

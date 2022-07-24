@@ -28,22 +28,6 @@ export default class QuasiUiResolver extends UiResolver {
     }
 
     /**
-     * Background mobile tool
-     * @param {Boolean} mobile
-     * @param {Object} config
-     * */
-    background (mobile, config) {
-        const backgroundSelector = app.config.tools.backgroundSelector;
-
-        if (!backgroundSelector || !mobile) {
-            this.router.navigateHome();
-            return;
-        }
-
-        super.background(mobile, app.config.tools.backgroundSelector);
-    }
-
-    /**
      * Add Text tool
      * */
     addText () {

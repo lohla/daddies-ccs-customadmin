@@ -79,7 +79,9 @@ export class BackStageWrapper extends BaseStageWrapper {
             const activeTab = app.main.getActiveTabName();
 
             const backImg = app.data.getBackgroundImage(this.type, color, activeTab);
-            imgElem.style.backgroundImage = backImg;
+            if (backImg) {
+                imgElem.style.backgroundImage = backImg;
+            }
         };
     }
 
