@@ -333,22 +333,31 @@ export class UiResolver {
             return;
         }
 
+        this.initializeBackgroundColorTool(false, app.config.tools.backgroundSelector, app.artboard.background, (backgroundSelector) => {
+            DomHelper.replaceNodes([bgElem], backgroundSelector.backgroundComponent.el);
+        });
+    }
+
+    /**
+     * Background color tool based on config
+     * @param {Boolean} mobile
+     * @param {Object} config
+     * @param {Object} colorData
+     * @param {Function} callback
+     * */
+    initializeBackgroundColorTool (mobile, config, colorData, callback) {
         const promises = [
-            import('/{{%VERSION%}}/js/modules/BackgroundColor/BackgroundSelectorResolver')
+            import('/{{%VERSION%}}/js/modules/BackgroundColor/BackgroundSelectorResolver' + (mobile ? 'Mobile' : '')),
         ];
         Promise.all(promises).then((loader) => {
-            /* Background select */
-            if (app.config.tools.backgroundSelector) {
-                const backgroundSelector = new loader[0].BackgroundSelector({
-                    type: app.config.tools.backgroundSelector.type || app.enums.BACKGROUND_SELECTOR_TYPE.SIMPLE,
-                    config: app.config.tools.backgroundSelector,
-                    colorData: app.artboard.background
-                });
+            const viewName = 'BackgroundSelector' + (mobile ? 'Mobile' : '');
+            const backgroundSelector = new loader[0][viewName]({
+                type: config.type || app.enums.BACKGROUND_SELECTOR_TYPE.SIMPLE,
+                config: config,
+                colorData: colorData
+            });
 
-                DomHelper.replaceNodes([bgElem], backgroundSelector.backgroundComponent.el);
-                //this.cleanAppend(this.toolsWrapper, backgroundSelector.backgroundComponent.el);
-            }
-
+            callback(backgroundSelector);
         }, console.warn.bind(console));
     }
 
@@ -388,28 +397,6 @@ export class UiResolver {
     }
 
     /**
-     * Background color mobile tool
-     * @param {Boolean} mobile
-     * @param {Object} config
-     * @param {Object} colorData
-     * */
-    backgroundColor (mobile, config, colorData) {
-        const promises = [
-            import('/{{%VERSION%}}/js/modules/BackgroundColor/BackgroundSelectorResolver' + (mobile ? 'Mobile' : '')),
-        ];
-        Promise.all(promises).then((loader) => {
-            const viewName = 'BackgroundSelector' + (mobile ? 'Mobile' : '');
-            const backgroundSelector = new loader[0][viewName]({
-                type: config.type || app.enums.BACKGROUND_SELECTOR_TYPE.SIMPLE,
-                config: config,
-                colorData: colorData
-            });
-
-            DomHelper.cleanAppend(this.toolsWrapper, backgroundSelector.backgroundComponent.el);
-        }, console.warn.bind(console));
-    }
-
-    /**
      * Background mobile tool
      * @param {Boolean} mobile
      * @param {Object} config
@@ -423,7 +410,9 @@ export class UiResolver {
             return;
         }
 
-        this.backgroundColor(mobile, app.config.tools.backgroundSelector, app.artboard.background);
+        this.initializeBackgroundColorTool(mobile, app.config.tools.backgroundSelector, app.artboard.background, (backgroundSelector) => {
+            DomHelper.cleanAppend(this.toolsWrapper, backgroundSelector.backgroundComponent.el);
+        });
     }
 
     /**
