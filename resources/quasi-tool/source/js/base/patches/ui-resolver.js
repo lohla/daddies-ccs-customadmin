@@ -15,7 +15,95 @@ export default class PatchesUiResolver extends UiResolver {
         return handlers;
     }
 
-    /*----------- HANDLERS -----------*/
+    setMainToolsVisibility (route) {
+        super.setMainToolsVisibility(route);
+
+        // Show hide main controls depending on artboard type
+        const controlsVisible = app.artboard.type === app.enums.TYPE.PATCH;
+        app.artboard.mainElem.classList.toggle('bct_main_controls_hidden', !controlsVisible);
+        app.artboard.mainElem.classList.toggle('bct_main_with_desc', !controlsVisible);
+    }
+
+    changeScreenType (newType, config, data) {
+        if (app.artboard.type === newType)
+            return;
+
+        // Show or hide Artboard Shape
+        const shapeEnabled = newType === app.enums.TYPE.PATCH;
+        this.setArtboardShape(shapeEnabled, data ? data.shape : null);
+
+        // Change stage type
+        const artboardConfig = Object.assign({
+            type: newType
+        }, config);
+        if (data && data.background) {
+            artboardConfig.background = data.background;
+        }
+
+        app.main.changeArtboardType(artboardConfig, data ? data.models : null);
+    }
+
+
+    /*----------- UI controls & tools -----------*/
+    /**
+     * Initialize or remove ArtboardShape control
+     * @param {Boolean} enabled
+     * @param {String|null} shape
+     * @returns {UiResolver}
+     */
+    setArtboardShape (enabled, shape) {
+        const nodes = app.main.el.querySelectorAll('.ArtboardShapeView');
+
+        if (enabled) {
+            const promises = [
+                import('/{{%VERSION%}}/js/modules/Controls/ArtboardShape/ArtboardShapeView')
+            ];
+            Promise.all(promises).then((loader) => {
+                app.artboardShapeView = new loader[0].ArtboardShapeView({
+                    parentElement: app.artboard.mainElem,
+                    shape: shape
+                });
+                DomHelper.replaceNodes(nodes, app.artboardShapeView.el);
+            }, console.warn.bind(console));
+        } else {
+            DomHelper.cleanNode(nodes[0]);
+            app.artboardShapeView = null;
+        }
+
+        return this;
+    }
+
+    /*----------- HANDLERS -----------*//**
+     * The "home" of the tool - just a default state
+     * @param {Boolean} mobile
+     * @param {Object} config
+     * */
+    main (mobile, config) {
+        if (app.artboard.type !== app.config.type) {
+            // Restore initial artboard type
+            this.changeScreenType(app.config.type, {
+                tabs: app.config.tabs,
+                direction: app.config.direction
+            }, app.tmpSavedData);
+
+            // Restore initial homepage route path
+            this.router.setHomeRoutePath(this.routePath.MAIN);
+        }
+
+        super.main(mobile, {});
+
+        const shapeEnabled = app.artboard.type === app.enums.TYPE.PATCH;
+        this.setArtboardShape(shapeEnabled, null);
+        if (!mobile) {
+            this.creationsList(mobile);
+        } else {
+            const creationsTool = this.mainToolsBox.querySelector('.bct_creations_tool');
+            if (creationsTool) {
+                creationsTool.setAttribute('data-count', app.creationsCollection.getModelsArray().length);
+            }
+        }
+    }
+
     /**
      * Custom Patch tool
      * */

@@ -205,6 +205,13 @@
                 visibility: visible;
             }
         }
+
+        &.bct_main_controls_hidden {
+            ~ .bct_clearButton,
+            ~ .bct_main_canvas_tools {
+                display: none;
+            }
+        }
     }
 
     .bct_sidebar {

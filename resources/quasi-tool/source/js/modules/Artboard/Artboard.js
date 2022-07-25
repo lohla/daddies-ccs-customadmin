@@ -25,13 +25,11 @@ export class Artboard extends Abstract {
         this.hasTabs = options.hasTabs;
         this.frontImgElem = options.frontImgElem;
         this.background = {
-            default: options.background || app.config.background,
-            current: options.background || app.config.background
+            default: options.background,
+            current: options.background
         };
 
-        if (options.hasTabs) {
-            this.mainElem.classList.add('bct_main_with_tabs');
-        }
+        this.mainElem.classList.toggle('bct_main_with_tabs', options.hasTabs);
 
         this.backStage = new BackStageWrapper({
             type: this.type,
@@ -62,26 +60,6 @@ export class Artboard extends Abstract {
 
         window.addEventListener('resize', throttle(this.refreshStages.bind(this), 250));
         return this;
-    }
-
-    getBackgroundObjectByConfig () {
-        let bgObj = {
-            id: app.config.background,
-            hex: app.config.background
-        };
-
-        if (app.config.tools.backgroundSelector && app.config.tools.backgroundSelector.type === app.enums.BACKGROUND_SELECTOR_TYPE.CUSTOM) {
-            const colorItems = app.config.tools.backgroundSelector.colors;
-            const item = BaseHelper.findById(colorItems, app.config.tools.backgroundSelector.defaultOptionId);
-
-            if (item) {
-                bgObj = { id: item.id, hex: item.hex };
-            } else if (colorItems.length) {
-                bgObj = { id: colorItems[0].id, hex: colorItems[0].hex };
-            }
-        }
-
-        return bgObj;
     }
 
     getTabsElementSize () {
@@ -194,10 +172,7 @@ export class Artboard extends Abstract {
     }
 
     clearBackgroundColor () {
-        let defaultColor = this.background.default;
-        if (!defaultColor) {
-            defaultColor = app.config.background || this.frontStage.defaultFillColor;
-        }
+        let defaultColor = this.background.default || this.frontStage.defaultFillColor;
         this.setBackgroundColor(defaultColor);
         this.trigger('background:cleared', defaultColor);
     }
