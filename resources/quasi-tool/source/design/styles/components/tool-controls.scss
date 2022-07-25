@@ -46,6 +46,14 @@
                 content: $icon-add-items;
             }
 
+            &.bct_backgroundColor_tool:before {
+                content: $icon-color-fill;
+            }
+
+            &.bct_faq_tool:before {
+                content: $icon-faq-bubble;
+            }
+
             &.bct_customPatch_tool:before {
                 content: $icon-plus-squared;
             }
@@ -56,14 +64,6 @@
 
             &.bct_patchesLibrary_tool:before {
                 content: $icon-premade;
-            }
-
-            &.bct_backgroundColor_tool:before {
-                content: $icon-color-fill;
-            }
-
-            &.bct_faq_tool:before {
-                content: $icon-faq-bubble;
             }
         }
     }
@@ -384,6 +384,26 @@
                 &.bct_addImage_tool:before {
                     font-size: 2em;
                 }
+
+                &.bct_creations_tool {
+                    &[data-count="0"] {
+                        display: none;
+                    }
+
+                    &:before {
+                        content: attr(data-count);
+                        width: 2.1em;
+                        height: 2.1em;
+                        margin: 0 auto 0.7em auto;
+                        background: $black;
+                        border-radius: 0.4em;
+                        color: $white;
+                        font-family: $main-font;
+                        font-size: 0.9em;
+                        text-align: center;
+                        line-height: 2em;
+                    }
+                }
             }
         }
 
@@ -673,6 +693,25 @@
                         line-height: 1;
                     }
                 }*/
+            }
+        }
+
+        // Your Creations
+        .creationsList {
+            .bct_tile {
+                flex-basis: 20%;
+                flex-grow: 0;
+                width: auto;
+                min-width: 10em;
+                max-height: 6.5em;
+                padding: 0.5em;
+                overflow: hidden;
+                cursor: pointer;
+
+                img {
+                    max-width: 100%;
+                    max-height: 100%;
+                }
             }
         }
 
@@ -1223,6 +1262,80 @@
                     img {
                         padding: 0.1em;
                     }
+                }
+            }
+        }
+
+        // Your Creations
+        .creationsListView {
+            margin: 2.5em 0 1em 0;
+
+            .creationsListTitle {
+                margin: 0 0 1em 0;
+                font-weight: bold;
+                text-align: center;
+            }
+
+            .creationItem {
+                display: flex;
+                align-items: center;
+                justify-content: stretch;
+                margin-bottom: -1px;
+                padding: 20px 25px;
+                border-radius: 0;
+
+                &:first-child {
+                    border-top-left-radius: 0.35em;
+                    border-top-right-radius: 0.35em;
+                }
+                &:last-child {
+                    border-bottom-left-radius: 0.35em;
+                    border-bottom-right-radius: 0.35em;
+                }
+
+                & > img {
+                    display: block;
+                    max-width: 30px;
+                    margin: 0 0.75em 0 0;
+                }
+
+                .creation-edit-btn {
+                    margin-left: auto;
+                    border-bottom: 1px solid $aged-gray;
+                    line-height: 1.15;
+                }
+
+                &.bct_draggable {
+                    img.bct_draggable_ghost {
+                        min-width: 80px;
+                        max-width: 80px;
+                        height: auto !important;
+                        background: transparent;
+                        opacity: 0.75;
+                        pointer-events: initial;
+                        cursor: move;
+                    }
+                }
+            }
+        }
+
+        // Custom Patch, Embroidery
+        .bct_custom_patch {
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            justify-content: stretch;
+            height: 100%;
+
+            .bct_tool_buttons {
+                display: flex;
+                flex-wrap: nowrap;
+                justify-content: space-between;
+                margin-top: auto;
+                padding: 1em 0;
+
+                .bct_button {
+                    flex-basis: calc(50% - 0.75em / 2);
                 }
             }
         }

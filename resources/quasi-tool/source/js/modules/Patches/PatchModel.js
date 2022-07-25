@@ -139,7 +139,7 @@ export class PatchModel extends ItemModel {
         if (this.get('path')) { // this image is added from ItemsLibrary and already has server-side path
             res.path = this.get('path');
         } else {
-            res.src = this.get('image');
+            res.image = this.get('image');
         }
 
         return res;
