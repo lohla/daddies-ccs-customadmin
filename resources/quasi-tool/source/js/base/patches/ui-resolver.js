@@ -15,15 +15,6 @@ export default class PatchesUiResolver extends UiResolver {
         return handlers;
     }
 
-    setMainToolsVisibility (route) {
-        super.setMainToolsVisibility(route);
-
-        // Show hide main controls depending on artboard type
-        const controlsVisible = app.artboard.type === app.enums.TYPE.PATCH;
-        app.artboard.mainElem.classList.toggle('bct_main_controls_hidden', !controlsVisible);
-        app.artboard.mainElem.classList.toggle('bct_main_with_desc', !controlsVisible);
-    }
-
     changeScreenType (newType, config, data) {
         if (app.artboard.type === newType)
             return;
@@ -31,6 +22,9 @@ export default class PatchesUiResolver extends UiResolver {
         // Show or hide Artboard Shape
         const shapeEnabled = newType === app.enums.TYPE.PATCH;
         this.setArtboardShape(shapeEnabled, data ? data.shape : null);
+
+        // Show hide main controls depending on artboard type
+        this.setControlsVisibility(newType);
 
         // Change stage type
         const artboardConfig = Object.assign({
@@ -45,6 +39,16 @@ export default class PatchesUiResolver extends UiResolver {
 
 
     /*----------- UI controls & tools -----------*/
+    /**
+     * Show/hide main controls depending on artboard type
+     * @param {String} type
+     */
+    setControlsVisibility (type) {
+        const controlsVisible = type === app.enums.TYPE.PATCH;
+        app.artboard.mainElem.classList.toggle('bct_main_controls_hidden', !controlsVisible);
+        app.artboard.mainElem.classList.toggle('bct_main_with_desc', !controlsVisible);
+    }
+
     /**
      * Initialize or remove ArtboardShape control
      * @param {Boolean} enabled
@@ -88,6 +92,8 @@ export default class PatchesUiResolver extends UiResolver {
 
             // Restore initial homepage route path
             this.router.setHomeRoutePath(this.routePath.MAIN);
+        } else {
+            this.setControlsVisibility(app.artboard.type);
         }
 
         super.main(mobile, {});
