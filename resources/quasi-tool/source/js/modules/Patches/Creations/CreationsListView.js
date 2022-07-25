@@ -12,7 +12,11 @@ export class CreationsListView extends View {
         this.collection = options.collection;
         this.items = this.collection.convertToJSON();
         this.mobile = options.mobile;
+        this.selected = null;
+
+        this.itemElems = null;
         this.dragDrops = [];
+        this.selectedClass = 'selected';
 
         this.dragDropConfig = {
             container: app.main.el,
@@ -21,14 +25,23 @@ export class CreationsListView extends View {
             },
             draggableElement: 'img',
             onDrop: (event, elem, dropzone, coords) => this.onItemDrop(event, elem, dropzone, coords),
-            //onClick: (event, elem) => this.addItemToArtboard(elem),
+            //onClick: (event, elem) => this.onCreationClick(event, elem),
             onDropzoneEnter: (dropzone) => this.onDropzoneEnter(dropzone),
             onDropzoneExit: (dropzone) => this.onDropzoneExit(dropzone)
         };
 
         this.events = {
-            'click .creation-edit-btn' : 'editCreation'
+            'mouseover .creationItem': 'onCreationHover',
+            'mouseout .creationItem': 'onCreationBlur',
+            'click .creationItem': 'onCreationClick',
+            'click .creation-edit-btn': 'editCreation',
+            'click .bct_edit': 'editCreation',
+            'click .bct_done': 'navigateHome',
+            'click .bct_cancel': 'navigateHome'
         };
+
+        app.artboard.backStage.stage.on('click tap', this.onPlacementClick.bind(this));
+        this.collection.on('creation:select', this.setSelectedByName, this);
 
         this.render();
         return this;
@@ -41,9 +54,11 @@ export class CreationsListView extends View {
         };
         return this.template('CreationsListView', data).then((html) => {
             this.cleanAppendNodesToThisEl(this.parseHtmlString(html));
+            this.itemElems = this.el.querySelectorAll('.creationsList > .creationItem');
 
             if (this.checkVisibility()) {
                 this.initDragAndDrop();
+                this.adjustCreationsUi();
             }
         }, console.error.bind(console));
     }
@@ -69,16 +84,16 @@ export class CreationsListView extends View {
 
     /**
      * Retrieve placements connected with creation
-     * @param {ItemModel} item
+     * @param {Object} creation
      * @return {Array<FrontStagePlacement>}
      */
-    getCreationPlacements (item) {
+    getCreationPlacements (creation) {
         //const model = this.findModelByKey('name', item.get('name'));
         const artboardItems = app.itemsCollection.getModelsArray().filter((model) => {
-            return model.get('name') === item.get('name');
+            return model.get('name') === creation.name;
         });
         const placements = (artboardItems || []).map((model) => {
-            return model.placements || null;
+            return model.placement || null;
         });
 
         return placements || [];
@@ -91,7 +106,7 @@ export class CreationsListView extends View {
         this.dragDrops = [];
 
         if (!this.mobile) {
-            Array.from(this.el.querySelectorAll('.creationsList > .creationItem')).forEach(itemElem => {
+            Array.from(this.itemElems).forEach(itemElem => {
                 const dragDrop = new DragAndDrop(itemElem, this.dragDropConfig);
                 this.dragDrops.push(dragDrop);
             });
@@ -111,7 +126,7 @@ export class CreationsListView extends View {
      * @param {FrontStagePlacement} dropzone
      */
     onDropzoneExit (dropzone) {
-        dropzone.highlight(null);
+        dropzone.unhighlight();
     }
 
     /**
@@ -122,16 +137,16 @@ export class CreationsListView extends View {
      * @param {Object} coords
      */
     onItemDrop (event, elem, dropzone, coords) {
-        this.addItemToArtboard(elem, coords, dropzone);
+        this.addItemToArtboard(elem.dataset.name, coords, dropzone);
     }
 
     /**
-     * @param {HTMLElement} itemElem
+     * @param {String} name
      * @param {Object|null} coords
      * @param {FrontStagePlacement|null} dropzone
+     * @param {Function|null} callback
      */
-    addItemToArtboard (itemElem, coords, dropzone) {
-        const name = itemElem.dataset.name;
+    addItemToArtboard (name, coords, dropzone, callback = null) {
         const creation = this.getCreationByName(name);
         const placement = dropzone && dropzone.isEmpty() ? dropzone : null;
 
@@ -146,15 +161,164 @@ export class CreationsListView extends View {
         };
 
         if (config.path) {
-            app.itemsCollection.initPatchModel(config.path, config);
+            this.highlightCreationPlacements(null, false);
+            app.itemsCollection.initPatchModel(config.path, config)
+                .then((newModel) => {
+                    if (callback) {
+                        callback(newModel);
+                    }
+                });
         }
     }
 
-    editCreation (e, target) {
-        e.preventDefault();
+    /**
+     * Creation hover handler
+     * @param {Event} e
+     * @param {HTMLElement} target
+     */
+    onCreationHover (e, target) {
+        if (this.mobile)
+            return;
 
         const name = target.dataset.name;
         const creation = this.getCreationByName(name);
+
+        this.highlightCreationPlacements(creation, false);
+    }
+
+    /**
+     * Creation blur handler
+     * @param {Event} e
+     * @param {HTMLElement} target
+     */
+    onCreationBlur (e, target) {
+        if (this.mobile)
+            return;
+
+        this.highlightCreationPlacements(null, false);
+    }
+
+    /**
+     * Creation click handler
+     * @param {Event} e
+     * @param {HTMLElement} target
+     */
+    onCreationClick (e, target) {
+        e.preventDefault();
+
+        let name = target.dataset.name;
+        // un-select if clicked second time
+        if (this.selected && this.selected.name === name) {
+            name = null;
+        }
+        this.setSelectedByName(name);
+    }
+
+    /**
+     * Artboard Placement click handler
+     * @param {Object} data
+     */
+    onPlacementClick (data) {
+        const coords = data.type === 'click' ?
+            { x: data.evt.pageX, y: data.evt.pageY } :
+            null;
+        if (!coords)
+            return;
+
+        const placement = app.artboard.frontStage.getPlacements().find((placement) => {
+            const pos = placement.getBoundingClientRect();
+            return (coords.x >= pos.left && coords.x <= pos.right
+                && coords.y >= pos.top && coords.y <= pos.bottom);
+        });
+
+        if (this.mobile) {
+            // mobile behavior
+            if (this.selected && placement && placement.isEmpty()) {
+                this.addItemToArtboard(this.selected.name, coords, placement, () => {
+                    this.setSelectedByName(this.selected.name);
+                });
+            }
+        }
+    }
+
+    /**
+     * Set selected creation by name
+     * @param {String|null} name
+     */
+    setSelectedByName (name) {
+        this.selected = name ? this.getCreationByName(name) : null;
+
+        // Update creations css-classes
+        this.adjustCreationsUi();
+
+        // Highlight/un-highlight associated placements
+        this.highlightCreationPlacements(this.selected, true);
+    }
+
+    /**
+     * Set css-classes, update buttons visibility based on current selection
+     */
+    adjustCreationsUi () {
+        Array.from(this.itemElems).forEach(itemElem => {
+            const isSelected = this.selected && this.selected.name === itemElem.dataset.name;
+            itemElem.classList.toggle(this.selectedClass, isSelected);
+        });
+
+        if (this.mobile) {
+            const hiddenClass = 'hiddenCustomizationTool';
+            const doneBtn = this.el.querySelector('.bct_done');
+            const editBtn = this.el.querySelector('.bct_edit');
+            const cancelBtn = this.el.querySelector('.bct_cancel');
+
+            if (!this.selected) {
+                app.sidebarHeaderView.title = '<strong>Your Creations:</strong> Select an item to edit or choose placement';
+
+                doneBtn.classList.remove(hiddenClass);
+                editBtn.classList.add(hiddenClass);
+                cancelBtn.classList.add(hiddenClass);
+            } else {
+                app.sidebarHeaderView.title = '<strong>Your Creations:</strong> Place your item by choosing a location above';
+
+                const hasPlacements = this.getCreationPlacements(this.selected).length > 0;
+                editBtn.classList.remove(hiddenClass);
+                doneBtn.classList.toggle(hiddenClass, !hasPlacements);
+                cancelBtn.classList.toggle(hiddenClass, hasPlacements);
+            }
+        }
+    }
+
+    /**
+     * Highlight associated artboard items
+     * @param {Object|null} creation
+     * @param {Boolean} editMode
+     */
+    highlightCreationPlacements (creation, editMode = false) {
+        let placementNames = [];
+
+        if (creation) {
+            placementNames = this.getCreationPlacements(creation).map((placement) => {
+                return placement.name();
+            });
+        }
+
+        app.artboard.frontStage.highlightPlacements(placementNames, editMode);
+    }
+
+    /**
+     * Creation edit handler
+     * @param {Event} e
+     * @param {HTMLElement} target
+     */
+    editCreation (e, target) {
+        e.preventDefault();
+
+        let creation = null;
+        if (this.mobile) {
+            creation = this.selected;
+        } else {
+            const name = target.dataset.name;
+            creation = this.getCreationByName(name);
+        }
 
         if (creation) {
             const routePath = creation.type === app.enums.TOOL_TYPE.CUSTOM_EMBROIDERY ?
@@ -166,10 +330,22 @@ export class CreationsListView extends View {
         }
     }
 
+    /**
+     * Navigate to the main screen
+     */
+    navigateHome () {
+        app.main.navigateHome();
+    }
+
+    /**
+     * Remove callback
+     */
     remove () {
         (this.dragDrops || []).forEach(obj => {
             obj.destroy();
         });
+        app.artboard.backStage.stage.off('click tap', this.onPlacementClick.bind(this));
+        this.collection.off('creation:select', this.setSelectedByName);
 
         super.remove();
     }

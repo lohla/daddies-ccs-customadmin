@@ -100,9 +100,14 @@ export class FrontStageWrapper extends BaseStageWrapper {
             placements;
     }
 
+    /**
+     * Set new placements based on workingArea
+     * @param {Object} workingArea
+     * @param {Layer} layer
+     */
     setPlacements (workingArea, layer) {
         const placements = this.getPlacements();
-        debugger;
+
         if (placements.length) {
             placements.forEach((placement) => {
                 placement.destroy();
@@ -119,6 +124,24 @@ export class FrontStageWrapper extends BaseStageWrapper {
                 this.placements.push(placement);
             });
         }
+    }
+
+    /**
+     * Highlight placements
+     * @param names
+     * @param editMode
+     */
+    highlightPlacements (names, editMode) {
+        const placements = this.getPlacements();
+
+        placements.forEach((placement) => {
+            const highlight = names.indexOf(placement.name()) !== -1;
+            if (highlight) {
+                placement.highlight('#000000', editMode);
+            } else {
+                placement.unhighlight();
+            }
+        });
     }
 
     refresh () {

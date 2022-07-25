@@ -8,14 +8,14 @@ export class PatchModel extends ItemModel {
         super.initialize({
             type: options.type || app.enums.TOOL_TYPE.CUSTOM_PATCH,
             transformer: {
-                enabled: true,
+                enabled: false,
                 config: {
                     rotateEnabled: false,
                     resizeEnabled: false,
                     removeEnabled: true
                 }
             },
-            draggable: false,
+            draggable: true,
             required: false
         });
 
@@ -113,8 +113,14 @@ export class PatchModel extends ItemModel {
      * Edit element action
      */
     editElement () {
-        this.selectElement();
-        //super.editElement(app.router.ROUTE_PATH.ADD_IMAGE);
+        if (!(app.router.currentRoute === app.router.ROUTE_PATH.MAIN || app.router.currentRoute === app.router.ROUTE_PATH.CREATIONS))
+            return;
+
+        app.creationsCollection.trigger('creation:select', null, false);
+        app.artboard.frontStage.highlightPlacements([ this.placement.name() ], true);
+        if (this.type !== app.enums.TOOL_TYPE.PATCHES_LIBRARY) {
+            app.creationsCollection.trigger('creation:select', this.get('name'), true);
+        }
     }
 
     /**

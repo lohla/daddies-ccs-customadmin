@@ -15,6 +15,13 @@ export default class PatchesUiResolver extends UiResolver {
         return handlers;
     }
 
+    unsetCurrent (unsetMediaCheck) {
+        super.unsetCurrent(unsetMediaCheck);
+
+        // Un-highlight creations
+        app.artboard.frontStage.highlightPlacements([], false);
+    }
+
     changeScreenType (newType, config, data) {
         if (app.artboard.type === newType)
             return;
@@ -94,12 +101,14 @@ export default class PatchesUiResolver extends UiResolver {
             this.router.setHomeRoutePath(this.routePath.MAIN);
         } else {
             this.setControlsVisibility(app.artboard.type);
+
+            const shapeEnabled = app.artboard.type === app.enums.TYPE.PATCH;
+            this.setArtboardShape(shapeEnabled, null);
         }
 
         super.main(mobile, {});
 
-        const shapeEnabled = app.artboard.type === app.enums.TYPE.PATCH;
-        this.setArtboardShape(shapeEnabled, null);
+        // Init creations list view (or update counter)
         if (!mobile) {
             this.creationsList(mobile);
         } else {

@@ -708,6 +708,10 @@
                 overflow: hidden;
                 cursor: pointer;
 
+                &.selected {
+                    border-color: $black;
+                }
+
                 img {
                     max-width: 100%;
                     max-height: 100%;
@@ -1293,6 +1297,11 @@
                     border-bottom-right-radius: 0.35em;
                 }
 
+                &:after {
+                    content: '+';
+                    margin-left: auto;
+                }
+
                 & > img {
                     display: block;
                     max-width: 30px;
@@ -1300,6 +1309,7 @@
                 }
 
                 .creation-edit-btn {
+                    display: none;
                     margin-left: auto;
                     border-bottom: 1px solid $aged-gray;
                     line-height: 1.15;
@@ -1314,6 +1324,21 @@
                         opacity: 0.75;
                         pointer-events: initial;
                         cursor: move;
+                    }
+                }
+
+                &.selected,
+                &:hover {
+                    position: relative;
+                    border-color: $black;
+                    z-index: 1;
+
+                    &:after {
+                        display: none;
+                    }
+
+                    .creation-edit-btn {
+                        display: block;
                     }
                 }
             }

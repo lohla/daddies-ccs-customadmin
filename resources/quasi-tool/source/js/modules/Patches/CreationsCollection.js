@@ -6,7 +6,6 @@ export class CreationsCollection extends Collection {
     initialize (models, options) {
         this.models = models || [];
         this.current = null;
-        this.frontStage = options.frontStage;
 
         this.populateFromData(options.items || []);
         return this;
@@ -23,6 +22,10 @@ export class CreationsCollection extends Collection {
             });
     }
 
+    /**
+     * Mark creation as currently edited (used when switching artboard type)
+     * @param {Object|null} creation
+     */
     setCurrent (creation) {
         const model = creation ?
             this.getModelsArray().find((m) => { return m.get('name') === creation.name; }) :

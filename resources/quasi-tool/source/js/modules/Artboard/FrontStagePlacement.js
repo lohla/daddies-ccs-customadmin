@@ -82,18 +82,23 @@ export class FrontStagePlacement extends Group {
     }
 
     /**
-     * Highlight placeholder with dashed border
+     * Highlight placement with dashed border, set controls visibility
      * @param {String} color Dashed border color
+     * @param {Boolean} editMode Flag defines controls visibility
      */
-    highlight (color = '#000000') {
-        if (!color) {
-            this.backgroundNode.strokeEnabled(false);
-            this.backgroundNode.dashEnabled(false);
-        } else {
-            this.backgroundNode.strokeEnabled(true);
-            this.backgroundNode.stroke(color);
-            this.backgroundNode.dashEnabled(true);
-        }
+    highlight (color = '#000000', editMode = false) {
+        this.backgroundNode.strokeEnabled(true);
+        this.backgroundNode.stroke(color);
+        this.backgroundNode.dashEnabled(true);
+        this.getLayer().batchDraw();
+    }
+
+    /**
+     * Un-highlight placeholder with dashed border
+     */
+    unhighlight () {
+        this.backgroundNode.strokeEnabled(false);
+        this.backgroundNode.dashEnabled(false);
         this.getLayer().batchDraw();
     }
 

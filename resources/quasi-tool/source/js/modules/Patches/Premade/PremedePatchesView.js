@@ -33,7 +33,7 @@ export class PremadePatchesView extends ItemsLibraryView {
      * @param {FrontStagePlacement} dropzone
      */
     onDropzoneExit(dropzone) {
-        dropzone.highlight(null);
+        dropzone.unhighlight();
     }
 
     /**
