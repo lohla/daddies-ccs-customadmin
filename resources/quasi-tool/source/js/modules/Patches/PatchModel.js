@@ -90,7 +90,11 @@ export class PatchModel extends ItemModel {
      * Update StageItems position and size to fit into placement area
      */
     adjustPatchPlacement() {
-        this.fitToSize(this.placement.size());
+        const maxSize = {
+            width: 0.8 * this.placement.width(),
+            height: 0.8 * this.placement.height()
+        }
+        this.fitToSize(maxSize);
         this.centerElement(this.placement);
     }
 
