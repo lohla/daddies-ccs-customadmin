@@ -38,6 +38,7 @@ export class DragAndDrop {
                 dragProgress: DragAndDrop.DRAG_PROGRESS_CLASS_NAME,
                 dragEnd: DragAndDrop.DRAG_END_CLASS_NAME
             },
+            onDragStart: (event, element) => {},
             onDrop: (event, element, dropzone, coords, ghostElem) => {},
             onDropOutside: (event, element, coords, ghostElem) => {},
             onClick: (event, element) => {},
@@ -64,6 +65,8 @@ export class DragAndDrop {
      *
      * @param {Array} config.classes CSS-classes added to the element and drop zone
      *
+     * @param {Function<Event, HTMLElement>} config.onDragStart Called when the element is starting to be dragged.
+     *
      * @param {Function<Event, HTMLElement, HTMLElement|Konva.Node, Object, HTMLElement>} config.onDrop Called when the element is dropped.
      *
      * @param {Function<Event, HTMLElement, Object, HTMLElement>} config.onDropOutside Called when the element is dropped outside drop zone.
@@ -84,6 +87,7 @@ export class DragAndDrop {
             ? elem.querySelector(options.container) : options.container;
         this.classes = options.classes;
         this.callbacks = {
+            onDragStart: options.onDragStart,
             onDrop: options.onDrop,
             onDropOutside: options.onDropOutside,
             onClick: options.onClick,
@@ -181,6 +185,8 @@ export class DragAndDrop {
             this._activeDropzone = null;
             this._updateDragCoords(event);
             this._createGhostElement(this._lastCoords);
+
+            this.callbacks.onDragStart(event, this.element);
         }
     }
 
@@ -273,7 +279,7 @@ export class DragAndDrop {
             return null;
 
         const dropzoneElem = typeof (this.dropzone) === 'function' ? this.dropzone() : this.dropzone;
-console.log(dropzoneElem);
+
         let dropzones = [];
         if (dropzoneElem instanceof HTMLElement || dropzoneElem instanceof Konva.Node) {
             dropzones = [ dropzoneElem ];
