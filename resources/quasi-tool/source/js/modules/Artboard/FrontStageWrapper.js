@@ -128,17 +128,32 @@ export class FrontStageWrapper extends BaseStageWrapper {
 
     /**
      * Highlight placements
-     * @param names
-     * @param editMode
+     * @param {Array|null} names
+     * @param {Boolean} editMode
      */
-    highlightPlacements (names, editMode) {
+    highlightPlacements (names, editMode = false) {
+        //console.log('highlightPlacements', names);
         const placements = this.getPlacements();
 
         placements.forEach((placement) => {
-            const highlight = names.indexOf(placement.name()) !== -1;
-            if (highlight) {
+            if ((names || []).indexOf(placement.name()) !== -1) {
                 placement.highlight('#000000', editMode);
             } else {
+                placement.unhighlight();
+            }
+        });
+    }
+
+    /**
+     * Un-highlight placements
+     * @param {Array|null} names
+     */
+    unhighlightPlacements (names = null) {
+        //console.log('unhighlightPlacements', names);
+        const placements = this.getPlacements();
+
+        placements.forEach((placement) => {
+            if (!(names || []).length || names.indexOf(placement.name()) !== -1) {
                 placement.unhighlight();
             }
         });
