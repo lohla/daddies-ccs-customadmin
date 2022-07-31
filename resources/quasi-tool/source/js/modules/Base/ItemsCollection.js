@@ -12,22 +12,38 @@ import { PatchModel } from '/{{%VERSION%}}/js/modules/Patches/PatchModel';
 
 export class ItemsCollection extends Collection {
     initialize (models, options) {
-        this.backStage = options.backStage;
-        this.frontStage = options.frontStage;
-
+        this.setFrontBackStage(options.backStage, options.frontStage);
         this.setTransformers(null, null);
+        this.allRendered = false;
         this.renderedComponents = [];
         this.redrawTimetout = 0;
 
         this.on('remove', this.redrawCanvas, this);
         this.on('remove', this.removeTransformers, this);
         this.on('sort', this.handleSort, this);
-
-        this.backStage.stage.on('click tap', (e) => { this.handleBackStageClick(e);});
         return this;
     }
 
+    /**
+     * Assign Front and Back stages
+     * @param {BackStageWrapper} backStage
+     * @param {FrontStageWrapper} frontStage
+     */
+    setFrontBackStage (backStage, frontStage) {
+        if (this.backStage) {
+            this.backStage.stage.off('click tap');
+        }
+
+        this.backStage = backStage;
+        this.frontStage = frontStage;
+
+        this.backStage.stage.on('click tap', (e) => { this.handleBackStageClick(e);});
+    }
+
     restoreSavedData (savedData) {
+        this.allRendered = false;
+        this.renderedComponents = [];
+
         savedData.forEach((item) => {
             this.parseFromJson(item);
         });
@@ -68,7 +84,8 @@ export class ItemsCollection extends Collection {
      * Sort Layers based on zIndex & redraw application
      */
     sortLayersAfterRendering() {
-        Promise.all(this.renderedComponents)
+        if (this.renderedComponents.length) {
+            Promise.all(this.renderedComponents)
             .then(() => {
                 this.models.sort((a, b) => {
                     const order1 = a.additionalConfig ? a.additionalConfig.zIndex : (a.get('backStageItem') ? a.get('backStageItem').zIndex() : 0);
@@ -76,7 +93,16 @@ export class ItemsCollection extends Collection {
                     return (order1 < order2) ? 1 : -1;
                 });
                 this.trigger('reset');
+                return this;
+            })
+            .then(() => {
+                this.allRendered = true;
+                this.trigger('items:rendered');
             });
+        } else {
+            this.allRendered = true;
+            this.trigger('items:rendered');
+        }
     }
 
     initImageModel (image, additionalConfig = null) {
