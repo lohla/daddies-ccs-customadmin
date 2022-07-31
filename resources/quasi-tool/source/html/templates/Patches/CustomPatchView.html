@@ -7,5 +7,9 @@
 
 <div class="bct_tool_buttons">
     <div class="bct_cancel bct_button bct_secondary">Cancel</div>
+    <% if(isNew){ %>
     <div class="bct_done bct_button btn_green">Place</div>
+    <% } else { %>
+    <div class="bct_done bct_button bct_primary">Done</div>
+    <% } %>
 </div>

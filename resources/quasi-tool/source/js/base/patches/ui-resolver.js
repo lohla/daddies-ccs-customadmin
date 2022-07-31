@@ -106,16 +106,25 @@ export default class PatchesUiResolver extends UiResolver {
             this.setArtboardShape(shapeEnabled, null);
         }
 
+        // Render default main screen
         super.main(mobile, {});
 
         // Init creations list view (or update counter)
         if (!mobile) {
-            this.creationsList(mobile);
+            const creationsConfig = {
+                selectedCreation: (config || {}).selectedCreation
+            };
+            this.creationsList(mobile, creationsConfig);
         } else {
             const creationsTool = this.mainToolsBox.querySelector('.bct_creations_tool');
             if (creationsTool) {
                 creationsTool.setAttribute('data-count', app.creationsCollection.getModelsArray().length);
             }
+        }
+
+        // Run callbacks
+        if (config && typeof (config.callback) === 'function') {
+            config.callback.apply(this);
         }
     }
 

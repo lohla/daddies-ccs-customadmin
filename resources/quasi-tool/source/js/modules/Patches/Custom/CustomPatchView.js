@@ -9,10 +9,11 @@ export class CustomPatchView extends View {
     initialize (options) {
         this.className = 'bct_custom_patch bct_tool_wrap';
         this.importTemplate = template;
+        this.type = options.type || app.enums.TOOL_TYPE.CUSTOM_PATCH;
         this.mobile = options.mobile;
         this.events = {
-            'click .bct_cancel' : 'navigateMainScreen',
-            'click .bct_done' : 'onComplete'
+            'click .bct_done' : 'onComplete',
+            'click .bct_cancel' : 'onCancel'
         };
 
         this.render();
@@ -20,7 +21,7 @@ export class CustomPatchView extends View {
     }
 
     render () {
-        this.template('CustomPatchView', {}, false).then((html) => {
+        this.template('CustomPatchView', { isNew: this.isNewPatch() }, false).then((html) => {
             this.cleanAppendNodesToThisEl(this.parseHtmlString(html));
 
             this.initUploadImageTool();
@@ -49,13 +50,83 @@ export class CustomPatchView extends View {
         }
     }
 
+    /**
+     * Return patch is new or previously created
+     * @return {boolean}
+     */
+    isNewPatch () {
+        return !app.creationsCollection.current;
+    }
+
+    /**
+     * Add new creation to the first available place
+     * @param {Model} creation
+     * @return {null|Promise<T>}
+     */
+    addPatchToArtboard (creation) {
+        const addFunction = () => {
+            const placement = app.artboard.frontStage.getFirstAvailablePlacement();
+            if (placement) {
+                const config = {
+                    type: creation.get('type'),
+                    path: creation.get('image'),
+                    name: creation.get('name'),
+                    placement: placement.name()
+                };
+
+                app.itemsCollection.initPatchModel(config.path, config, true);
+            } else {
+                if (this.mobile) {
+                    const options = {
+                        selectedCreation: creation.get('name')
+                    };
+                    app.router.navigate(app.router.ROUTE_PATH.CREATIONS, { silent: false }, options);
+                } else {
+                    app.creationsCollection.trigger('creation:select', creation.get('name'));
+                }
+            }
+
+            app.itemsCollection.off('items:rendered', addFunction);
+        };
+
+        if (!app.itemsCollection.allRendered) {
+            app.itemsCollection.on('items:rendered', addFunction, this);
+        } else {
+            addFunction();
+        }
+    }
+
+    /**
+     * Create/edit event handler
+     */
     onComplete () {
-        app.creationsCollection.setCreationFromArtboard(app.enums.TOOL_TYPE.CUSTOM_PATCH);
+        const creation = app.creationsCollection.setCreationFromArtboard(this.type);
+        let navigateOptions = null;
+
+        if (this.isNewPatch()) {
+            // Add new creation to the first available place
+            navigateOptions = {
+                callback: () => {
+                    this.addPatchToArtboard(creation);
+                }
+            };
+        }
+        this.navigateMainScreen(navigateOptions);
+    }
+
+    /**
+     * Cancel event handler
+     */
+    onCancel () {
         this.navigateMainScreen();
     }
 
-    navigateMainScreen () {
+    /**
+     * Navigate to the main product screen
+     * @param {Object|null} options
+     */
+    navigateMainScreen (options = null) {
         app.creationsCollection.setCurrent(null);
-        app.router.navigate(app.router.ROUTE_PATH.MAIN, { force: true });
+        app.router.navigate(app.router.ROUTE_PATH.MAIN, { force: true }, options);
     }
 }

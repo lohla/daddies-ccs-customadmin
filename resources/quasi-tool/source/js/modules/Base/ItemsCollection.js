@@ -73,8 +73,10 @@ export class ItemsCollection extends Collection {
                 this.renderedComponents.push(this.initChangeImage(data));
                 break;
             case app.enums.TOOL_TYPE.PATCHES_LIBRARY:
-                if (data.path || data.src) {
-                    this.renderedComponents.push(this.initPatchModel(data.path || data.src, data));
+            case app.enums.TOOL_TYPE.CUSTOM_PATCH:
+            case app.enums.TOOL_TYPE.CUSTOM_EMBROIDERY:
+                if ((data.path || data.image) && data.placement) {
+                    this.renderedComponents.push(this.initPatchModel(data.path || data.image, data, false));
                 }
                 break;
         }
@@ -318,23 +320,30 @@ export class ItemsCollection extends Collection {
         return model;
     }
 
-    initPatchModel (image, additionalConfig = null) {
-        return ImageHelper.parseImage(image)
-            .then(attributes => {
-                Object.assign(attributes, {
-                    backStageItem : null,
-                    frontStageItem : null,
-                    selectedSwatch: null
-                });
-                const model = new PatchModel(attributes, {
-                    collection : this,
-                    type: additionalConfig.type,
-                    additionalConfig,
-                    navigateAfterInit: false
-                });
+    initPatchModel (image, additionalConfig = null, navigateAfterInit = false) {
+        return new Promise((resolve, reject) => {
+            ImageHelper.parseImage(image)
+                .then(attributes => {
+                    Object.assign(attributes, {
+                        backStageItem : null,
+                        frontStageItem : null,
+                        selectedSwatch: null
+                    });
+                    const model = new PatchModel(attributes, {
+                        collection : this,
+                        type: additionalConfig.type,
+                        additionalConfig,
+                        navigateAfterInit: navigateAfterInit
+                    });
 
-                return this.add(model);
-            });
+                    model.initialized.then(() => {
+                        this.add(model);
+                        resolve(model);
+                    })
+                    .catch((error) => reject(error));
+                })
+                .catch((error) => reject(error));
+        });
     }
 
     initAdminImages (imagesConf = null) {

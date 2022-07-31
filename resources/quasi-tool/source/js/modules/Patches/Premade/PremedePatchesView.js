@@ -50,8 +50,7 @@ export class PremadePatchesView extends ItemsLibraryView {
             placement = dropzone.isEmpty() ? dropzone : null;
         } else {
             // find first available placement
-            const availablePlacements = app.artboard.frontStage.getPlacements(true);
-            placement = availablePlacements.length ? availablePlacements[0] : null;
+            placement = app.artboard.frontStage.getFirstAvailablePlacement();
         }
 
         if (!placement)

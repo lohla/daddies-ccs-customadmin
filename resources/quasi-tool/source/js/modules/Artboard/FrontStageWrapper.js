@@ -101,6 +101,15 @@ export class FrontStageWrapper extends BaseStageWrapper {
     }
 
     /**
+     * Get first empty placement
+     * @return {FrontStagePlacement|null}
+     */
+    getFirstAvailablePlacement () {
+        const availablePlacements = this.getPlacements(true);
+        return availablePlacements.length ? availablePlacements[0] : null
+    }
+
+    /**
      * Set new placements based on workingArea
      * @param {Object} workingArea
      * @param {Layer} layer

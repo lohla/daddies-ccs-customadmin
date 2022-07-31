@@ -21,7 +21,7 @@ export class PatchModel extends ItemModel {
 
         this.placement = options.placement || null;
         this.additionalConfig = options.additionalConfig;
-        this.navigateAfterInit = false;
+        this.navigateAfterInit = options.navigateAfterInit;
 
         this.initialized = this.addToCanvas().then(() => {
             this.afterInitialization();
@@ -49,6 +49,10 @@ export class PatchModel extends ItemModel {
             Image.fromURL(this.get('image'), (mainImage) => {
                 this.setNewItems(mainImage);
                 this.placement.addItem(this);
+
+                if (this.navigateAfterInit) {
+                    window.setTimeout(() => this.editElement(), 10);
+                }
 
                 resolve();
             });
@@ -87,6 +91,14 @@ export class PatchModel extends ItemModel {
     }
 
     /**
+     * Defines patch is custom or not
+     * @return {boolean}
+     */
+    isCustomPatch () {
+        return this.type !== app.enums.TOOL_TYPE.PATCHES_LIBRARY;
+    }
+
+    /**
      * Update StageItems position and size to fit into placement area
      */
     adjustPatchPlacement() {
@@ -117,13 +129,21 @@ export class PatchModel extends ItemModel {
      * Edit element action
      */
     editElement () {
-        if (!(app.router.currentRoute === app.router.ROUTE_PATH.MAIN || app.router.currentRoute === app.router.ROUTE_PATH.CREATIONS))
-            return;
+        const isCustomPatch = this.isCustomPatch();
+        const navigateTo = app.main.isMobile() ? app.router.ROUTE_PATH.CREATIONS : app.router.ROUTE_PATH.MAIN;
 
-        app.creationsCollection.trigger('creation:select', null, false);
-        app.artboard.frontStage.highlightPlacements([ this.placement.name() ], true);
-        if (this.type !== app.enums.TOOL_TYPE.PATCHES_LIBRARY) {
-            app.creationsCollection.trigger('creation:select', this.get('name'), true);
+        if (app.router.currentRoute !== navigateTo) {
+            const options = isCustomPatch ?
+                { selectedCreation: this.get('name') } :
+                null;
+            app.router.navigate(navigateTo, { silent: false }, options);
+        }
+
+        app.creationsCollection.trigger('creation:unselect', null);
+        if (!isCustomPatch) {
+            app.artboard.frontStage.highlightPlacements([ this.placement.name() ], true);
+        } else {
+            app.creationsCollection.trigger('creation:select', this.get('name'));
         }
     }
 

@@ -38,7 +38,7 @@ export class CreationsCollection extends Collection {
      * @param {Object} data
      */
     addCreation (data) {
-        this.add(new Model({
+        return this.add(new Model({
             type: data.type,
             name: data.name,
             title: data.title,
@@ -56,9 +56,9 @@ export class CreationsCollection extends Collection {
      */
     setCreationFromArtboard (type) {
         const artboardData = app.artboard.convertToJSON();
+        let result = null;
 
         if (this.current) {
-            debugger;
             this.current.set('path', null);
             this.current.set('image', artboardData.images[0].src);
             this.current.set('data', {
@@ -66,12 +66,14 @@ export class CreationsCollection extends Collection {
                 background: artboardData.background,
                 items: artboardData.items
             });
-            // TODO: update patches on the screen
+            // TODO: update existing patches on the screen
+
+            result = this.current;
         } else {
             const patchNum = this.getModelsArray().length + 1;
-            this.addCreation({
+            result = this.addCreation({
                 type: type || app.enums.TOOL_TYPE.CUSTOM_PATCH,
-                name: 'patch-' + patchNum,
+                name: 'patch-' + Date.now(),
                 title: 'Your Patch ' + patchNum,
                 image: artboardData.images[0].src,
                 order: patchNum - 1,
@@ -82,6 +84,8 @@ export class CreationsCollection extends Collection {
                 }
             });
         }
+
+        return result;
     }
 
     /**
