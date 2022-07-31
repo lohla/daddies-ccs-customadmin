@@ -66,7 +66,20 @@ export class CreationsCollection extends Collection {
                 background: artboardData.background,
                 items: artboardData.items
             });
-            // TODO: update existing patches on the screen
+
+            // update tmpSavedData before restoring product page
+            if (app.tmpSavedData && app.tmpSavedData.models) {
+                for (let key in app.tmpSavedData.models) {
+                    const savedItems = app.tmpSavedData.models[key].items || [];
+                    savedItems.forEach((item) => {
+                        if (item.name === this.current.get('name')) {
+                            item.path = this.current.get('path');
+                            item.image = this.current.get('image');
+                            item.data = this.current.get('data');
+                        }
+                    });
+                }
+            }
 
             result = this.current;
         } else {
