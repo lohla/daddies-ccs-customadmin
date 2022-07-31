@@ -133,11 +133,11 @@ export class PatchModel extends ItemModel {
      */
     initDragBehavior () {
         const elem = this.get('backStageItem');
-        const isOverPlacement = (coords) => {
+        const isOverPlacement = (coords, offset) => {
             const placement = app.artboard.frontStage.getPlacements().find((placement) => {
                 const pos = placement.getBoundingClientRect();
-                return (coords.x >= pos.left && coords.x <= pos.right
-                    && coords.y >= pos.top && coords.y <= pos.bottom);
+                return ((coords.x + offset.x) >= pos.left && (coords.x + offset.x) <= pos.right
+                    && (coords.y + offset.y) >= pos.top && (coords.y + offset.y) <= pos.bottom);
             });
 
             return placement;
@@ -146,10 +146,12 @@ export class PatchModel extends ItemModel {
         elem.on('dragstart', (e) => {
             this.origPlacement = this.placement;
             app.creationsCollection.trigger('creation:unselect', null);
+
         });
         elem.on('dragmove', throttle((e) => {
             const coords = elem.getStage().getPointerPosition();
-            const placement = isOverPlacement(coords);
+            const offset = elem.getStage().getContainer().getBoundingClientRect();
+            const placement = isOverPlacement(coords, offset);
 
             if (placement && (placement.isEmpty() || placement.name() === this.origPlacement.name())) {
                 app.artboard.frontStage.highlightPlacements([ placement.name() ], false);
@@ -159,7 +161,8 @@ export class PatchModel extends ItemModel {
         }, 20, {leading: false}));
         elem.on('dragend', (e) => {
             const coords = elem.getStage().getPointerPosition();
-            const placement = isOverPlacement(coords);
+            const offset = elem.getStage().getContainer().getBoundingClientRect();
+            const placement = isOverPlacement(coords, offset);
 
             if (placement && placement.isEmpty()) {
                 this.origPlacement.removeItem(this);
