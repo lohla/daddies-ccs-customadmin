@@ -2,6 +2,7 @@
 import { app } from '/{{%VERSION%}}/js/app';
 import { ItemModel } from '/{{%VERSION%}}/js/modules/Base/ItemModel';
 import { Image } from 'konva';
+import { throttle } from 'underscore';
 
 export class PatchModel extends ItemModel {
     initialize (options) {
@@ -85,6 +86,8 @@ export class PatchModel extends ItemModel {
         this.adjustPatchPlacement();
         this.updateStageItems();
         this.syncElements();
+
+        this.initDragBehavior();
         this.redraw();
 
         return this;
@@ -123,6 +126,50 @@ export class PatchModel extends ItemModel {
             y: placementPos.y + placementSize.height / 2 - scaledRelativeAngledMiddlePoint.y
         };
         this.setPosition(position);
+    }
+
+    /**
+     * Init drag&drop
+     */
+    initDragBehavior () {
+        const elem = this.get('backStageItem');
+        const isOverPlacement = (coords) => {
+            const placement = app.artboard.frontStage.getPlacements().find((placement) => {
+                const pos = placement.getBoundingClientRect();
+                return (coords.x >= pos.left && coords.x <= pos.right
+                    && coords.y >= pos.top && coords.y <= pos.bottom);
+            });
+
+            return placement;
+        };
+
+        elem.on('dragstart', (e) => {
+            this.origPlacement = this.placement;
+            app.creationsCollection.trigger('creation:unselect', null);
+        });
+        elem.on('dragmove', throttle((e) => {
+            const coords = elem.getStage().getPointerPosition();
+            const placement = isOverPlacement(coords);
+
+            if (placement && (placement.isEmpty() || placement.name() === this.origPlacement.name())) {
+                app.artboard.frontStage.highlightPlacements([ placement.name() ], false);
+            } else {
+                app.artboard.frontStage.unhighlightPlacements();
+            }
+        }, 20, {leading: false}));
+        elem.on('dragend', (e) => {
+            const coords = elem.getStage().getPointerPosition();
+            const placement = isOverPlacement(coords);
+
+            if (placement && placement.isEmpty()) {
+                this.origPlacement.removeItem(this);
+                this.placement = placement;
+                this.placement.addItem(this);
+            }
+
+            app.artboard.frontStage.unhighlightPlacements();
+            this.afterInitialization();
+        });
     }
 
     /**
