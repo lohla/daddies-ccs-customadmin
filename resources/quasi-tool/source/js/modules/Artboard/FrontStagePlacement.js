@@ -108,9 +108,11 @@ export class FrontStagePlacement extends Group {
      * @param {Boolean} editMode Flag defines controls visibility
      */
     highlight (color = '#000000', editMode = false) {
-        this.backgroundNode.strokeEnabled(true);
-        this.backgroundNode.stroke(color);
-        this.backgroundNode.dashEnabled(true);
+        if (this.backgroundNode) {
+            this.backgroundNode.strokeEnabled(true);
+            this.backgroundNode.stroke(color);
+            this.backgroundNode.dashEnabled(true);
+        }
 
         if (editMode && !this.deleteBtn) {
             this.initDeleteButton();

@@ -195,11 +195,25 @@ export class PatchModel extends ItemModel {
     }
 
     /**
+     * Delete element handler
+     */
+    deleteElement(options) {
+        if (this.placement) {
+            this.placement.unhighlight();
+            if (this.isCustomPatch()) {
+                app.creationsCollection.trigger('creation:unselect', this.get('name'));
+            }
+            this.placement.removeItem(this);
+        }
+
+        super.deleteElement(options);
+    }
+
+    /**
      * Callback fired after element is deleted
      */
     onDeleteElement() {
-        this.placement.removeItem(this);
-        super.onDeleteElement();
+        // do nothing - skip navigation
     }
 
     /**

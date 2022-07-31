@@ -212,6 +212,9 @@ export class CreationsListView extends View {
     onCreationClick (e, target) {
         e.preventDefault();
 
+        if (e.target.classList.contains('creation-edit-btn'))
+            return;
+
         let name = target.dataset.name;
         // un-select if clicked second time
         if (this.selected && this.selected.name === name) {
@@ -267,7 +270,7 @@ export class CreationsListView extends View {
         this.adjustCreationsUi();
 
         // Highlight/un-highlight associated placements
-        this.highlightCreationPlacements(this.selected, true);
+        this.highlightCreationPlacements(this.selected, this.selected ? true : false);
     }
 
     /**
@@ -326,7 +329,7 @@ export class CreationsListView extends View {
             });
         }
 
-        if (placementNames) {
+        if ((placementNames || []).length) {
             app.artboard.frontStage.highlightPlacements(placementNames, editMode);
         } else {
             app.artboard.frontStage.unhighlightPlacements();
@@ -350,6 +353,8 @@ export class CreationsListView extends View {
         }
 
         if (creation) {
+            app.creationsCollection.trigger('creation:unselect', null);
+
             const routePath = creation.type === app.enums.TOOL_TYPE.CUSTOM_EMBROIDERY ?
                 app.router.ROUTE_PATH.CUSTOM_EMBROIDERY :
                 app.router.ROUTE_PATH.CUSTOM_PATCH;
