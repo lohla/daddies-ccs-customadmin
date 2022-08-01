@@ -177,49 +177,6 @@ export class Artboard extends Abstract {
         this.trigger('background:cleared', defaultColor);
     }
 
-    /**
-     * Get active tab name
-     * @return {String|null}
-     */
-    getActiveTabName () {
-        return app.config.tabs && app.tabsCollection ?
-            app.tabsCollection.activeTabModel.get('name') :
-            null
-    }
-
-    /**
-     * Get data to be saved
-     * @return {{images: (Array<String>), items: Object}}
-     */
-    getArtboardDataToSave () {
-        const data = app.itemsCollection.convertToJSON();
-        const images = app.artboard.convertToImage(false);
-
-        return {
-            items: data,
-            images: images
-        };
-    }
-
-    /**
-     * Change Main screen view - used for Tabs and Patches
-     * @param {Function} changeScreenAction Callback which sets new screen parameters
-     * @param {Object|null} newData Data to be loaded on the new screen
-     */
-    changeArtboardScreenView (changeScreenAction, newData = null) {
-        // clear artboard
-        app.itemsCollection.clear();
-
-        // refresh artboard view
-        changeScreenAction();
-        app.artboard.refreshArtboardFrontBack();
-
-        // restore new tab data
-        if (newData && newData.items && (newData.items || []).length) {
-            app.itemsCollection.restoreSavedData(newData.items);
-        }
-    }
-
     getAbsolutePixelRatio () {
         const sizeOrig = app.enums.STAGE[this.type].SIZE_ORIG;
         const sizeInit = app.enums.STAGE[this.type].SIZE_INIT;
@@ -335,6 +292,42 @@ export class Artboard extends Abstract {
         });
 
         return res;
+    }
+
+    /**
+     * Converts artboard items to JSON-object
+     * @return {{images: (Array<String>), items: Object, background: String}}
+     */
+    convertToJSON () {
+        app.itemsCollection.removeTransformers();
+
+        const data = app.itemsCollection.convertToJSON();
+        const images = app.artboard.convertToImage(false);
+
+        return {
+            background: this.background.current,
+            items: data,
+            images: images
+        };
+    }
+
+    /**
+     * Change Main screen view - used for Tabs and Patches
+     * @param {Function} changeScreenAction Callback which sets new screen parameters
+     * @param {Object|null} newData Data to be loaded on the new screen
+     */
+    changeArtboardScreenView (changeScreenAction, newData = null) {
+        // clear artboard
+        app.itemsCollection.clear();
+
+        // refresh artboard view
+        changeScreenAction();
+        app.artboard.refreshArtboardFrontBack();
+
+        // restore new tab data
+        if (newData && newData.items && (newData.items || []).length) {
+            app.itemsCollection.restoreSavedData(newData.items);
+        }
     }
 
     refreshArtboardView () {

@@ -1,14 +1,14 @@
 'use strict';
 import { Collection, Model } from '/{{%VERSION%}}/js/core/core.js';
 import { app } from '/{{%VERSION%}}/js/app.js';
-import uuid from "uuid";
 
 export class ArtboardTabsCollection extends Collection {
     initialize (models, options) {
+        this.tabs = options.tabs || [];
         this.models = models || [];
         this.Model = Model;
 
-        this.populateFromData(options.tabs, options.items || []);
+        this.populateFromData(options.items || []);
 
         this.activeTabModel = null;
         this.setActiveTab(this.at(0));
@@ -18,8 +18,8 @@ export class ArtboardTabsCollection extends Collection {
         return this;
     }
 
-    populateFromData (tabs, savedData) {
-        tabs.forEach((tab) => {
+    populateFromData (savedData) {
+        this.tabs.forEach((tab) => {
             this.add(new Model({
                 name: tab.name,
                 title: tab.fullTitle,
@@ -28,6 +28,14 @@ export class ArtboardTabsCollection extends Collection {
             }, {
                 collection : this
             }));
+        });
+    }
+
+    restoreSavedData (savedData) {
+        const models = this.getModelsArray();
+        models.forEach((model) => {
+            const modelData = savedData ? savedData[model.get('name')] : null;
+            model.set('savedData', modelData || null);
         });
     }
 
@@ -58,7 +66,7 @@ export class ArtboardTabsCollection extends Collection {
     }
 
     saveActiveTabData () {
-        const data = app.artboard.getArtboardDataToSave();
+        const data = app.artboard.convertToJSON();
         this.activeTabModel.set('savedData', data);
     }
 
@@ -127,7 +135,7 @@ export class ArtboardTabsCollection extends Collection {
                 model: {
                     items: savedData.items
                 }
-            })
+            });
         });
 
         return result;
