@@ -468,7 +468,12 @@ export class ItemsCollection extends Collection {
 
             app.artboard.trigger('destroyPinch');
 
-            if(app.router.currentRoute !== app.router.ROUTE_PATH.MAIN) {
+            // Navigate to the homepage except specific pages
+            const skipRoutes = [ app.router.ROUTE_PATH.MAIN ];
+            if (app.router.ROUTE_PATH.hasOwnProperty('CREATIONS')) {
+                skipRoutes.push(app.router.ROUTE_PATH.CREATIONS);
+            }
+            if (skipRoutes.indexOf(app.router.currentRoute) === -1) {
                 app.main.navigateHome();
             }
         }
