@@ -8,6 +8,8 @@
 export const app = {
     allowRotateOnTouch: false,
     allowScaleOnTouch: true,
+    fontApiKey : 'AIzaSyDVr3RCi9Nuw9eStgkfBpZqtY074C5iYRM',
+
     config: {},
     enums: {},
     data: {},
@@ -16,7 +18,15 @@ export const app = {
     router : null,
     itemsCollection : null,
     tabsCollection: null,
+    sidebarHeaderView: null,
     zoomView: null,
+    artboardTabsView: null,
+
+    // quasi
     toolPopup: null,
-    fontApiKey : 'AIzaSyDVr3RCi9Nuw9eStgkfBpZqtY074C5iYRM'
+
+    //patches
+    tmpSavedData: null,
+    creationsCollection: null,
+    artboardShapeView: null
 };

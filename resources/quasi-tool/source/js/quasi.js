@@ -42,6 +42,21 @@ export class Quasi extends Main {
         }
     }
 
+    /**
+     * Init additional items before kickstart of the app
+     * @param {Object} config
+     */
+    beforeRouterStart (config) {
+        if (!config.admin) {
+            this.initRequiredTools();
+        } else {
+            this.initAdminTools();
+        }
+    }
+
+    /**
+     * Initialize required tools
+     */
     initRequiredTools () {
         if (this.isMobile()) {
             app.toolPopup = new ToolInstancePopup({
@@ -81,6 +96,17 @@ export class Quasi extends Main {
         if (app.config.tools.adminCustomText) {
             app.itemsCollection.initAdminCustomText(app.config.tools.adminCustomText);
         }
+    }
+
+    /**
+     * Check if itemsLibrary has navigateAfterInit = true
+     * It's a workaround for views which do not have models
+     */
+    navigateAfterInit() {
+        if (app.config.tools.itemsLibrary && app.config.tools.itemsLibrary.navigateAfterInit) {
+            app.router.navigate(app.router.ROUTE_PATH.ADD_ITEMS);
+        }
+        return this;
     }
 
     /**
@@ -135,5 +161,16 @@ export class Quasi extends Main {
             onFileDragDropComplete(files);
             e.target.value = '';
         });
+    }
+
+    /**
+     * Destroy all models/collections/views
+     */
+    destroy () {
+        if (app.toolPopup) {
+            app.toolPopup.destroy();
+        }
+
+        super.destroy();
     }
 }

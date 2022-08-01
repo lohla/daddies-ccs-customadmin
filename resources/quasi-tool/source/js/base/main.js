@@ -96,19 +96,14 @@ export class Main {
 
         if (app.artboard.hasTabs) {
             app.tabsCollection = new ArtboardTabsCollection([], {
-                tabs: config.tabs,
-                items: config.items || {}
+                tabs: app.config.tabs,
+                items: app.config.items || {}
             });
         } else {
-            this.restoreSavedData(config.items);
+            this.restoreSavedData(app.config.items);
         }
 
-        // TODO: move to Quasi????
-        if (!config.admin) {
-            this.initRequiredTools();
-        } else {
-            this.initAdminTools();
-        }
+        this.beforeRouterStart(config);
 
         /**
          * Kickstart the app
@@ -146,12 +141,33 @@ export class Main {
     }
 
     /**
+     * Binding to have proper state management based on links
+     * will listen to all clicks on the element and trigger route navigate
+     **/
+    initNavigation () {
+        this.el.addEventListener('click', function (event) {
+            let target = event.target,
+                href = target.getAttribute('href');
+
+            if (!href && target.tagName.toLowerCase() !== 'a') {
+                href = target.getAttribute('nav-link');
+            }
+
+            if ((!target.hostname || target.hostname === window.location.hostname) && target.getAttribute('target') !== '_blank' && href && href !== '#') {
+                event.preventDefault();
+                app.router.navigate(href);
+            }
+        });
+    }
+
+    /**
      * Restore data from JSON-object
      * @param {Object|Array} data
      */
     restoreSavedData (data) {
         if (app.artboard.hasTabs) {
-            app.tabsCollection.populateFromData(app.config.tabs, data || {});
+            app.tabsCollection.restoreSavedData(data || {});
+            app.tabsCollection.setActiveTab(app.tabsCollection.activeTabModel);
         } else {
             const savedConf = data[0] || {};
             app.itemsCollection.restoreSavedData(savedConf.items || []);
@@ -188,41 +204,18 @@ export class Main {
     }
 
     /**
-     * Binding to have proper state management based on links
-     * will listen to all clicks on the element and trigger route navigate
-     **/
-    initNavigation () {
-        this.el.addEventListener('click', function (event) {
-            let target = event.target,
-                href = target.getAttribute('href');
+     * Init additional items before kickstart of the app
+     * @param {Object} config
+     */
+    beforeRouterStart () {
 
-            if (!href && target.tagName.toLowerCase() !== 'a') {
-                href = target.getAttribute('nav-link');
-            }
-
-            if ((!target.hostname || target.hostname === window.location.hostname) && target.getAttribute('target') !== '_blank' && href && href !== '#') {
-                event.preventDefault();
-                app.router.navigate(href);
-            }
-        });
-    }
-
-    initRequiredTools () {
-    }
-
-    initAdminTools () {
     }
 
     /**
-     * Check if itemsLibrary has navigateAfterInit = true
-     * It's a workaround for views which do not have models
+     * Navigate to the specific route after app is initialized
      */
-    navigateAfterInit() {
-        // TODO: remove ???
-        if (app.config.tools.itemsLibrary && app.config.tools.itemsLibrary.navigateAfterInit) {
-            app.router.navigate(app.router.ROUTE_PATH.ADD_ITEMS);
-        }
-        return this;
+    navigateAfterInit () {
+
     }
 
     isMobile () {
@@ -246,12 +239,23 @@ export class Main {
             null
     }
 
+    /**
+     * Navigate to the homepage
+     */
+    navigateHome () {
+        app.router.navigateHome();
+    }
+
+    /**
+     * Show/hide loader overlay
+     * @param show
+     */
     toggleOverlay (show) {
-        // TODO: move to uiResolver ???
         this.el.querySelector('.bct_overlay').style.display = show ? 'block' : 'none';
     }
 
     refreshBoardView (fitToScreen) {
+        // TODO: why do we need it ???
         if (fitToScreen) {
             app.zoomView.fitToScreen();
         } else {
@@ -259,20 +263,19 @@ export class Main {
         }
     }
 
-    navigateHome () {
-        app.router.navigateHome();
-    }
-
-    exportResult () {
-        this.toggleOverlay(true);
-
+    /**
+     * Converts artboard items to JSON-object and result image
+     * @param {Boolean} final
+     * @return {*}
+     */
+    convertToJSON (final = true) {
         let data = [];
         if ((app.config.tabs || []).length > 1) {
             data = app.tabsCollection.convertToJSON();
         } else {
             data = [{
                 tab: null,
-                images: app.artboard.convertToImage(true),
+                images: app.artboard.convertToImage(final),
                 model: {
                     background: app.artboard.frontStage.fillColor,
                     items: app.itemsCollection.convertToJSON()
@@ -280,11 +283,26 @@ export class Main {
             }];
         }
 
+        return data;
+    }
+
+    /**
+     * Export result handler
+     */
+    exportResult () {
+        this.toggleOverlay(true);
+
+        const data = this.convertToJSON(true);
         this.exportFunc(data, () => {
             this.toggleOverlay(false);
         });
     }
 
+    /**
+     * Default export result callback
+     * @param data
+     * @param callback
+     */
     exportDefault (data, callback) {
         data.forEach((d) => {
             const link = window.document.createElement('a');
@@ -297,7 +315,10 @@ export class Main {
         callback();
     }
 
-    closeTool () {
+    /**
+     * Close tool
+     */
+    closeTool () {debugger;
         const modalElement = document.querySelector('.customPopup');
 
         app.itemsCollection.removeTransformers();
@@ -309,6 +330,9 @@ export class Main {
         this.updateBodyAndMeta(false);
     }
 
+    /**
+     * Destroy all models/collections/views
+     */
     destroy () {
         if (app.tabsCollection) {
             app.tabsCollection.clearAllTabs();
@@ -317,10 +341,6 @@ export class Main {
         // TODO: move to uiResolver
         if (app.artboardTabsView) {
             app.artboardTabsView.destroy();
-        }
-
-        if (app.toolPopup) {
-            app.toolPopup.destroy();
         }
 
         app.itemsCollection.removeTransformers();
