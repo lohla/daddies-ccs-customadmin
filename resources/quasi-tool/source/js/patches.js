@@ -1,9 +1,11 @@
 'use strict';
 
-import { app } from '/{{%VERSION%}}/js/app';
 import { Main } from '/{{%VERSION%}}/js/base/main';
+import { app } from '/{{%VERSION%}}/js/app';
 import { PatchesData } from '/{{%VERSION%}}/js/base/patches/data';
 import Router from '/{{%VERSION%}}/js/base/patches/router';
+import { Model } from "/{{%VERSION%}}/js/core/core/Model";
+import { CreationsCollection } from "/{{%VERSION%}}/js/modules/Patches/CreationsCollection";
 import html from '/{{%VERSION%}}/patches.html';
 
 export const BaseEnums = Object.freeze(PatchesData.enums);
@@ -36,6 +38,99 @@ export class Patches extends Main {
         super(options, PatchesData, html, Router);
     }
 
-    initRequiredTools () {
+    /**
+     * @param {Object} data
+     * @param {Class} Router
+     * @param {Object} config
+     */
+    initApp (data, Router, config) {
+        app.tmpSavedData = {
+            background: config.background,
+            models: config.items
+        };
+        super.initApp(data, Router, config);
+    }
+
+    /**
+     * Initialize Artboard Items collection
+     */
+    initItemsCollection() {
+        super.initItemsCollection();
+
+        /**
+         * Your Creations data
+         * */
+        app.creationsCollection = new CreationsCollection([], {
+            model: Model,
+            items: app.config.creations || []
+        });
+    }
+
+    /**
+     * Get active tab name
+     * @return {String|null}
+     */
+    getActiveTabName () {
+        // activeTab represents stage shape for Custom Patches
+        if (app.creationsCollection && app.creationsCollection.current) {
+            return app.artboardShapeView ? app.artboardShapeView.shape : app.creationsCollection.current.get('data').shape;
+        }
+        if (app.artboard && app.artboard.type === PatchesData.enums.TYPE.PATCH) {
+            return app.artboardShapeView ? app.artboardShapeView.shape : null;
+        }
+
+        return super.getActiveTabName();
+    }
+
+    /**
+     * Save data temporary when switching between product/patch views
+     */
+    saveTempData () {
+        app.tmpSavedData = {
+            background: app.artboard.background.current,
+            models: {}
+        };
+        if (app.artboard.hasTabs) {
+            const tabsData = app.tabsCollection.convertToJSON();
+            tabsData.forEach((tabData) => {
+                app.tmpSavedData.models[tabData.tab.name] = tabData.model;
+            });
+        } else {
+            app.tmpSavedData.models[0] = {
+                items: app.itemsCollection.convertToJSON()
+            }
+        }
+
+    }
+
+    /**
+     * Change artboard type
+     * @param {Object} config
+     * @param {Object|null} newData
+     */
+    changeArtboardType (config, newData) {
+        if (app.artboard.type === config.type)
+            return;
+
+        // clear existing items
+        app.itemsCollection.removeTransformers();
+        app.itemsCollection.clear();
+
+        // re-init Artboard
+        app.artboard.destroy();
+        app.artboard = null;
+        this.initArtboard(config);
+
+        // update itemsCollection stages ref
+        app.itemsCollection.setFrontBackStage(app.artboard.backStage, app.artboard.frontStage);
+
+        // Update 'Zoom' tool refs
+        app.zoomView.targetObj = app.artboard;
+        app.zoomView.fitToScreen();
+
+        // Restore data
+        if (newData) {
+            this.restoreSavedData(newData);
+        }
     }
 }

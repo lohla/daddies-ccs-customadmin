@@ -7,28 +7,38 @@ export default class PatchesUiResolver extends UiResolver {
 
     getHandlers () {
         const handlers = super.getHandlers();
-        handlers[this.routePath.BACKGROUND] = this.background.bind(this);
-        handlers[this.routePath.CUSTOM_PATCH] = this.customPatch.bind(this);
-        //handlers[this.routePath.CUSTOM_EMBROIDERY] = this.customEmbroidery.bind(this);
+        handlers[this.routePath.CUSTOM_PATCH] = this.customPatchMain.bind(this);
+        handlers[this.routePath.CUSTOM_PATCH_BACKGROUND] = this.customPatchBackground.bind(this);
         handlers[this.routePath.PATCHES_LIBRARY] = this.patchesLibrary.bind(this);
+        handlers[this.routePath.CREATIONS] = this.creationsList.bind(this);
 
         return handlers;
     }
 
-    unsetCurrent (unsetMediaCheck) {
-        super.unsetCurrent(unsetMediaCheck);
+    /**
+     * Some actions before navigate to the new route
+     * @param {Boolean} unsetMediaCheck
+     */
+    beforeChangeRoute (unsetMediaCheck) {
+        super.beforeChangeRoute(unsetMediaCheck);
 
         // Un-highlight creations
-        app.artboard.frontStage.highlightPlacements([], false);
+        app.artboard.frontStage.unhighlightPlacements();
     }
 
-    changeScreenType (newType, config, data) {
+    /**
+     * Change artboard type (switching between product and patch views)
+     * @param {String} newType
+     * @param {Object} config
+     * @param {Object|null} data
+     */
+    changeArtboardType (newType, config, data) {
         if (app.artboard.type === newType)
             return;
 
         // Show or hide Artboard Shape
         const shapeEnabled = newType === app.enums.TYPE.PATCH;
-        this.setArtboardShape(shapeEnabled, data ? data.shape : null);
+        this.initializeArtboardShape(shapeEnabled, data ? data.shape : null);
 
         // Show hide main controls depending on artboard type
         this.setControlsVisibility(newType);
@@ -57,12 +67,12 @@ export default class PatchesUiResolver extends UiResolver {
     }
 
     /**
-     * Initialize or remove ArtboardShape control
+     * Initialize or unset ArtboardShape control
      * @param {Boolean} enabled
      * @param {String|null} shape
      * @returns {UiResolver}
      */
-    setArtboardShape (enabled, shape) {
+    initializeArtboardShape (enabled, shape) {
         const nodes = app.main.el.querySelectorAll('.ArtboardShapeView');
 
         if (enabled) {
@@ -84,6 +94,32 @@ export default class PatchesUiResolver extends UiResolver {
         return this;
     }
 
+    /**
+     * Initialize Creations List
+     * @param {Boolean} mobile
+     * @param {Object|null} options
+     * @returns {UiResolver}
+     */
+    initializeCreationsList (mobile, options) {
+        const promises = [
+            import('/{{%VERSION%}}/js/modules/Patches/Creations/CreationsListView')
+        ];
+        Promise.all(promises).then((loader) => {
+            const view = new loader[0].CreationsListView(Object.assign({
+                mobile: mobile,
+                collection: app.creationsCollection
+            }, options));
+
+            if (mobile) {
+                DomHelper.cleanAppend(this.toolsWrapper, view.el);
+            } else {
+                this.toolsWrapper.appendChild(view.el);
+            }
+        }, console.warn.bind(console));
+
+        return this;
+    }
+
     /*----------- HANDLERS -----------*//**
      * The "home" of the tool - just a default state
      * @param {Boolean} mobile
@@ -92,7 +128,7 @@ export default class PatchesUiResolver extends UiResolver {
     main (mobile, config) {
         if (app.artboard.type !== app.config.type) {
             // Restore initial artboard type
-            this.changeScreenType(app.config.type, {
+            this.changeArtboardType(app.config.type, {
                 tabs: app.config.tabs,
                 direction: app.config.direction
             }, app.tmpSavedData);
@@ -103,7 +139,7 @@ export default class PatchesUiResolver extends UiResolver {
             this.setControlsVisibility(app.artboard.type);
 
             const shapeEnabled = app.artboard.type === app.enums.TYPE.PATCH;
-            this.setArtboardShape(shapeEnabled, null);
+            this.initializeArtboardShape(shapeEnabled, null);
         }
 
         // Render default main screen
@@ -114,7 +150,7 @@ export default class PatchesUiResolver extends UiResolver {
             const creationsConfig = {
                 selectedCreation: (config || {}).selectedCreation
             };
-            this.creationsList(mobile, creationsConfig);
+            this.initializeCreationsList(mobile, creationsConfig);
         } else {
             const creationsTool = this.mainToolsBox.querySelector('.bct_creations_tool');
             if (creationsTool) {
@@ -129,37 +165,79 @@ export default class PatchesUiResolver extends UiResolver {
     }
 
     /**
-     * Custom Patch tool
+     * Custom Patch main screen
+     * @param {Boolean} mobile
+     * @param {Object} model
      * */
-    customPatch (mobile) {
+    customPatchMain (mobile, model) {
         if (!app.config.tools.customPatch) {
-            app.router.navigate(this.routePath.MAIN);
+            this.router.navigateHome();
             return;
         }
 
-        app.sidebarHeaderView.title = 'Premade Patches';
+        if (app.artboard.type !== app.enums.TYPE.PATCH) {
+            // Save main artboard data
+            app.main.saveTempData();
 
-        /*const promises = [
-            import('/{{%VERSION%}}/js/modules/ItemsLibrary/ItemsLibraryView')
+            // Change artboard type
+            const creationData = app.creationsCollection.current ? app.creationsCollection.current.get('data') : null;
+            const data = creationData ? {
+                shape: creationData.shape,
+                background: creationData.background,
+                models: [{
+                    items: creationData.items
+                }]
+            } : null;
+            this.changeArtboardType(app.enums.TYPE.PATCH, {
+                tabs: null
+            }, data);
+
+            // Update homepage route path
+            this.router.setHomeRoutePath(this.routePath.CUSTOM_PATCH);
+        }
+
+        app.sidebarHeaderView.title = 'Custom Patch';
+        const promises = [
+            import('/{{%VERSION%}}/js/modules/Patches/Custom/CustomPatchView')
         ];
 
         Promise.all(promises).then((loader) => {
-            const view = new loader[0].ItemsLibraryView({
+            const view = new loader[0].CustomPatchView({
                 mobile: mobile,
-                items: app.config.tools.patchesLibrary.items || [],
-                sidebarConf: app.config.tools.patchesLibrary.sidebar,
-                maxItemSize: app.config.tools.patchesLibrary.maxItemSize
+                model: model
             });
             DomHelper.cleanAppend(this.toolsWrapper, view.el);
-        }, console.warn.bind(console));*/
+        }, console.warn.bind(console));
+    }
+
+    /**
+     * Custom Patch background screen (mobile)
+     * @param {Boolean} mobile
+     **/
+    customPatchBackground (mobile) {
+        const bgElem = this.toolsWrapper.querySelectorAll('.bct_patch_background');
+
+        if (!bgElem || !mobile) {
+            this.router.navigateHome();
+            return;
+        }
+
+        const bgConfig = {
+            type: app.enums.BACKGROUND_SELECTOR_TYPE.SIMPLE
+        };
+        const bgColorData = app.artboard.background;
+        this.initializeBackgroundColorTool(mobile, bgConfig, bgColorData, (backgroundView) => {
+            DomHelper.cleanAppend(this.toolsWrapper, backgroundView.backgroundComponent.el);
+        });
     }
 
     /**
      * Premade Patches tool
+     * @param {Boolean} mobile
      * */
     patchesLibrary (mobile) {
         if (!app.config.tools.patchesLibrary) {
-            app.router.navigate(this.routePath.MAIN);
+            this.router.navigateHome();
             return;
         }
 
@@ -181,25 +259,12 @@ export default class PatchesUiResolver extends UiResolver {
     }
 
     /**
-     * Background mobile tool
-     * */
-    background (mobile) {
-        const backgroundSelector = app.config.tools.backgroundSelector;
-
-        if (!backgroundSelector || !mobile) {
-            app.router.navigate(this.routePath.MAIN);
-            return;
-        }
-
-        const promises = [
-            import('/{{%VERSION%}}/js/modules/BackgroundColor/BackgroundSelectorResolverMobile'),
-        ];
-        Promise.all(promises).then((loader) => {
-            const backgroundSelector = new loader[0].BackgroundSelectorMobile({
-                type: app.config.tools.backgroundSelector.type || app.enums.BACKGROUND_SELECTOR_TYPE.SIMPLE
-            });
-
-            DomHelper.cleanAppend(this.toolsWrapper, backgroundSelector.backgroundComponent.el);
-        }, console.warn.bind(console));
+     * Your Creations
+     * @param {Boolean} mobile
+     * @param {Object} options
+     */
+    creationsList (mobile, options) {
+        app.sidebarHeaderView.title = 'Your Creations';
+        this.initializeCreationsList(mobile, options);
     }
 }
