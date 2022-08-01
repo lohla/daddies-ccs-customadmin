@@ -25,6 +25,8 @@ export class CustomBackgroundSelectorView extends View {
             'click .bg-color-swatch': 'setActiveElement',
         };
 
+        app.artboard.on('background:cleared', this.onClear, this);
+
         this.dropdown = null;
         this.render();
 
@@ -116,10 +118,23 @@ export class CustomBackgroundSelectorView extends View {
     updateArtboard(colorInfo) {
         const {id, hex} = colorInfo;
 
-        app.artboard.setBackgroundColor(hex);
+        if (app.artboard.background.current !== hex) {
+            app.artboard.setBackgroundColor(hex);
+        }
+    }
+
+    onClear (color) {
+        const selectedOption = this.itemsList.find((item) => {
+            return item.hex === color;
+        });
+        this.selectedOptionId = selectedOption ? selectedOption.id : this.defaultOptionId;
+
+        this.resetActiveElement();
+        this.setDefaultItem(this.selectedOptionId);
     }
 
     remove () {
+        app.artboard.off('background:cleared', this.onClear);
         if (this.dropdown) {
             this.dropdown.destroy();
         }
