@@ -28,7 +28,7 @@ export class FrontStageWrapper extends BaseStageWrapper {
 
         const layer = new Layer({
             clipFunc: (ctx) => {
-                this.setStageShape(ctx, workingArea);
+                this.setStageShape(ctx);
             }
         });
 
@@ -48,7 +48,8 @@ export class FrontStageWrapper extends BaseStageWrapper {
         return obj;
     }
 
-    setStageShape (ctx, workingArea) {
+    setStageShape (ctx) {
+        const workingArea = this.getWorkingArea();
         if (typeof (workingArea.clipFunc) === 'function') {
             workingArea.clipFunc(ctx, this);
         } else {
