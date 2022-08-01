@@ -16,6 +16,19 @@ export default class QuasiUiResolver extends UiResolver {
         return handlers;
     }
 
+    /**
+     * Some actions before navigate to the new route
+     * @param {Boolean} unsetMediaCheck
+     */
+    beforeChangeRoute (unsetMediaCheck) {
+        super.beforeChangeRoute(unsetMediaCheck);
+
+        // close tool popup
+        if (app.toolPopup && app.toolPopup.opened) {
+            app.toolPopup.close(true);
+        }
+    }
+
     /*----------- HANDLERS -----------*/
     /**
      * The "home" of the tool - just a default state

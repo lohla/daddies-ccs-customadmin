@@ -39,21 +39,25 @@ export class UiResolver {
         return handlers;
     }
 
+    /**
+     * Navigate to the new route
+     * @param {String} route
+     * @param {Array} args
+     */
     changeTo (route, ...args) {
         const handler = this.handlers.hasOwnProperty(route) ? this.handlers[route] : null;
         if (!handler || typeof (handler) !== 'function')
             return false;
 
-        this.unsetCurrent(true);
+        this.beforeChangeRoute(true);
+
         enquire.register(this.mediaQueries.mobile, {
             match : function() {
-                //this.unsetCurrent(false);
                 handler(true, ...args);
             }.bind(this)
         });
         enquire.register(this.mediaQueries.desktop, {
             match : function() {
-                //this.unsetCurrent(false);
                 handler(false, ...args);
             }.bind(this)
         });
@@ -62,13 +66,14 @@ export class UiResolver {
         return true;
     }
 
-    unsetCurrent (unsetMediaCheck) {
+    /**
+     * Some actions before navigate to the new route
+     * @param {Boolean} unsetMediaCheck
+     */
+    beforeChangeRoute (unsetMediaCheck) {
         if (unsetMediaCheck) {
             enquire.unregister(this.mediaQueries.mobile);
             enquire.unregister(this.mediaQueries.desktop);
-        }
-        if (app.toolPopup && app.toolPopup.opened) {
-            app.toolPopup.close(true);
         }
     }
 
