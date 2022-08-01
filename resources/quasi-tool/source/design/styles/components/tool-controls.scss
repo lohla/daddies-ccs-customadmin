@@ -497,6 +497,7 @@
 
                 .bct_button {
                     flex-grow: 1;
+                    flex-basis: 100%;
                     margin: 0 0.25em;
                 }
             }
@@ -1027,9 +1028,6 @@
 
             .bct_dropdown_content {
                 position: static;
-                background: $bright-gray;
-                border: none;
-                border-top: 1px solid $white;
             }
 
             .bg-color-swatches {
@@ -1041,6 +1039,14 @@
                     height: auto;
                     max-height: 7.5em;
                     padding: 0.5em;
+                }
+            }
+
+            &:not(.backgroundColorCustom) {
+                .bct_dropdown_content {
+                    background: $bright-gray;
+                    border: none;
+                    border-top: 1px solid $white;
                 }
             }
         }
@@ -1284,6 +1290,7 @@
                 display: flex;
                 align-items: center;
                 justify-content: stretch;
+                min-height: 5.2em;
                 margin-bottom: -1px;
                 padding: 20px 25px;
                 border-radius: 0;

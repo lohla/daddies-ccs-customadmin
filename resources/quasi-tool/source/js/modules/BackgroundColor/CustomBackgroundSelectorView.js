@@ -10,7 +10,7 @@ export class CustomBackgroundSelectorView extends View {
     initialize(options) {
         this.importTemplate = template;
         this.templateName = 'CustomBackgroundSelectorView';
-        this.className = 'backgroundColorTool backgroundColorWrap hidden-mobile';
+        this.className = 'backgroundColorTool backgroundColorCustom backgroundColorWrap hidden-mobile';
         this.label = options.label || 'Background Color';
         this.itemsList = options.itemsList || [];
         this.defaultOptionId = options.defaultOptionId || null;
