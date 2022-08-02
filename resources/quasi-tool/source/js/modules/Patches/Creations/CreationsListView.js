@@ -168,7 +168,7 @@ export class CreationsListView extends View {
         };
 
         if (config.path) {
-            app.itemsCollection.initPatchModel(config.path, config)
+            app.toolHandler.initPatchModel(app.itemsCollection, config.path, config)
                 .then((newModel) => {
                     if (callback) {
                         callback(newModel);

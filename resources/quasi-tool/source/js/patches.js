@@ -3,6 +3,7 @@
 import { Main } from '/{{%VERSION%}}/js/base/main';
 import { app } from '/{{%VERSION%}}/js/app';
 import { PatchesData } from '/{{%VERSION%}}/js/base/patches/data';
+import { PatchesToolHandler } from "/{{%VERSION%}}/js/base/patches/tool-handler";
 import Router from '/{{%VERSION%}}/js/base/patches/router';
 import { Model } from "/{{%VERSION%}}/js/core/core/Model";
 import { CreationsCollection } from "/{{%VERSION%}}/js/modules/Patches/CreationsCollection";
@@ -35,20 +36,21 @@ export class Patches extends Main {
      * @param {Function|null} onBackgroundChanged Called when background color is changed.
      */
     constructor (options) {
-        super(options, PatchesData, html, Router);
+        super(options, PatchesData, html, PatchesToolHandler, Router);
     }
 
     /**
      * @param {Object} data
+     * @param {Class} ToolHandler
      * @param {Class} Router
      * @param {Object} config
      */
-    initApp (data, Router, config) {
+    initApp (data, ToolHandler, Router, config) {
         app.tmpSavedData = {
             background: config.background,
             models: config.items
         };
-        super.initApp(data, Router, config);
+        super.initApp(data, ToolHandler, Router, config);
     }
 
     /**

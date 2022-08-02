@@ -133,7 +133,7 @@ export default class QuasiUiResolver extends UiResolver {
 
         app.sidebarHeaderView.title = 'Change Placement of Image';
 
-        const model = app.itemsCollection.initChangeImage();
+        const model = app.toolHandler.initChangeImageTool(app.itemsCollection);
 
         if (mobile) {
             const promises = [
@@ -180,7 +180,7 @@ export default class QuasiUiResolver extends UiResolver {
         ];
 
         window.Promise.all(promises).then((loader) => {
-            const model = app.itemsCollection.initCustomText();
+            const model = app.toolHandler.initChangeTextTool(app.itemsCollection);
 
             const view = new loader[0][viewName]({
                 mobile: mobile,
@@ -206,11 +206,11 @@ export default class QuasiUiResolver extends UiResolver {
         ];
 
         window.Promise.all(promises).then((loader) => {
-            let model = app.itemsCollection.initColorByNumber();
+            let model = app.toolHandler.initColorByNumber(app.itemsCollection);
 
             if (mobile && app.toolPopup) {
                 app.toolPopup.open(model);
-                model = app.toolPopup.itemsCollection.initColorByNumber();
+                model = app.toolHandler.initColorByNumber(app.toolPopup.itemsCollection);
             }
 
             const view = new loader[0].ColorByNumberView({
@@ -238,11 +238,11 @@ export default class QuasiUiResolver extends UiResolver {
         ];
 
         window.Promise.all(promises).then((loader) => {
-            let model = app.itemsCollection.initColorByArea();
+            let model = app.toolHandler.initColorByArea(app.itemsCollection);
 
             if (mobile && app.toolPopup) {
                 app.toolPopup.open(model);
-                model = app.toolPopup.itemsCollection.initColorByArea();
+                model = app.toolHandler.initColorByArea(app.toolPopup.itemsCollection);
             }
 
             model.initialized.then(() => {

@@ -93,20 +93,18 @@ export class ItemsLibraryView extends View {
                     change: false
                 }
             };
-            app.itemsCollection.initImageModel(content, additionalConfig)
+            app.toolHandler.initImageModel(app.itemsCollection, content, additionalConfig)
                 .then((imgModel) => {
-                    imgModel.initialized.then((imgModel) => {
-                        const maxSize = this.maxItemSize ? this.maxItemSize : app.artboard.frontStage.getWorkingArea();
-                        imgModel.set('name', name);
-                        imgModel.set('path', content);
-                        imgModel.fitToSize(maxSize);
-                        if (coords) {
-                            this.setItemPosition(imgModel, coords, dropzone);
-                        } else {
-                            imgModel.centerElement();
-                        }
-                        imgModel.selectElement();
-                    });
+                    const maxSize = this.maxItemSize ? this.maxItemSize : app.artboard.frontStage.getWorkingArea();
+                    imgModel.set('name', name);
+                    imgModel.set('path', content);
+                    imgModel.fitToSize(maxSize);
+                    if (coords) {
+                        this.setItemPosition(imgModel, coords, dropzone);
+                    } else {
+                        imgModel.centerElement();
+                    }
+                    imgModel.selectElement();
                 });
         }
     }

@@ -38,9 +38,11 @@ export class Main {
      *
      * @param {String} html HTML-string with content for the Customization Tool popup.
      *
+     * @param {Class} toolHandlerClass ToolHandler class to be initialized
+     *
      * @param {Class} routerClass Router class to be initialized
      */
-    constructor (options, data, html, routerClass) {
+    constructor (options, data, html, toolHandlerClass, routerClass) {
         if (!options.el) {
             throw new Error('"el" property is required');
         }
@@ -54,7 +56,7 @@ export class Main {
             function () { };
 
         this.initMainElem(html);
-        this.initApp(data, routerClass, options.config);
+        this.initApp(data, toolHandlerClass, routerClass, options.config);
         this.updateBodyAndMeta(true);
 
         this.navigateAfterInit();
@@ -78,10 +80,11 @@ export class Main {
 
     /**
      * @param {Object} data
+     * @param {Class} ToolHandler
      * @param {Class} Router
      * @param {Object} config
      */
-    initApp (data, Router, config) {
+    initApp (data, ToolHandler, Router, config) {
         app.config = config;
         app.data = data;
         app.enums = data.enums;
@@ -93,6 +96,7 @@ export class Main {
 
         // Global modules
         this.initItemsCollection();
+        app.toolHandler = new ToolHandler();
 
         if (app.artboard.hasTabs) {
             app.tabsCollection = new ArtboardTabsCollection([], {
@@ -100,6 +104,7 @@ export class Main {
                 items: app.config.items || {}
             });
         } else {
+            app.tabsCollection = null;
             this.restoreSavedData(app.config.items);
         }
 
@@ -318,7 +323,7 @@ export class Main {
     /**
      * Close tool
      */
-    closeTool () {debugger;
+    closeTool () {
         const modalElement = document.querySelector('.customPopup');
 
         app.itemsCollection.removeTransformers();

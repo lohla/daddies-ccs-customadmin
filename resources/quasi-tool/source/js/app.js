@@ -16,6 +16,7 @@ export const app = {
     main : null,
     artboard: null,
     router : null,
+    toolHandler: null,
     itemsCollection : null,
     tabsCollection: null,
     sidebarHeaderView: null,

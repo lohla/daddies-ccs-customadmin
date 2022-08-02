@@ -3,6 +3,7 @@
 import { app } from '/{{%VERSION%}}/js/app';
 import { Main } from '/{{%VERSION%}}/js/base/main';
 import { QuasiData } from '/{{%VERSION%}}/js/base/quasi/data';
+import { QuasiToolHandler } from "/{{%VERSION%}}/js/base/quasi/tool-handler";
 import Router from '/{{%VERSION%}}/js/base/quasi/router';
 import { CollabStageWrapper } from '/{{%VERSION%}}/js/modules/Collaboration/Collab';
 import { ToolInstancePopup } from "/{{%VERSION%}}/js/modules/ToolPopup/ToolInstancePopup";
@@ -35,7 +36,7 @@ export class Quasi extends Main {
      * @param {Function|null} onBackgroundChanged Called when background color is changed.
      */
     constructor (options) {
-        super(options, QuasiData, html, Router);
+        super(options, QuasiData, html, QuasiToolHandler, Router);
 
         if (options.config.tools.addImage) {
             this.initFileUploader();
@@ -69,19 +70,19 @@ export class Quasi extends Main {
         }
 
         if (app.config.tools.colorByNumber && app.config.tools.colorByNumber.required) {
-            app.itemsCollection.initColorByNumber();
+            app.toolHandler.initColorByNumber(app.itemsCollection);
         }
 
         if (app.config.tools.colorByArea && app.config.tools.colorByArea.required) {
-            app.itemsCollection.initColorByArea();
+            app.toolHandler.initColorByArea(app.itemsCollection);
         }
 
         if (app.config.tools.customText && app.config.tools.customText.required) {
-            app.itemsCollection.initCustomText();
+            app.toolHandler.initChangeTextTool(app.itemsCollection);
         }
 
         if (app.config.tools.customImageChange && app.config.tools.customImageChange.required) {
-            app.itemsCollection.initChangeImage();
+            app.toolHandler.initChangeImageTool(app.itemsCollection);
         }
     }
 
@@ -90,11 +91,11 @@ export class Quasi extends Main {
             return;
 
         if (app.config.tools.adminImages) {
-            app.itemsCollection.initAdminImages(app.config.tools.adminImages);
+            app.toolHandler.initAdminImages(app.itemsCollection, app.config.tools.adminImages);
         }
 
         if (app.config.tools.adminCustomText) {
-            app.itemsCollection.initAdminCustomText(app.config.tools.adminCustomText);
+            app.toolHandler.initAdminCustomText(app.itemsCollection, app.config.tools.adminCustomText);
         }
     }
 
@@ -129,7 +130,7 @@ export class Quasi extends Main {
             let regExp = /image\/.*/;
             for (let i = 0, length = files.length; i < length; i++) {
                 if (regExp.test(files[i].type)) {
-                    app.itemsCollection.initImageModel(files[i]);
+                    app.toolHandler.initImageModel(app.itemsCollection, files[i]);
                 } else {
                     //TODO show some note about not accepting other file types?
                 }

@@ -56,7 +56,7 @@ export class AddTextView extends View {
         const textValue = this.getElementBySelector('.textAreaInput').value.trim();
 
         if(textValue) {
-            app.itemsCollection.parseText(textValue)
+            app.toolHandler.parseText(app.itemsCollection, textValue)
                 .then(model => model.editElement(app.router.ROUTE_PATH.ADD_TEXT));
         }
     }

@@ -74,7 +74,7 @@ export class CustomPatchView extends View {
                     placement: placement.name()
                 };
 
-                app.itemsCollection.initPatchModel(config.path, config, true);
+                app.toolHandler.initPatchModel(app.itemsCollection, config.path, config, true);
             } else {
                 if (this.mobile) {
                     const options = {

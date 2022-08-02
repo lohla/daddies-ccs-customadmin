@@ -64,7 +64,7 @@ export class PremadePatchesView extends ItemsLibraryView {
         };
 
         if (content) {
-            app.itemsCollection.initPatchModel(content, config);
+            app.toolHandler.initPatchModel(app.itemsCollection, content, config);
         }
     }
 }
