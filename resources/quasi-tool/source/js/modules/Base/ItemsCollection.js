@@ -6,7 +6,7 @@ export class ItemsCollection extends Collection {
     initialize (models, options) {
         this.setFrontBackStage(options.backStage, options.frontStage);
         this.setTransformers(null, null);
-        this.allRendered = false;
+        this.allRendered = true;
         this.renderedComponents = [];
         this.redrawTimetout = 0;
 
