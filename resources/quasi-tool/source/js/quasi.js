@@ -1,7 +1,7 @@
 'use strict';
 
 import { app } from '/{{%VERSION%}}/js/app';
-import { Main } from '/{{%VERSION%}}/js/base/main';
+import { Main as MainApp } from '/{{%VERSION%}}/js/base/main';
 import { QuasiData } from '/{{%VERSION%}}/js/base/quasi/data';
 import { QuasiToolHandler } from "/{{%VERSION%}}/js/base/quasi/tool-handler";
 import Router from '/{{%VERSION%}}/js/base/quasi/router';
@@ -11,7 +11,7 @@ import html from '/{{%VERSION%}}/main.html';
 
 export const BaseEnums = Object.freeze(QuasiData.enums);
 
-export class Quasi extends Main {
+export class Main extends MainApp {
 
     /**
      * Constructor for a Quasi Tool.

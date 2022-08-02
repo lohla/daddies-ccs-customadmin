@@ -1,6 +1,6 @@
 'use strict';
 
-import { Main } from '/{{%VERSION%}}/js/base/main';
+import { Main as MainApp } from '/{{%VERSION%}}/js/base/main';
 import { app } from '/{{%VERSION%}}/js/app';
 import { PatchesData } from '/{{%VERSION%}}/js/base/patches/data';
 import { PatchesToolHandler } from "/{{%VERSION%}}/js/base/patches/tool-handler";
@@ -11,7 +11,7 @@ import html from '/{{%VERSION%}}/patches.html';
 
 export const BaseEnums = Object.freeze(PatchesData.enums);
 
-export class Patches extends Main {
+export class Main extends MainApp {
 
     /**
      * Constructor for a Patches Tool.
