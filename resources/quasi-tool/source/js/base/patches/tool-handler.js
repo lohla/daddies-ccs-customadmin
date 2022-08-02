@@ -19,9 +19,8 @@ export class PatchesToolHandler extends ToolHandler {
                 case app.enums.TOOL_TYPE.PATCHES_LIBRARY:
                 case app.enums.TOOL_TYPE.CUSTOM_PATCH:
                 case app.enums.TOOL_TYPE.CUSTOM_EMBROIDERY:
-                    const patchImage = itemData.path || itemData.image;
-                    if (patchImage && itemData.placement) {
-                        result = this.initPatchModel(collection, patchImage, itemData, false);
+                    if (itemData.placement && itemData.image && (itemData.image.path || itemData.image.src)) {
+                        result = this.initPatchModel(collection, itemData.image, itemData, false);
                     }
                     break;
             }
@@ -33,36 +32,28 @@ export class PatchesToolHandler extends ToolHandler {
     /**
      * Initialize Patch tool model
      * @param {ItemsCollection} collection
-     * @param {String} image
+     * @param {Object} image
      * @param {Object|null} additionalConfig
      * @param {Boolean} navigateAfterInit
      * @return {Promise<PatchModel>}
      */
     initPatchModel (collection, image, additionalConfig = null, navigateAfterInit = false) {
         return new Promise((resolve) => {
-            ImageHelper.parseImage(image)
-                .then(attributes => {
-                    Object.assign(attributes, {
-                        backStageItem : null,
-                        frontStageItem : null,
-                        selectedSwatch: null
-                    });
-                    const model = new PatchModel(attributes, {
-                        collection: collection,
-                        type: additionalConfig.type,
-                        additionalConfig,
-                        navigateAfterInit: navigateAfterInit
-                    });
+            const attributes = {
+                backStageItem : null,
+                frontStageItem : null,
+            };
+            const model = new PatchModel(attributes, {
+                collection: collection,
+                type: additionalConfig.type,
+                additionalConfig,
+                navigateAfterInit: navigateAfterInit
+            });
 
-                    model.initialized.then(() => {
-                        collection.add(model);
-                        resolve(model);
-                    });
-                })
-                .catch((error) => {
-                    console.error(error);
-                    resolve(null);
-                });
+            model.initialized.then(() => {
+                collection.add(model);
+                resolve(model);
+            });
         });
     }
 }

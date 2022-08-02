@@ -162,13 +162,13 @@ export class CreationsListView extends View {
 
         const config = {
             type: creation.type,
-            path: creation.image || creation.path,
+            image: creation.image,
             name: creation.name,
             placement: placement.name()
         };
 
-        if (config.path) {
-            app.toolHandler.initPatchModel(app.itemsCollection, config.path, config)
+        if (config.image.path || config.image.src) {
+            app.toolHandler.initPatchModel(app.itemsCollection, config.image, config)
                 .then((newModel) => {
                     if (callback) {
                         callback(newModel);

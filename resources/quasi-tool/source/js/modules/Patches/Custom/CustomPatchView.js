@@ -69,12 +69,12 @@ export class CustomPatchView extends View {
             if (placement) {
                 const config = {
                     type: creation.get('type'),
-                    path: creation.get('image'),
+                    image: creation.get('image'),
                     name: creation.get('name'),
                     placement: placement.name()
                 };
 
-                app.toolHandler.initPatchModel(app.itemsCollection, config.path, config, true);
+                app.toolHandler.initPatchModel(app.itemsCollection, config.image, config, true);
             } else {
                 if (this.mobile) {
                     const options = {

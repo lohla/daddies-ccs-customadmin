@@ -59,8 +59,10 @@ export class CreationsCollection extends Collection {
         let result = null;
 
         if (this.current) {
-            this.current.set('path', null);
-            this.current.set('image', artboardData.images[0].src);
+            this.current.set('image', {
+                path: null,
+                src: artboardData.images[0].src
+            });
             this.current.set('data', {
                 shape: app.main.getActiveTabName(),
                 background: artboardData.background,
@@ -73,7 +75,6 @@ export class CreationsCollection extends Collection {
                     const savedItems = app.tmpSavedData.models[key].items || [];
                     savedItems.forEach((item) => {
                         if (item.name === this.current.get('name')) {
-                            item.path = this.current.get('path');
                             item.image = this.current.get('image');
                             item.data = this.current.get('data');
                         }
@@ -88,7 +89,10 @@ export class CreationsCollection extends Collection {
                 type: type || app.enums.TOOL_TYPE.CUSTOM_PATCH,
                 name: 'patch-' + Date.now(),
                 title: 'Your Patch ' + patchNum,
-                image: artboardData.images[0].src,
+                image: {
+                    path: null,
+                    src: artboardData.images[0].src
+                },
                 order: patchNum - 1,
                 data: {
                     background: artboardData.background,

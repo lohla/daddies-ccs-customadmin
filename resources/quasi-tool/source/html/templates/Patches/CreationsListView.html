@@ -6,7 +6,7 @@
     <%for(var i = 0; i < items.length; i++){%>
     <div class="bct_tile creationItem"
          data-name="<%-items[i].name%>">
-        <img src="<%=items[i].image%>" alt="<%-items[i].title%>" />
+        <img src="<%=(items[i].image.path || items[i].image.src)%>" alt="<%-items[i].title%>" />
         <%if(!mobile){%>
         <span class="creation-title"><%=items[i].title%></span>
         <a href="#" class="creation-edit-btn" data-name="<%-items[i].name%>">Edit</a>

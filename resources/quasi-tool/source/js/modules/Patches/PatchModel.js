@@ -47,7 +47,8 @@ export class PatchModel extends ItemModel {
                 reject();
             }
 
-            Image.fromURL(this.get('image'), (mainImage) => {
+            const imageSrc = this.get('image').path || this.get('image').src;
+            Image.fromURL(imageSrc, (mainImage) => {
                 this.setNewItems(mainImage);
                 this.placement.addItem(this);
 
@@ -74,9 +75,7 @@ export class PatchModel extends ItemModel {
         if (config.name) {
             this.set('name', config.name);
         }
-        if (config.path) {
-            this.set('path', config.path);
-        }
+        this.set('image', config.image || {});
     }
 
     /**
@@ -224,16 +223,11 @@ export class PatchModel extends ItemModel {
      * @return {Object}
      */
     convertToJSON () {
-        let res = {
+        const res = {
             type: this.type,
             name: this.get('name'),
+            image: this.get('image'),
             placement: this.placement ? this.placement.name() : null
-        }
-
-        if (this.get('path')) { // this image is added from ItemsLibrary and already has server-side path
-            res.path = this.get('path');
-        } else {
-            res.image = this.get('image');
         }
 
         return res;

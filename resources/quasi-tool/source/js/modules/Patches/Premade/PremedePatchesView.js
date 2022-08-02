@@ -58,13 +58,16 @@ export class PremadePatchesView extends ItemsLibraryView {
 
         const config = {
             type: app.enums.TOOL_TYPE.PATCHES_LIBRARY,
-            path: content,
+            image: {
+                path: content,
+                src: null
+            },
             name: name,
             placement: placement.name()
         };
 
         if (content) {
-            app.toolHandler.initPatchModel(app.itemsCollection, content, config);
+            app.toolHandler.initPatchModel(app.itemsCollection, config.image, config);
         }
     }
 }
