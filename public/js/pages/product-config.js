@@ -639,7 +639,7 @@ var ProductConfigPage = /*#__PURE__*/function (_adminQuasiTool) {
       obj.fields.posY.val(parseInt(model.position.y));
       obj.fields.sizeW.val(parseInt(size.width));
       obj.fields.sizeH.val(parseInt(size.height));
-      obj.preview.imgInp.val(dataArr[0].image.src);
+      obj.preview.imgInp.val(dataArr[0].images[0].src);
       toolCallback();
       this.closeCustomizationPopup();
     }
@@ -893,7 +893,7 @@ window.ProductConfigPage = ProductConfigPage;
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! C:\_Work\DaddiesLaravel\www\resources\js\pages\product-config.js */"./resources/js/pages/product-config.js");
+module.exports = __webpack_require__(/*! /Users/alexandrahoncharenko/work/daddies/www/resources/js/pages/product-config.js */"./resources/js/pages/product-config.js");
 
 
 /***/ })

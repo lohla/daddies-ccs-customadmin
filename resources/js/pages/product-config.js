@@ -385,7 +385,7 @@ class ProductConfigPage extends adminQuasiTool {
         obj.fields.posY.val(parseInt(model.position.y));
         obj.fields.sizeW.val(parseInt(size.width));
         obj.fields.sizeH.val(parseInt(size.height));
-        obj.preview.imgInp.val(dataArr[0].image.src);
+        obj.preview.imgInp.val(dataArr[0].images[0].src);
 
         toolCallback();
         this.closeCustomizationPopup();
