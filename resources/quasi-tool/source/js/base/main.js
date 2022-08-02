@@ -270,17 +270,16 @@ export class Main {
 
     /**
      * Converts artboard items to JSON-object and result image
-     * @param {Boolean} final
-     * @return {*}
+     * @return {Object}
      */
-    convertToJSON (final = true) {
+    convertToExportJSON () {
         let data = [];
         if ((app.config.tabs || []).length > 1) {
             data = app.tabsCollection.convertToJSON();
         } else {
             data = [{
                 tab: null,
-                images: app.artboard.convertToImage(final),
+                images: app.artboard.convertToImage(true),
                 model: {
                     background: app.artboard.frontStage.fillColor,
                     items: app.itemsCollection.convertToJSON()
@@ -297,7 +296,7 @@ export class Main {
     exportResult () {
         this.toggleOverlay(true);
 
-        const data = this.convertToJSON(true);
+        const data = this.convertToExportJSON();
         this.exportFunc(data, () => {
             this.toggleOverlay(false);
         });

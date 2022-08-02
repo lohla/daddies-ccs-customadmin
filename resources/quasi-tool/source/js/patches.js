@@ -95,7 +95,10 @@ export class Patches extends Main {
         if (app.artboard.hasTabs) {
             const tabsData = app.tabsCollection.convertToJSON();
             tabsData.forEach((tabData) => {
-                app.tmpSavedData.models[tabData.tab.name] = tabData.model;
+                app.tmpSavedData.models[tabData.tab.name] = {
+                    images: tabData.images,
+                    items: tabData.model.items
+                };
             });
         } else {
             app.tmpSavedData.models[0] = {
@@ -134,5 +137,19 @@ export class Patches extends Main {
         if (newData) {
             this.restoreSavedData(newData);
         }
+    }
+
+    /**
+     * Converts artboard items to JSON-object and result image
+     * @return {Object}
+     */
+    convertToExportJSON () {
+        const productData = super.convertToExportJSON();
+        const creationsData = app.creationsCollection.convertToJSON();
+
+        return {
+            productData: productData,
+            creations: creationsData
+        };
     }
 }
