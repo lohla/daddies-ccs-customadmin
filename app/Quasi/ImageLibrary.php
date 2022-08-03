@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Storage;
 class ImageLibrary extends \App\Quasi
 {
     const TYPE_CODE = 'imglib';
+    const TYPE_NAME = 'Image Library';
     const NAME = 'name';
     const PATH = 'path';
     const SORT = 'sort';
