@@ -16,7 +16,7 @@ export class CreationsCollection extends Collection {
      * @param {Array<Object>} items
      */
     populateFromData (items) {
-        items.sort((a, b) => { return (a.order < b.order) ? 1 : -1; })
+        items.sort((a, b) => { return (a.order > b.order) ? 1 : -1; })
             .forEach((item) => {
                 this.addCreation(item);
             });
