@@ -140,14 +140,15 @@ export class FrontStageWrapper extends BaseStageWrapper {
      * Highlight placements
      * @param {Array|null} names
      * @param {Boolean} editMode
+     * @param {Boolean} light
      */
-    highlightPlacements (names, editMode = false) {
-        //console.log('highlightPlacements', names);
+    highlightPlacements (names, editMode = false, light = false) {
         const placements = this.getPlacements();
+        const color = editMode || !light ? '#000000' : '#989898';
 
         placements.forEach((placement) => {
             if ((names || []).indexOf(placement.name()) !== -1) {
-                placement.highlight('#000000', editMode);
+                placement.highlight(color, editMode);
             } else {
                 placement.unhighlight();
             }
@@ -159,7 +160,6 @@ export class FrontStageWrapper extends BaseStageWrapper {
      * @param {Array|null} names
      */
     unhighlightPlacements (names = null) {
-        //console.log('unhighlightPlacements', names);
         const placements = this.getPlacements();
 
         placements.forEach((placement) => {

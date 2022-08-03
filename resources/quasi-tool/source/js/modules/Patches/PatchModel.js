@@ -153,7 +153,7 @@ export class PatchModel extends ItemModel {
             const placement = isOverPlacement(coords, offset);
 
             if (placement && (placement.isEmpty() || placement.name() === this.origPlacement.name())) {
-                app.artboard.frontStage.highlightPlacements([ placement.name() ], false);
+                app.artboard.frontStage.highlightPlacements([ placement.name() ], false, true);
             } else {
                 app.artboard.frontStage.unhighlightPlacements();
             }

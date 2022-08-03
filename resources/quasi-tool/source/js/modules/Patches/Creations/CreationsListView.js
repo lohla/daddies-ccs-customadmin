@@ -125,7 +125,7 @@ export class CreationsListView extends View {
      */
     onDropzoneEnter (dropzone) {
         if (dropzone.isEmpty()) {
-            dropzone.highlight('#7b7b7b');
+            app.artboard.frontStage.highlightPlacements([dropzone.name()], false, true);
         }
     }
 
@@ -133,7 +133,7 @@ export class CreationsListView extends View {
      * @param {FrontStagePlacement} dropzone
      */
     onDropzoneExit (dropzone) {
-        dropzone.unhighlight();
+        app.artboard.frontStage.unhighlightPlacements();
     }
 
     /**

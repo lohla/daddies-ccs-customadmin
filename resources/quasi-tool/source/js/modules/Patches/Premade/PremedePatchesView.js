@@ -25,7 +25,7 @@ export class PremadePatchesView extends ItemsLibraryView {
      */
     onDropzoneEnter(dropzone) {
         if (dropzone.isEmpty()) {
-            dropzone.highlight('#7b7b7b');
+            app.artboard.frontStage.highlightPlacements([dropzone.name()], false, true);
         }
     }
 
@@ -33,7 +33,7 @@ export class PremadePatchesView extends ItemsLibraryView {
      * @param {FrontStagePlacement} dropzone
      */
     onDropzoneExit(dropzone) {
-        dropzone.unhighlight();
+        app.artboard.frontStage.unhighlightPlacements();
     }
 
     /**
