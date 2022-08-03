@@ -51,6 +51,19 @@ export const PatchesData = {
     }, BaseData.enums),
 
     /**
+     * Retrieve custom tool routes
+     * @return {Object<string, string>}
+     */
+    getCustomToolRoutes () {
+        let customToolRoutes = {};
+        customToolRoutes[app.enums.TOOL_TYPE.CUSTOM_PATCH] = app.router.ROUTE_PATH.CUSTOM_PATCH;
+        customToolRoutes[app.enums.TOOL_TYPE.PATCHES_LIBRARY] = app.router.ROUTE_PATH.PATCHES_LIBRARY;
+        customToolRoutes[app.enums.TOOL_TYPE.CUSTOM_EMBROIDERY] = app.router.ROUTE_PATH.CUSTOM_EMBROIDERY;
+
+        return customToolRoutes;
+    },
+
+    /**
      * Working area shape based on product type.
      * @param {String} type
      * @param {Object} size

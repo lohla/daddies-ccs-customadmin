@@ -69,6 +69,42 @@ export class Main extends MainApp {
     }
 
     /**
+     * Check if patchesLibrary has navigateAfterInit = true
+     * OR only one tool is configured
+     */
+    navigateAfterInit() {
+        if (app.config.tools.patchesLibrary && app.config.tools.patchesLibrary.navigateAfterInit) {
+            app.router.navigate(app.router.ROUTE_PATH.PATCHES_LIBRARY);
+        } else {
+            const enabledTools = [];
+            const customToolRoutes = PatchesData.getCustomToolRoutes();
+
+            for (let toolName in app.config.tools) {
+                if (app.config.tools[toolName] && Object.keys(customToolRoutes).indexOf(toolName) !== -1) {
+                    enabledTools.push(toolName);
+                }
+            }
+
+            if (enabledTools.length === 1) {
+                // Navigate to the custom tool
+                // but first wait when all saved items are rendered
+                const navigateFunc = () => {
+                    const toolRoute = customToolRoutes[enabledTools[0]];
+                    app.router.navigate(toolRoute);
+                    app.itemsCollection.off('items:rendered', navigateFunc);
+                };
+
+                if (!app.itemsCollection.allRendered) {
+                    app.itemsCollection.on('items:rendered', navigateFunc, this);
+                } else {
+                    window.setTimeout(navigateFunc, 0);
+                }
+            }
+        }
+        return this;
+    }
+
+    /**
      * Get active tab name
      * @return {String|null}
      */
