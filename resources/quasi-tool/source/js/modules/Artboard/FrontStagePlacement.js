@@ -1,6 +1,6 @@
 'use strict';
 import { app } from '/{{%VERSION%}}/js/app';
-import { Group, Rect, Image } from 'konva';
+import { Group, Rect, Path, Image } from 'konva';
 
 export class FrontStagePlacement extends Group {
 
@@ -14,6 +14,7 @@ export class FrontStagePlacement extends Group {
     constructor (config, options) {
         super(config);
 
+        this.shapeConfig = config.shape || {};
         this.backgroundColor = options.backgroundColor;
         this.backgroundNode = null;
         this.deleteBtn = null;
@@ -28,18 +29,23 @@ export class FrontStagePlacement extends Group {
      * Init Konva.Rect for filling placeholder with background color
      */
     initBackgroundNode () {
-        this.backgroundNode = new Rect({
+        const bgNodeConfig = Object.assign({
             name: this.name() + '-bg',
             x: 0,
             y: 0,
             width: this.width(),
-            height: this.height(),
-            fill: this.backgroundColor,
-            strokeEnabled: false,
-            strokeWidth: 1.25,
-            dashEnabled: false,
-            dash: [3.75, 1.5]
-        });
+            height: this.height()
+        }, this.shapeConfig);
+
+        switch (this.shapeConfig.type) {
+            case 'Path':
+                this.backgroundNode = new Path(bgNodeConfig);
+                break;
+            default:
+                this.backgroundNode = new Rect(bgNodeConfig);
+                break;
+        }
+
         this.add(this.backgroundNode);
         this.backgroundNode.zIndex(0);
     }
@@ -79,7 +85,7 @@ export class FrontStagePlacement extends Group {
      */
     setBackgroundColor (color) {
         if (this.backgroundNode && this.backgroundColor !== color) {
-            this.backgroundNode.fill(color);
+            //this.backgroundNode.fill(color);
             this.backgroundColor = color;
         }
     }
@@ -109,9 +115,7 @@ export class FrontStagePlacement extends Group {
      */
     highlight (color = '#000000', editMode = false) {
         if (this.backgroundNode) {
-            this.backgroundNode.strokeEnabled(true);
             this.backgroundNode.stroke(color);
-            this.backgroundNode.dashEnabled(true);
         }
 
         if (editMode && !this.deleteBtn) {
@@ -128,8 +132,7 @@ export class FrontStagePlacement extends Group {
      */
     unhighlight () {
         if (this.backgroundNode) {
-            this.backgroundNode.strokeEnabled(false);
-            this.backgroundNode.dashEnabled(false);
+            this.backgroundNode.stroke(this.shapeConfig.stroke);
             this.getLayer().batchDraw();
         }
         this.removeDeleteButton();
@@ -210,10 +213,9 @@ export class FrontStagePlacement extends Group {
         if (this.isEmpty())
             return null;
 
-        const tabName = app.main.getActiveTabName();
         return this.items.map((item) => {
             let result = {
-                name: (tabName ? (tabName + '-') : '') + this.name() + '-' + guid + '.png',
+                name: this.name() + '-' + guid + '.png',
                 src: ''
             }
             if (typeof item.convertToImage === 'function') {
