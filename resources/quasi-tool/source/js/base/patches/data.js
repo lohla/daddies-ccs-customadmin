@@ -19,7 +19,7 @@ export const PatchesData = {
                     height: 6150 / (2736 / 285)
                 },
                 ZOOM: {
-                    min: 0.6,
+                    min: 0.5,
                     max: 4
                 }
             },
@@ -292,7 +292,7 @@ export const PatchesData = {
                 // activeTab represents stage shape for this type
                 switch (activeTab) {
                     case this.enums.STAGE_SHAPE_TYPE.RECTANGLE:
-                        // 600 x 375
+                        // 600x375
                         obj = {
                             x: (1 - 0.96) / 2 * size.width,
                             y: (1 - 0.6) / 2 * size.height,
@@ -313,8 +313,12 @@ export const PatchesData = {
                         break;
                 }
                 obj.clipFunc = (ctx, stage) => {
-                    const stageSize = stage.size;
+                    // activeTab represents stage shape for this type
                     const shape = app.main.getActiveTabName();
+                    const workingArea = stage.getWorkingArea();
+                    const size = workingArea && workingArea.width && workingArea.height ?
+                        { width: workingArea.width, height: workingArea.height } :
+                        stage.size;
 
                     ctx.strokeStyle = 'rgba(0, 0, 0, 0)';
                     ctx.beginPath();
@@ -322,14 +326,13 @@ export const PatchesData = {
                     switch (shape) {
                         case this.enums.STAGE_SHAPE_TYPE.SQUARE:
                         case this.enums.STAGE_SHAPE_TYPE.RECTANGLE:
-                            ctx.rect(0, 0, stageSize.width, stageSize.height);
+                            ctx.rect(0, 0, size.width, size.height);
                             break;
                         case this.enums.STAGE_SHAPE_TYPE.CIRCLE:
                         default:
-                            // 450x450
-                            const radius = Math.min(0.72 * stageSize.width, 0.72 * stageSize.height) / 2;
-                            const cx = 0.72 * stageSize.width / 2;
-                            const cy = 0.72 * stageSize.height / 2;
+                            const radius = Math.min(size.width, size.height) / 2;
+                            const cx = size.width / 2;
+                            const cy = size.height / 2;
                             ctx.arc(cx, cy, radius, 0, 2 * Math.PI, false);
                             break;
                     }
