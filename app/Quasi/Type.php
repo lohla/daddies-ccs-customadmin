@@ -45,6 +45,13 @@ class Type
             'specialCollab',
             false,
         ],
+        PatchesLibrary::TYPE_CODE => [
+            PatchesLibrary::TYPE_NAME,
+            PatchesLibrary::class,
+            'quasi.patches_library',
+            'patchesLibrary',
+            false,
+        ],
     ];
 
     /**
