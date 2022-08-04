@@ -24,7 +24,10 @@ class PatchesToolPopup extends CustomizationToolPopup {
                 tabs: [],	// list of tabs for switching between views
                 items: [],	// list of items that should be added to the canvas
                 creations: []
-            }
+            },
+            completeEventName: "customPatchesTool:complete",
+            clearEventName: "customPatchesTool:clear",
+            errorEventName: "customPatchesTool:error"
         });
     }
 

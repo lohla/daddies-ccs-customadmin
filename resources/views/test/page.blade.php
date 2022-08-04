@@ -92,13 +92,14 @@
         display: flex;
         align-items: flex-start;
         justify-content: flex-start;
+        flex-wrap: wrap;
         padding: 0;
     }
     .action_lbl img {
         display: block;
         max-width: 250px;
         max-height: 250px;
-        margin: 0 20px 0 0;
+        margin: 0 20px 20px 0;
         padding: 5px;
         border: 1px solid #ccc;
     }
