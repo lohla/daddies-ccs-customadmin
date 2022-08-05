@@ -11,7 +11,7 @@
             <a href="{{ route('cbn.create') }}" class="btn btn-sm btn-secondary my-1 mr-1">{{ __('Add Color by Number') }}</a>
             <a href="{{ route('imglib.create') }}" class="btn btn-sm btn-secondary my-1 mr-1">{{ __('Add Image Library') }}</a>
             <a href="{{ route('collab.create') }}" class="btn btn-sm btn-secondary my-1">{{ __('Add Special Collaboration') }}</a>
-            <a href="{{ route('patcheslib.create') }}" class="btn btn-sm btn-secondary my-1 mr-1">{{ __('Add Patches Library') }}</a>
+            <a href="{{ route('patcheslib.create') }}" class="btn btn-sm btn-secondary my-1 mr-1">{{ __('Add Premade Patches') }}</a>
         </div>
     </div>
 

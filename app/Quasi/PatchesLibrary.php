@@ -8,7 +8,7 @@ namespace App\Quasi;
 class PatchesLibrary extends \App\Quasi\ImageLibrary
 {
     const TYPE_CODE = 'patcheslib';
-    const TYPE_NAME = 'Patches Library';
+    const TYPE_NAME = 'Premade Patches';
     const NAME = 'name';
     const PATH = 'path';
     const SORT = 'sort';

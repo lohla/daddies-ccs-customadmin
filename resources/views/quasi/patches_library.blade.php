@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', __($model->id ? 'Edit Patches Library' : 'Add Patches Library'))
+@section('title', __($model->id ? 'Edit Premade Patches' : 'Add Premade Patches'))
 
 @section('content')
 <form id="patches-library-form" method="post" action="{{ route('patcheslib.put') }}" autocomplete="off" enctype="multipart/form-data">
@@ -15,7 +15,7 @@
 
     <div class="card shadow">
         <div class="card-header border-0 d-flex justify-content-between">
-            <h4 class="mb-0">{{ __('Patches Library Tool') }}</h4>
+            <h4 class="mb-0">{{ __('Premade Patches Tool') }}</h4>
             <a href="{{ route('quasi') }}">&laquo; Back</a>
         </div>
         <div class="card-body">
@@ -114,7 +114,7 @@
             @if (($model->id ?? false))
                 <a href="{{ route('delete', $model->id) }}" class="btn btn-link"
                    data-confirm
-                   data-confirm-title="{{ __('Delete Patches Library?') }}"
+                   data-confirm-title="{{ __('Delete Premade Patches?') }}"
                    data-confirm-message="{{ __('Are you sure you want to delete "' . $model->title . '"? This action cannot be undone and all data will be lost.') }}">
                     {{ __('Delete') }}
                 </a>
