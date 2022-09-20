@@ -35,6 +35,6 @@ export class ReplaceImageView extends ImageControlsView {
     done (e) {
         e.preventDefault();
         e.stopPropagation();
-        this.model.trigger('done');
+        this.model.editElement();
     }
 }

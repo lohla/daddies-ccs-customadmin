@@ -136,7 +136,7 @@ export class ImageModel extends ItemModel {
     }
 
     editElement () {
-        super.editElement(app.router.ROUTE_PATH.ADD_IMAGE);
+        super.editElement(this.routePath || app.router.ROUTE_PATH.ADD_IMAGE);
     }
 
     /**

@@ -310,6 +310,7 @@ export class ChangeImageModel extends ImageModel {
 
     /** @inheritDoc */
     editElement() {
-        super.editElement(app.router.ROUTE_PATH.CHANGE_IMAGE);
+        this.routePath = app.router.ROUTE_PATH.CHANGE_IMAGE;
+        super.editElement();
     }
 }
