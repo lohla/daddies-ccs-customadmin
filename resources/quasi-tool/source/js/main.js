@@ -10,7 +10,6 @@ import Router from '/{{%VERSION%}}/js/router';
 import { Artboard } from '/{{%VERSION%}}/js/modules/Artboard/Artboard';
 import { ItemModel } from '/{{%VERSION%}}/js/modules/Base/ItemModel';
 import { ItemsCollection } from '/{{%VERSION%}}/js/modules/Base/ItemsCollection';
-import { CollabStageWrapper } from '/{{%VERSION%}}/js/modules/Collaboration/Collab';
 import { ArtboardTabsCollection } from "/{{%VERSION%}}/js/modules/ArtboardTabs/ArtboardTabsCollection";
 import { ToolInstancePopup } from "/{{%VERSION%}}/js/modules/ToolPopup/ToolInstancePopup";
 import html from '/{{%VERSION%}}/main.html';
@@ -437,10 +436,6 @@ export class Main {
     }
 
     initRequiredTools () {
-        if (app.config.tools.collabConfig) {
-            new CollabStageWrapper();
-        }
-
         if (app.config.tools.colorByNumber && app.config.tools.colorByNumber.required) {
             app.itemsCollection.initColorByNumber();
         }

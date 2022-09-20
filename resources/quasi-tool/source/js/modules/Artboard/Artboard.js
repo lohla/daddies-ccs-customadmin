@@ -237,9 +237,9 @@ export class Artboard extends Abstract {
         // clear background if necessary
         if (!app.config.exportWithBackground) {
             this.setBackgroundColor({ id: this.background.id, hex: null });
-            if (app.config.tools.collabConfig) {
-                this.frontStage.background.visible(false);
-                this.frontStage.background.clearCache();
+            if (this.frontStage.backgroundImageNode) {
+                this.frontStage.backgroundImageNode.visible(false);
+                this.frontStage.backgroundImageNode.clearCache();
             }
         }
 
@@ -268,9 +268,9 @@ export class Artboard extends Abstract {
             if (initBg !== this.background.hex) {
                 this.setBackgroundColor({ id: this.background.id, hex: initBg });
             }
-            if (!app.config.exportWithBackground && app.config.tools.collabConfig) {
-                this.frontStage.background.visible(true);
-                this.frontStage.background.cache({
+            if (!app.config.exportWithBackground && this.frontStage.backgroundImageNode) {
+                this.frontStage.backgroundImageNode.visible(true);
+                this.frontStage.backgroundImageNode.cache({
                     pixelRatio: Math.ceil(this.getAbsolutePixelRatio())
                 });
             }
