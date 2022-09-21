@@ -1,9 +1,10 @@
 <div class="bct_tool_tiles_list bct_tool_edit_view">
-    <input type="file" id="changeImageInp" class="fileInput_hidden" accept="image/*" />
-    <div class="bct_tile bct_tool_tile changeImage">
+    <label for="replaceImageInp" class="bct_tile bct_tool_tile">
         <span class="icon-change-image"></span>
         <span>Change</span>
-    </div>
+        <input id="replaceImageInp" type="file" name="replaceImageInp" value="" class="fileInput_hidden" accept="image/*" />
+    </label>
+
     <%if(!required){%>
         <div class="bct_tile bct_tool_tile deleteImage">
             <span class="icon-cancel"></span>

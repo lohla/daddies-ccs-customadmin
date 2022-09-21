@@ -7,8 +7,7 @@ export class ReplaceImageView extends ImageControlsView {
         this.className = 'changeImageView bct_tool_wrap';
         this.importTemplate = template;
         this.events = {
-            'click .changeImage' : 'clickChangeImage',
-            'change #changeImageInp' : 'changeImage',
+            'change #replaceImageInp' : 'changeImage',
             'click .deleteImage' : 'removeImage',
             'click .resetImage' : 'reset',
             'click .weirdSubMenuDone' : 'done'
@@ -26,10 +25,6 @@ export class ReplaceImageView extends ImageControlsView {
         this.template('ReplaceImageView', data, false).then((html) => {
             this.cleanAppendNodesToThisEl(this.parseHtmlString(html));
         }, console.error.bind(console));
-    }
-
-    clickChangeImage () {
-        this.el.querySelector('#changeImageInp').click();
     }
 
     done (e) {
