@@ -479,7 +479,7 @@ function CustomizationToolPopup (config) {
     this.base64toBlob = function(b64Data, contentType) {
         contentType = contentType || '';
         var sliceSize = 1024;
-        var byteCharacters = atob(b64Data.replace(/^data:image\/(png|jpeg|jpg);base64,/, ''));
+        var byteCharacters = atob(b64Data.replace(/^data:image\/(png|jpeg|jpg|svg|svg\+xml);base64,/, ''));
         var bytesLength = byteCharacters.length;
         var slicesCount = Math.ceil(bytesLength / sliceSize);
         var byteArrays = new Array(slicesCount);
