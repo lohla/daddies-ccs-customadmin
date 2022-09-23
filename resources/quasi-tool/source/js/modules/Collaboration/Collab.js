@@ -6,6 +6,7 @@ export class CollabStageWrapper extends Abstract {
     constructor(options) {
         super(options);
 
+        this.backgroundNode = options.node || app.artboard.frontStage.background;
         this.loadCollabBgImage();
 
         return this;
@@ -27,21 +28,20 @@ export class CollabStageWrapper extends Abstract {
      * @param {Element} image
      */
     setFrontStageImage(image) {
-        const frontStage = app.artboard.frontStage;
-        const workingArea = frontStage.getWorkingArea();
-        const scale = Math.max(workingArea.width / image.width, workingArea.height / image.height);
-        const scaleRound = Math.round(scale * 1000) / 1000;
+        const nodeSize = this.backgroundNode.size();
+        const scale = Math.max(nodeSize.width / image.width, nodeSize.height / image.height);
+        const scaleRound = Math.ceil(scale * 1000) / 1000;
 
         if (image) {
-            frontStage.background.fillPriority('pattern');
-            frontStage.background.fillPatternRepeat('no-repeat');
-            frontStage.background.fillPatternX(0);
-            frontStage.background.fillPatternY(0);
-            frontStage.background.fillPatternImage(image);
-            frontStage.background.fillPatternScale({ x: scaleRound, y: scaleRound });
+            this.backgroundNode.fillPriority('pattern');
+            this.backgroundNode.fillPatternRepeat('no-repeat');
+            this.backgroundNode.fillPatternX(0);
+            this.backgroundNode.fillPatternY(0);
+            this.backgroundNode.fillPatternImage(image);
+            this.backgroundNode.fillPatternScale({ x: scaleRound, y: scaleRound });
 
-            frontStage.layer.batchDraw();
-            frontStage.background.cache({
+            this.backgroundNode.getLayer().batchDraw();
+            this.backgroundNode.cache({
                 pixelRatio: Math.ceil(app.artboard.getAbsolutePixelRatio())
             });
         }
