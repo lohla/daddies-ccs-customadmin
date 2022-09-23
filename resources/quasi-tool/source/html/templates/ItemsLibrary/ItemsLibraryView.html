@@ -1,11 +1,13 @@
 <div class="itemsLibraryList bct_tool_tiles_list bct_tool_edit_view <%=additionalClass%>" data-columns="<%=columnsNum%>">
     <%for(var i = 0; i < items.length; i++){%>
     <div class="bct_tile <%if (showInfo) {%>bct_tile_with_info<%}%>"
-         title="<%-items[i].title%>"
-         data-type="<%-items[i].type%>"
-         data-name="<%-items[i].title%>"
-         data-content="<%-items[i].content%>">
-        <img src="<%=items[i].content%>" alt="<%-items[i].title%>" />
+         title="<%-items[i].title%>">
+        <div class="items_lib_image"
+             data-type="<%-items[i].type%>"
+             data-name="<%-items[i].title%>"
+             data-content="<%-items[i].content%>">
+            <img src="<%=items[i].content%>" alt="<%-items[i].title%>" />
+        </div>
         <%if (showInfo) {%>
         <div class="bct_tile_info">
             <span class="bct_tile_title"><%-items[i].title%></span>

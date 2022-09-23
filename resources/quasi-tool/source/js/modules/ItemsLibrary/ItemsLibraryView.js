@@ -23,7 +23,7 @@ export class ItemsLibraryView extends View {
         }, options.dragDropConfig);
 
         this.events = {
-            'click .bct_tile': 'itemClickHandler',
+            'click .items_lib_image': 'itemClickHandler',
             'click .bct_done': 'done'
         };
 
@@ -58,7 +58,7 @@ export class ItemsLibraryView extends View {
     bindDragEvents() {
         this.dragDrops = [];
 
-        Array.from(this.el.querySelectorAll('.itemsLibraryList > .bct_tile')).forEach(itemElem => {
+        Array.from(this.el.querySelectorAll('.itemsLibraryList .items_lib_image')).forEach(itemElem => {
             if (!this.mobile) {
                 // Init drag&drop
                 const dragDrop = new DragAndDrop(itemElem, this.dragDropConfig);

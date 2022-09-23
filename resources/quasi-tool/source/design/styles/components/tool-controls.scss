@@ -275,54 +275,38 @@
     // Image Library
     .itemsLibraryList {
         .bct_tile {
-            display: flex;
-            align-items: stretch;
-            justify-content: stretch;
-
-            img {
-                display: block;
-                max-width: 100%;
-                max-height: 100%;
-                margin: auto;
-                object-fit: contain;
+            .items_lib_image {
+                img {
+                    display: block;
+                    max-width: 100%;
+                    max-height: 100%;
+                    object-fit: contain;
+                }
             }
 
             .bct_tile_info {
-                display: none;
-            }
+                display: block;
+                padding-top: 0.1em;
+                text-align: left;
+                white-space: nowrap;
+                text-overflow: ellipsis;
+                overflow: hidden;
 
-            /*&.bct_tile_with_info {
-                position: relative;
-                margin-bottom: 3em;
-
-                .bct_tile_info {
-                    position: absolute;
-                    left: 0;
-                    right: 0;
-                    top: 100%;
+                & > span {
                     display: block;
-                    padding-top: 0.1em;
-                    text-align: left;
-                    white-space: nowrap;
                     text-overflow: ellipsis;
                     overflow: hidden;
-
-                    & > span {
-                        display: block;
-                        text-overflow: ellipsis;
-                        overflow: hidden;
-                    }
-
-                    .bct_tile_title {
-                        font-size: 1.1em;
-                        font-weight: bold;
-                    }
-                    .bct_tile_desc {
-                        color: $aged-gray;
-                        font-style: italic;
-                    }
                 }
-            }*/
+
+                .bct_tile_title {
+                    font-size: 1.1em;
+                    font-weight: bold;
+                }
+                .bct_tile_desc {
+                    color: $aged-gray;
+                    font-style: italic;
+                }
+            }
         }
 
         /*&.bct_artistSeries {
@@ -677,23 +661,39 @@
             .bct_tile {
                 flex-basis: 20%;
                 flex-grow: 1;
+                display: flex;
+                align-items: stretch;
+                justify-content: stretch;
                 width: auto;
                 min-width: 10em;
                 max-height: 6.5em;
-                padding: 0.25em;
                 cursor: pointer;
 
-                /*&.bct_tile_with_info {
-                    height: 5em;
-                    margin-bottom: 2.5em;
-                    padding-bottom: 0;
+                .items_lib_image {
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    max-width: 100%;
+                    max-height: 100%;
+                    margin: 0 auto;
+                    padding: 0.25em;
+                }
+
+                &.bct_tile_with_info {
+                    flex-direction: column;
+
+                    .items_lib_image {
+                        max-height: 68%;
+                        padding-bottom: 0;
+                    }
 
                     .bct_tile_info {
-                        padding-top: 0.3em;
+                        margin-top: auto;
+                        padding: 0 0.5rem 0.25rem 0.5rem;
                         font-size: 0.9em;
                         line-height: 1;
                     }
-                }*/
+                }
             }
         }
 
@@ -1191,36 +1191,45 @@
             overflow: auto;
 
             .bct_tile {
-                position: relative;
-                height: 0;
                 margin: 0 -2px -2px 0;
-                padding-bottom: 100%;
                 border: 2px solid $bright-gray;
                 border-radius: 0;
 
-                img {
-                    position: absolute;
-                    top: 50%;
-                    left: 50%;
-                    transform: translate(-50%, -50%);
-                    padding: .5em;
-                    pointer-events: none;
-                }
+                .items_lib_image {
+                    position: relative;
+                    height: 0;
+                    padding-bottom: 76.5%;
 
-                &.bct_draggable {
-                    img.bct_draggable_ghost {
-                        background: transparent;
-                        opacity: 0;
-                        pointer-events: initial;
-                        cursor: move;
+                    img {
+                        position: absolute;
+                        top: 50%;
+                        left: 50%;
+                        transform: translate(-50%, -50%);
+                        padding: .5em;
+                        pointer-events: none;
                     }
 
-                    &.bct_drag_start,
-                    &.bct_dragging {
+                    &.bct_draggable {
                         img.bct_draggable_ghost {
-                            opacity: 0.75;
-                            transform: none;
+                            background: transparent;
+                            opacity: 0;
+                            pointer-events: initial;
+                            cursor: move;
                         }
+
+                        &.bct_drag_start,
+                        &.bct_dragging {
+                            img.bct_draggable_ghost {
+                                opacity: 0.75;
+                                transform: none;
+                            }
+                        }
+                    }
+                }
+
+                &.bct_tile_with_info {
+                    .bct_tile_info {
+                        padding: 0 0.5rem;
                     }
                 }
             }
@@ -1228,49 +1237,47 @@
             &[data-columns="1"] {
                 .bct_tile {
                     width: 100%;
-                    height: 7.85em;
-                    padding-bottom: 0;
 
-                    /*&.bct_tile_with_info {
-                        margin-bottom: 1.75em;
+                    .items_lib_image {
+                        height: 7.85em;
+                        padding-bottom: 0;
 
-                        .bct_tile_info {
-                            & > span {
-                                display: inline;
-                            }
+                        img {
+                            position: static;
+                            transform: none;
                         }
-                    }*/
+                    }
                 }
             }
             &[data-columns="2"] {
                 .bct_tile {
                     width: 50%;
-                    padding-bottom: 40%;
                 }
             }
             &[data-columns="3"] {
                 .bct_tile {
                     width: 33.33%;
-                    padding-bottom: 26.67%;
                 }
             }
             &[data-columns="4"] {
                 .bct_tile {
                     width: 25%;
-                    padding-bottom: 20%;
 
-                    img {
-                        padding: 0.2em;
+                    .items_lib_image {
+                        img {
+                            padding: 0.2em;
+                        }
                     }
                 }
             }
             &[data-columns="5"] {
                 .bct_tile {
                     width: 20%;
-                    padding-bottom: 16%;
 
-                    img {
-                        padding: 0.1em;
+                    .items_lib_image {
+                        img {
+                            padding: 0.1em;
+                        }
                     }
                 }
             }

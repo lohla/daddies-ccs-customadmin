@@ -42,6 +42,10 @@
                                required />
                         <div class="invalid-feedback" role="alert">{{ $errors->first('items_per_row') }}</div>
                     </div>
+                    <div class="custom-control custom-checkbox">
+                        <input type="checkbox" name="show_info" id="show-info-check" class="custom-control-input" value="1" @if (old('show_info', $config['sidebar']['showInfo'] ?? false )) checked="checked" @endif />
+                        <label class="custom-control-label" for="show-info-check">{{ __('Show Image Info') }}</label>
+                    </div>
                 </fieldset>
 
                 <fieldset class="col-12 col-md-7 col-xl-8 pl-md-4">
@@ -52,6 +56,7 @@
                                 <tr>
                                     <th scope="col" width="100">{{ __('Image') }}</th>
                                     <th scope="col">{{ __('Label') }}</th>
+                                    <th scope="col">{{ __('Artist') }}</th>
                                     <th scope="col" width="100">{{ __('Sort Order') }}</th>
                                     <th scope="col" width="60" class="text-center align-middle py-0"></th>
                                 </tr>
@@ -68,6 +73,9 @@
                                             </td>
                                             <td class="align-middle">
                                                 <input type="text" name="label[old][{{ $item['index'] }}]" value="{{ $item['title'] }}" class="form-control form-control-sm" />
+                                            </td>
+                                            <td class="align-middle">
+                                                <input type="text" name="artist[old][{{ $item['index'] }}]" value="{{ $item['description'] }}" class="form-control form-control-sm" />
                                             </td>
                                             <td class="align-middle">
                                                 <input type="number" name="sort[old][{{ $item['index'] }}]" value="{{ 10 * ($loop->index + 1) }}" class="form-control form-control-sm" required />
@@ -89,6 +97,9 @@
                                     <input type="text" name="label[new][0]" value="" class="form-control form-control-sm" disabled />
                                 </td>
                                 <td class="align-middle">
+                                    <input type="text" name="artist[new][0]" value="" class="form-control form-control-sm" disabled />
+                                </td>
+                                <td class="align-middle">
                                     <input type="number" name="sort[new][0]" value="" class="form-control form-control-sm" disabled />
                                 </td>
                                 <td class="action text-center align-middle">
@@ -99,7 +110,7 @@
                             <tfoot class="bg-light border-bottom">
                                 <tr>
                                     <th colspan="2" class="py-2"></th>
-                                    <th colspan="2" class="py-2 text-right">
+                                    <th colspan="3" class="py-2 text-right">
                                         <a href="#" class="btn btn-outline-dark text-nowrap" data-toggle="modal" data-target="#addItemsModal">{{ __('Add Patches') }}</a>
                                     </th>
                                 </tr>
