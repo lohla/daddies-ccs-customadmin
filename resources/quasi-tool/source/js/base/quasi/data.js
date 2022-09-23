@@ -519,27 +519,28 @@ export const QuasiData = {
      * @param {BaseStageWrapper} stage
      */
     _drawSkateboardShape (ctx, stage) {
-        const size = stage.size;
-        const cx1 = 0, cy1 = 1 / 4;
-        const cx2 = 1.5, cy2 = 0;
-        const cx3 = -4.5, cy3 = 1 / 6;
+        const width = Math.floor(stage.size.width);
+        const height = Math.floor(stage.size.height);
+        const cx1 = 0.75, cy1 = 1 / 4;
+        const cx2 = 2.5, cy2 = 2;
+        const cx3 = -4.5, cy3 = 1 / 5.9;
 
         // Draw board ellipse clip path
         ctx.strokeStyle = 'rgba(0, 0, 0, 0)';
         ctx.beginPath();
         /*draw top-left arc*/
-        ctx.moveTo(cx1, size.height * cy1);
-        ctx.bezierCurveTo(cx2, size.height * cy3, cx3, cy2, size.width / 2,  0);
+        ctx.moveTo(cx1, height * cy1);
+        ctx.bezierCurveTo(cx2, height * cy3, cx3, cy2, width / 2,  0);
         /*draw top-right arc*/
-        ctx.bezierCurveTo(size.width - cx3, cy2, size.width - cx2, size.height * cy3, size.width + cx1, size.height * cy1);
+        ctx.bezierCurveTo(width - cx3, cy2, width - cx2, height * cy3, width, height * cy1);
         /*right border*/
-        ctx.lineTo(size.width + cx1, size.height * (1 - cy1));
+        ctx.lineTo(width - cx1, height * (1 - cy1));
         /*bottom-right arc*/
-        ctx.bezierCurveTo(size.width - cx2, size.height * (1 - cy3), size.width - cx3, size.height - cy2, size.width / 2, size.height);
+        ctx.bezierCurveTo(width - cx2, height * (1 - cy3), width - cx3, height - cy2, width / 2, height);
         /*bottom-left arc*/
-        ctx.bezierCurveTo(cx3, size.height - cy2, cx2, size.height * (1 - cy3), cx1, size.height * (1 - cy1));
+        ctx.bezierCurveTo(cx3, height - cy2, cx2, height * (1 - cy3), cx1, height * (1 - cy1));
         /*left border*/
-        ctx.lineTo(cx1, size.height * cy1);
+        ctx.lineTo(cx1, height * cy1);
         ctx.stroke();
     }
 }

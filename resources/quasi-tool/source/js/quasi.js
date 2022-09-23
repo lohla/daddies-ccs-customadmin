@@ -5,7 +5,6 @@ import { Main as MainApp } from '/{{%VERSION%}}/js/base/main';
 import { QuasiData } from '/{{%VERSION%}}/js/base/quasi/data';
 import { QuasiToolHandler } from "/{{%VERSION%}}/js/base/quasi/tool-handler";
 import Router from '/{{%VERSION%}}/js/base/quasi/router';
-import { CollabStageWrapper } from '/{{%VERSION%}}/js/modules/Collaboration/Collab';
 import { ToolInstancePopup } from "/{{%VERSION%}}/js/modules/ToolPopup/ToolInstancePopup";
 import html from '/{{%VERSION%}}/main.html';
 
@@ -63,10 +62,6 @@ export class Main extends MainApp {
             app.toolPopup = new ToolInstancePopup({
                 el: this.el.querySelector('.bct_tool_instance_popup')
             });
-        }
-
-        if (app.config.tools.collabConfig) {
-            new CollabStageWrapper();
         }
 
         if (app.config.tools.colorByNumber && app.config.tools.colorByNumber.required) {

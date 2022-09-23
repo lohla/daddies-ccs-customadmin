@@ -2,7 +2,8 @@
 import { app } from '/{{%VERSION%}}/js/app';
 import { BaseStageWrapper } from './BaseStageWrapper';
 import { FrontStagePlacement } from './FrontStagePlacement';
-import { Stage, Layer, Rect } from 'konva';
+import { CollabStageWrapper } from '/{{%VERSION%}}/js/modules/Collaboration/Collab';
+import { Stage, Layer, Rect, Group } from 'konva';
 
 export class FrontStageWrapper extends BaseStageWrapper {
     constructor (options) {
@@ -73,6 +74,31 @@ export class FrontStageWrapper extends BaseStageWrapper {
             height: workingArea.height,
             fill: this.fillColor
         });
+    }
+
+    setBackground () {
+        // No background for product patches
+        if (!this.background)
+            return null;
+
+        const backgroundGroup = new Group();
+        this.layer.add(backgroundGroup);
+        backgroundGroup.zIndex(0);
+        if (this.background) {
+            backgroundGroup.add(this.background);
+        }
+
+        // Create additional background node for Special Collaboration image
+        if (app.config.tools.collabConfig && app.config.tools.collabConfig.artboardImage) {
+            this.backgroundImageNode = this.getBackgroundShape();
+            backgroundGroup.add(this.backgroundImageNode);
+
+            new CollabStageWrapper({
+                node: this.backgroundImageNode
+            });
+        } else {
+            this.backgroundImageNode = null;
+        }
     }
 
     setBackgroundColor (color) {
