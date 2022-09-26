@@ -172,9 +172,15 @@ class CustomizationToolPopup {
 
             data[tabName] = savedData.models[i].data;
             if (savedData.models[i].filename) {
-                data[tabName].image = {
-                    path: this.getImageFullPath(savedData.models[i].filename, this.config.resultImagesBaseUrl)
-                };
+                const filenameArr = typeof (savedData.models[i].filename) === 'object' ?
+                    savedData.models[i].filename :
+                    [ savedData.models[i].filename ];
+
+                data[tabName].images = filenameArr.map((filename) => {
+                    return {
+                        path: this.getImageFullPath(filename, this.config.resultImagesBaseUrl)
+                    }
+                });
             }
         }
 
@@ -337,10 +343,13 @@ class CustomizationToolPopup {
         this.savedData = null;
     }
 
-    uploadImage (image) {
+    uploadImage (image, useOriginalName = false) {
         var blob = this.base64toBlob(image.src);
         var formData = new FormData();
         formData.append('imagefile', blob, image.name);
+        if (useOriginalName && image.name) {
+            formData.append('imagename', image.name);
+        }
 
         return jQuery.ajax({
             url: this.config.exportURL,
@@ -377,11 +386,58 @@ class CustomizationToolPopup {
         return namesArray.indexOf(type) !== -1;
     }
 
-    processJsonModel (jsonModel) {
+    _processResultData (dataArr) {
+        const generateItemObject = (dataItem, resultImages, resultModel) => {
+            let filename = null;
+            if (resultImages.length === 1) {
+                filename = resultImages[0].filename;
+            } else if (resultImages.length > 1) {
+                filename = resultImages.map(function (img) {
+                    return img.filename;
+                });
+            }
+
+            return {
+                tab: dataItem.tab || null,
+                filename: filename,
+                data: resultModel
+            };
+        };
+        const processData = (dataItem) => {
+            return new Promise((resolve) => {
+                // process model
+                this._processJsonModel(dataItem.model)
+                    .then((resultModel) => {
+                        jQuery(this.config.errorWrap).hide();
+
+                        const dataItemImages = dataItem.images || [];
+                        this._processConvertedImages(dataItemImages)
+                            .then(function (resultImages) {
+                                const resDataItem = generateItemObject(dataItem, resultImages, resultModel);
+                                resolve(resDataItem);
+                            });
+                    });
+            });
+        };
+
+        const processPromises = dataArr.map((dataItem) => {
+            return processData(dataItem);
+        });
+
+        return Promise.all(processPromises).then((resDataArr) => {
+            const result = (resDataArr || []).filter(function (item) {
+                return item !== null && item.filename !== null;
+            });
+
+            return result;
+        });
+    }
+
+    _processJsonModel (jsonModel) {
         var processItem = function (item) {
             if (this.isImageToolType(item.type) && !item.path) {
                 return new Promise(function (resolve) {
-                    this.uploadImage({ src: item.src, name: item.name })
+                    this.uploadImage({ src: item.src, name: item.name }, false)
                         .done(function (resp) {
                             if (resp.success === true) {
                                 item.path = this.getImageFullPath(resp.uploaded_filename, this.config.resultImagesBaseUrl);
@@ -411,72 +467,72 @@ class CustomizationToolPopup {
         });
     }
 
-    exportResult (dataArr, toolCallback) {
-        var processData = function (dataItem) {
+    _processConvertedImages (images) {
+        var processImage = function (image) {
             return new Promise(function (resolve) {
-                // process model
-                this.processJsonModel(dataItem.model)
-                    .then(function (resultModel) {
-                        // upload result image if 'src' present
-                        jQuery(this.config.errorWrap).hide();
-                        if (dataItem.image.path) {
-                            resolve({
-                                tab: dataItem.tab || null,
-                                filename: dataItem.image.path,
-                                data: resultModel
-                            });
-                        } else {
-                            var success = false;
+                if (image.path) {
+                    resolve({
+                        src: image.path,
+                        filename: image.path,
+                        name: image.name
+                    });
+                } else {
+                    var success = false;
 
-                            this.uploadImage(dataItem.image)
-                                .done(function (resp) {
-                                    success = resp.success;
-                                    if (success === true) {
-                                        resolve({
-                                            tab: dataItem.tab,
-                                            filename: resp.uploaded_filename,
-                                            data: resultModel
-                                        });
-                                    } else {
-                                        console.error('Request to save image was unsuccessful. Response JSON: ' + window.JSON.stringify(resp));
-                                        this.showExportError();
-                                        resolve({
-                                            tab: dataItem.tab || null,
-                                            filename: null,
-                                            data: resultModel
-                                        });
-                                    }
-                                })
-                                .fail(function () {
-                                    this.showExportError();
-                                    resolve({
-                                        tab: dataItem.tab || null,
-                                        filename: null,
-                                        data: resultModel
-                                    });
-                                })
-                        }
-                    }.bind(this));
+                    this.uploadImage(image, true)
+                        .done(function (resp) {
+                            success = resp.success;
+                            if (success === true) {
+                                resolve({
+                                    src: image.src,
+                                    filename: resp.uploaded_filename,
+                                    name: image.name
+                                });
+                            } else {
+                                console.error('Request to save image was unsuccessful. Response JSON: ' + window.JSON.stringify(resp));
+                                this.showExportError();
+                                resolve({
+                                    src: image.src,
+                                    filename: null,
+                                    name: image.name
+                                });
+                            }
+                        })
+                        .fail(function () {
+                            this.showExportError();
+                            resolve({
+                                src: image.src,
+                                filename: null,
+                                name: image.name
+                            });
+                        });
+                }
             }.bind(this));
         }.bind(this);
 
-        var processPromises = dataArr.map(function (data) {
-            return processData(data);
+        var uploadPromises = images.map(function (image) {
+            return processImage(image);
         });
-
-        Promise.all(processPromises).then(function (res) {
-            const result = (res || []).filter(function (item) {
+        return Promise.all(uploadPromises).then(function (res) {
+            const resultImages = res.filter(function (item) {
                 return item !== null && item.filename !== null;
             });
-            if (result.length) {
-                this.buildExportResult(result);
-                jQuery(document).trigger(this.config.completeEventName, [ this.savedData, this ]);
-            } else {
-                this.clearItem();
-            }
-            toolCallback();
-            this.close(true);
-        }.bind(this));
+            return resultImages;
+        });
+    }
+
+    exportResult (dataArr, toolCallback) {
+        this._processResultData(dataArr)
+            .then((resDataArr) => {
+                if (resDataArr.length) {
+                    this.buildExportResult(resDataArr);
+                    jQuery(document).trigger(this.config.completeEventName, [ this.savedData, this ]);
+                } else {
+                    this.clearItem();
+                }
+                toolCallback();
+                this.close(true);
+            });
     }
 
     showExportError (msg) {
@@ -540,10 +596,13 @@ class CustomizationToolPopup {
                 if (!dataItem.filename)
                     return '';
 
-                return '<div class="thumbnail-container">' +
-                    (dataItem.tab && dataItem.tab.title ? ('<div class="thumbnail-caption">' + dataItem.tab.title + '</div>') : '') +
-                    '<img src="' + this.getImageFullPath(dataItem.filename, this.config.resultImagesBaseUrl) + '" class="thumbnail" alt="' + dataItem.filename + '" />'
+                var resImages = typeof (dataItem.filename) === 'object' ? dataItem.filename : [ dataItem.filename ];
+                return resImages.map((filename) => {
+                    return '<div class="thumbnail-container">'
+                        + (dataItem.tab && dataItem.tab.title ? ('<div class="thumbnail-caption">' + dataItem.tab.title + '</div>') : '')
+                        + '<img src="' + this.getImageFullPath(filename, this.config.resultImagesBaseUrl) + '" class="thumbnail" alt="' + filename + '" />'
                     + '</div>';
+                }).join('');
             }.bind(this)).join('');
         } else if (previewImg) {
             savedImagesHtml = '<div class="thumbnail-container">' +
@@ -621,5 +680,21 @@ class CustomizationToolPopup {
         }
 
         return title;
+    }
+
+    destroy () {
+        this.config = {};
+        this.savedData = {};
+
+        if (this.toolInstance) {
+            this.toolInstance.destroy();
+            this.toolInstance = null;
+        }
+
+        if (this.popup) {
+            this.popup.close();
+            this.popup.coreEl.remove();
+            this.popup = null;
+        }
     }
 }
