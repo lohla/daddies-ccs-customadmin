@@ -65,6 +65,10 @@
             &.bct_patchesLibrary_tool:before {
                 content: $icon-premade;
             }
+
+            &.bct_patchShape_tool:before {
+                content: $icon-shapes;
+            }
         }
     }
 
@@ -314,6 +318,47 @@
                 padding: 0;
             }
         }*/
+    }
+
+    // Patch Shape
+    .patchShapeTool {
+        .PatchShapeOpts {
+            .shape-option {
+                flex-basis: 33.333%;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                color: $aged-gray;
+                text-align: center;
+                line-height: 1;
+
+                & > span {
+                    display: block;
+                    width: 2em;
+                    height: 2em;
+                    margin: 0 auto 10px auto;
+                    background-color: $pearl-gray;
+                    line-height: 1em;
+
+                    &.shape-icon-circle {
+                        border-radius: 50%;
+                    }
+                    &.shape-icon-rectangle {
+                        width: 3em;
+                    }
+                }
+
+                &.selected {
+                    background: $bright-gray;
+                    color: $black;
+
+                    & > span {
+                        background-color: $black;
+                    }
+                }
+            }
+        }
     }
 }
 
@@ -697,6 +742,19 @@
             }
         }
 
+        // Patch Shape
+        .patchShapeTool {
+            .PatchShapeOpts {
+                .shape-option {
+                    flex-basis: 100%;
+
+                    &:last-child {
+                        margin-right: 1em;
+                    }
+                }
+            }
+        }
+
         // Your Creations
         .creationsList {
             .bct_tile {
@@ -729,6 +787,8 @@
 
         // Main sidebar with tools list
         .bct_tools {
+            margin-top: -10px;
+
             .bct_tool_item {
                 position: relative;
                 display: flex;
@@ -737,7 +797,7 @@
                 width: 100%;
                 height: 5em;
                 background: $bright-gray;
-                margin: 0 0 10px 0;
+                margin: 10px 0 0 0;
                 padding: 5px 25px;
                 border-radius: 5px;
                 text-align: center;
@@ -1277,6 +1337,51 @@
                     .items_lib_image {
                         img {
                             padding: 0.1em;
+                        }
+                    }
+                }
+            }
+        }
+
+        // Patch Shape
+        .patchShapeTool {
+            .bct_dropdown_trigger {
+                &:after {
+                    display: none;
+                }
+            }
+
+            .bct_dropdown_content {
+                position: static;
+                background: $bright-gray;
+                border: none;
+                border-top: 1px solid $white;
+            }
+
+            &.bct_dropdown_opened {
+                .bct_dropdown_trigger {
+                    &:after {
+                        display: block;
+                        content: '\02014';
+                    }
+                }
+            }
+
+            .PatchShapeOpts {
+                display: flex;
+                align-items: stretch;
+                justify-content: stretch;
+                padding: 1.5em 0.5em;
+
+                .shape-option {
+                    flex-basis: 33.333%;
+
+                    & > span {
+                        width: 2.5em;
+                        height: 2.5em;
+
+                        &.shape-icon-rectangle {
+                            width: 3.75em;
                         }
                     }
                 }

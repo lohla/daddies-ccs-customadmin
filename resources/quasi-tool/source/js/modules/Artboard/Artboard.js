@@ -28,6 +28,7 @@ export class Artboard extends Abstract {
             default: options.background,
             current: options.background
         };
+        this.shape = options.shape || null;
 
         this.mainElem.classList.toggle('bct_main_with_tabs', options.hasTabs);
 

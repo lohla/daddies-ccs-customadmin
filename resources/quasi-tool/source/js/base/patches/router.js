@@ -7,7 +7,8 @@ export default class PatchesRouter extends AppRouter {
         const routes = super.getRoutes();
         return Object.assign(routes, {
             CUSTOM_PATCH: '/customPatch',
-            CUSTOM_PATCH_BACKGROUND: '/customPatch/background',
+            PATCH_BACKGROUND: '/patch/background',
+            PATCH_SHAPE: '/patch/shape',
             CUSTOM_EMBROIDERY: '/customEmbroidery',
             PATCHES_LIBRARY: '/premadePatches',
             CREATIONS: '/creations'

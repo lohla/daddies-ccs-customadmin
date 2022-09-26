@@ -130,7 +130,8 @@ export class Main {
             type: config.type || app.enums.TYPE.UNDEFINED,
             direction: config.direction || app.enums.DIRECTION.VERTICAL,
             background: config.background || null,
-            hasTabs: (config.tabs || []).length > 1
+            hasTabs: (config.tabs || []).length > 1,
+            shape: config.shape || null
         });
     }
 

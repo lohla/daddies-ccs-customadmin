@@ -8,7 +8,8 @@ export default class PatchesUiResolver extends UiResolver {
     getHandlers () {
         const handlers = super.getHandlers();
         handlers[this.routePath.CUSTOM_PATCH] = this.customPatchMain.bind(this);
-        handlers[this.routePath.CUSTOM_PATCH_BACKGROUND] = this.customPatchBackground.bind(this);
+        handlers[this.routePath.PATCH_BACKGROUND] = this.patchBackground.bind(this);
+        handlers[this.routePath.PATCH_SHAPE] = this.patchShape.bind(this);
         handlers[this.routePath.PATCHES_LIBRARY] = this.patchesLibrary.bind(this);
         handlers[this.routePath.CREATIONS] = this.creationsList.bind(this);
 
@@ -36,16 +37,16 @@ export default class PatchesUiResolver extends UiResolver {
         if (app.artboard.type === newType)
             return;
 
-        // Show or hide Artboard Shape
         const shapeEnabled = newType === app.enums.TYPE.PATCH;
-        this.initializeArtboardShape(shapeEnabled, data ? data.shape : null);
+        const artboardShape = shapeEnabled && data ? data.shape : null;
 
         // Show hide main controls depending on artboard type
         this.setControlsVisibility(newType);
 
         // Change stage type
         const artboardConfig = Object.assign({
-            type: newType
+            type: newType,
+            shape: artboardShape
         }, config);
         if (data && data.background) {
             artboardConfig.background = data.background;
@@ -61,37 +62,11 @@ export default class PatchesUiResolver extends UiResolver {
      * @param {String} type
      */
     setControlsVisibility (type) {
-        const controlsVisible = type === app.enums.TYPE.PATCH;
-        app.artboard.mainElem.classList.toggle('bct_main_controls_hidden', !controlsVisible);
-        app.artboard.mainElem.classList.toggle('bct_main_with_desc', !controlsVisible);
-    }
+        const patchView = type === app.enums.TYPE.PATCH;
 
-    /**
-     * Initialize or unset ArtboardShape control
-     * @param {Boolean} enabled
-     * @param {String|null} shape
-     * @returns {UiResolver}
-     */
-    initializeArtboardShape (enabled, shape) {
-        const nodes = app.main.el.querySelectorAll('.ArtboardShapeView');
-
-        if (enabled) {
-            const promises = [
-                import('/{{%VERSION%}}/js/modules/Controls/ArtboardShape/ArtboardShapeView')
-            ];
-            Promise.all(promises).then((loader) => {
-                app.artboardShapeView = new loader[0].ArtboardShapeView({
-                    parentElement: app.artboard.mainElem,
-                    shape: shape
-                });
-                DomHelper.replaceNodes(nodes, app.artboardShapeView.el);
-            }, console.warn.bind(console));
-        } else {
-            DomHelper.cleanNode(nodes[0]);
-            app.artboardShapeView = null;
-        }
-
-        return this;
+        // add specific css-classes for Patch artboard type
+        app.artboard.mainElem.classList.toggle('bct_main_controls_hidden', !patchView);
+        app.artboard.mainElem.classList.toggle('bct_main_with_desc', !patchView);
     }
 
     /**
@@ -137,9 +112,6 @@ export default class PatchesUiResolver extends UiResolver {
             this.router.setHomeRoutePath(this.routePath.MAIN);
         } else {
             this.setControlsVisibility(app.artboard.type);
-
-            const shapeEnabled = app.artboard.type === app.enums.TYPE.PATCH;
-            this.initializeArtboardShape(shapeEnabled, null);
         }
 
         // Render default main screen
@@ -214,7 +186,7 @@ export default class PatchesUiResolver extends UiResolver {
      * Custom Patch background screen (mobile)
      * @param {Boolean} mobile
      **/
-    customPatchBackground (mobile) {
+    patchBackground (mobile) {
         const bgElem = this.toolsWrapper.querySelectorAll('.bct_patch_background');
 
         if (!bgElem || !mobile) {
@@ -229,6 +201,31 @@ export default class PatchesUiResolver extends UiResolver {
         this.initializeBackgroundColorTool(mobile, bgConfig, bgColorData, (backgroundView) => {
             DomHelper.cleanAppend(this.toolsWrapper, backgroundView.backgroundComponent.el);
         });
+    }
+
+    /**
+     * Patch Shape
+     * @param {Boolean} mobile
+     * @param {Object} options
+     */
+    patchShape (mobile, options) {
+        if (app.artboard.type !== app.enums.TYPE.PATCH || !mobile) {
+            this.router.navigateHome();
+            return;
+        }
+
+        const promises = [
+            import('/{{%VERSION%}}/js/modules/Controls/PatchShape/PatchShapeView')
+        ];
+        Promise.all(promises).then((loader) => {
+            app.sidebarHeaderView.title = 'Patch Shape';
+            const patchShapeView = new loader[0].PatchShapeView({
+                shape: app.artboard.shape,
+                mobile: mobile
+            });
+
+            DomHelper.cleanAppend(this.toolsWrapper, patchShapeView.el);
+        }, console.warn.bind(console));
     }
 
     /**

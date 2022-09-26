@@ -110,11 +110,11 @@ export class Main extends MainApp {
      */
     getActiveTabName () {
         // activeTab represents stage shape for Custom Patches
-        if (app.creationsCollection && app.creationsCollection.current) {
-            return app.artboardShapeView ? app.artboardShapeView.shape : app.creationsCollection.current.get('data').shape;
-        }
         if (app.artboard && app.artboard.type === PatchesData.enums.TYPE.PATCH) {
-            return app.artboardShapeView ? app.artboardShapeView.shape : null;
+            return app.artboard.shape;
+        }
+        if (app.creationsCollection && app.creationsCollection.current) {
+            return app.creationsCollection.current.get('data').shape;
         }
 
         return super.getActiveTabName();
@@ -126,6 +126,7 @@ export class Main extends MainApp {
     saveTempData () {
         app.tmpSavedData = {
             background: app.artboard.background.current,
+            shape: app.artboard.shape,
             models: {}
         };
         if (app.artboard.hasTabs) {

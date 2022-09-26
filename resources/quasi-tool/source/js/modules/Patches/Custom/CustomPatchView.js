@@ -2,6 +2,7 @@ import { app } from "/{{%VERSION%}}/js/app";
 import { View } from "/{{%VERSION%}}/js/core/core/View";
 import { UploadImageView } from "/{{%VERSION%}}/js/modules/Controls/Image/UploadImageView";
 import { BackgroundSelector } from "/{{%VERSION%}}/js/modules/BackgroundColor/BackgroundSelectorResolver";
+import { PatchShapeView } from "/{{%VERSION%}}/js/modules/Controls/PatchShape/PatchShapeView";
 import { DomHelper } from "/{{%VERSION%}}/js/Helpers/Dom";
 import template from "/{{%VERSION%}}/html/templates/Patches/CustomPatchView.html";
 
@@ -26,6 +27,7 @@ export class CustomPatchView extends View {
 
             this.initUploadImageTool();
             this.initBackgroundTool();
+            this.initPatchShapeTool();
         }, console.error.bind(console));
     }
 
@@ -47,6 +49,20 @@ export class CustomPatchView extends View {
             DomHelper.replaceNodes([bgElem], backgroundSelector.backgroundComponent.el);
         } else {
             DomHelper.cleanNode(bgElem);
+        }
+    }
+
+    initPatchShapeTool () {
+        const shapeElem = this.el.querySelector('.patchShapeTool');
+
+        if (!this.mobile) {
+            const patchShapeView = new PatchShapeView({
+                shape: app.artboard.shape,
+                mobile: this.mobile
+            });
+            DomHelper.replaceNodes([shapeElem], patchShapeView.el);
+        } else {
+            DomHelper.cleanNode(shapeElem);
         }
     }
 

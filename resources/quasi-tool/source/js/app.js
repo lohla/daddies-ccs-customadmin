@@ -28,6 +28,5 @@ export const app = {
 
     //patches
     tmpSavedData: null,
-    creationsCollection: null,
-    artboardShapeView: null
+    creationsCollection: null
 };
