@@ -3,8 +3,12 @@ class CustomizationToolPopup {
         this.initialize(config);
     }
 
-    initialize (config) {
-        var defaults = {
+    get toolInstanceClass () {
+        return window.CustomizationTool;
+    }
+
+    get defaults () {
+        return {
             exportURL: '/customproduct/images/uploadImage',
             toolImagesBaseUrl: null,
             resultImagesBaseUrl: null,
@@ -20,8 +24,8 @@ class CustomizationToolPopup {
             errorEventName: "customizationTool:error",
             dataStr: null,
             toolOptions: {
-                type: window.CustomizationTool.BaseEnums.TYPE.SKATEBOARD,
-                direction: window.CustomizationTool.BaseEnums.DIRECTION.VERTICAL,
+                type: this.toolInstanceClass.BaseEnums.TYPE.SKATEBOARD,
+                direction: this.toolInstanceClass.BaseEnums.DIRECTION.VERTICAL,
                 background: null,
                 exportWithBackground: true,
                 faqContentBaseUrl: 'https://customs.ccs.com/quasi-faq',
@@ -29,7 +33,7 @@ class CustomizationToolPopup {
                     artboardDirection: true,
                     layersList: true,
                     backgroundSelector: {
-                        type: window.CustomizationTool.BaseEnums.BACKGROUND_SELECTOR_TYPE.SIMPLE
+                        type: this.toolInstanceClass.BaseEnums.BACKGROUND_SELECTOR_TYPE.SIMPLE
                     },
                     addImage: true,
                     addText: true,
@@ -46,9 +50,11 @@ class CustomizationToolPopup {
             },
             productOptions: null
         };
+    }
 
-        this.config = jQuery.extend(true, {}, defaults, config);
-        this.config.toolOptions.tabs = config.toolOptions.tabs || defaults.tabs;
+    initialize (config) {
+        this.config = jQuery.extend(true, {}, this.defaults, config);
+        this.config.toolOptions.tabs = config.toolOptions.tabs || this.defaults.tabs;
         if (config.toolOptions && config.toolOptions.tools) {
             for (var toolName in config.toolOptions.tools) {
                 // fix extending object with arrays
@@ -225,11 +231,11 @@ class CustomizationToolPopup {
     setCustomBackgroundConfig (toolOpts) {
         var bgConfig = toolOpts.config.tools.backgroundSelector;
 
-        if (bgConfig.type === window.CustomizationTool.BaseEnums.BACKGROUND_SELECTOR_TYPE.CUSTOM) {
+        if (bgConfig.type === this.toolInstanceClass.BaseEnums.BACKGROUND_SELECTOR_TYPE.CUSTOM) {
             var customBgConfig = this.getCustomBackgroundColors();
 
             if (!customBgConfig) {
-                toolOpts.config.tools.backgroundSelector.type = window.CustomizationTool.BaseEnums.BACKGROUND_SELECTOR_TYPE.SIMPLE;
+                toolOpts.config.tools.backgroundSelector.type = this.toolInstanceClass.BaseEnums.BACKGROUND_SELECTOR_TYPE.SIMPLE;
                 return;
             }
 
@@ -291,7 +297,7 @@ class CustomizationToolPopup {
         };
         this.setCustomBackgroundConfig(toolOpts);
 
-        this.toolInstance = new window.CustomizationTool.Main(toolOpts);
+        this.toolInstance = new this.toolInstanceClass.Main(toolOpts);
     }
 
     open () {
@@ -364,8 +370,8 @@ class CustomizationToolPopup {
 
     isImageToolType (type) {
         var namesArray = [
-            window.CustomizationTool.BaseEnums.TOOL_TYPE.IMAGE,
-            window.CustomizationTool.BaseEnums.TOOL_TYPE.CHANGE_IMAGE
+            this.toolInstanceClass.BaseEnums.TOOL_TYPE.IMAGE,
+            this.toolInstanceClass.BaseEnums.TOOL_TYPE.CHANGE_IMAGE
         ];
 
         return namesArray.indexOf(type) !== -1;
@@ -582,34 +588,34 @@ class CustomizationToolPopup {
     getSavedCustomizationTitle () {
         var title = 'Custom Graphic';
         switch (this.config.toolOptions.type) {
-            case window.CustomizationTool.BaseEnums.TYPE.SKATEBOARD:
+            case this.toolInstanceClass.BaseEnums.TYPE.SKATEBOARD:
                 title = 'Custom Bottom Graphic';
                 break;
-            case window.CustomizationTool.BaseEnums.TYPE.TOP_GRAPHIC:
+            case this.toolInstanceClass.BaseEnums.TYPE.TOP_GRAPHIC:
                 title = 'Custom Top Graphic';
                 break;
-            case window.CustomizationTool.BaseEnums.TYPE.GRIPTAPE:
+            case this.toolInstanceClass.BaseEnums.TYPE.GRIPTAPE:
                 title = 'Custom Griptape';
                 break;
-            case window.CustomizationTool.BaseEnums.TYPE.TSHIRT:
-            case window.CustomizationTool.BaseEnums.TYPE.TSHIRT_BACK:
-            case window.CustomizationTool.BaseEnums.TYPE.TSHIRT_FULL:
-            case window.CustomizationTool.BaseEnums.TYPE.TSHIRT_FRONT_BACK:
+            case this.toolInstanceClass.BaseEnums.TYPE.TSHIRT:
+            case this.toolInstanceClass.BaseEnums.TYPE.TSHIRT_BACK:
+            case this.toolInstanceClass.BaseEnums.TYPE.TSHIRT_FULL:
+            case this.toolInstanceClass.BaseEnums.TYPE.TSHIRT_FRONT_BACK:
                 title = 'Custom T-Shirt Print';
                 break;
-            case window.CustomizationTool.BaseEnums.TYPE.HOODIE:
-            case window.CustomizationTool.BaseEnums.TYPE.HOODIE_BACK:
-            case window.CustomizationTool.BaseEnums.TYPE.HOODIE_FULL:
-            case window.CustomizationTool.BaseEnums.TYPE.HOODIE_FRONT_BACK:
+            case this.toolInstanceClass.BaseEnums.TYPE.HOODIE:
+            case this.toolInstanceClass.BaseEnums.TYPE.HOODIE_BACK:
+            case this.toolInstanceClass.BaseEnums.TYPE.HOODIE_FULL:
+            case this.toolInstanceClass.BaseEnums.TYPE.HOODIE_FRONT_BACK:
                 title = 'Custom Hoodie Print';
                 break;
-            case window.CustomizationTool.BaseEnums.TYPE.LONG_SLEEVE:
-            case window.CustomizationTool.BaseEnums.TYPE.LONG_SLEEVE_BACK:
-            case window.CustomizationTool.BaseEnums.TYPE.LONG_SLEEVE_FULL:
-            case window.CustomizationTool.BaseEnums.TYPE.LONG_SLEEVE_FRONT_BACK:
+            case this.toolInstanceClass.BaseEnums.TYPE.LONG_SLEEVE:
+            case this.toolInstanceClass.BaseEnums.TYPE.LONG_SLEEVE_BACK:
+            case this.toolInstanceClass.BaseEnums.TYPE.LONG_SLEEVE_FULL:
+            case this.toolInstanceClass.BaseEnums.TYPE.LONG_SLEEVE_FRONT_BACK:
                 title = 'Custom Long Sleeve Print';
                 break;
-            case window.CustomizationTool.BaseEnums.TYPE.PANTS:
+            case this.toolInstanceClass.BaseEnums.TYPE.PANTS:
                 title = 'Custom Cuff Print';
                 break;
         }
