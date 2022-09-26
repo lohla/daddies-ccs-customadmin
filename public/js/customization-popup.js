@@ -91,6 +91,11 @@ class CustomizationToolPopup {
         }
     }
 
+    /**
+     * Normalize specific tool config (images path)
+     * @param {String} toolName
+     * @param {Object} toolConfig
+     */
     prepareToolConfig (toolName, toolConfig) {
         if (!this.config.toolImagesBaseUrl || !toolConfig)
             return toolConfig;

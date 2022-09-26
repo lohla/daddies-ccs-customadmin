@@ -110,7 +110,7 @@
     @push('js')
         <script src="{{ asset('/js/customization_tool/bundle.js') }}"></script>
         <script src="{{ asset('/js/customization_tool/patches.js') }}"></script>
-        <script src="{{ asset('/js/customization-popup-copy.js') }}"></script>
+        <script src="{{ asset('/js/customization-popup.js') }}"></script>
         <script src="{{ asset('/js/custom-patches-popup.js') }}"></script>
 
         <script type="text/javascript">

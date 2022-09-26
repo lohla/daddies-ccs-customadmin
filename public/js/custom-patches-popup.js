@@ -32,6 +32,29 @@ class PatchesToolPopup extends CustomizationToolPopup {
     }
 
     /**
+     * Normalize specific tool config (images path)
+     * @param {String} toolName
+     * @param {Object} toolConfig
+     */
+    prepareToolConfig (toolName, toolConfig) {
+        if (!this.config.toolImagesBaseUrl || !toolConfig)
+            return toolConfig;
+
+        var baseUrl = this.config.toolImagesBaseUrl;
+        switch (toolName) {
+            case this.toolInstanceClass.BaseEnums.TOOL_TYPE.PATCHES_LIBRARY:
+                for (var i = 0; i < (toolConfig.items || []).length; i++) {
+                    if (toolConfig.items[i].content) {
+                        toolConfig.items[i].content = this.getImageFullPath(toolConfig.items[i].content, baseUrl);
+                    }
+                }
+                break;
+        }
+
+        return toolConfig;
+    }
+
+    /**
      * Set previosly saved items/creations before opening
      * @param {Object|null} savedData
      */
