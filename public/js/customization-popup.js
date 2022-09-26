@@ -204,7 +204,7 @@ class CustomizationToolPopup {
         var selected = null;
         var colors = colorOpt.values.map(function (opt, i) {
             var color = {
-                id: i,
+                id: i + "",
                 value: opt.value,
                 title: opt.label,
                 img: opt.image,
@@ -244,11 +244,11 @@ class CustomizationToolPopup {
 
             /**
              * set event listener when color is changed from Customization Tool
-             * @param {Object} data {id: 1, hex: '#fff'}
+             * @param {String} color
              */
-            toolOpts.onBackgroundChanged = function (data) {
+            toolOpts.onBackgroundChanged = function (color) {
                 var selectedOpt = bgConfig.colors.find(function (c) {
-                    return String(c.id) === String(data.id)
+                    return c.hex === color;
                 });
                 if (!selectedOpt || bgConfig.defaultOptionId === selectedOpt.id)
                     return;
