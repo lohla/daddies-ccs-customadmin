@@ -290,8 +290,10 @@
 
             .bct_tile_info {
                 display: block;
-                padding-top: 0.1em;
+                padding: 0 0.6em 0.33em 0.6em;
+                font-size: 12px;
                 text-align: left;
+                line-height: 14px;
                 white-space: nowrap;
                 text-overflow: ellipsis;
                 overflow: hidden;
@@ -307,7 +309,7 @@
                     font-weight: bold;
                 }
                 .bct_tile_desc {
-                    color: $aged-gray;
+                    color: #ABABAB;
                     font-style: italic;
                 }
             }
@@ -734,7 +736,6 @@
 
                     .bct_tile_info {
                         margin-top: auto;
-                        padding: 0 0.5rem 0.25rem 0.5rem;
                         font-size: 0.9em;
                         line-height: 1;
                     }
@@ -1284,12 +1285,6 @@
                                 transform: none;
                             }
                         }
-                    }
-                }
-
-                &.bct_tile_with_info {
-                    .bct_tile_info {
-                        padding: 0 0.5rem;
                     }
                 }
             }
