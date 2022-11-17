@@ -569,17 +569,28 @@ export class Main {
         if ((app.config.tabs || []).length > 1) {
             data = app.tabsCollection.convertToJSON();
         } else {
-            data = [{
+            let resItems = app.itemsCollection.convertToJSON(),
+                resBg = app.artboard.frontStage.fillColor,
+                hasChanges = (resItems || []).length > 0;
+
+            if (!hasChanges && app.config.exportWithBackground) {
+                const initBg = app.config.initBackground || app.artboard.frontStage.defaultFillColor;
+                hasChanges = resBg && resBg.toLowerCase() !== initBg.toLowerCase();
+            }
+
+            // Export result if there are some items OR background is changed
+            // In other case return previous saved data
+            data = hasChanges ? [{
                 tab: null,
                 image: {
                     src: app.artboard.convertToImage(true),
                     name: uuid() + '.png'
                 },
                 model: {
-                    background: app.artboard.frontStage.fillColor,
-                    items: app.itemsCollection.convertToJSON()
+                    background: resBg,
+                    items: resItems
                 }
-            }];
+            }] : [];
         }
 
         this.exportFunc(data, () => {
