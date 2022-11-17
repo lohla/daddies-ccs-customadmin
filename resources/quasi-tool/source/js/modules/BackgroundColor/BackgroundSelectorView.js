@@ -37,8 +37,8 @@ export class BackgroundSelectorView extends ColorSelectorView {
         });
     }
 
-    onClear (colorData) {
-        this.setPickerColor(colorData.hex);
+    onClear (color) {
+        this.setPickerColor(color);
     }
 
     remove () {

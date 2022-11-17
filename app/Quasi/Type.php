@@ -11,38 +11,45 @@ class Type
 {
     protected $map = [
         ChangeImage::TYPE_CODE => [
-            'Change Image',        // Name
+            ChangeImage::TYPE_NAME,// Name
             ChangeImage::class,    // Class
             'quasi.change_image',  // Template
             'changeImage',         // JS name
             true,                  // Product level configurable
         ],
         EditText::TYPE_CODE => [
-            'Change Text',
+            EditText::TYPE_NAME,
             EditText::class,
             'quasi.change_text',
             'changeText',
             true,
         ],
         ColorByNumber::TYPE_CODE => [
-            'Color by Number',
+            ColorByNumber::TYPE_NAME,
             ColorByNumber::class,
             'quasi.color_by_number',
             'colorByNumber',
             true,
         ],
         ImageLibrary::TYPE_CODE => [
-            'Image Library',
+            ImageLibrary::TYPE_NAME,
             ImageLibrary::class,
             'quasi.image_library',
             'imageLibrary',
             false,
         ],
         SpecialCollab::TYPE_CODE => [
-            'Special Collaboration',
+            SpecialCollab::TYPE_NAME,
             SpecialCollab::class,
             'quasi.special_collab',
             'specialCollab',
+            false,
+        ],
+        PatchesLibrary::TYPE_CODE => [
+            PatchesLibrary::TYPE_NAME,
+            PatchesLibrary::class,
+            'quasi.patches_library',
+            'patchesLibrary',
             false,
         ],
     ];

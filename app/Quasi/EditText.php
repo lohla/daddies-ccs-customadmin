@@ -10,6 +10,7 @@ use Illuminate\Http\UploadedFile;
 class EditText extends \App\Quasi\Image
 {
     const TYPE_CODE = 'text';
+    const TYPE_NAME = 'Change Text';
     const FONT = 'font';
     const COLOR = 'color';
     const FAMILY = 'family';

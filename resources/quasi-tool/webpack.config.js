@@ -4,11 +4,13 @@ const webpack = require('webpack');
 
 
 const exportFunction = (env, argv) => {
+    const patches = argv.type === 'patches';
     const devMode = argv.mode === 'development';
     const buildDirectory = devMode ? './build' : '../../public/js/customization_tool';
-    const resFileName = argv.filename ? argv.filename : 'bundle.js';
+    const resFileName = argv.filename ? argv.filename : (patches ? 'patches.js' : 'bundle.js');
     const mediaUrl = argv.mediaUrl ? argv.mediaUrl : '';
     const publicPath = mediaUrl + (devMode ? '/' : '/js/customization_tool/');
+    const entryFileName = patches ? 'patches.js' : 'quasi.js';
 
     const babelLoader = {
         test: /\.js$/,
@@ -53,12 +55,12 @@ const exportFunction = (env, argv) => {
 
     const webpackOption = {
         mode: devMode ? 'development' : 'production',
-        entry: './source/js/main.js',
+        entry: './source/js/' + entryFileName,
         output: {
             path: path.resolve(__dirname, buildDirectory),
             filename: resFileName,
             libraryTarget: 'var',
-            library: 'CustomizationTool',
+            library: !patches ? 'CustomizationTool' : 'PatchesTool',
             publicPath: publicPath /*fixme proper path variable*/
         },
         module: {

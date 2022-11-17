@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Storage;
 class ColorByNumber extends \App\Quasi
 {
     const TYPE_CODE = 'cbn';
+    const TYPE_NAME = 'Color by Number';
     const COLORS = 'colors';
     const PATTERNS = 'patterns';
     const AREAS = 'areas';

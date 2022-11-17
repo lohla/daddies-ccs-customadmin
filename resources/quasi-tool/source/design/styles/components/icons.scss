@@ -108,6 +108,10 @@
 .icon-pos-fit:before { content: $icon-pos-fit; }
 .icon-move:before { content: $icon-move; }
 .icon-spin:before { content: $icon-spin; }
+.icon-embroidery:before { content: $icon-embroidery; }
+.icon-premade:before { content: $icon-premade; }
+.icon-shapes:before { content: $icon-shapes; }
+.icon-plus-squared:before { content: $icon-plus-squared; }
 
 /*
    Animation example, for spinners
@@ -194,51 +198,3 @@
         transform: rotate(359deg);
     }
 }
-
-/* --- OLD ---- */
-//.icon-layers:before { content: '\e800'; } /* '' */
-//.icon-addtext:before { content: '\e801'; } /* '' */
-//.icon-arrow_left:before { content: '\e802'; } /* '' */
-//.icon-black_paralellogram_white_squares:before { content: '\e803'; } /* '' */
-//.icon-black_parallelogram:before { content: '\e804'; } /* '' */
-//.icon-bold:before { content: '\e805'; } /* '' */
-//.icon-login:before { content: '\e806'; } /* '' */
-//.icon-move:before { content: '\e807'; } /* '' */
-//.icon-edit:before { content: '\e808'; } /* '' */
-//.icon-expand:before { content: '\e809'; } /* '' */
-//.icon-expand_alternative:before { content: '\e80a'; } /* '' */
-//.icon-faq:before { content: '\e80b'; } /* '' */
-//.icon-fill:before { content: '\e80c'; } /* '' */
-//.icon-camera:before { content: '\e80d'; } /* '' */
-//.icon-italic:before { content: '\e80e'; } /* '' */
-//.icon-left_and_right_arrow:before { content: '\e80f'; } /* '' */
-//.icon-cancel:before { content: '\e810'; } /* '' */
-//.icon-repeat:before { content: '\e811'; } /* '' */
-//.icon-repeat_in_circle:before { content: '\e812'; } /* '' */
-//.icon-zoom:before { content: '\e813'; } /* '' */
-//.icon-square_arrow_bigsquare:before { content: '\e814'; } /* '' */
-//.icon-text:before { content: '\e815'; } /* '' */
-//.icon-text_align_center:before { content: '\e816'; } /* '' */
-//.icon-text_align_left:before { content: '\e817'; } /* '' */
-//.icon-text_align_right:before { content: '\e818'; } /* '' */
-//.icon-text_arrow_down:before { content: '\e819'; } /* '' */
-//.icon-text_arrow_right:before { content: '\e81a'; } /* '' */
-//.icon-text_type_unknown:before { content: '\e81b'; } /* '' */
-//.icon-text_type_unknown2:before { content: '\e81c'; } /* '' */
-//.icon-text_type_unknown3:before { content: '\e81d'; } /* '' */
-//.icon-underline:before { content: '\e81e'; } /* '' */
-//.icon-up_and_down_arrow:before { content: '\e81f'; } /* '' */
-//.icon-upload:before { content: '\e820'; } /* '' */
-//.icon-up-open:before { content: '\e821'; } /* '' */
-//.icon-down-open:before { content: '\e822'; } /* '' */
-//.icon-rotate-icon:before { content: '\e823'; } /* '' */
-//.icon-check:before { content: '\e824'; } /* '' */
-//.icon-faq-icon-b:before { content: '\e826'; } /* '' */
-//.icon-horizontal-icon:before { content: '\e827'; } /* '' */
-//.icon-vertical-icon:before { content: '\e828'; } /* '' */
-//.icon-left-open:before { content: '\e829'; } /* '' */
-//.icon-right-open:before { content: '\e82a'; } /* '' */
-//.icon-color-palette:before { content: '\e82b'; } /* '' */
-//.icon-add-items-icon:before { content: '\e82f'; } /* '' */
-//.icon-zoom-out:before { content: '\e830'; } /* '' */
-//.icon-spin4:before { content: '\e834'; } /* '' */

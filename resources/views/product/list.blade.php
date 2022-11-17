@@ -37,6 +37,7 @@
                                 <a class="dropdown-item" href="{{ route('product.edit', ['id' => $p->id]) }}">{{ __('Edit') }}</a>
                                 <a class="dropdown-item" target="_blank" href="{{ route('product.config', ['sku' => $p->sku, 'topGraphic' => false]) }}">{{ __('Get Custom Tools Config') }}</a>
                                 <a class="dropdown-item" target="_blank" href="{{ route('product.config', ['sku' => $p->sku, 'topGraphic' => true]) }}">{{ __('Get Top Graphic Config') }}</a>
+                                <a class="dropdown-item" target="_blank" href="{{ route('product.config', ['sku' => $p->sku, 'patches' => true]) }}">{{ __('Get Patches Config') }}</a>
                             </div>
                         </div>
                     </td>

@@ -65,6 +65,6 @@ export class ColorSelectorView extends View {
     }
 
     changeBackgroundColor (color) {
-        app.artboard.setBackgroundColor({ id: color, hex: color });
+        app.artboard.setBackgroundColor(color);
     }
 }

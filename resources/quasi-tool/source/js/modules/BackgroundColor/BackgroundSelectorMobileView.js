@@ -39,6 +39,6 @@ export class BackgroundSelectorMobileView extends ColorSelectorView {
         this.back();
     }
     back () {
-        app.router.navigate(app.router.ROUTE_PATH.MAIN);
+        app.main.navigateHome();
     }
 }

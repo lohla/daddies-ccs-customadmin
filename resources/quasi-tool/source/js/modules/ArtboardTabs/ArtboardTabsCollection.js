@@ -1,14 +1,14 @@
 'use strict';
 import { Collection, Model } from '/{{%VERSION%}}/js/core/core.js';
 import { app } from '/{{%VERSION%}}/js/app.js';
-import uuid from "uuid";
 
 export class ArtboardTabsCollection extends Collection {
     initialize (models, options) {
+        this.tabs = options.tabs || [];
         this.models = models || [];
         this.Model = Model;
 
-        this.populateFromData(options.tabs, options.items || []);
+        this.populateFromData(options.items || []);
 
         this.activeTabModel = null;
         this.setActiveTab(this.at(0));
@@ -18,17 +18,24 @@ export class ArtboardTabsCollection extends Collection {
         return this;
     }
 
-    populateFromData (tabs, savedData) {
-        tabs.forEach((tab) => {
+    populateFromData (savedData) {
+        this.tabs.forEach((tab) => {
             this.add(new Model({
                 name: tab.name,
                 title: tab.fullTitle,
-                preview: tab.preview || null,
                 savedData: savedData[tab.name],
                 active: false
             }, {
                 collection : this
             }));
+        });
+    }
+
+    restoreSavedData (savedData) {
+        const models = this.getModelsArray();
+        models.forEach((model) => {
+            const modelData = savedData ? savedData[model.get('name')] : null;
+            model.set('savedData', modelData || null);
         });
     }
 
@@ -42,7 +49,7 @@ export class ArtboardTabsCollection extends Collection {
 
         app.main.toggleOverlay(true);
 
-        // Save current tab json & preview
+        // Save current tab json & image
         if (this.activeTabModel) {
             this.saveActiveTabData();
             this.activeTabModel.set('active', false);
@@ -59,32 +66,16 @@ export class ArtboardTabsCollection extends Collection {
     }
 
     saveActiveTabData () {
-        const tabData = app.itemsCollection.convertToJSON();
-        const tabPreview = app.artboard.convertToPreview({ width: 200, height: 200 });
-        const tabImage = app.artboard.convertToImage();
-        this.activeTabModel.set('savedData', {
-            items: tabData,
-            image: {
-                src: tabImage,
-                name: uuid() + '.png'
-            }
-        });
-        this.activeTabModel.set('preview', tabPreview);
+        const data = app.artboard.convertToJSON();
+        this.activeTabModel.set('savedData', data);
     }
 
     setActiveTab (tabModel) {
-        // clear artboard
-        app.itemsCollection.clear();
-
-        // refresh artboard view based on new tab
-        this.activeTabModel = tabModel;
-        app.artboard.refreshArtboardFrontBack();
-
-        // restore new tab data
         const newData = tabModel.get('savedData');
-        if (newData && newData.items && (newData.items || []).length) {
-            app.itemsCollection.restoreSavedData(newData.items);
-        }
+
+        app.artboard.changeArtboardScreenView(() => {
+            this.activeTabModel = tabModel;
+        }, newData);
 
         // set new tab active
         tabModel.set('active', true);
@@ -96,7 +87,6 @@ export class ArtboardTabsCollection extends Collection {
             return;
 
         model.set('savedData', null);
-        model.set('preview', null);
 
         if (this.activeTabModel.get('name') === model.get('name')) {
             app.itemsCollection.clear();
@@ -111,7 +101,6 @@ export class ArtboardTabsCollection extends Collection {
         const models = this.getModelsArray();
         models.forEach((model) => {
             model.set('savedData', null);
-            model.set('preview', null);
         });
 
         this.changeActiveTab(models[0].get('name'));
@@ -142,11 +131,11 @@ export class ArtboardTabsCollection extends Collection {
                     name: model.get('name'),
                     title: model.get('title')
                 },
-                image: savedData.image,
+                images: savedData.images,
                 model: {
                     items: savedData.items
                 }
-            })
+            });
         });
 
         return result;

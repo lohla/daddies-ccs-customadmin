@@ -95,7 +95,7 @@ export class EditTextMobileView extends EditTextView {
         app.sidebarHeaderView.title = 'Rotate';
     }
     back () {
-        app.router.navigate(app.router.ROUTE_PATH.MAIN);
+        app.main.navigateHome();
     }
 
     remove () {

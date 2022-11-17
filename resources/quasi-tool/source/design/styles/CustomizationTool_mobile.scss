@@ -127,6 +127,10 @@
                     bottom: calc(#{$sidebar-height} + #{$tabs-height-mobile});
                 }
             }
+
+            &.bct_main_controls_hidden {
+                margin-top: 0;
+            }
         }
 
         .bct_sidebar {
