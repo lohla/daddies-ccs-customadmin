@@ -18,7 +18,11 @@ export class ImageModel extends ItemModel {
         this.controlsBlockEnabled = this.prepareControls(options.additionalConfig);
         this.initFromAdditionalConfig = this.loadFromSavedConfig();
 
-        this.initialized = this.initImagesAdding();
+        this.initialized = this.initImagesAdding().then(() => {
+            if (this.navigateAfterInit) {
+                this.editElement();
+            }
+        });
 
         return this;
     }
@@ -42,10 +46,6 @@ export class ImageModel extends ItemModel {
 
         this.on('change:backStageItem', this.updateStageItems, this);
         this.on('change:frontStageItem', this.updateStageItems, this);
-
-        if (this.navigateAfterInit) {
-            this.editElement();
-        }
 
         return this;
     }
@@ -136,7 +136,7 @@ export class ImageModel extends ItemModel {
     }
 
     editElement () {
-        super.editElement(app.router.ROUTE_PATH.ADD_IMAGE);
+        super.editElement(this.routePath || app.router.ROUTE_PATH.ADD_IMAGE);
     }
 
     /**

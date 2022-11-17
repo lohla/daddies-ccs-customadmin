@@ -518,7 +518,8 @@ class UiResolver {
                 model.selectElement();
 
                 const mobileView = new loader[0].AddImageMobileView({
-                    model : model
+                    model : model,
+                    title : 'Change Image Tool'
                 });
                 this.cleanAppend(this.toolsWrapper, mobileView.el);
             }, console.warn.bind(console));

@@ -46,16 +46,18 @@ export class AddImageView extends ImageControlsView {
     initFittingControl () {
         const fittingElem = this.el.querySelector('.ImageFittingWrapper');
 
-        this.textStyleButtons = new UiButtonsGroup(fittingElem, {
-            buttons: '.fitting-option',
-            multiselect: false,
-            onChanged: (btnData) => {
-                const fittingFunc = btnData.button.dataset.value;
-                if (typeof (this[fittingFunc]) === 'function') {
-                    this[fittingFunc]();
+        if (fittingElem) {
+            this.textStyleButtons = new UiButtonsGroup(fittingElem, {
+                buttons: '.fitting-option',
+                multiselect: false,
+                onChanged: (btnData) => {
+                    const fittingFunc = btnData.button.dataset.value;
+                    if (typeof (this[fittingFunc]) === 'function') {
+                        this[fittingFunc]();
+                    }
                 }
-            }
-        });
+            });
+        }
     }
 
     navigateHome () {
