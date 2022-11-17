@@ -274,7 +274,8 @@ export const BaseEnums = Object.freeze({
         COLOR_BY_NUMBER: 'colorByNumber',
         COLOR_BY_AREA: 'colorByArea',
         CUSTOM_TEXT: 'customText',
-        CHANGE_IMAGE: 'changeImage'
+        CHANGE_IMAGE: 'changeImage',
+        AI: 'artificialIntelligence'
     },
     SWATCH_TYPE: {
         COLOR: 'color',
