@@ -42,7 +42,8 @@
             }
 
             &.bct_itemsLibrary_tool:before,
-            &.bct_artistSeries_tool:before {
+            &.bct_artistSeries_tool:before,
+            &.bct_ai_tool:before {
                 content: $icon-add-items;
             }
 
@@ -1210,6 +1211,57 @@
 
                     img {
                         padding: 0.1em;
+                    }
+                }
+            }
+        }
+
+        // AI Image
+        .bct_ai_tool_view {
+            flex-grow: 1;
+
+            .aiView {
+                height: 100%;
+                display: flex;
+                flex-direction: column;
+                align-items: stretch;
+                justify-content: stretch;
+
+                .textAreaInput {
+                    display: block;
+                    width: 100%;
+                }
+
+                .bct_tool_buttons {
+                    display: flex;
+                    align-items: flex-start;
+                    justify-content: flex-start;
+                    margin: 1em 0;
+
+                    .bct_button {
+                        flex-basis: 50%;
+                        margin: 0;
+
+                        &:last-child {
+                            margin-left: .8em;
+                        }
+                    }
+                }
+
+                .aiImageWrapper {
+                    margin: 3em 0 1em 0;
+
+                    img {
+                        display: block;
+                        width: 100%;
+                    }
+                }
+
+                .bct_tools_info {
+                    margin: auto 0 1em 0;
+
+                    p {
+                        line-height: 1.2;
                     }
                 }
             }

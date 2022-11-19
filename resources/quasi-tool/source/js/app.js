@@ -11,5 +11,6 @@ export const app = {
     main : null,
     router : null,
     itemsCollection : null,
-    fontApiKey : 'AIzaSyDVr3RCi9Nuw9eStgkfBpZqtY074C5iYRM'
+    fontApiKey : 'AIzaSyDVr3RCi9Nuw9eStgkfBpZqtY074C5iYRM',
+    aiApiKey: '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'
 };

@@ -37,6 +37,8 @@ class UiResolver {
         this.handlers[routePathObj.CHANGE_IMAGE] = 'changeImage';
         this.handlers[routePathObj.COLOR_BY_NUMBER] = 'colorByNumber';
         this.handlers[routePathObj.COLOR_BY_AREA] = 'colorByArea';
+        this.handlers[routePathObj.AI] = 'artificialIntelligence';
+        this.handlers[routePathObj.AI_IMAGE] = 'artificialIntelligenceImage';
         this.handlers[routePathObj.BACKGROUND] = 'background';
 
         this.initMainControls();
@@ -685,6 +687,42 @@ class UiResolver {
     }
 
     /**
+     * Artificial Intelligence tool
+     * */
+    artificialIntelligence (mobile, model) {
+        app.sidebarHeaderView.title = 'AI Image Tool';
+        if (!mobile) {
+            const promises = [
+                import('/{{%VERSION%}}/js/modules/ArtificialIntelligence/AIView.js')
+            ];
+            window.Promise.all(promises).then((loader) => {
+                const view = new loader[0].AIView({
+                    model: model
+                });
+                this.cleanAppend(this.toolsWrapper, view.el);
+            }, console.warn.bind(console));
+        }
+    }
+
+    /**
+     * Artificial Intelligence Image tool
+     * */
+    artificialIntelligenceImage (mobile, model) {
+        app.sidebarHeaderView.title = 'AI Image Tool';
+        if (!mobile) {
+            const promises = [
+                import('/{{%VERSION%}}/js/modules/ArtificialIntelligence/AIImageView.js')
+            ];
+            window.Promise.all(promises).then((loader) => {
+                const view = new loader[0].AIImageView({
+                    model: model
+                });
+                this.cleanAppend(this.toolsWrapper, view.el);
+            }, console.warn.bind(console));
+        }
+    }
+
+    /**
      * Background mobile tool
      * */
     background (mobile) {
@@ -721,6 +759,8 @@ export default class AppRouter extends Router {
             CUSTOM_TEXT: '/customText',
             COLOR_BY_NUMBER: '/colorByNumber',
             COLOR_BY_AREA: '/colorByArea',
+            AI: '/ai',
+            AI_IMAGE: '/aiImage',
             BACKGROUND: '/background'
         });
 

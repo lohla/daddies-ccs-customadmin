@@ -1,0 +1,27 @@
+<div class="aiView bct_tool_wrap bct_tool_section">
+    <div class="aiInputWrapper bct_tool_content bct_tool_edit_view">
+        <div class="textareaWrapper">
+            <textarea name="textInput" class="textAreaInput" autofocus><%- text %></textarea>
+        </div>
+        <div class="bct_tool_buttons">
+            <div class="nextStep bct_button bct_primary <%- text ? '' : 'disabled' %>">OK</div>
+            <div class="backToItems bct_button bct_secondary">Cancel</div>
+        </div>
+    </div>
+    <div class="aiImageWrapper bct_tool_content bct_tool_edit_view <%- imageWrapClass %>">
+        <img src="<%- image %>" alt="AI Image" />
+        <div class="bct_tool_buttons">
+            <div class="addImage bct_button bct_primary"><%- image ? 'Edit' : 'Add' %></div>
+            <div class="cancelImage bct_button bct_secondary">Cancel</div>
+        </div>
+    </div>
+
+    <div class="bct_tools_info">
+        <div class="bct_admin_info">
+            <h4>Notes/Rules</h4>
+            <p>You can create original, realistic images and art from a text description:</p>
+            <p>&nbsp;1. Enter text description of the desired image and click "OK".</p>
+            <p>&nbsp;2. You will see generated AI image below.</p>
+            <p>&nbsp;3. Hit "Add" button to add generated AI image to the artboard.</p></div>
+    </div>
+</div>
