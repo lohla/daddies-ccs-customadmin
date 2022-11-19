@@ -10,7 +10,6 @@ import Router from '/{{%VERSION%}}/js/router';
 import { Artboard } from '/{{%VERSION%}}/js/modules/Artboard/Artboard';
 import { ItemModel } from '/{{%VERSION%}}/js/modules/Base/ItemModel';
 import { ItemsCollection } from '/{{%VERSION%}}/js/modules/Base/ItemsCollection';
-import { CollabStageWrapper } from '/{{%VERSION%}}/js/modules/Collaboration/Collab';
 import { ArtboardTabsCollection } from "/{{%VERSION%}}/js/modules/ArtboardTabs/ArtboardTabsCollection";
 import { ToolInstancePopup } from "/{{%VERSION%}}/js/modules/ToolPopup/ToolInstancePopup";
 import html from '/{{%VERSION%}}/main.html';
@@ -437,10 +436,6 @@ export class Main {
     }
 
     initRequiredTools () {
-        if (app.config.tools.collabConfig) {
-            new CollabStageWrapper();
-        }
-
         if (app.config.tools.colorByNumber && app.config.tools.colorByNumber.required) {
             app.itemsCollection.initColorByNumber();
         }
@@ -573,17 +568,28 @@ export class Main {
         if ((app.config.tabs || []).length > 1) {
             data = app.tabsCollection.convertToJSON();
         } else {
-            data = [{
+            let resItems = app.itemsCollection.convertToJSON(),
+                resBg = app.artboard.frontStage.fillColor,
+                hasChanges = (resItems || []).length > 0;
+
+            if (!hasChanges && app.config.exportWithBackground) {
+                const initBg = app.config.initBackground || app.artboard.frontStage.defaultFillColor;
+                hasChanges = resBg && resBg.toLowerCase() !== initBg.toLowerCase();
+            }
+
+            // Export result if there are some items OR background is changed
+            // In other case return previous saved data
+            data = hasChanges ? [{
                 tab: null,
                 image: {
                     src: app.artboard.convertToImage(true),
                     name: uuid() + '.png'
                 },
                 model: {
-                    background: app.artboard.frontStage.fillColor,
-                    items: app.itemsCollection.convertToJSON()
+                    background: resBg,
+                    items: resItems
                 }
-            }];
+            }] : [];
         }
 
         this.exportFunc(data, () => {

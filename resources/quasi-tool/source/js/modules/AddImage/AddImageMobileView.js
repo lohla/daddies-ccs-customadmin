@@ -5,7 +5,8 @@ import { ReplaceImageView, ImageFittingView, RotateView, ScaleView } from '/{{%V
 import template from '/{{%VERSION%}}/html/templates/AddImage/AddImageMobileView.html';
 
 export class AddImageMobileView extends ImageControlsView {
-    initialize () {
+    initialize (options) {
+        this.sidebarTitle = options.title || 'Image Tool';
         this.className = 'bct_image bct_image_mobile bct_tool_wrap hidden-desktop';
         this.importTemplate = template;
         this.rotationSnaps = [0, 45, 90, 135, 180, 225, 270, 315, 360];
@@ -18,8 +19,6 @@ export class AddImageMobileView extends ImageControlsView {
             'click .weirdSubMenuDone' : 'back'
         };
         this.render();
-        this.model.on('done', this.render, this);
-        this.model.on('cancel', this.render, this);
         return this;
     }
     render () {
@@ -30,10 +29,24 @@ export class AddImageMobileView extends ImageControlsView {
 
         this.template('AddImageView', config, false).then((html) => {
             this.cleanAppendNodesToThisEl(this.parseHtmlString(html));
-            app.sidebarHeaderView.title = 'Image Tool';
+            this._unbindEvents();
+            this._bindEvents();
+
+            app.sidebarHeaderView.title = this.sidebarTitle;
             app.main.refreshBoardView();
         }, console.error.bind(console));
     }
+
+    _bindEvents() {
+        this.model.on('done', this.render, this);
+        this.model.on('cancel', this.render, this);
+    }
+
+    _unbindEvents() {
+        this.model.off('done', this.render);
+        this.model.off('cancel', this.render);
+    }
+
     goToChange () {
         const replaceImageView = new ReplaceImageView({ model: this.model });
         this.cleanNode(this.el);
@@ -65,9 +78,7 @@ export class AddImageMobileView extends ImageControlsView {
         app.router.navigate(app.router.ROUTE_PATH.MAIN);
     }
     remove () {
-        this.model.off('done', this.render);
-        this.model.off('cancel', this.render);
-
+        this._unbindEvents();
         super.remove();
     }
 }

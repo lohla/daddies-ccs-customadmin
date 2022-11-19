@@ -44,6 +44,7 @@ function CustomizationToolPopup (config) {
         };
 
         this.config = jQuery.extend(true, {}, defaults, config);
+        this.config.toolOptions.initBackground = this.config.toolOptions.background;
         this.config.toolOptions.tabs = config.toolOptions.tabs || defaults.tabs;
         if (config.toolOptions && config.toolOptions.tools) {
             for (var toolName in config.toolOptions.tools) {
@@ -139,6 +140,7 @@ function CustomizationToolPopup (config) {
     this.setConfigJsonModel = function(savedData) {
         if (!savedData || !(savedData.models || []).length) {
             this.config.toolOptions.items = [];
+            this.config.toolOptions.background = this.config.toolOptions.initBackground;
             return;
         }
 
@@ -479,7 +481,7 @@ function CustomizationToolPopup (config) {
     this.base64toBlob = function(b64Data, contentType) {
         contentType = contentType || '';
         var sliceSize = 1024;
-        var byteCharacters = atob(b64Data.replace(/^data:image\/(png|jpeg|jpg);base64,/, ''));
+        var byteCharacters = atob(b64Data.replace(/^data:image\/(png|jpeg|jpg|svg|svg\+xml);base64,/, ''));
         var bytesLength = byteCharacters.length;
         var slicesCount = Math.ceil(bytesLength / sliceSize);
         var byteArrays = new Array(slicesCount);
