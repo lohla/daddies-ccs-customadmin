@@ -5,6 +5,7 @@ use App\Http\Controllers\Edit;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\IndexController;
 use App\Http\Controllers\ImageController;
+use App\Http\Controllers\TestPageController;
 
 
 /*
@@ -54,3 +55,7 @@ Route::post('/products', [ProductController::class, 'update'])->name('product.po
 Route::get('/products/{id}/edit', [ProductController::class, 'edit'])->name('product.edit');
 Route::get('/products/{id}/delete', [ProductController::class, 'delete'])->name('product.delete');
 Route::post('/product/get-preview-config', [ProductController::class, 'getPreviewConfig'])->name('product.previewConfig');
+
+Route::get('/test', [TestPageController::class, 'view'])->name('test.page');
+Route::post('/test/image/upload', [TestPageController::class, 'upload'])->name('test.page.upload');
+Route::post('/test/storage/clear', [TestPageController::class, 'clearStorage'])->name('test.storage.clear');
