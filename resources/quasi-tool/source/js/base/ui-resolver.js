@@ -255,7 +255,9 @@ export class UiResolver {
         const mobileEl = app.main.el.querySelector('.GuidelineFaqView.hidden-desktop');
         let nodes = [desktopEl, mobileEl];
 
-        if (app.config.type === app.enums.TYPE.SKATEBOARD || app.config.type === app.enums.TYPE.GRIPTAPE) {
+        if (app.config.type === app.enums.TYPE.SKATEBOARD
+            || app.config.type === app.enums.TYPE.CRUISER
+            || app.config.type === app.enums.TYPE.GRIPTAPE) {
             const promises = [
                 import('/{{%VERSION%}}/js/modules/Controls/FaqGuideline/FaqGuidelineView'),
                 import('/{{%VERSION%}}/js/modules/Controls/FaqGuideline/FaqGuidelineMobileView'),
