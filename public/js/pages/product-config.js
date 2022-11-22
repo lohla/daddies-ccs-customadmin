@@ -282,6 +282,7 @@ var ProductConfigPage = /*#__PURE__*/function (_adminQuasiTool) {
         addTextTool: '1',
         exportWithBg: true
       };
+      map[this.quasiTool.BaseEnums.TYPE.CRUISER] = map[this.quasiTool.BaseEnums.TYPE.SKATEBOARD];
       map[this.quasiTool.BaseEnums.TYPE.GRIPTAPE] = {
         direction: this.quasiTool.BaseEnums.DIRECTION.VERTICAL,
         bgColor: '#000000',

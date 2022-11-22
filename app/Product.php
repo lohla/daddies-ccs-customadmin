@@ -68,6 +68,7 @@ class Product extends Model
         // Set specific options based on Type
         switch ($options['type']) {
             case CanvasType::SKATEBOARD:
+            case CanvasType::CRUISER:
                 $options['button_create_text'] = __('Customize Your Board');
                 $options['button_edit_text'] = __('Edit Graphic');
                 $options['required'] = true;
@@ -391,6 +392,32 @@ class Product extends Model
                     ]
                 ];
                 break;
+            case PatchesCanvasType::CHINOS_FRONT_BACK:
+                $options['required'] = true;
+                $options['direction'] = Direction::VERTICAL;
+                $this->setPatchesBackgroundConfig($options);
+
+                $options['tabs'] = [
+                    [
+                        "name" => "front",
+                        "title" => __("Chinos Front"),
+                        "fullTitle" => __("Chinos Front"),
+                        "image" => $this->getSkinUrl('images/quasi-tabs/chinos-front.png')
+                    ],
+                    [
+                        "name" => "back",
+                        "title" => __("Chinos Back"),
+                        "fullTitle" => __("Chinos Back"),
+                        "image" => $this->getSkinUrl('images/quasi-tabs/chinos-back.png')
+                    ]
+                ];
+                break;
+            case PatchesCanvasType::HAT_FRONT:
+                $options['required'] = true;
+                $options['direction'] = Direction::VERTICAL;
+                $this->setPatchesBackgroundConfig($options);
+                break;
+
         }
 
         return $options;
@@ -547,6 +574,12 @@ class Product extends Model
             switch ($this->patches_canvas_type) {
                 case PatchesCanvasType::PANTS_FRONT_BACK:
                     $title = 'Pants';
+                    break;
+                case PatchesCanvasType::CHINOS_FRONT_BACK:
+                    $title = 'Chinos';
+                    break;
+                case PatchesCanvasType::HAT_FRONT:
+                    $title = 'Hat';
                     break;
             }
 
