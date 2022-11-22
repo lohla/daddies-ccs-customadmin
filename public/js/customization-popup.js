@@ -54,7 +54,9 @@ class CustomizationToolPopup {
 
     initialize (config) {
         this.config = jQuery.extend(true, {}, this.defaults, config);
+        this.config.toolOptions.initBackground = config.toolOptions.background;
         this.config.toolOptions.tabs = config.toolOptions.tabs || this.defaults.tabs;
+
         if (config.toolOptions && config.toolOptions.tools) {
             for (var toolName in config.toolOptions.tools) {
                 // fix extending object with arrays
@@ -154,6 +156,7 @@ class CustomizationToolPopup {
     setConfigJsonModel (savedData) {
         if (!savedData || !(savedData.models || []).length) {
             this.config.toolOptions.items = [];
+            this.config.toolOptions.background = this.config.toolOptions.initBackground;
             return;
         }
 
