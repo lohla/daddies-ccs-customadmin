@@ -17,6 +17,7 @@ export class Main {
      * @param {String}      options.config.type                 Product type
      * @param {String}      options.config.direction            Artboard direction (vertical orr horizontal)
      * @param {String|null} options.config.background           Product background color
+     * @param {String|null} options.config.initBackground       Product initial background color
      * @param {Boolean}     options.config.exportWithBackground Flag controls result image background transparency
      * @param {String|null} options.config.preview              Preview image URL
      * @param {String|null} options.config.faqContentBaseUrl    URL to load product specific FAQ
@@ -278,14 +279,25 @@ export class Main {
         if ((app.config.tabs || []).length > 1) {
             data = app.tabsCollection.convertToJSON();
         } else {
-            data = [{
+            let resItems = app.itemsCollection.convertToJSON(),
+                resBg = app.artboard.frontStage.fillColor,
+                hasChanges = (resItems || []).length > 0;
+
+            if (!hasChanges && app.config.exportWithBackground) {
+                const initBg = app.config.initBackground || app.artboard.frontStage.defaultFillColor;
+                hasChanges = resBg && resBg.toLowerCase() !== initBg.toLowerCase();
+            }
+
+            // Export result if there are some items OR background is changed
+            // In other case return previous saved data
+            data = hasChanges ? [{
                 tab: null,
                 images: app.artboard.convertToImage(true),
                 model: {
-                    background: app.artboard.frontStage.fillColor,
-                    items: app.itemsCollection.convertToJSON()
+                    background: resBg,
+                    items: resItems
                 }
-            }];
+            }] : [];
         }
 
         return data;
