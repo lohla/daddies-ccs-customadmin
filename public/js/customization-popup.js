@@ -54,7 +54,7 @@ class CustomizationToolPopup {
 
     initialize (config) {
         this.config = jQuery.extend(true, {}, this.defaults, config);
-        this.config.toolOptions.initBackground = config.toolOptions.background;
+        this.config.toolOptions.initBackground = this.config.toolOptions.background;
         this.config.toolOptions.tabs = config.toolOptions.tabs || this.defaults.tabs;
 
         if (config.toolOptions && config.toolOptions.tools) {
