@@ -10,6 +10,7 @@ use Illuminate\Http\UploadedFile;
 class SpecialCollab extends Image
 {
     const TYPE_CODE = 'collab';
+    const TYPE_NAME = 'Special Collaboration';
     const ARTBOARD = 'artboard';
     const SKIN = 'skin';
     const MOBILE_SKIN = 'mobile_skin';

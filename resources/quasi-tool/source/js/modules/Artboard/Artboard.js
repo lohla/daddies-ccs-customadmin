@@ -5,6 +5,7 @@ import { BackStageWrapper } from '/{{%VERSION%}}/js/modules/Artboard/BackStageWr
 import { FrontStageWrapper } from '/{{%VERSION%}}/js/modules/Artboard/FrontStageWrapper.js';
 import { BaseHelper } from '/{{%VERSION%}}/js/modules/Base/Helper.js';
 import { throttle } from 'underscore';
+import uuid from "uuid";
 
 import Hammer from '/{{%VERSION%}}/lib/hammer-konva.js';
 import Konva from 'konva/konva';
@@ -23,23 +24,25 @@ export class Artboard extends Abstract {
         this.parentElem = options.parentElem;
         this.hasTabs = options.hasTabs;
         this.frontImgElem = options.frontImgElem;
-        this.background = this.getBackgroundObjectByConfig();
+        this.background = {
+            default: options.background,
+            current: options.background
+        };
+        this.shape = options.shape || null;
 
-        if (options.hasTabs) {
-            this.mainElem.classList.add('bct_main_with_tabs');
-        }
+        this.mainElem.classList.toggle('bct_main_with_tabs', options.hasTabs);
 
         this.backStage = new BackStageWrapper({
             type: this.type,
             el: options.backStageElem,
             size: this.stageSize,
-            fillColor: this.background.hex
+            fillColor: this.background.current
         });
         this.frontStage = new FrontStageWrapper({
             type: this.type,
             el: options.frontStageElem,
             size: this.stageSize,
-            fillColor: this.background.hex
+            fillColor: this.background.current
         });
         this.frontImgElem.classList.add('bct_' + this.type.toLowerCase() + '_front_img');
 
@@ -58,26 +61,6 @@ export class Artboard extends Abstract {
 
         window.addEventListener('resize', throttle(this.refreshStages.bind(this), 250));
         return this;
-    }
-
-    getBackgroundObjectByConfig () {
-        let bgObj = {
-            id: app.config.background,
-            hex: app.config.background
-        };
-
-        if (app.config.tools.backgroundSelector && app.config.tools.backgroundSelector.type === app.enums.BACKGROUND_SELECTOR_TYPE.CUSTOM) {
-            const colorItems = app.config.tools.backgroundSelector.colors;
-            const item = BaseHelper.findById(colorItems, app.config.tools.backgroundSelector.defaultOptionId);
-
-            if (item) {
-                bgObj = { id: item.id, hex: item.hex };
-            } else if (colorItems.length) {
-                bgObj = { id: colorItems[0].id, hex: colorItems[0].hex };
-            }
-        }
-
-        return bgObj;
     }
 
     getTabsElementSize () {
@@ -175,30 +158,24 @@ export class Artboard extends Abstract {
 
     /**
      * Set "front" & "back" background color
-     * @param {Object} colorData
+     * @param {String} color
      */
-    setBackgroundColor (colorData) {
+    setBackgroundColor (color) {
         [this.backStage, this.frontStage].forEach((obj) => {
             if (!obj) return;
-            obj.setBackgroundColor(colorData.hex);
+            obj.setBackgroundColor(color);
         });
 
-        if (this.background !== colorData) {
-            this.background = colorData;
-            app.main.onBackgroundChanged(colorData);
+        if (this.background.current !== color) {
+            this.background.current = color;
+            app.main.onBackgroundChanged(color);
         }
     }
 
     clearBackgroundColor () {
-        let colorData = this.getBackgroundObjectByConfig();
-        if (!colorData.id && !colorData.hex) {
-            colorData = {
-                id: app.config.background || this.frontStage.defaultFillColor,
-                hex: app.config.background || this.frontStage.defaultFillColor
-            };
-        }
-        this.setBackgroundColor(colorData);
-        this.trigger('background:cleared', colorData);
+        let defaultColor = this.background.default || this.frontStage.defaultFillColor;
+        this.setBackgroundColor(defaultColor);
+        this.trigger('background:cleared', defaultColor);
     }
 
     getAbsolutePixelRatio () {
@@ -218,15 +195,19 @@ export class Artboard extends Abstract {
         return Math.max(pixelRatioW, pixelRatioH);
     }
 
+    /**
+     * Converts artboard to the result image(s)
+     * @param {Boolean} final Flag defines artboard will be destroyed after convert
+     * @return {Array<String>}
+     */
     convertToImage (final = false) {
         const initDir = this.direction;
         const initZoom = this.zoom;
-        const initBg = this.background.hex;
+        const initBg = this.background.current;
 
         // destroy backStage
         if (final) {
-            this.backStage.stage.destroy();
-            this.backStage.layer.destroy();
+            this.backStage.destroy();
             this.backStage = null;
         }
 
@@ -236,7 +217,7 @@ export class Artboard extends Abstract {
 
         // clear background if necessary
         if (!app.config.exportWithBackground) {
-            this.setBackgroundColor({ id: this.background.id, hex: null });
+            this.setBackgroundColor(null);
             if (this.frontStage.backgroundImageNode) {
                 this.frontStage.backgroundImageNode.visible(false);
                 this.frontStage.backgroundImageNode.clearCache();
@@ -249,14 +230,33 @@ export class Artboard extends Abstract {
         });
 
         // convert to image
-        const area = this.frontStage.getWorkingArea();
-        const res = this.frontStage.stage.toDataURL({
-            x: area.x * this.zoom,
-            y: area.y * this.zoom,
-            width: area.width * this.zoom,
-            height: area.height * this.zoom,
-            pixelRatio: this.getPixelRatio()
-        });
+        const pixelRatio = this.getPixelRatio();
+        const guid = uuid();
+        let result = [];
+
+        const placements = this.frontStage.getPlacements();
+        if (placements.length) {
+            placements.forEach((placement) => {
+                if (placement.isEmpty())
+                    return;
+
+                const images = placement.convertToImage(guid, pixelRatio, final);
+                result = result.concat(images);
+            });
+        } else {
+            const area = this.frontStage.getWorkingArea();
+            const img = this.frontStage.stage.toDataURL({
+                x: area.x * this.zoom,
+                y: area.y * this.zoom,
+                width: area.width * this.zoom,
+                height: area.height * this.zoom,
+                pixelRatio: pixelRatio
+            });
+            result.push({
+                name: guid + '.png',
+                src: img
+            });
+        }
 
         if (!final) {
             if (initDir !== this.direction) {
@@ -265,8 +265,8 @@ export class Artboard extends Abstract {
             if (initZoom !== this.zoom) {
                 this.setZoom(initZoom);
             }
-            if (initBg !== this.background.hex) {
-                this.setBackgroundColor({ id: this.background.id, hex: initBg });
+            if (initBg !== this.background.current) {
+                this.setBackgroundColor(initBg);
             }
             if (!app.config.exportWithBackground && this.frontStage.backgroundImageNode) {
                 this.frontStage.backgroundImageNode.visible(true);
@@ -276,7 +276,7 @@ export class Artboard extends Abstract {
             }
         }
 
-        return res;
+        return result;
     }
 
     convertToPreview (previewSize) {
@@ -295,6 +295,42 @@ export class Artboard extends Abstract {
         return res;
     }
 
+    /**
+     * Converts artboard items to JSON-object
+     * @return {{images: (Array<String>), items: Object, background: String}}
+     */
+    convertToJSON () {
+        app.itemsCollection.removeTransformers();
+
+        const data = app.itemsCollection.convertToJSON();
+        const images = app.artboard.convertToImage(false);
+
+        return {
+            background: this.background.current,
+            items: data,
+            images: images
+        };
+    }
+
+    /**
+     * Change Main screen view - used for Tabs and Patches
+     * @param {Function} changeScreenAction Callback which sets new screen parameters
+     * @param {Object|null} newData Data to be loaded on the new screen
+     */
+    changeArtboardScreenView (changeScreenAction, newData = null) {
+        // clear artboard
+        app.itemsCollection.clear();
+
+        // refresh artboard view
+        changeScreenAction();
+        app.artboard.refreshArtboardFrontBack();
+
+        // restore new tab data
+        if (newData && newData.items && (newData.items || []).length) {
+            app.itemsCollection.restoreSavedData(newData.items);
+        }
+    }
+
     refreshArtboardView () {
         this.refreshStages();
         if (app.itemsCollection) {
@@ -309,23 +345,18 @@ export class Artboard extends Abstract {
     }
 
     refreshArtboardFrontBack () {
-        // refresh guideline image
-        this.backStage.setBackgroundColor(this.background.hex);
+        // refresh background image
+        this.backStage.setBackgroundColor(this.background.current);
+
+        // refresh working area background & size
+        this.frontStage.refresh();
 
         // refresh working area size & position
         this.centerStageAfterRotation(this.frontStage);
         const newSize = BaseHelper.getRotatedScaledSize(this.stageSize, this.zoom, this.rotationAngle);
         this.frontStage.stage.size(newSize);
 
-        // refresh working area background
-        if (this.frontStage.background) {
-            const workingArea = this.frontStage.getWorkingArea();
-            this.frontStage.background.size({
-                width: workingArea.width,
-                height: workingArea.height
-            });
-        }
-
+        // update canvas size & position
         this.refreshArtboardView();
     }
 
@@ -503,13 +534,11 @@ export class Artboard extends Abstract {
         this.destroyPinchInstance();
 
         if (this.frontStage) {
-            this.frontStage.stage.destroy();
-            this.frontStage.layer.destroy();
+            this.frontStage.destroy();
             this.frontStage = null;
         }
         if (this.backStage) {
-            this.backStage.stage.destroy();
-            this.backStage.layer.destroy();
+            this.backStage.destroy();
             this.backStage = null;
         }
 

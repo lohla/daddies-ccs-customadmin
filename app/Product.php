@@ -8,6 +8,7 @@ namespace App;
 use Illuminate\Database\Eloquent\Model;
 use App\Product\CanvasType;
 use App\Product\Direction;
+use App\Product\PatchesCanvasType;
 use Illuminate\Support\Facades\Storage;
 
 class Product extends Model
@@ -23,10 +24,14 @@ class Product extends Model
         'change_image' => 'array',
         'edit_text' => 'array',
         'custom_top' => 'array',
+        'patches_library_tool' => 'array',
     ];
 
     public function getToolOptions(): array
     {
+        if (!$this->canvas_type)
+            return [];
+
         $options = [];
         $options['type'] = $this->canvas_type;
         $options['direction'] = $this->init_direct;
@@ -63,6 +68,7 @@ class Product extends Model
         // Set specific options based on Type
         switch ($options['type']) {
             case CanvasType::SKATEBOARD:
+            case CanvasType::CRUISER:
                 $options['button_create_text'] = __('Customize Your Board');
                 $options['button_edit_text'] = __('Edit Graphic');
                 $options['required'] = true;
@@ -343,9 +349,88 @@ class Product extends Model
         return $options;
     }
 
+    public function getPatchesToolOptions(): array
+    {
+        $options = [];
+        $options['type'] = $this->patches_canvas_type;
+        $options['direction'] = Direction::VERTICAL;
+        $options['background'] = null;
+        $options['exportWithBackground'] = true;
+        $options['faqContentBaseUrl'] = $this->getFaqContentBaseUrl($this->patches_canvas_type, 'patches');
+
+        $options['tools'] = [
+            'artboardDirection' => false,
+            'layersList' => true,
+            'backgroundSelector' => $this->patches_enable_background ? ['type' => 'simple', 'label' => null] : false,
+            'customPatch' => (bool)$this->patches_enable_custom_tool,
+            'patchesLibrary' => $this->isPatchesToolEnabled() ? $this->getToolConfig($this->patches_library_tool) : false,
+        ];
+        $options['button_create_text'] = __('Customize Patches');
+        $options['button_edit_text'] = __('Edit Patches');
+        $options['required'] = false;
+
+
+        // Set specific options based on Type
+        switch ($options['type']) {
+            case PatchesCanvasType::PANTS_FRONT_BACK:
+                $options['required'] = true;
+                $options['direction'] = Direction::VERTICAL;
+                $this->setPatchesBackgroundConfig($options);
+
+                $options['tabs'] = [
+                    [
+                        "name" => "front",
+                        "title" => __("Pants Front"),
+                        "fullTitle" => __("Pants Front"),
+                        "image" => $this->getSkinUrl('images/quasi-tabs/pants-front.png')
+                    ],
+                    [
+                        "name" => "back",
+                        "title" => __("Pants Back"),
+                        "fullTitle" => __("Pants Back"),
+                        "image" => $this->getSkinUrl('images/quasi-tabs/pants-back.png')
+                    ]
+                ];
+                break;
+            case PatchesCanvasType::CHINOS_FRONT_BACK:
+                $options['required'] = true;
+                $options['direction'] = Direction::VERTICAL;
+                $this->setPatchesBackgroundConfig($options);
+
+                $options['tabs'] = [
+                    [
+                        "name" => "front",
+                        "title" => __("Chinos Front"),
+                        "fullTitle" => __("Chinos Front"),
+                        "image" => $this->getSkinUrl('images/quasi-tabs/chinos-front.png')
+                    ],
+                    [
+                        "name" => "back",
+                        "title" => __("Chinos Back"),
+                        "fullTitle" => __("Chinos Back"),
+                        "image" => $this->getSkinUrl('images/quasi-tabs/chinos-back.png')
+                    ]
+                ];
+                break;
+            case PatchesCanvasType::HAT_FRONT:
+                $options['required'] = true;
+                $options['direction'] = Direction::VERTICAL;
+                $this->setPatchesBackgroundConfig($options);
+                break;
+
+        }
+
+        return $options;
+    }
+
     public function isCustomTopToolEnabled(): bool
     {
         return $this->custom_top_enabled && $this->custom_top;
+    }
+
+    public function isPatchesToolEnabled(): bool
+    {
+        return $this->patches_enabled && $this->patches_canvas_type;
     }
 
     public function setPreviewImageAttribute(?string $image)
@@ -483,14 +568,33 @@ class Product extends Model
         }
     }
 
+    protected function setPatchesBackgroundConfig(array &$options) {
+        if ($this->patches_enable_background) {
+            $title = '';
+            switch ($this->patches_canvas_type) {
+                case PatchesCanvasType::PANTS_FRONT_BACK:
+                    $title = 'Pants';
+                    break;
+                case PatchesCanvasType::CHINOS_FRONT_BACK:
+                    $title = 'Chinos';
+                    break;
+                case PatchesCanvasType::HAT_FRONT:
+                    $title = 'Hat';
+                    break;
+            }
+
+            $options['tools']['backgroundSelector'] = ['type' => 'custom', 'label' => __($title . ' Color')];
+        }
+    }
+
     protected function getSkinUrl(string $path)
     {
         return asset($path);
     }
 
-    protected function getFaqContentBaseUrl(string $canvas_type) {
+    protected function getFaqContentBaseUrl(string $canvas_type, ?string $subfolder = null) {
         if ($canvas_type && !empty($canvas_type)) {
-            return asset("/quasi-faq");
+            return asset("/quasi-faq" . ($subfolder ? '/' . $subfolder : ''));
         }
 
         return null;

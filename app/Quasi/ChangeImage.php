@@ -13,6 +13,7 @@ use Illuminate\Http\UploadedFile;
 class ChangeImage extends Image
 {
     const TYPE_CODE = 'image';
+    const TYPE_NAME = 'Change Image';
     const MAIN = 'main';
     const FRAME = 'frame';
 

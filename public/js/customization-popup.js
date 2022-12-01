@@ -1,6 +1,14 @@
-function CustomizationToolPopup (config) {
-    this.initialize = function(config) {
-        var defaults = {
+class CustomizationToolPopup {
+    constructor (config) {
+        this.initialize(config);
+    }
+
+    get toolInstanceClass () {
+        return window.CustomizationTool;
+    }
+
+    get defaults () {
+        return {
             exportURL: '/customproduct/images/uploadImage',
             toolImagesBaseUrl: null,
             resultImagesBaseUrl: null,
@@ -16,8 +24,8 @@ function CustomizationToolPopup (config) {
             errorEventName: "customizationTool:error",
             dataStr: null,
             toolOptions: {
-                type: window.CustomizationTool.BaseEnums.TYPE.SKATEBOARD,
-                direction: window.CustomizationTool.BaseEnums.DIRECTION.VERTICAL,
+                type: this.toolInstanceClass.BaseEnums.TYPE.SKATEBOARD,
+                direction: this.toolInstanceClass.BaseEnums.DIRECTION.VERTICAL,
                 background: null,
                 exportWithBackground: true,
                 faqContentBaseUrl: 'https://customs.ccs.com/quasi-faq',
@@ -25,7 +33,7 @@ function CustomizationToolPopup (config) {
                     artboardDirection: true,
                     layersList: true,
                     backgroundSelector: {
-                        type: window.CustomizationTool.BaseEnums.BACKGROUND_SELECTOR_TYPE.SIMPLE
+                        type: this.toolInstanceClass.BaseEnums.BACKGROUND_SELECTOR_TYPE.SIMPLE
                     },
                     addImage: true,
                     addText: true,
@@ -42,10 +50,13 @@ function CustomizationToolPopup (config) {
             },
             productOptions: null
         };
+    }
 
-        this.config = jQuery.extend(true, {}, defaults, config);
+    initialize (config) {
+        this.config = jQuery.extend(true, {}, this.defaults, config);
         this.config.toolOptions.initBackground = this.config.toolOptions.background;
-        this.config.toolOptions.tabs = config.toolOptions.tabs || defaults.tabs;
+        this.config.toolOptions.tabs = config.toolOptions.tabs || this.defaults.tabs;
+
         if (config.toolOptions && config.toolOptions.tools) {
             for (var toolName in config.toolOptions.tools) {
                 // fix extending object with arrays
@@ -80,9 +91,14 @@ function CustomizationToolPopup (config) {
 
             }.bind(this));
         }
-    };
+    }
 
-    this.prepareToolConfig = function (toolName, toolConfig) {
+    /**
+     * Normalize specific tool config (images path)
+     * @param {String} toolName
+     * @param {Object} toolConfig
+     */
+    prepareToolConfig (toolName, toolConfig) {
         if (!this.config.toolImagesBaseUrl || !toolConfig)
             return toolConfig;
 
@@ -135,9 +151,9 @@ function CustomizationToolPopup (config) {
         }
 
         return toolConfig;
-    };
+    }
 
-    this.setConfigJsonModel = function(savedData) {
+    setConfigJsonModel (savedData) {
         if (!savedData || !(savedData.models || []).length) {
             this.config.toolOptions.items = [];
             this.config.toolOptions.background = this.config.toolOptions.initBackground;
@@ -164,9 +180,15 @@ function CustomizationToolPopup (config) {
 
             data[tabName] = savedData.models[i].data;
             if (savedData.models[i].filename) {
-                data[tabName].image = {
-                    path: this.getImageFullPath(savedData.models[i].filename, this.config.resultImagesBaseUrl)
-                };
+                const filenameArr = typeof (savedData.models[i].filename) === 'object' ?
+                    savedData.models[i].filename :
+                    [ savedData.models[i].filename ];
+
+                data[tabName].images = filenameArr.map((filename) => {
+                    return {
+                        path: this.getImageFullPath(filename, this.config.resultImagesBaseUrl)
+                    }
+                });
             }
         }
 
@@ -175,17 +197,17 @@ function CustomizationToolPopup (config) {
         if (!(this.config.toolOptions.tabs || []).length && data[tabName].background) {
             this.config.toolOptions.background = data[tabName].background;
         }
-    };
+    }
 
-    this.getProductColorOption = function() {
+    getProductColorOption () {
         var colorOpt = (this.config.productOptions || []).filter(function (opt) {
             return (opt.name || '').toLowerCase() == 'color' && (opt.values || []).length > 0;
         });
 
         return colorOpt.length ? colorOpt[0] : null;
-    };
+    }
 
-    this.getCustomBackgroundColors = function() {
+    getCustomBackgroundColors () {
         var result = null;
         var colorOpt = this.getProductColorOption();
 
@@ -196,7 +218,7 @@ function CustomizationToolPopup (config) {
         var selected = null;
         var colors = colorOpt.values.map(function (opt, i) {
             var color = {
-                id: i,
+                id: i + "",
                 value: opt.value,
                 title: opt.label,
                 img: opt.image,
@@ -218,16 +240,16 @@ function CustomizationToolPopup (config) {
         }
 
         return result;
-    };
+    }
 
-    this.setCustomBackgroundConfig = function(toolOpts) {
+    setCustomBackgroundConfig (toolOpts) {
         var bgConfig = toolOpts.config.tools.backgroundSelector;
 
-        if (bgConfig.type === window.CustomizationTool.BaseEnums.BACKGROUND_SELECTOR_TYPE.CUSTOM) {
+        if (bgConfig.type === this.toolInstanceClass.BaseEnums.BACKGROUND_SELECTOR_TYPE.CUSTOM) {
             var customBgConfig = this.getCustomBackgroundColors();
 
             if (!customBgConfig) {
-                toolOpts.config.tools.backgroundSelector.type = window.CustomizationTool.BaseEnums.BACKGROUND_SELECTOR_TYPE.SIMPLE;
+                toolOpts.config.tools.backgroundSelector.type = this.toolInstanceClass.BaseEnums.BACKGROUND_SELECTOR_TYPE.SIMPLE;
                 return;
             }
 
@@ -236,11 +258,11 @@ function CustomizationToolPopup (config) {
 
             /**
              * set event listener when color is changed from Customization Tool
-             * @param {Object} data {id: 1, hex: '#fff'}
+             * @param {String} color
              */
-            toolOpts.onBackgroundChanged = function (data) {
+            toolOpts.onBackgroundChanged = function (color) {
                 var selectedOpt = bgConfig.colors.find(function (c) {
-                    return String(c.id) === String(data.id)
+                    return c.hex === color;
                 });
                 if (!selectedOpt || bgConfig.defaultOptionId === selectedOpt.id)
                     return;
@@ -255,9 +277,9 @@ function CustomizationToolPopup (config) {
                 }
             }.bind(this);
         }
-    };
+    }
 
-    this.initPopup = function() {
+    initPopup () {
         var self = this;
         var wrap = jQuery('<div class="customPopup"></div>'),
             content = jQuery('<div class="customPopup_content"></div>').appendTo(wrap);
@@ -276,9 +298,9 @@ function CustomizationToolPopup (config) {
                 wrap.remove();
             }
         };
-    };
+    }
 
-    this.initCustomizationTool = function() {
+    initCustomizationTool () {
         this.setConfigJsonModel(this.savedData);
 
         var toolOpts = {
@@ -289,10 +311,10 @@ function CustomizationToolPopup (config) {
         };
         this.setCustomBackgroundConfig(toolOpts);
 
-        this.toolInstance = new window.CustomizationTool.Main(toolOpts);
-    };
+        this.toolInstance = new this.toolInstanceClass.Main(toolOpts);
+    }
 
-    this.open = function() {
+    open () {
         document.body.style.position = 'fixed';
         document.body.style.top = -window.scrollY + 'px';
 
@@ -306,9 +328,9 @@ function CustomizationToolPopup (config) {
         window.setTimeout(function () { // fit to screen right after the popup is rendered
             this.toolInstance.refreshBoardView(true);
         }.bind(this), 100);
-    };
+    }
 
-    this.close = function(success) {
+    close (success) {
         this.popup.close();
 
         document.body.style.position = '';
@@ -317,9 +339,9 @@ function CustomizationToolPopup (config) {
         var scrollTo = success ?  this.config.resultWrap : this.config.errorWrap;
         var scrollTop = jQuery(scrollTo).offset().top - jQuery('#mobileNav').height() - 5;
         jQuery('html, body').scrollTop(scrollTop);
-    };
+    }
 
-    this.clearItem = function() {
+    clearItem () {
         var resultWrap = jQuery(this.config.resultWrap);
 
         resultWrap.find(this.config.resultInp).val('');
@@ -327,12 +349,15 @@ function CustomizationToolPopup (config) {
         resultWrap.removeClass('has-custom-image');
 
         this.savedData = null;
-    };
+    }
 
-    this.uploadImage = function(image) {
+    uploadImage (image, useOriginalName = false) {
         var blob = this.base64toBlob(image.src);
         var formData = new FormData();
         formData.append('imagefile', blob, image.name);
+        if (useOriginalName && image.name) {
+            formData.append('imagename', image.name);
+        }
 
         return jQuery.ajax({
             url: this.config.exportURL,
@@ -345,9 +370,9 @@ function CustomizationToolPopup (config) {
             },
             context: this
         });
-    };
+    }
 
-    this.getImageFullPath = function(filename, baseUrl) {
+    getImageFullPath (filename, baseUrl) {
         // Check if filename path already contains images base URL
         if (!baseUrl || filename.indexOf(baseUrl) === 0)
             return filename;
@@ -358,22 +383,69 @@ function CustomizationToolPopup (config) {
 
         var lastChar = baseUrl.substr(-1);
         return baseUrl + (lastChar != '/' ? '/' : '') + filename;
-    };
+    }
 
-    this.isImageToolType = function(type) {
+    isImageToolType (type) {
         var namesArray = [
-            window.CustomizationTool.BaseEnums.TOOL_TYPE.IMAGE,
-            window.CustomizationTool.BaseEnums.TOOL_TYPE.CHANGE_IMAGE
+            this.toolInstanceClass.BaseEnums.TOOL_TYPE.IMAGE,
+            this.toolInstanceClass.BaseEnums.TOOL_TYPE.CHANGE_IMAGE
         ];
 
         return namesArray.indexOf(type) !== -1;
-    };
+    }
 
-    this.processJsonModel = function(jsonModel) {
+    _processResultData (dataArr) {
+        const generateItemObject = (dataItem, resultImages, resultModel) => {
+            let filename = null;
+            if (resultImages.length === 1) {
+                filename = resultImages[0].filename;
+            } else if (resultImages.length > 1) {
+                filename = resultImages.map(function (img) {
+                    return img.filename;
+                });
+            }
+
+            return {
+                tab: dataItem.tab || null,
+                filename: filename,
+                data: resultModel
+            };
+        };
+        const processData = (dataItem) => {
+            return new Promise((resolve) => {
+                // process model
+                this._processJsonModel(dataItem.model)
+                    .then((resultModel) => {
+                        jQuery(this.config.errorWrap).hide();
+
+                        const dataItemImages = dataItem.images || [];
+                        this._processConvertedImages(dataItemImages)
+                            .then(function (resultImages) {
+                                const resDataItem = generateItemObject(dataItem, resultImages, resultModel);
+                                resolve(resDataItem);
+                            });
+                    });
+            });
+        };
+
+        const processPromises = dataArr.map((dataItem) => {
+            return processData(dataItem);
+        });
+
+        return Promise.all(processPromises).then((resDataArr) => {
+            const result = (resDataArr || []).filter(function (item) {
+                return item !== null && item.filename !== null;
+            });
+
+            return result;
+        });
+    }
+
+    _processJsonModel (jsonModel) {
         var processItem = function (item) {
             if (this.isImageToolType(item.type) && !item.path) {
                 return new Promise(function (resolve) {
-                    this.uploadImage({ src: item.src, name: item.name })
+                    this.uploadImage({ src: item.src, name: item.name }, false)
                         .done(function (resp) {
                             if (resp.success === true) {
                                 item.path = this.getImageFullPath(resp.uploaded_filename, this.config.resultImagesBaseUrl);
@@ -401,84 +473,84 @@ function CustomizationToolPopup (config) {
             });
             return jsonModel;
         });
-    };
+    }
 
-    this.exportResult = function(dataArr, toolCallback) {
-        var processData = function (dataItem) {
+    _processConvertedImages (images) {
+        var processImage = function (image) {
             return new Promise(function (resolve) {
-                // process model
-                this.processJsonModel(dataItem.model)
-                    .then(function (resultModel) {
-                        // upload result image if 'src' present
-                        jQuery(this.config.errorWrap).hide();
-                        if (dataItem.image.path) {
-                            resolve({
-                                tab: dataItem.tab || null,
-                                filename: dataItem.image.path,
-                                data: resultModel
-                            });
-                        } else {
-                            var success = false;
+                if (image.path) {
+                    resolve({
+                        src: image.path,
+                        filename: image.path,
+                        name: image.name
+                    });
+                } else {
+                    var success = false;
 
-                            this.uploadImage(dataItem.image)
-                                .done(function (resp) {
-                                    success = resp.success;
-                                    if (success === true) {
-                                        resolve({
-                                            tab: dataItem.tab,
-                                            filename: resp.uploaded_filename,
-                                            data: resultModel
-                                        });
-                                    } else {
-                                        console.error('Request to save image was unsuccessful. Response JSON: ' + window.JSON.stringify(resp));
-                                        this.showExportError();
-                                        resolve({
-                                            tab: dataItem.tab || null,
-                                            filename: null,
-                                            data: resultModel
-                                        });
-                                    }
-                                })
-                                .fail(function () {
-                                    this.showExportError();
-                                    resolve({
-                                        tab: dataItem.tab || null,
-                                        filename: null,
-                                        data: resultModel
-                                    });
-                                })
-                        }
-                    }.bind(this));
+                    this.uploadImage(image, true)
+                        .done(function (resp) {
+                            success = resp.success;
+                            if (success === true) {
+                                resolve({
+                                    src: image.src,
+                                    filename: resp.uploaded_filename,
+                                    name: image.name
+                                });
+                            } else {
+                                console.error('Request to save image was unsuccessful. Response JSON: ' + window.JSON.stringify(resp));
+                                this.showExportError();
+                                resolve({
+                                    src: image.src,
+                                    filename: null,
+                                    name: image.name
+                                });
+                            }
+                        })
+                        .fail(function () {
+                            this.showExportError();
+                            resolve({
+                                src: image.src,
+                                filename: null,
+                                name: image.name
+                            });
+                        });
+                }
             }.bind(this));
         }.bind(this);
 
-        var processPromises = dataArr.map(function (data) {
-            return processData(data);
+        var uploadPromises = images.map(function (image) {
+            return processImage(image);
         });
-
-        Promise.all(processPromises).then(function (res) {
-            const result = (res || []).filter(function (item) {
+        return Promise.all(uploadPromises).then(function (res) {
+            const resultImages = res.filter(function (item) {
                 return item !== null && item.filename !== null;
             });
-            if (result.length) {
-                this.buildExportResult(result);
-                jQuery(document).trigger(this.config.completeEventName, [ this.savedData, this ]);
-            } else {
-                this.clearItem();
-            }
-            toolCallback();
-            this.close(true);
-        }.bind(this));
-    };
+            return resultImages;
+        });
+    }
 
-    this.showExportError = function(msg) {
+    exportResult (dataArr, toolCallback) {
+        this._processResultData(dataArr)
+            .then((resDataArr) => {
+                if (resDataArr.length) {
+                    this.buildExportResult(resDataArr);
+                    jQuery(document).trigger(this.config.completeEventName, [ this.savedData, this ]);
+                } else {
+                    this.clearItem();
+                }
+                toolCallback();
+                this.close(true);
+            });
+    }
+
+    showExportError (msg) {
         var msg = 'Request to save image was unsuccessful. Please try again or contact administrator';
         var html = '<ul class="messages"><li class="error-msg"><ul><li>' + msg + '</li></ul></li></ul>';
         jQuery(this.config.errorWrap).html(html).show();
         jQuery(document).trigger(this.config.errorEventName, [ msg, this ]);
-    };
+    }
 
-    this.base64toBlob = function(b64Data, contentType) {
+    base64toBlob (b64Data, contentType) {
         contentType = contentType || '';
         var sliceSize = 1024;
         var byteCharacters = atob(b64Data.replace(/^data:image\/(png|jpeg|jpg|svg|svg\+xml);base64,/, ''));
@@ -497,16 +569,16 @@ function CustomizationToolPopup (config) {
             byteArrays[sliceIndex] = new Uint8Array(bytes);
         }
         return new Blob(byteArrays, { type: contentType });
-    };
+    }
 
-    this.buildExportResult = function(resp) {
+    buildExportResult (resp) {
         this.savedData = this.getSavedCustomization(resp);
         jQuery(this.config.resultInp).val(JSON.stringify(this.savedData));
 
         this.buildResultHtml(this.savedData, false);
-    };
+    }
 
-    this.buildResultHtml = function(savedData, previewImg) {
+    buildResultHtml (savedData, previewImg) {
         var resultWrap = jQuery(this.config.resultWrap);
         var resultElem = resultWrap.find(this.config.resultElem);
         var hasSavedData = savedData && savedData.total
@@ -532,10 +604,13 @@ function CustomizationToolPopup (config) {
                 if (!dataItem.filename)
                     return '';
 
-                return '<div class="thumbnail-container">' +
-                    (dataItem.tab && dataItem.tab.title ? ('<div class="thumbnail-caption">' + dataItem.tab.title + '</div>') : '') +
-                    '<img src="' + this.getImageFullPath(dataItem.filename, this.config.resultImagesBaseUrl) + '" class="thumbnail" alt="' + dataItem.filename + '" />'
+                var resImages = typeof (dataItem.filename) === 'object' ? dataItem.filename : [ dataItem.filename ];
+                return resImages.map((filename) => {
+                    return '<div class="thumbnail-container">'
+                        + (dataItem.tab && dataItem.tab.title ? ('<div class="thumbnail-caption">' + dataItem.tab.title + '</div>') : '')
+                        + '<img src="' + this.getImageFullPath(filename, this.config.resultImagesBaseUrl) + '" class="thumbnail" alt="' + filename + '" />'
                     + '</div>';
+                }).join('');
             }.bind(this)).join('');
         } else if (previewImg) {
             savedImagesHtml = '<div class="thumbnail-container">' +
@@ -555,9 +630,9 @@ function CustomizationToolPopup (config) {
         resultElem.children('.' + resultClass).remove();
         resultElem.append(htmlString)
             .children('.' + resultClass).show();
-    };
+    }
 
-    this.getSavedCustomization = function(result) {
+    getSavedCustomization (result) {
         var savedData = {
             total: 0,
             title: this.getSavedCustomizationTitle(),
@@ -575,45 +650,59 @@ function CustomizationToolPopup (config) {
             savedData.productOptions = this.config.productOptions;
         }
         return savedData;
-    };
+    }
 
-    this.getSavedCustomizationTitle = function() {
+    getSavedCustomizationTitle () {
         var title = 'Custom Graphic';
         switch (this.config.toolOptions.type) {
-            case window.CustomizationTool.BaseEnums.TYPE.SKATEBOARD:
+            case this.toolInstanceClass.BaseEnums.TYPE.SKATEBOARD:
                 title = 'Custom Bottom Graphic';
                 break;
-            case window.CustomizationTool.BaseEnums.TYPE.TOP_GRAPHIC:
+            case this.toolInstanceClass.BaseEnums.TYPE.TOP_GRAPHIC:
                 title = 'Custom Top Graphic';
                 break;
-            case window.CustomizationTool.BaseEnums.TYPE.GRIPTAPE:
+            case this.toolInstanceClass.BaseEnums.TYPE.GRIPTAPE:
                 title = 'Custom Griptape';
                 break;
-            case window.CustomizationTool.BaseEnums.TYPE.TSHIRT:
-            case window.CustomizationTool.BaseEnums.TYPE.TSHIRT_BACK:
-            case window.CustomizationTool.BaseEnums.TYPE.TSHIRT_FULL:
-            case window.CustomizationTool.BaseEnums.TYPE.TSHIRT_FRONT_BACK:
+            case this.toolInstanceClass.BaseEnums.TYPE.TSHIRT:
+            case this.toolInstanceClass.BaseEnums.TYPE.TSHIRT_BACK:
+            case this.toolInstanceClass.BaseEnums.TYPE.TSHIRT_FULL:
+            case this.toolInstanceClass.BaseEnums.TYPE.TSHIRT_FRONT_BACK:
                 title = 'Custom T-Shirt Print';
                 break;
-            case window.CustomizationTool.BaseEnums.TYPE.HOODIE:
-            case window.CustomizationTool.BaseEnums.TYPE.HOODIE_BACK:
-            case window.CustomizationTool.BaseEnums.TYPE.HOODIE_FULL:
-            case window.CustomizationTool.BaseEnums.TYPE.HOODIE_FRONT_BACK:
+            case this.toolInstanceClass.BaseEnums.TYPE.HOODIE:
+            case this.toolInstanceClass.BaseEnums.TYPE.HOODIE_BACK:
+            case this.toolInstanceClass.BaseEnums.TYPE.HOODIE_FULL:
+            case this.toolInstanceClass.BaseEnums.TYPE.HOODIE_FRONT_BACK:
                 title = 'Custom Hoodie Print';
                 break;
-            case window.CustomizationTool.BaseEnums.TYPE.LONG_SLEEVE:
-            case window.CustomizationTool.BaseEnums.TYPE.LONG_SLEEVE_BACK:
-            case window.CustomizationTool.BaseEnums.TYPE.LONG_SLEEVE_FULL:
-            case window.CustomizationTool.BaseEnums.TYPE.LONG_SLEEVE_FRONT_BACK:
+            case this.toolInstanceClass.BaseEnums.TYPE.LONG_SLEEVE:
+            case this.toolInstanceClass.BaseEnums.TYPE.LONG_SLEEVE_BACK:
+            case this.toolInstanceClass.BaseEnums.TYPE.LONG_SLEEVE_FULL:
+            case this.toolInstanceClass.BaseEnums.TYPE.LONG_SLEEVE_FRONT_BACK:
                 title = 'Custom Long Sleeve Print';
                 break;
-            case window.CustomizationTool.BaseEnums.TYPE.PANTS:
+            case this.toolInstanceClass.BaseEnums.TYPE.PANTS:
                 title = 'Custom Cuff Print';
                 break;
         }
 
         return title;
-    };
+    }
 
-    this.initialize(config);
+    destroy () {
+        this.config = {};
+        this.savedData = {};
+
+        if (this.toolInstance) {
+            this.toolInstance.destroy();
+            this.toolInstance = null;
+        }
+
+        if (this.popup) {
+            this.popup.close();
+            this.popup.coreEl.remove();
+            this.popup = null;
+        }
+    }
 }

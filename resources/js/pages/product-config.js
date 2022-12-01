@@ -29,7 +29,13 @@ class ProductConfigPage extends adminQuasiTool {
             topEnabled: $('#quasi_custom_top_enabled', form),
             topAddImageTool: $('#quasi_top_add_image', form),
             topAddTextTool: $('#quasi_top_add_text', form),
-            topImageLibTool: $('#quasi_top_image_library', form)
+            topImageLibTool: $('#quasi_top_image_library', form),
+
+            patchesEnabled: $('#patches_enabled', form),
+            patchesCanvasType: $('#patches_canvas_type', form),
+            patchesBgTool: $('#patches_enable_background', form),
+            patchesCustomTool: $('#patches_custom_tool', form),
+            patchesLibTool: $('#patches_library_tool', form)
         };
         this.toolsConfig = toolsConfig;
         this.previewRequest = previewRequest;
@@ -42,6 +48,7 @@ class ProductConfigPage extends adminQuasiTool {
         this.initChangeImage(this.toolsConfig.changeImage);
         this.initSimpleToolWithConfig(this.formFields.imageLibTool);
         this.initSimpleToolWithConfig(this.formFields.topImageLibTool);
+        this.initSimpleToolWithConfig(this.formFields.patchesLibTool);
     }
 
     /*----- Basic Custom Fields -----*/
@@ -58,6 +65,7 @@ class ProductConfigPage extends adminQuasiTool {
             addTextTool: '1',
             exportWithBg: true
         };
+        map[this.quasiTool.BaseEnums.TYPE.CRUISER] = map[this.quasiTool.BaseEnums.TYPE.SKATEBOARD];
         map[this.quasiTool.BaseEnums.TYPE.GRIPTAPE] = {
             direction: this.quasiTool.BaseEnums.DIRECTION.VERTICAL,
             bgColor: '#000000',
@@ -132,6 +140,22 @@ class ProductConfigPage extends adminQuasiTool {
             this.formFields.topAddTextTool.val(enabled);
             if (!enabled || enabled !== '1') {
                 this.formFields.topImageLibTool.val("").trigger('change');
+            }
+        });
+
+        // Patches
+        this.formFields.patchesEnabled.on('change', () => {
+            const enabled = this.formFields.patchesEnabled.val();
+            this.formFields.patchesBgTool.val(enabled);
+            this.formFields.patchesCustomTool.val(enabled);
+            if (!enabled || enabled !== '1') {
+                this.formFields.patchesCanvasType.val("").trigger('change');
+                this.formFields.patchesLibTool.val("").trigger('change');
+            } else {
+                if (!this.formFields.patchesCanvasType.val()) {
+                    const firstType = this.formFields.patchesCanvasType.children().eq(1);
+                    this.formFields.patchesCanvasType.val(firstType.val());
+                }
             }
         });
     }
@@ -385,7 +409,7 @@ class ProductConfigPage extends adminQuasiTool {
         obj.fields.posY.val(parseInt(model.position.y));
         obj.fields.sizeW.val(parseInt(size.width));
         obj.fields.sizeH.val(parseInt(size.height));
-        obj.preview.imgInp.val(dataArr[0].image.src);
+        obj.preview.imgInp.val(dataArr[0].images[0].src);
 
         toolCallback();
         this.closeCustomizationPopup();

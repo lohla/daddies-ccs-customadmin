@@ -235,7 +235,12 @@ var ProductConfigPage = /*#__PURE__*/function (_adminQuasiTool) {
       topEnabled: $('#quasi_custom_top_enabled', form),
       topAddImageTool: $('#quasi_top_add_image', form),
       topAddTextTool: $('#quasi_top_add_text', form),
-      topImageLibTool: $('#quasi_top_image_library', form)
+      topImageLibTool: $('#quasi_top_image_library', form),
+      patchesEnabled: $('#patches_enabled', form),
+      patchesCanvasType: $('#patches_canvas_type', form),
+      patchesBgTool: $('#patches_enable_background', form),
+      patchesCustomTool: $('#patches_custom_tool', form),
+      patchesLibTool: $('#patches_library_tool', form)
     };
     _this.toolsConfig = toolsConfig;
     _this.previewRequest = previewRequest;
@@ -253,6 +258,8 @@ var ProductConfigPage = /*#__PURE__*/function (_adminQuasiTool) {
     _this.initSimpleToolWithConfig(_this.formFields.imageLibTool);
 
     _this.initSimpleToolWithConfig(_this.formFields.topImageLibTool);
+
+    _this.initSimpleToolWithConfig(_this.formFields.patchesLibTool);
 
     return _this;
   }
@@ -275,6 +282,7 @@ var ProductConfigPage = /*#__PURE__*/function (_adminQuasiTool) {
         addTextTool: '1',
         exportWithBg: true
       };
+      map[this.quasiTool.BaseEnums.TYPE.CRUISER] = map[this.quasiTool.BaseEnums.TYPE.SKATEBOARD];
       map[this.quasiTool.BaseEnums.TYPE.GRIPTAPE] = {
         direction: this.quasiTool.BaseEnums.DIRECTION.VERTICAL,
         bgColor: '#000000',
@@ -352,6 +360,26 @@ var ProductConfigPage = /*#__PURE__*/function (_adminQuasiTool) {
 
         if (!enabled || enabled !== '1') {
           _this2.formFields.topImageLibTool.val("").trigger('change');
+        }
+      }); // Patches
+
+      this.formFields.patchesEnabled.on('change', function () {
+        var enabled = _this2.formFields.patchesEnabled.val();
+
+        _this2.formFields.patchesBgTool.val(enabled);
+
+        _this2.formFields.patchesCustomTool.val(enabled);
+
+        if (!enabled || enabled !== '1') {
+          _this2.formFields.patchesCanvasType.val("").trigger('change');
+
+          _this2.formFields.patchesLibTool.val("").trigger('change');
+        } else {
+          if (!_this2.formFields.patchesCanvasType.val()) {
+            var firstType = _this2.formFields.patchesCanvasType.children().eq(1);
+
+            _this2.formFields.patchesCanvasType.val(firstType.val());
+          }
         }
       });
     }
@@ -639,7 +667,7 @@ var ProductConfigPage = /*#__PURE__*/function (_adminQuasiTool) {
       obj.fields.posY.val(parseInt(model.position.y));
       obj.fields.sizeW.val(parseInt(size.width));
       obj.fields.sizeH.val(parseInt(size.height));
-      obj.preview.imgInp.val(dataArr[0].image.src);
+      obj.preview.imgInp.val(dataArr[0].images[0].src);
       toolCallback();
       this.closeCustomizationPopup();
     }
@@ -893,7 +921,7 @@ window.ProductConfigPage = ProductConfigPage;
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! C:\_Work\DaddiesLaravel\www\resources\js\pages\product-config.js */"./resources/js/pages/product-config.js");
+module.exports = __webpack_require__(/*! /Users/alexandrahoncharenko/work/daddies/www/resources/js/pages/product-config.js */"./resources/js/pages/product-config.js");
 
 
 /***/ })

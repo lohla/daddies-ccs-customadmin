@@ -10,10 +10,10 @@ export class ColorByAreaBaseView extends View {
         this.selectedSwatch = null;
         this.selectedClass = 'selected';
         this.model.set('selectedSwatch', null);
-        
+
         return this;
     }
-    
+
     getSwatchesModel () {
         return (this.swatches || []).map((item) => {
             return {
@@ -27,7 +27,7 @@ export class ColorByAreaBaseView extends View {
     }
     selectSwatch (e) {
         e.preventDefault();
-        
+
         const itemId = e.target.getAttribute('data-id');
         this.selectSwatchById(itemId);
     }
@@ -36,13 +36,13 @@ export class ColorByAreaBaseView extends View {
             return item.id == itemId
         });
         const swatchEl = this.el.querySelector('div.swatch-item[data-id="' + swatch.id + '"]');
-        
+
         if (!swatch || !swatchEl)
             return;
-            
+
         this.unselectSwatches();
         swatchEl.classList.add(this.selectedClass);
-        
+
         this.selectedSwatch = swatch;
         this.model.set('selectedSwatch', swatch);
         this.onSwatchChanged();
@@ -50,7 +50,7 @@ export class ColorByAreaBaseView extends View {
     unselectSwatches () {
         this.selectedSwatch = null;
         this.model.set('selectedSwatch', null);
-        
+
         this.el.querySelectorAll('div.swatch-item').forEach((el) => {
             el.classList.remove(this.selectedClass);
         });
@@ -75,6 +75,6 @@ export class ColorByAreaBaseView extends View {
         this.unselectSwatches();
     }
     back () {
-        app.router.navigate(app.router.ROUTE_PATH.MAIN);
+        app.main.navigateHome();
     }
 }
