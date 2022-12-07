@@ -158,9 +158,16 @@ export class Main {
 
             if (!href && target.tagName.toLowerCase() !== 'a') {
                 href = target.getAttribute('nav-link');
+                // try to find closest parent link
+                if (!href && target.closest('a[href]')) {
+                    target = target.closest('a[href]');
+                    href = target.getAttribute('href')
+                }
             }
 
-            if ((!target.hostname || target.hostname === window.location.hostname) && target.getAttribute('target') !== '_blank' && href && href !== '#') {
+            if ((!target.hostname || target.hostname === window.location.hostname)
+                && target.getAttribute('target') !== '_blank'
+                && href && href !== '#') {
                 event.preventDefault();
                 app.router.navigate(href);
             }
