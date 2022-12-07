@@ -16,7 +16,7 @@ export class FaqView extends View {
         this.contentBaseUrl = options.contentBaseUrl || '';
         this.popup = null;
 
-            this.render();
+        this.render();
         return this;
     }
 
