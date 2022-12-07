@@ -23,7 +23,8 @@
     "underscore": "^1.9.1",
     "url-loader": "^2.1.0",
     "uuid": "^3.3.3",
-    "webfontloader": "^1.6.28"
+    "webfontloader": "^1.6.28",
+    "openai": "^3.0.0"
   },
   "devDependencies": {
     "@babel/core": "^7.6.0",
