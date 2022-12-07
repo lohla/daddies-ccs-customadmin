@@ -1,0 +1,27 @@
+<%if(!mobile){%>
+<div class="aiCreationsTitle"><%- title %></div>
+<%}%>
+
+<div class="aiCreationsList bct_tool_tiles_list bct_tool_edit_view">
+    <%for(var i = 0; i < items.length; i++){%>
+    <div class="aiCreationItem bct_tile" data-uid="<%- items[i].id %>">
+        <%if(mobile){%>
+        <img src="<%=(items[i].images[0].path || items[i].images[0].src)%>" alt="<%- items[i].title %>" />
+        <span class="ai-creation-title"><%- items[i].title %></span>
+        <%} else {%>
+        <div class="ai-creation-images">
+            <%for(var j = 0; j < items[i].images.length; j++){%>
+            <img src="<%=(items[i].images[j].path || items[i].images[j].src)%>" alt="<%- items[i].images[j].title %>" />
+            <%}%>
+        </div>
+        <div class="ai-creation-title"><%- items[i].title %></div>
+        <%}%>
+    </div>
+    <%}%>
+</div>
+
+<%if(mobile){%>
+<div class="bct_tool_buttons">
+    <div class="bct_done bct_button btn_blue">Done</div>
+</div>
+<%}%>

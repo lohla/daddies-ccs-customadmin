@@ -37,6 +37,7 @@ export class AiGeneratorView extends View {
     render () {
         const data = {
             skipInfo: false,
+            limit: app.aiCollection.limit,
             mobile: this.mobile,
             hiddenClass: this.hiddenClass
         };
@@ -135,10 +136,19 @@ export class AiGeneratorView extends View {
         }
 
         app.main.toggleOverlay(true);
-        AIHelper.createDalleImage(textValue)
-            .then((response) => {
-                debugger;
+        AIHelper.createDalleImages(textValue)
+            .then((result) => {
+                const newItem = app.aiCollection.addCreation({
+                    title: textValue,
+                    created: result.created * 1000,
+                    images: result.data
+                });
                 app.main.toggleOverlay(false);
+
+                if (newItem) {
+                    // TODO: Navigate to the creation
+                    this.navigateHome();
+                }
             })
             .catch((error) => {
                 this.showErrorPopup(error.message || 'Something went wrong');

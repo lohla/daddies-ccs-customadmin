@@ -12,7 +12,7 @@ export default class QuasiRouter extends AppRouter {
             COLOR_BY_NUMBER: '/colorByNumber',
             COLOR_BY_AREA: '/colorByArea',
             AI_GENERATOR: '/aiGenerator',
-            AI_COLLECTIONS: '/aiCollections',
+            AI_CREATIONS: '/aiCreations',
             AI_IMAGES: '/aiImages'
         });
     }

@@ -13,6 +13,7 @@ export default class QuasiUiResolver extends UiResolver {
         handlers[this.routePath.COLOR_BY_NUMBER] = this.colorByNumber.bind(this);
         handlers[this.routePath.COLOR_BY_AREA] = this.colorByArea.bind(this);
         handlers[this.routePath.AI_GENERATOR] = this.aiGenerator.bind(this);
+        handlers[this.routePath.AI_CREATIONS] = this.aiCreations.bind(this);
 
         return handlers;
     }
@@ -30,6 +31,32 @@ export default class QuasiUiResolver extends UiResolver {
         }
     }
 
+    /**
+     * Initialize AI Creations List
+     * @param {Boolean} mobile
+     * @param {Object|null} options
+     * @returns {UiResolver}
+     */
+    initializeAiCreations (mobile) {
+        const promises = [
+            import('/{{%VERSION%}}/js/modules/ArtificialIntelligence/AiCreationsView')
+        ];
+        Promise.all(promises).then((loader) => {
+            const view = new loader[0].AiCreationsView({
+                mobile: mobile,
+                collection: app.aiCollection
+            });
+
+            if (mobile) {
+                DomHelper.cleanAppend(this.toolsWrapper, view.el);
+            } else {
+                this.toolsWrapper.appendChild(view.el);
+            }
+        }, console.warn.bind(console));
+
+        return this;
+    }
+
     /*----------- HANDLERS -----------*/
     /**
      * The "home" of the tool - just a default state
@@ -39,6 +66,18 @@ export default class QuasiUiResolver extends UiResolver {
     main (mobile, config) {
         const title = app.config.admin ? app.config.admin.title : 'Customization Tools';
         super.main(mobile, { title: title });
+
+        if (app.config.tools.aiImage && app.aiCollection) {
+            if (!mobile) {
+                this.initializeAiCreations(mobile);
+            } else {
+                const creationsTool = this.mainToolsBox.querySelector('.bct_ai_creations_tool');
+                if (creationsTool) {
+                    creationsTool.setAttribute('data-count', app.aiCollection.getModelsArray().length);
+                    creationsTool.setAttribute('data-limit', app.aiCollection.limit);
+                }
+            }
+        }
     }
 
     /**
@@ -259,7 +298,7 @@ export default class QuasiUiResolver extends UiResolver {
     }
 
     /**
-     * AI Images Genrator tool
+     * AI Images Generator tool
      * @param {Boolean} mobile
      * @param {Object|null} model
      * */
@@ -281,5 +320,19 @@ export default class QuasiUiResolver extends UiResolver {
             });
             DomHelper.cleanAppend(this.toolsWrapper, view.el);
         }, console.warn.bind(console));
+    }
+
+    /**
+     * AI Creations tool (mobile)
+     * @param {Boolean} mobile
+     * @param {Object|null} model
+     * */
+    aiCreations (mobile) {
+        if (!app.config.tools.aiImage || !mobile) {
+            this.router.navigateHome();
+            return;
+        }
+
+        this.initializeAiCreations(mobile);
     }
 }

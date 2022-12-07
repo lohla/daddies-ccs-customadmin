@@ -5,6 +5,7 @@ import { Main as MainApp } from '/{{%VERSION%}}/js/base/main';
 import { QuasiData } from '/{{%VERSION%}}/js/base/quasi/data';
 import { QuasiToolHandler } from "/{{%VERSION%}}/js/base/quasi/tool-handler";
 import Router from '/{{%VERSION%}}/js/base/quasi/router';
+import { AiCreationsCollection } from "/{{%VERSION%}}/js/modules/ArtificialIntelligence/AiCreationsCollection";
 import { ToolInstancePopup } from "/{{%VERSION%}}/js/modules/ToolPopup/ToolInstancePopup";
 import html from '/{{%VERSION%}}/main.html';
 
@@ -39,6 +40,18 @@ export class Main extends MainApp {
 
         if (options.config.tools.addImage) {
             this.initFileUploader();
+        }
+    }
+
+    /**
+     * Initialize Artboard Items collection
+     */
+    initItemsCollection() {
+        super.initItemsCollection();
+
+        // AI Creations data
+        if (app.config.tools.aiImage) {
+            app.aiCollection = new AiCreationsCollection([]);
         }
     }
 
@@ -165,6 +178,9 @@ export class Main extends MainApp {
     destroy () {
         if (app.toolPopup) {
             app.toolPopup.destroy();
+        }
+        if (app.aiCollection) {
+            app.aiCollection.destroy();
         }
 
         super.destroy();

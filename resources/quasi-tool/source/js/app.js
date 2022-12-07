@@ -29,6 +29,7 @@ export const app = {
 
     // quasi
     toolPopup: null,
+    aiCollection: null,
 
     //patches
     tmpSavedData: null,
