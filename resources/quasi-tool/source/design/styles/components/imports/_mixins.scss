@@ -1,6 +1,9 @@
 @import "./_variables.scss";
 @import "./_colors.scss";
 
+// =============================================================================
+// Icon-font
+// =============================================================================
 @mixin icon-font {
   font-family: $icon-font;
   -webkit-font-smoothing: antialiased;
@@ -9,55 +12,7 @@
 }
 
 // =============================================================================
-// String Replace
-// =============================================================================
-
-@function str-replace($string, $search, $replace: "") {
-  $index: str-index($string, $search);
-
-  @if $index {
-    @return str-slice($string, 1, $index - 1) + $replace + str-replace(str-slice($string, $index + str-length($search)), $search, $replace);
-  }
-
-  @return $string;
-}
-
-// =============================================================================
-// Font Face
-// =============================================================================
-
-@mixin fontSelector($name, $className, $path, $weight: null, $style: null, $exts: eot woff2 woff ttf svg) {
-  $src: null;
-
-  $extmods: (
-          eot: "?",
-          svg: "#" + str-replace($name, " ", "_")
-  );
-
-  $formats: (
-          otf: "opentype",
-          ttf: "truetype"
-  );
-
-  @each $ext in $exts {
-    $extmod: if(map-has-key($extmods, $ext), $ext + map-get($extmods, $ext), $ext);
-    $format: if(map-has-key($formats, $ext), map-get($formats, $ext), $ext);
-    $src: append($src, url(quote($path + "." + $extmod)) format(quote($format)), comma);
-  }
-
-  @font-face {
-    font-family: quote($name);
-    font-style: $style;
-    font-weight: $weight;
-    src: $src;
-  }
-  .fontSelector_#{$className} {
-    font-family: quote($name);
-  }
-}
-
-// =============================================================================
-// Mobile Popup
+// Color icon (circle filled with selected color)
 // =============================================================================
 @mixin color-icon {
     width: 1.45em;
@@ -66,6 +21,19 @@
     background: $white;
     border: 1px solid $black;
     border-radius: 50%;
+}
+
+// =============================================================================
+// AI icon
+// =============================================================================
+@mixin ai-tool-icon {
+    &:before {
+        content: '';
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='16' viewBox='0 0 80 16'%3E%3Cpath d='M0 0h16v16H0z' fill='%23ff6'%3E%3C/path%3E%3Cpath d='M16 0h16v16H16z' fill='%2342ffff'%3E%3C/path%3E%3Cpath d='M32 0h16v16H32z' fill='%2351da4c'%3E%3C/path%3E%3Cpath d='M48 0h16v16H48z' fill='%23ff6e3c'%3E%3C/path%3E%3Cpath d='M64 0h16v16H64z' fill='%233c46ff'%3E%3C/path%3E%3C/svg%3E");
+        background-size: contain;
+        background-position: center center;
+        background-repeat: no-repeat;
+    }
 }
 
 // =============================================================================
@@ -94,6 +62,33 @@
     border-color: transparent transparent transparent $color;
   }
 }
+
+// =============================================================================
+// Popups
+// =============================================================================
+
+// Popup mixins
+@mixin info-popup-slideBottom {
+    top: unset;
+    left: 0;
+    bottom: 0;
+    transform: none;
+    width: 100%;
+    max-width: 100%;
+    border-radius: 0;
+    @include animation-slideBottom;
+
+    &:before {
+        content: '';
+        display: block;
+        height: 1.55em;
+        background: $pearl-gray;
+        border: 0.7em solid $steel-gray;
+        border-width: 0.7em 45vw;
+        box-sizing: border-box;
+    }
+}
+
 
 // =============================================================================
 // Animations

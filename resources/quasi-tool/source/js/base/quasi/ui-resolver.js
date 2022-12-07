@@ -12,6 +12,7 @@ export default class QuasiUiResolver extends UiResolver {
         handlers[this.routePath.CHANGE_IMAGE] = this.changeImage.bind(this);
         handlers[this.routePath.COLOR_BY_NUMBER] = this.colorByNumber.bind(this);
         handlers[this.routePath.COLOR_BY_AREA] = this.colorByArea.bind(this);
+        handlers[this.routePath.AI_GENERATOR] = this.aiGenerator.bind(this);
 
         return handlers;
     }
@@ -254,6 +255,31 @@ export default class QuasiUiResolver extends UiResolver {
                 });
                 DomHelper.cleanAppend(this.toolsWrapper, view.el);
             });
+        }, console.warn.bind(console));
+    }
+
+    /**
+     * AI Images Genrator tool
+     * @param {Boolean} mobile
+     * @param {Object|null} model
+     * */
+    aiGenerator (mobile, model) {
+        if (!app.config.tools.aiImage) {
+            this.router.navigateHome();
+            return;
+        }
+
+        app.sidebarHeaderView.title = 'Enter a Detailed Description';
+        const promises = [
+            import('/{{%VERSION%}}/js/modules/ArtificialIntelligence/AiGeneratorView.js')
+        ];
+
+        window.Promise.all(promises).then((loader) => {
+            const view = new loader[0].AiGeneratorView({
+                mobile: mobile,
+                model: model
+            });
+            DomHelper.cleanAppend(this.toolsWrapper, view.el);
         }, console.warn.bind(console));
     }
 }

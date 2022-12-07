@@ -10,7 +10,10 @@ export default class QuasiRouter extends AppRouter {
             CHANGE_IMAGE: '/changeImage',
             CUSTOM_TEXT: '/customText',
             COLOR_BY_NUMBER: '/colorByNumber',
-            COLOR_BY_AREA: '/colorByArea'
+            COLOR_BY_AREA: '/colorByArea',
+            AI_GENERATOR: '/aiGenerator',
+            AI_COLLECTIONS: '/aiCollections',
+            AI_IMAGES: '/aiImages'
         });
     }
 

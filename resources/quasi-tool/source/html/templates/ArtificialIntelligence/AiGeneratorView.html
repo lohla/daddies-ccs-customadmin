@@ -1,0 +1,27 @@
+<div class="aiGeneratorInfo bct_tool_wrap <%- hiddenClass %>">
+    <div class="ai_info_main">
+        <div class="ai_generator_icon"></div>
+        <div><strong>DALL·E Artificial Intelligence Image Generator</strong></div>
+        <p>DALL·E 2 is a new AI system that can create realistic images and art from a description in natural language.</p>
+        <p>For the first time ever, you can put art created by Artificial Intelligence on your skateboard. Since this is a new technology, the experience will always be evolving.</p>
+        <div class="bct_tool_buttons">
+            <div class="showPrompt bct_button <%- mobile ? 'btn_outline' : 'bct_primary' %>">Start Creating</div>
+            <div class="backToItems bct_button <%- mobile ? 'btn_white_outline' : 'btn_outline' %>">Cancel</div>
+        </div>
+    </div>
+    <div class="ai_info_restrictions">
+        <div><strong>Current Restrictions:</strong></div>
+        <p>- Each customer will only be generate 3 unique descriptions based on DALL·E’s limitations.</p>
+        <p>- Maximum image size is 1024x1024 pixels, so scaling the image to fill your board will result in slight blurriness when it’s printed.</p>
+        <p>- DALL·E does not generate images of public figures. For DALL·E’s content policy <a href="https://openai.com/privacy/" target="_blank">click here.</a></p>
+    </div>
+</div>
+<div class="aiGeneratorPrompt bct_tool_wrap <%- hiddenClass %>">
+    <div class="textareaWrapper bct_tool_content bct_tool_edit_view">
+        <textarea name="textInput" class="textAreaInput"></textarea>
+    </div>
+    <div class="bct_tool_buttons">
+        <div class="backToItems bct_button bct_secondary">Cancel</div>
+        <div class="generateBtn bct_button bct_primary disabled">Generate</div>
+    </div>
+</div>
