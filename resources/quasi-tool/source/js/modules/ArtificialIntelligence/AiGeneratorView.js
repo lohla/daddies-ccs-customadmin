@@ -35,6 +35,11 @@ export class AiGeneratorView extends View {
      * Render template
      */
     render () {
+        if (!this.checkLimitations()) {
+            this.navigateHome();
+            return '';
+        }
+
         const data = {
             skipInfo: false,
             limit: app.aiCollection.limit,
@@ -104,6 +109,19 @@ export class AiGeneratorView extends View {
     }
 
     /**
+     * Check AI Creations limits
+     * @return {boolean}
+     */
+    checkLimitations () {
+        if (app.aiCollection.isLimitExceeded()) {
+            this.showErrorPopup('You can only generate ' + app.aiCollection.limit + ' unique descriptions based on DALL·E’s limitations.');
+            return false;
+        }
+
+        return true;
+    }
+
+    /**
      * Set textarea focus are the end
      */
     focusTextarea () {
@@ -132,6 +150,10 @@ export class AiGeneratorView extends View {
 
         if (!textValue) {
             this.focusTextarea();
+            return;
+        }
+
+        if (!this.checkLimitations()) {
             return;
         }
 

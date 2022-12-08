@@ -9,7 +9,7 @@ export class AiCreationsView extends View {
         this.className = 'aiCreationsView bct_canvas_tool bct_canvas_creations';
 
         this.collection = options.collection;
-        this.items = this.collection.convertToJSON();
+        this.items = this.collection.getAvailableCreations();
         this.mobile = options.mobile;
 
         this.events = {
@@ -55,7 +55,7 @@ export class AiCreationsView extends View {
      */
     onCreationClick (e, target) {
         e.preventDefault();
-
+debugger;
         let uid = target.dataset.uid;
         // TODO: navigate creation images
         //this.selectCreation(name);

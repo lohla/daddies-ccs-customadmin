@@ -6,7 +6,7 @@ export class AiCreationsCollection extends Collection {
     initialize (models, options = null) {
         this.models = models || [];
         this.storageKey = options.storageKey || '__ccs_ai_creations';
-        this.expiration = options.expiration || 1*24*60*60*100;
+        this.expiration = 1*60*60*1000;   // 1 hour
         this.limit = options.limit || 3;
 
         this.populateFromStorage();
@@ -17,24 +17,45 @@ export class AiCreationsCollection extends Collection {
      * Retrieve list of AI Creations
      */
     populateFromStorage () {
-        const storageData = this.getFromStorage();
+        let storageData = [];
+        try {
+            storageData = JSON.parse(window.localStorage.getItem(this.storageKey) || '[]');
+        } catch (e) {
+            storageData = [];
+        }
 
         storageData.forEach((item) => {
             this.add(new Model(item), { collection: this });
         });
 
         // update storage in case some creations are expired
-        this.updateStorage();
+        this.filterExpiredCreations();
     }
 
     /**
-     * Get AI Creations from the local storage
+     * Remove expired AI Creations and update storage
      */
-    getFromStorage () {
-        const storageData = JSON.parse(window.localStorage.getItem(this.storageKey) || '[]');
-        return storageData.filter((item) => {
-            return !this.expiration || ((Date.now() - item.created) < this.expiration);
+    filterExpiredCreations () {
+        const items = this.getModelsArray();
+        const toRemove = items.filter((item) => {
+            return this.expiration && ((Date.now() - item.get('created')) >= this.expiration);
         });
+
+        if (toRemove.length) {
+            this.remove(toRemove);
+            this.updateStorage();
+        }
+    }
+
+    /**
+     * Filter expired creations and convert to JSON-object
+     * @return {Object}
+     */
+    getAvailableCreations () {
+        this.filterExpiredCreations();
+        const models = this.getModelsArray();
+
+        return models.map((model) => model.attributes );
     }
 
     /**
@@ -75,23 +96,14 @@ export class AiCreationsCollection extends Collection {
      * @return {Boolean}
      */
     isLimitExceeded () {
-        return this.getModelsArray().length >= this.limit;
-    }
-
-    /**
-     * Converts creation model to JSON-object
-     * @return {Object}
-     */
-    convertToJSON () {
-        const models = this.getModelsArray();
-        return models.map((model) => model.attributes );
+        return this.getAvailableCreations().length >= this.limit;
     }
 
     /**
      * Save AI Creations to the local storage
      */
     updateStorage () {
-        const data = this.convertToJSON();
+        const data = this.getAvailableCreations();
         window.localStorage.setItem(this.storageKey, JSON.stringify(data));
     }
 }

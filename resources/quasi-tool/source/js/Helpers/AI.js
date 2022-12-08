@@ -4,7 +4,6 @@ import { Configuration as OpenAIConfig, OpenAIApi } from 'openai';
 
 export const AIHelper = {
     dalleApi: null,
-    limit: 3,
 
     /**
      * Creates an DALL·E image(s) given a prompt.
@@ -16,11 +15,6 @@ export const AIHelper = {
      */
     createDalleImages(prompt, n = 4, size = '1024x1024', response_format = 'url') {
         return new Promise((resolve, reject) => {
-            if (app.aiCollection.isLimitExceeded()) {
-                reject({ message: 'You can only generate ' + app.aiCollection.limit + ' unique descriptions based on DALL·E’s limitations.' });
-                return;
-            }
-
             if (!this.dalleApi) {
                 const dalleConfig = new OpenAIConfig(app.dalleApiConfig);
                 this.dalleApi = new OpenAIApi(dalleConfig);
