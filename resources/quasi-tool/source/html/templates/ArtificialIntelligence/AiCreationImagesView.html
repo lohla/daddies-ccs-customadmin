@@ -8,6 +8,7 @@
         <%for(var i = 0; i < items.length; i++){%>
         <div class="bct_tile" title="<%-items[i].title%>">
             <div class="items_ai_image items_lib_image"
+                 data-uid="<%- items[i].uid %>"
                  data-name="<%- items[i].title %>"
                  data-content="<%- items[i].path %>">
                 <img src="<%= items[i].path %>" alt="<%- items[i].title %>" />

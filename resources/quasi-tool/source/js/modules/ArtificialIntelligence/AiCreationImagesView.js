@@ -1,6 +1,7 @@
 'use strict';
 import { app } from '/{{%VERSION%}}/js/app';
 import { ItemsLibraryView } from '/{{%VERSION%}}/js/modules/ItemsLibrary/ItemsLibraryView';
+import { UiPopup } from '/{{%VERSION%}}/js/ui/popup.js';
 import template from '/{{%VERSION%}}/html/templates/ArtificialIntelligence/AiCreationImagesView.html';
 
 export class AiCreationImagesView extends ItemsLibraryView {
@@ -16,6 +17,10 @@ export class AiCreationImagesView extends ItemsLibraryView {
         options.dragDropConfig = {
             onClick: (event, elem) => this.addItemToArtboard(elem)
         };
+
+        this.selected = null;
+        this.selectedClass = 'selected';
+        this.previewPopup = null;
 
         return super.initialize(options);
     }
@@ -54,6 +59,59 @@ export class AiCreationImagesView extends ItemsLibraryView {
                 + ' <span class="bct_header_note_right">'
                         + app.aiCollection.getAvailableCreations().length + '/' + app.aiCollection.limit + ' Requests Used'
                 + '</span>');
+    }
+
+    /**
+     * @param {String|null} itemElem
+     */
+    setSelectedImage (selectedUid) {
+        this.selected = selectedUid;
+        Array.from(this.el.querySelectorAll('.aiImagesList .items_ai_image')).forEach(elem => {
+            elem.classList.remove(this.selectedClass);
+            if (selectedUid && elem.dataset.uid === selectedUid) {
+                elem.classList.add(this.selectedClass);
+            }
+        });
+    }
+
+    /**
+     * AI Image click handler (mobile preview popup)
+     * @param {Event} e
+     * @param {HTMLElement} target
+     */
+    itemClickHandler(e, target) {
+        e.preventDefault();
+        this.setSelectedImage(target.dataset.uid);
+
+        if (this.mobile) {
+            if (this.previewPopup) {
+                const popupContent = this.previewPopup.overlay.querySelector('.' + this.previewPopup.classes.content)
+                popupContent.innerHTML = target.innerHTML;
+            } else {
+                this.previewPopup = new UiPopup({
+                    cssClass: 'bct_image_preview',
+                    title: '',
+                    content: target.innerHTML,
+                    buttons: [{
+                        title: 'Place Image on Artboard',
+                        cssClass: 'bct_button bct_secondary',
+                        callback: () => {
+                            this.addItemToArtboard(this.selected, null, null);
+                            this.previewPopup.close(null);
+                        }
+                    }, {
+                        title: 'Hide',
+                        cssClass: 'bct_button btn_link_white',
+                        callback: () => this.previewPopup.close(null)
+                    }],
+                    onClose: () => {
+                        this.previewPopup = null;
+                        this.setSelectedImage(null);
+                    }
+                });
+                this.previewPopup.open(null);
+            }
+        }
     }
 
     /**

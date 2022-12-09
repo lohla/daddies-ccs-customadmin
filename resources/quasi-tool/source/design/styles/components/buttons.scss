@@ -92,5 +92,19 @@
                 border-color: $white-alabaster;
             }
         }
+
+        &.btn_link_white {
+            padding: 0;
+            background-color: transparent;
+            border: none;
+            border-bottom: 1px solid $silver-gray;
+            border-radius: 0;
+            color: $white;
+            line-height: 1.2;
+
+            &:hover {
+                border-color: $white;
+            }
+        }
     }
 }
