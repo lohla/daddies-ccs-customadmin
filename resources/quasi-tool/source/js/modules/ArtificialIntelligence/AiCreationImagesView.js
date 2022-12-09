@@ -19,7 +19,6 @@ export class AiCreationImagesView extends ItemsLibraryView {
         this.selected = null;
         this.selectedClass = 'selected';
         this.previewPopup = null;
-        app.aiCollection.current = this.model.get('uid');
 
         app.aiCollection.on('aiImage:select', this.setSelectedImage, this);
 
@@ -41,6 +40,8 @@ export class AiCreationImagesView extends ItemsLibraryView {
     }
 
     afterRender () {
+        app.aiCollection.current = this.model.get('uid');
+
         if (!this.mobile) {
             // set Images list css
             const imagesWrap = this.el.querySelector('.aiImagesList');
@@ -168,7 +169,6 @@ export class AiCreationImagesView extends ItemsLibraryView {
         }
         app.aiCollection.current = null;
         app.aiCollection.off('aiImage:select', this.setSelectedImage);
-        app.itemsCollection.removeTransformers();
 
         super.remove();
     }

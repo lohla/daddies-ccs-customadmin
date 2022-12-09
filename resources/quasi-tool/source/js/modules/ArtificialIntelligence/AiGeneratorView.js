@@ -41,7 +41,7 @@ export class AiGeneratorView extends View {
         }
 
         const data = {
-            skipInfo: false,
+            skipInfo: app.aiCollection.getAvailableCreations().length > 0,
             limit: app.aiCollection.limit,
             mobile: this.mobile,
             hiddenClass: this.hiddenClass
@@ -53,7 +53,7 @@ export class AiGeneratorView extends View {
             this.promptWrap = this.el.querySelector('.aiGeneratorPrompt');
             this.textInput = this.promptWrap.querySelector('.textAreaInput');
 
-            if (this.model && this.model.skipInfo) {
+            if (data.skipInfo) {
                 this.showPromptScreen();
             } else {
                 this.showInfoScreen();
