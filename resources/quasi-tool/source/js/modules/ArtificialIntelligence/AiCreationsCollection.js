@@ -9,6 +9,8 @@ export class AiCreationsCollection extends Collection {
         this.expiration = 1*60*60*1000;   // 1 hour
         this.limit = options.limit || 3;
 
+        this.current = null;
+
         this.populateFromStorage();
         return this;
     }

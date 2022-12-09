@@ -14,13 +14,14 @@ export class AiCreationImagesView extends ItemsLibraryView {
             columnsNum: 1,
             showInfo: false
         };
-        options.dragDropConfig = {
-            onClick: (event, elem) => this.addItemToArtboard(elem)
-        };
 
+        this.selectAfterInit = options.imageUid || null;
         this.selected = null;
         this.selectedClass = 'selected';
         this.previewPopup = null;
+        app.aiCollection.current = this.model.get('uid');
+
+        app.aiCollection.on('aiImage:select', this.setSelectedImage, this);
 
         return super.initialize(options);
     }
@@ -47,12 +48,16 @@ export class AiCreationImagesView extends ItemsLibraryView {
             imagesWrap.style.maxHeight = 'calc(100vh - ' + Math.ceil(offset) + 'px)';
         }
 
+        if (this.selectAfterInit) {
+            this.setSelectedImage(this.selectAfterInit);
+        }
+
         super.afterRender();
     }
 
     getSidebarTitle (mobile) {
         if (mobile) {
-            return this.model.get('description');
+            return ('<span class="bct_header_txt_center">' + this.model.get('description') + '</span>');
         }
 
         return ('<span class="bct_header_txt_left">' + app.sidebarHeaderView.title + '</span>'
@@ -62,13 +67,22 @@ export class AiCreationImagesView extends ItemsLibraryView {
     }
 
     /**
-     * @param {String|null} itemElem
+     * Get AI Creation Image by UID
+     * @param {String} uid
+     * @return {Object|null}
      */
-    setSelectedImage (selectedUid) {
-        this.selected = selectedUid;
+    getImageByUid (uid) {
+        return this.model.get('images').find((image) => { return image.uid === uid });
+    }
+
+    /**
+     * @param {String|null} imageUid
+     */
+    setSelectedImage (imageUid) {
+        this.selected = imageUid;
         Array.from(this.el.querySelectorAll('.aiImagesList .items_ai_image')).forEach(elem => {
             elem.classList.remove(this.selectedClass);
-            if (selectedUid && elem.dataset.uid === selectedUid) {
+            if (imageUid && elem.dataset.uid === imageUid) {
                 elem.classList.add(this.selectedClass);
             }
         });
@@ -81,7 +95,9 @@ export class AiCreationImagesView extends ItemsLibraryView {
      */
     itemClickHandler(e, target) {
         e.preventDefault();
+
         this.setSelectedImage(target.dataset.uid);
+        app.itemsCollection.removeTransformers();
 
         if (this.mobile) {
             if (this.previewPopup) {
@@ -96,7 +112,9 @@ export class AiCreationImagesView extends ItemsLibraryView {
                         title: 'Place Image on Artboard',
                         cssClass: 'bct_button bct_secondary',
                         callback: () => {
-                            this.addItemToArtboard(this.selected, null, null);
+                            if (this.selected) {
+                                this.addItemToArtboard(this.selected, null, null);
+                            }
                             this.previewPopup.close(null);
                         }
                     }, {
@@ -115,37 +133,43 @@ export class AiCreationImagesView extends ItemsLibraryView {
     }
 
     /**
-     * @param {HTMLElement} itemElem
+     * @param {HTMLElement|String} itemElem
      * @param {Object|null} coords
      * @param {FrontStagePlacement|null} dropzone
      */
-    addItemToArtboard1 (itemElem, coords, dropzone) {
-        const content = itemElem.dataset.content || '';
-        const name = itemElem.dataset.name || 'Patch';
+    addItemToArtboard (itemElem, coords, dropzone) {
+        const imageUid = itemElem instanceof HTMLElement ? itemElem.dataset.uid || '' : itemElem;
+        const imageData = this.getImageByUid(imageUid);
 
-        let placement = null;
-        if (dropzone) {
-            placement = dropzone.isEmpty() ? dropzone : null;
-        } else {
-            // find first available placement
-            placement = app.artboard.frontStage.getFirstAvailablePlacement();
+        if (imageData) {
+            const additionalConfig = {
+                uid: imageData.uid,
+                name: imageData.title || 'AI Image',
+                creationUid: this.model.get('uid'),
+                rotation: this.isArtboardHorizontal() ? 270 : 0
+            };
+            app.toolHandler.initAiImageModel(app.itemsCollection, imageData.path || imageData.src, additionalConfig, true)
+                .then((imgModel) => {
+                    const maxSize = this.maxItemSize ? this.maxItemSize : app.artboard.frontStage.getWorkingArea();
+                    imgModel.set('path', imageData.path || imageData.src);
+                    imgModel.fitToSize(maxSize);
+                    if (coords) {
+                        this.setItemPosition(imgModel, coords, dropzone);
+                    } else {
+                        imgModel.centerElement();
+                    }
+                });
         }
+    }
 
-        if (!placement)
-            return;
-
-        const config = {
-            type: app.enums.TOOL_TYPE.PATCHES_LIBRARY,
-            image: {
-                path: content,
-                src: null
-            },
-            name: name,
-            placement: placement.name()
-        };
-
-        if (content) {
-            app.toolHandler.initPatchModel(app.itemsCollection, config.image, config);
+    remove () {
+        if (this.previewPopup) {
+            this.previewPopup.close();
         }
+        app.aiCollection.current = null;
+        app.aiCollection.off('aiImage:select', this.setSelectedImage);
+        app.itemsCollection.removeTransformers();
+
+        super.remove();
     }
 }

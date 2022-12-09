@@ -341,7 +341,7 @@ export default class QuasiUiResolver extends UiResolver {
      * @param {Boolean} mobile
      * @param {Object|null} model
      * */
-    aiCreationImages (mobile, model) {
+    aiCreationImages (mobile, model, imageUid = null) {
         if (!app.config.tools.aiImage) {
             this.router.navigateHome();
             return;
@@ -355,7 +355,8 @@ export default class QuasiUiResolver extends UiResolver {
         window.Promise.all(promises).then((loader) => {
             const view = new loader[0].AiCreationImagesView({
                 mobile: mobile,
-                model: model
+                model: model,
+                imageUid: imageUid
             });
             DomHelper.cleanAppend(this.toolsWrapper, view.el);
         }, console.warn.bind(console));

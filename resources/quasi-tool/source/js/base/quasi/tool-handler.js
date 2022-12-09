@@ -3,6 +3,7 @@ import { app } from '/{{%VERSION%}}/js/app';
 import { ToolHandler } from '/{{%VERSION%}}/js/base/tool-handler';
 import { ImageHelper } from "/{{%VERSION%}}/js/Helpers/Image";
 import { ImageModel } from "/{{%VERSION%}}/js/modules/AddImage/ImageModel";
+import { AiImageModel } from '/{{%VERSION%}}/js/modules/ArtificialIntelligence/AIImageModel';
 import { ColorByNumberModel } from '/{{%VERSION%}}/js/modules/ColorByNumber/ColorByNumberModel';
 import { ColorByAreaModel } from '/{{%VERSION%}}/js/modules/ColorByArea/ColorByAreaModel';
 import { CustomTextModel } from '/{{%VERSION%}}/js/modules/CustomText/CustomTextModel';
@@ -21,6 +22,12 @@ export class QuasiToolHandler extends ToolHandler {
 
         if (!result) {
             switch (itemData.type) {
+                case app.enums.TOOL_TYPE.AI_IMAGE:
+                    const image = itemData.path || itemData.src;
+                    if (image) {
+                        result = this.initAiImageModel(collection, image, itemData);
+                    }
+                    break;
                 case app.enums.TOOL_TYPE.COLOR_BY_NUMBER:
                     result = this.initColorByNumber(collection, itemData);
                     break;
@@ -37,6 +44,35 @@ export class QuasiToolHandler extends ToolHandler {
         }
 
         return result;
+    }
+
+    /**
+     * Initialize AI Image tool model
+     * @param {ItemsCollection} collection
+     * @param {String} image
+     * @param {Object|null} additionalConfig
+     * @return {Promise<ImageModel>}
+     */
+    initAiImageModel (collection, image, additionalConfig = null, navigateAfterInit = false) {
+        return new Promise((resolve) => {
+            ImageHelper.parseImage(image)
+                .then(attributes => {
+                    Object.assign(attributes, {
+                        backStageItem: null,
+                        frontStageItem: null
+                    });
+                    const model = new AiImageModel(attributes, {
+                        collection: collection,
+                        additionalConfig,
+                        navigateAfterInit
+                    });
+
+                    model.initialized.then(() => {
+                        collection.add(model);
+                        resolve(model);
+                    });
+                });
+        });
     }
 
     /**

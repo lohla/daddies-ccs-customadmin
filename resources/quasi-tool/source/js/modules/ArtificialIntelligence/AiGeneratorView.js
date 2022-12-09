@@ -168,8 +168,7 @@ export class AiGeneratorView extends View {
                 app.main.toggleOverlay(false);
 
                 if (newItem) {
-                    // TODO: Navigate to the creation
-                    this.navigateHome();
+                    app.router.navigate(app.router.ROUTE_PATH.AI_IMAGES, { silent: false }, newItem);
                 }
             })
             .catch((error) => {

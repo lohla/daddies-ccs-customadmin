@@ -7,10 +7,7 @@
     <div class="aiImagesList itemsLibraryList bct_tool_tiles_list bct_tool_edit_view" data-columns="<%= columnsNum %>">
         <%for(var i = 0; i < items.length; i++){%>
         <div class="bct_tile" title="<%-items[i].title%>">
-            <div class="items_ai_image items_lib_image"
-                 data-uid="<%- items[i].uid %>"
-                 data-name="<%- items[i].title %>"
-                 data-content="<%- items[i].path %>">
+            <div class="items_ai_image items_lib_image" data-uid="<%- items[i].uid %>">
                 <img src="<%= items[i].path %>" alt="<%- items[i].title %>" />
             </div>
         </div>

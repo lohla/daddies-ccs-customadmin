@@ -251,7 +251,8 @@ export const QuasiData = {
             COLOR_BY_NUMBER: 'colorByNumber',
             COLOR_BY_AREA: 'colorByArea',
             CUSTOM_TEXT: 'customText',
-            CHANGE_IMAGE: 'changeImage'
+            CHANGE_IMAGE: 'changeImage',
+            AI_IMAGE: 'aiImage'
         },
         SWATCH_TYPE: {
             COLOR: 'color',
