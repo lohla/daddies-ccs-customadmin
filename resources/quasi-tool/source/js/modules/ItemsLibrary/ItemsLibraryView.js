@@ -8,8 +8,8 @@ import { throttle } from 'underscore';
 
 export class ItemsLibraryView extends View {
     initialize (options) {
-        this.importTemplate = template;
-        this.className = 'itemsLibrary bct_tool_wrap';
+        this.importTemplate = options.importTemplate || template;
+        this.className = options.className || 'itemsLibrary bct_tool_wrap';
         this.items = options.items || [];
         this.maxItemSize = options.maxItemSize;
         this.sidebarConf = Object.assign({ columnsNum: 2, showInfo: false }, options.sidebarConf);
@@ -42,17 +42,21 @@ export class ItemsLibraryView extends View {
         };
         this.template(this.constructor.name, model, false).then((html) => {
             this.appendNodesToThisEl(this.parseHtmlString(html));
-            app.sidebarHeaderView.title = this.sidebarConf.title || 'Drag & Drop Tool';
-
-            this.bindDragEvents();
-
-            if (!this.mobile) {
-                this.el.querySelector('.itemsLibraryList').addEventListener('scroll', throttle(() => {
-                    this.onScroll();
-                }, 20, {leading: false}));
-                this.onScroll();
-            }
+            this.afterRender();
         }, console.error.bind(console));
+    }
+
+    afterRender () {
+        app.sidebarHeaderView.title = this.sidebarConf.title || 'Drag & Drop Tool';
+
+        this.bindDragEvents();
+
+        if (!this.mobile) {
+            this.el.querySelector('.itemsLibraryList').addEventListener('scroll', throttle(() => {
+                this.onScroll();
+            }, 20, {leading: false}));
+            this.onScroll();
+        }
     }
 
     bindDragEvents() {
