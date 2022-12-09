@@ -161,7 +161,7 @@ export class AiGeneratorView extends View {
         AIHelper.createDalleImages(textValue)
             .then((result) => {
                 const newItem = app.aiCollection.addCreation({
-                    title: textValue,
+                    description: textValue,
                     created: result.created * 1000,
                     images: result.data
                 });

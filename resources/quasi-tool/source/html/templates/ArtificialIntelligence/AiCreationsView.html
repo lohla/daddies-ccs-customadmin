@@ -4,17 +4,17 @@
 
 <div class="aiCreationsList bct_tool_tiles_list bct_tool_edit_view">
     <%for(var i = 0; i < items.length; i++){%>
-    <div class="aiCreationItem bct_tile" data-uid="<%- items[i].id %>">
+    <div class="aiCreationItem bct_tile" data-uid="<%- items[i].uid %>">
         <%if(mobile){%>
         <img src="<%=(items[i].images[0].path || items[i].images[0].src)%>" alt="<%- items[i].title %>" />
-        <span class="ai-creation-title"><%- items[i].title %></span>
+        <span class="ai-creation-title"><%- items[i].description %></span>
         <%} else {%>
         <div class="ai-creation-images">
             <%for(var j = 0; j < items[i].images.length; j++){%>
             <img src="<%=(items[i].images[j].path || items[i].images[j].src)%>" alt="<%- items[i].images[j].title %>" />
             <%}%>
         </div>
-        <div class="ai-creation-title"><%- items[i].title %></div>
+        <div class="ai-creation-title"><%- items[i].description %></div>
         <%}%>
     </div>
     <%}%>

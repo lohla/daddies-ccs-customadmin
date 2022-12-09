@@ -59,6 +59,16 @@ export class AiCreationsCollection extends Collection {
     }
 
     /**
+     * Get AI Creation by UID
+     * @param {String} uid
+     * @return {Model|null}
+     */
+    getCreationByUid (uid) {
+        this.filterExpiredCreations();
+        return this.getModelsArray().find((item) => { return item.get('uid') === uid });
+    }
+
+    /**
      * Add new AI Creation to the collection
      * @param {Object} data
      * @return {Model|null}
@@ -67,7 +77,7 @@ export class AiCreationsCollection extends Collection {
         const count = this.getModelsArray().length;
         const images = (data.images || []).map((img, index) => {
             return {
-                id: uuid(),
+                uid: uuid(),
                 path: img.url,
                 title: img.title || ('AI Image ' + (count + 1) + '.' + (index + 1)),
             }
@@ -77,8 +87,8 @@ export class AiCreationsCollection extends Collection {
             return null;
 
         const newItem = new Model({
-            id: uuid(),
-            title: data.title,
+            uid: uuid(),
+            description: data.description,
             created: data.created || Date.now(),
             images: images
         }, {
