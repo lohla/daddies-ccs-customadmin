@@ -178,7 +178,7 @@ export class ItemsLibraryView extends View {
         if (hasScroll && scrollPos > 0) {
             this.el.classList.add(scrollTopClass);
         }
-        if (hasScroll && (scrollPos + listElem.offsetHeight) < listElem.scrollHeight) {
+        if (hasScroll && (scrollPos + listElem.offsetHeight + 5) < listElem.scrollHeight) {
             this.el.classList.add(scrollBottonClass);
         }
     }
