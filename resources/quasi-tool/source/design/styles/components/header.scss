@@ -99,6 +99,19 @@
 @include media-breakpoint-down($desktop-breakpoint) {
     .CustomizationTool {
         .bct_sidebar .bct_sidebar_header {
+            h2 {
+                &:has(.bct_header_txt_center) {
+                    text-align: center;
+                    text-overflow: ellipsis;
+                    white-space: nowrap;
+                    overflow: hidden;
+
+                    &:after {
+                        content: '';
+                    }
+                }
+            }
+
             .bct_custom_header_bg {
                 left: 0;
                 top: -1em;

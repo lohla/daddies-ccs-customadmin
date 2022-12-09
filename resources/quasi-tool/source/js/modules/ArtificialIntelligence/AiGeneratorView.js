@@ -35,11 +35,6 @@ export class AiGeneratorView extends View {
      * Render template
      */
     render () {
-        if (!this.checkLimitations()) {
-            this.navigateHome();
-            return '';
-        }
-
         const data = {
             skipInfo: app.aiCollection.getAvailableCreations().length > 0,
             limit: app.aiCollection.limit,
@@ -48,6 +43,11 @@ export class AiGeneratorView extends View {
         };
         this.template('AiGeneratorView', data, false).then((html) => {
             this.appendNodesToThisEl(this.parseHtmlString(html));
+
+            if (!this.checkLimitations()) {
+                this.navigateHome();
+                return;
+            }
 
             this.infoWrap = this.el.querySelector('.aiGeneratorInfo');
             this.promptWrap = this.el.querySelector('.aiGeneratorPrompt');
@@ -184,7 +184,7 @@ export class AiGeneratorView extends View {
     showErrorPopup (message) {
         let popup = new UiPopup({
             cssClass: 'aiErrorPopup',
-            title: 'DALL·E AI Generator Error',
+            title: 'DALL·E AI Generator',
             content: message
         });
         popup.open(null);
