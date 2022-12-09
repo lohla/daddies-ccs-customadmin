@@ -40,25 +40,19 @@ export class AiCreationsView extends View {
     }
 
     /**
-     * Get creation by ID
-     * @param {String} name
-     * @return {Object|null}
-     */
-    getCreationById (id) {
-        return this.items.find((item) => { return item.id === id });
-    }
-
-    /**
      * Creation click handler
      * @param {Event} e
      * @param {HTMLElement} target
      */
     onCreationClick (e, target) {
         e.preventDefault();
-debugger;
-        let uid = target.dataset.uid;
-        // TODO: navigate creation images
-        //this.selectCreation(name);
+
+        const uid = target.dataset.uid;
+        const creation = this.collection.getCreationByUid(uid);
+
+        if (creation) {
+            app.router.navigate(app.router.ROUTE_PATH.AI_IMAGES, { silent: false }, creation);
+        }
     }
 
     /**

@@ -14,6 +14,7 @@ export default class QuasiUiResolver extends UiResolver {
         handlers[this.routePath.COLOR_BY_AREA] = this.colorByArea.bind(this);
         handlers[this.routePath.AI_GENERATOR] = this.aiGenerator.bind(this);
         handlers[this.routePath.AI_CREATIONS] = this.aiCreations.bind(this);
+        handlers[this.routePath.AI_IMAGES] = this.aiCreationImages.bind(this);
 
         return handlers;
     }
@@ -325,7 +326,6 @@ export default class QuasiUiResolver extends UiResolver {
     /**
      * AI Creations tool (mobile)
      * @param {Boolean} mobile
-     * @param {Object|null} model
      * */
     aiCreations (mobile) {
         if (!app.config.tools.aiImage || !mobile) {
@@ -334,5 +334,30 @@ export default class QuasiUiResolver extends UiResolver {
         }
 
         this.initializeAiCreations(mobile);
+    }
+
+    /**
+     * AI Images tool
+     * @param {Boolean} mobile
+     * @param {Object|null} model
+     * */
+    aiCreationImages (mobile, model) {
+        if (!app.config.tools.aiImage) {
+            this.router.navigateHome();
+            return;
+        }
+
+        app.sidebarHeaderView.title = 'Images Generated';
+        const promises = [
+            import('/{{%VERSION%}}/js/modules/ArtificialIntelligence/AiCreationImagesView.js')
+        ];
+
+        window.Promise.all(promises).then((loader) => {
+            const view = new loader[0].AiCreationImagesView({
+                mobile: mobile,
+                model: model
+            });
+            DomHelper.cleanAppend(this.toolsWrapper, view.el);
+        }, console.warn.bind(console));
     }
 }
