@@ -112,7 +112,14 @@ export class AiCreationsCollection extends Collection {
      */
     convertToJSON () {
         this.filterExpiredCreations();
-        const items = this.getCreationsList();
+        const items = this.getModelsArray().map((creation) => {
+            return {
+                uid: creation.get('uid'),
+                description: creation.get('description'),
+                created: creation.get('created'),
+                images: creation.get('images')
+            }
+        });
 
         return items.length ? {
             storageKey: this.storageKey,
