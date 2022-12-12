@@ -13,7 +13,7 @@ export const AIHelper = {
      * @param {String} response_format - The format in which the generated images are returned.
      * @returns {Promise<Object>}
      */
-    createDalleImages(prompt, n = 4, size = '1024x1024', response_format = 'url') {
+    createDalleImages(prompt, n = 4, size = '1024x1024', response_format = 'b64_json') {
         return new Promise((resolve, reject) => {
             if (!this.dalleApi) {
                 const dalleConfig = new OpenAIConfig(app.dalleApiConfig);

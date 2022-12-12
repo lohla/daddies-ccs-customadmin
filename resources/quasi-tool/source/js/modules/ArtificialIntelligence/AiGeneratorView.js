@@ -36,7 +36,7 @@ export class AiGeneratorView extends View {
      */
     render () {
         const data = {
-            skipInfo: app.aiCollection.getAvailableCreations().length > 0,
+            skipInfo: app.aiCollection.getCreationsList().length > 0,
             limit: app.aiCollection.limit,
             mobile: this.mobile,
             hiddenClass: this.hiddenClass

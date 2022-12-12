@@ -63,7 +63,7 @@ export class AiCreationImagesView extends ItemsLibraryView {
 
         return ('<span class="bct_header_txt_left">' + app.sidebarHeaderView.title + '</span>'
                 + ' <span class="bct_header_note_right">'
-                        + app.aiCollection.getAvailableCreations().length + '/' + app.aiCollection.limit + ' Requests Used'
+                        + app.aiCollection.getCreationsList().length + '/' + app.aiCollection.limit + ' Requests Used'
                 + '</span>');
     }
 
@@ -146,13 +146,14 @@ export class AiCreationImagesView extends ItemsLibraryView {
             const additionalConfig = {
                 uid: imageData.uid,
                 name: imageData.title || 'AI Image',
+                path: imageData.path || null,
+                src: imageData.src || null,
                 creationUid: this.model.get('uid'),
                 rotation: this.isArtboardHorizontal() ? 270 : 0
             };
             app.toolHandler.initAiImageModel(app.itemsCollection, imageData.path || imageData.src, additionalConfig, true)
                 .then((imgModel) => {
                     const maxSize = this.maxItemSize ? this.maxItemSize : app.artboard.frontStage.getWorkingArea();
-                    imgModel.set('path', imageData.path || imageData.src);
                     imgModel.fitToSize(maxSize);
                     if (coords) {
                         this.setItemPosition(imgModel, coords, dropzone);

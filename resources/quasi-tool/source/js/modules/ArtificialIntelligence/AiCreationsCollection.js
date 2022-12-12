@@ -6,7 +6,7 @@ export class AiCreationsCollection extends Collection {
     initialize (models, options = null) {
         this.models = models || [];
         this.storageKey = options.storageKey || '__ccs_ai_creations';
-        this.expiration = 1*60*60*1000;   // 1 hour
+        this.expiration = 1*24*60*60*1000;   // 1 day
         this.limit = options.limit || 3;
 
         this.current = null;
@@ -30,7 +30,7 @@ export class AiCreationsCollection extends Collection {
             this.add(new Model(item), { collection: this });
         });
 
-        // update storage in case some creations are expired
+        // update collection in case some creations are expired
         this.filterExpiredCreations();
     }
 
@@ -45,18 +45,15 @@ export class AiCreationsCollection extends Collection {
 
         if (toRemove.length) {
             this.remove(toRemove);
-            this.updateStorage();
         }
     }
 
     /**
-     * Filter expired creations and convert to JSON-object
-     * @return {Object}
+     * Get AI Creations list as flat array
+     * @return {Array}
      */
-    getAvailableCreations () {
-        this.filterExpiredCreations();
+    getCreationsList () {
         const models = this.getModelsArray();
-
         return models.map((model) => model.attributes );
     }
 
@@ -66,8 +63,15 @@ export class AiCreationsCollection extends Collection {
      * @return {Model|null}
      */
     getCreationByUid (uid) {
-        this.filterExpiredCreations();
         return this.getModelsArray().find((item) => { return item.get('uid') === uid });
+    }
+
+    /**
+     * Check AI Creations limit is exceeded
+     * @return {Boolean}
+     */
+    isLimitExceeded () {
+        return this.getCreationsList().length >= this.limit;
     }
 
     /**
@@ -80,7 +84,8 @@ export class AiCreationsCollection extends Collection {
         const images = (data.images || []).map((img, index) => {
             return {
                 uid: uuid(),
-                path: img.url,
+                path: img.path || null,
+                src: img.b64_json ? ('data:image/png;base64,' + img.b64_json) : null,
                 title: img.title || ('AI Image ' + (count + 1) + '.' + (index + 1)),
             }
         });
@@ -96,26 +101,22 @@ export class AiCreationsCollection extends Collection {
         }, {
             collection: this
         });
-
         this.add(newItem);
-        this.updateStorage();
 
         return newItem;
     }
 
     /**
-     * Check AI Creations limit is exceeded
-     * @return {Boolean}
+     * Convert AI Creations to the JSON-object
+     * @return {Object|null}
      */
-    isLimitExceeded () {
-        return this.getAvailableCreations().length >= this.limit;
-    }
+    convertToJSON () {
+        this.filterExpiredCreations();
+        const items = this.getCreationsList();
 
-    /**
-     * Save AI Creations to the local storage
-     */
-    updateStorage () {
-        const data = this.getAvailableCreations();
-        window.localStorage.setItem(this.storageKey, JSON.stringify(data));
+        return items.length ? {
+            storageKey: this.storageKey,
+            items: items
+        } : null;
     }
 }

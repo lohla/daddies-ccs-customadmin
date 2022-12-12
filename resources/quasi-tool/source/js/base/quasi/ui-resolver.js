@@ -74,7 +74,7 @@ export default class QuasiUiResolver extends UiResolver {
             } else {
                 const creationsTool = this.mainToolsBox.querySelector('.bct_ai_creations_tool');
                 if (creationsTool) {
-                    creationsTool.setAttribute('data-count', app.aiCollection.getAvailableCreations().length);
+                    creationsTool.setAttribute('data-count', app.aiCollection.getCreationsList().length);
                     creationsTool.setAttribute('data-limit', app.aiCollection.limit);
                 }
             }

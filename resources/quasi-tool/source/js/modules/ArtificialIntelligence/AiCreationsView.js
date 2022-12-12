@@ -9,7 +9,7 @@ export class AiCreationsView extends View {
         this.className = 'aiCreationsView bct_canvas_tool bct_canvas_creations';
 
         this.collection = options.collection;
-        this.items = this.collection.getAvailableCreations();
+        this.items = this.collection.getCreationsList();
         this.mobile = options.mobile;
 
         this.events = {
