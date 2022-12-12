@@ -195,6 +195,7 @@ export class Main extends MainApp {
         }
         if (app.aiCollection) {
             app.aiCollection.destroy();
+            app.aiCollection = null;
         }
 
         super.destroy();

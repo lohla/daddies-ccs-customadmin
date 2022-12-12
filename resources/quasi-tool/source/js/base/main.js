@@ -76,7 +76,10 @@ export class Main {
             frontStage: this.el.querySelector('.bct_canvas_front'),
             frontImg: this.el.querySelector('.bct_canvas_front_img')
         };
-        this.initNavigation();
+
+        // init routes navigation
+        this._navigationHandler = this.navigationHandler.bind(this);
+        this.el.addEventListener('click', this._navigationHandler);
     }
 
     /**
@@ -150,28 +153,27 @@ export class Main {
     /**
      * Binding to have proper state management based on links
      * will listen to all clicks on the element and trigger route navigate
+     * @param {Event} event
      **/
-    initNavigation () {
-        this.el.addEventListener('click', function (event) {
-            let target = event.target,
-                href = target.getAttribute('href');
+    navigationHandler (event) {
+        let target = event.target,
+            href = target.getAttribute('href');
 
-            if (!href && target.tagName.toLowerCase() !== 'a') {
-                href = target.getAttribute('nav-link');
-                // try to find closest parent link
-                if (!href && target.closest('a[href]')) {
-                    target = target.closest('a[href]');
-                    href = target.getAttribute('href')
-                }
+        if (!href && target.tagName.toLowerCase() !== 'a') {
+            href = target.getAttribute('nav-link');
+            // try to find closest parent link
+            if (!href && target.closest('a[href]')) {
+                target = target.closest('a[href]');
+                href = target.getAttribute('href')
             }
+        }
 
-            if ((!target.hostname || target.hostname === window.location.hostname)
-                && target.getAttribute('target') !== '_blank'
-                && href && href !== '#') {
-                event.preventDefault();
-                app.router.navigate(href);
-            }
-        });
+        if ((!target.hostname || target.hostname === window.location.hostname)
+            && target.getAttribute('target') !== '_blank'
+            && href && href !== '#') {
+            event.preventDefault();
+            app.router.navigate(href);
+        }
     }
 
     /**
@@ -374,6 +376,9 @@ export class Main {
         app.router = null;
 
         this.el.innerHTML = '';
+        this.el.removeEventListener('click', this._navigationHandler);
+        this._navigationHandler = null;
+
         this.updateBodyAndMeta(false);
     }
 }

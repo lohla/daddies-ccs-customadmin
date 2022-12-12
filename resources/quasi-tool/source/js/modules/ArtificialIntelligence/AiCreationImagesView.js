@@ -87,15 +87,17 @@ export class AiCreationImagesView extends ItemsLibraryView {
                 elem.classList.add(this.selectedClass);
 
                 // if image element is not visible - scroll to this image
-                const holder = elem.closest('.aiImagesList');
-                const elemRect = elem.getBoundingClientRect()
-                const holderRect = holder.getBoundingClientRect()
-                const elemVisible = elemRect.top <= holderRect.top
-                    ? holderRect.top - elemRect.top <= elemRect.height
-                    : elemRect.bottom - holderRect.bottom <= elemRect.height;
+                if (!this.mobile) {
+                    const holder = elem.closest('.aiImagesList');
+                    const elemRect = elem.getBoundingClientRect()
+                    const holderRect = holder.getBoundingClientRect()
+                    const elemVisible = elemRect.top <= holderRect.top
+                        ? holderRect.top - elemRect.top <= elemRect.height
+                        : elemRect.bottom - holderRect.bottom <= elemRect.height;
 
-                if (!elemVisible) {
-                    holder.scrollTo(0, elem.offsetTop)
+                    if (!elemVisible) {
+                        holder.scrollTo(0, elem.offsetTop)
+                    }
                 }
             }
         });

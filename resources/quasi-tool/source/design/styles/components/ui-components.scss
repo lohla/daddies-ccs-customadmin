@@ -257,6 +257,8 @@
 
                 .bct_popup_content {
                     img {
+                        display: block;
+                        max-width: 100%;
                         padding: 0 0.5em;
                     }
                 }

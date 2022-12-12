@@ -552,7 +552,7 @@ class CustomizationToolPopup {
             if (aiImage.src) {
                 return new Promise(function (resolve) {
                     this.uploadImage({ src: aiImage.src, name: aiImage.uid + '.png' }, false)
-                        .done(function (resp) {debugger;
+                        .done(function (resp) {
                             if (resp.success === true) {
                                 aiImage.path = this.getImageFullPath(resp.uploaded_filename, this.config.resultImagesBaseUrl);
                                 delete aiImage.src;
