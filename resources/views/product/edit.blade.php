@@ -138,6 +138,19 @@
                             </select>
                             <div class="invalid-feedback" role="alert">{{ $errors->first('enable_add_text') }}</div>
                         </div>
+                        <div class="form-group col-12 col-md-6">
+                            <label class="form-control-label h6 mb-1" for="quasi_enable_ai_image">{{ __('DALL·E AI Image Tool') }}</label>
+                            <select name="enable_ai_image" id="quasi_enable_ai_image"
+                                    class="custom-select{{ $errors->has('enable_ai_image') ? ' is-invalid' : '' }}">
+                                <option value="1" @if (old('enable_ai_image', $product->enable_ai_image ?? false)) selected @endif>
+                                    {{ __('Enabled') }}
+                                </option>
+                                <option value="0" @if (!old('enable_ai_image', $product->enable_ai_image ?? false)) selected @endif>
+                                    {{ __('Disabled') }}
+                                </option>
+                            </select>
+                            <div class="invalid-feedback" role="alert">{{ $errors->first('enable_ai_image') }}</div>
+                        </div>
                     </div>
                     <div class="form-group">
                         <label class="form-control-label h6 mb-1" for="quasi_color_by_number">{{ __('Color by Number Tool') }}</label>
@@ -393,6 +406,19 @@
                                 </option>
                             </select>
                             <div class="invalid-feedback" role="alert">{{ $errors->first('custom_add_text') }}</div>
+                        </div>
+                        <div class="form-group col-12 col-md-6">
+                            <label class="form-control-label h6 mb-1" for="quasi_top_ai_image">{{ __('DALL·E AI Image Tool') }}</label>
+                            <select name="custom_ai_image" id="quasi_top_ai_image"
+                                    class="custom-select{{ $errors->has('custom_ai_image') ? ' is-invalid' : '' }}">
+                                <option value="1" @if (old('custom_ai_image', $product->custom_ai_image ?? false)) selected @endif>
+                                    {{ __('Enabled') }}
+                                </option>
+                                <option value="0" @if (!old('custom_ai_image', $product->custom_ai_image ?? false)) selected @endif>
+                                    {{ __('Disabled') }}
+                                </option>
+                            </select>
+                            <div class="invalid-feedback" role="alert">{{ $errors->first('custom_ai_image') }}</div>
                         </div>
                     </div>
                     <div class="form-group">

@@ -227,6 +227,7 @@ var ProductConfigPage = /*#__PURE__*/function (_adminQuasiTool) {
       exportWithBg: $('#quasi_export_with_background', form),
       addImageTool: $('#quasi_enable_add_image', form),
       addTextTool: $('#quasi_enable_add_text', form),
+      aiImageTool: $('#quasi_enable_ai_image', form),
       cbnTool: $('#quasi_color_by_number', form),
       imageLibTool: $('#quasi_image_library', form),
       collabTool: $('#quasi_special_collab', form),
@@ -235,6 +236,7 @@ var ProductConfigPage = /*#__PURE__*/function (_adminQuasiTool) {
       topEnabled: $('#quasi_custom_top_enabled', form),
       topAddImageTool: $('#quasi_top_add_image', form),
       topAddTextTool: $('#quasi_top_add_text', form),
+      topAiImageTool: $('#quasi_top_ai_image', form),
       topImageLibTool: $('#quasi_top_image_library', form),
       patchesEnabled: $('#patches_enabled', form),
       patchesCanvasType: $('#patches_canvas_type', form),
@@ -357,6 +359,8 @@ var ProductConfigPage = /*#__PURE__*/function (_adminQuasiTool) {
         _this2.formFields.topAddImageTool.val(enabled);
 
         _this2.formFields.topAddTextTool.val(enabled);
+
+        _this2.formFields.topAiImageTool.val(enabled);
 
         if (!enabled || enabled !== '1') {
           _this2.formFields.topImageLibTool.val("").trigger('change');

@@ -50,6 +50,7 @@ class Product extends Model
             'backgroundSelector' => $this->enable_background ? ['type' => 'simple', 'label' => null] : false,
             'addImage' => (bool)$this->enable_add_image,
             'addText' => (bool)$this->enable_add_text,
+            'aiImage' => (bool)$this->enable_ai_image,
             'itemsLibrary' => $this->getToolConfig($this->image_library),
             'collabConfig' => $this->getToolConfig($this->special_collab),
             'customImageChange' => $this->getChangeImageConfig(),
@@ -336,6 +337,7 @@ class Product extends Model
         $options['tools'] = [
             'addImage' => (bool)$this->custom_add_image,
             'addText' => (bool)$this->custom_add_text,
+            'aiImage' => (bool)$this->custom_ai_image,
             'itemsLibrary' => $this->isCustomTopToolEnabled() ? $this->getToolConfig($this->custom_top) : false,
             'artistSeries' => false,
             'artboardDirection' => false,

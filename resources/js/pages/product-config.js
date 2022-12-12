@@ -20,6 +20,7 @@ class ProductConfigPage extends adminQuasiTool {
             exportWithBg: $('#quasi_export_with_background', form),
             addImageTool: $('#quasi_enable_add_image', form),
             addTextTool: $('#quasi_enable_add_text', form),
+            aiImageTool: $('#quasi_enable_ai_image', form),
             cbnTool: $('#quasi_color_by_number', form),
             imageLibTool: $('#quasi_image_library', form),
             collabTool: $('#quasi_special_collab', form),
@@ -29,6 +30,7 @@ class ProductConfigPage extends adminQuasiTool {
             topEnabled: $('#quasi_custom_top_enabled', form),
             topAddImageTool: $('#quasi_top_add_image', form),
             topAddTextTool: $('#quasi_top_add_text', form),
+            topAiImageTool: $('#quasi_top_ai_image', form),
             topImageLibTool: $('#quasi_top_image_library', form),
 
             patchesEnabled: $('#patches_enabled', form),
@@ -138,6 +140,7 @@ class ProductConfigPage extends adminQuasiTool {
             const enabled = this.formFields.topEnabled.val();
             this.formFields.topAddImageTool.val(enabled);
             this.formFields.topAddTextTool.val(enabled);
+            this.formFields.topAiImageTool.val(enabled);
             if (!enabled || enabled !== '1') {
                 this.formFields.topImageLibTool.val("").trigger('change');
             }
