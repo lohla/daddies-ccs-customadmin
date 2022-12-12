@@ -52,6 +52,19 @@ export class AiImageModel extends ImageModel {
     }
 
     /**
+     * Callback fired after element is deleted
+     */
+    onDeleteElement() {
+        // do not navigate to the 'Home' from the AI Images/Creations screen
+        const isAiScreen = [app.router.ROUTE_PATH.AI_IMAGES, app.router.ROUTE_PATH.AI_CREATIONS].includes(app.router.currentRoute);
+        if (isAiScreen) {
+            app.aiCollection.trigger('aiImage:select', null);
+        } else {
+            app.main.navigateHome();
+        }
+    }
+
+    /**
      * Convert model into JSON-object
      * @return {Object}
      */
