@@ -173,6 +173,20 @@ export class Main extends MainApp {
     }
 
     /**
+     * Converts artboard items to JSON-object and result image
+     * @return {Object}
+     */
+    convertToExportJSON () {
+        const productData = super.convertToExportJSON();
+        const aiCreationsData = app.aiCollection ? app.aiCollection.convertToJSON() : null;
+
+        return {
+            productData: productData,
+            aiCreations: aiCreationsData
+        };
+    }
+
+    /**
      * Destroy all models/collections/views
      */
     destroy () {

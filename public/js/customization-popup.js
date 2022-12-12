@@ -37,6 +37,7 @@ class CustomizationToolPopup {
                     },
                     addImage: true,
                     addText: true,
+                    aiImage: false,
                     colorByNumber: false,	// object with available colors, patterns, image
                     colorByArea: false,		// object with available colors, patterns, image
                     itemsLibrary: false,	// object with library images
@@ -388,6 +389,7 @@ class CustomizationToolPopup {
     isImageToolType (type) {
         var namesArray = [
             this.toolInstanceClass.BaseEnums.TOOL_TYPE.IMAGE,
+            this.toolInstanceClass.BaseEnums.TOOL_TYPE.AI_IMAGE,
             this.toolInstanceClass.BaseEnums.TOOL_TYPE.CHANGE_IMAGE
         ];
 
@@ -529,17 +531,95 @@ class CustomizationToolPopup {
         });
     }
 
-    exportResult (dataArr, toolCallback) {
+    /**
+     * Save creations on Complete
+     * @param {Object|null} data
+     * @return {Promise<Array>}
+     * @private
+     */
+    _processAiCreations (data) {
+        if (!data || !(data.items).length) {
+            return new Promise((resolve) => {
+                if (data && data.storageKey) {
+                    window.localStorage.setItem(data.storageKey, JSON.stringify([]));
+                }
+
+                resolve([]);
+            });
+        }
+
+        var processAiImage = (aiImage) => {
+            if (aiImage.src) {
+                return new Promise(function (resolve) {
+                    this.uploadImage({ src: aiImage.src, name: aiImage.uid + '.png' }, false)
+                        .done(function (resp) {debugger;
+                            if (resp.success === true) {
+                                aiImage.path = this.getImageFullPath(resp.uploaded_filename, this.config.resultImagesBaseUrl);
+                                delete aiImage.src;
+
+                                resolve(aiImage);
+                            } else {
+                                resolve(null);
+                            }
+                        })
+                        .fail(function (err) {
+                            console.error('Error while saving AI Image', err)
+                            resolve(null);
+                        });
+                }.bind(this));
+            } else {
+                return aiImage;
+            }
+        };
+
+        var creationPromises = (data.items || []).map((creation) => {
+            var imagePromises = (creation.images || []).map((image) => {
+                return processAiImage(image);
+            });
+
+            return Promise.all(imagePromises).then(function (imagesRes) {
+                // update creation images which were uploaded
+                creation.images = imagesRes.filter(function (aiImage) {
+                    return aiImage !== null;
+                });
+                return creation.images.length ? creation : null;
+            });
+        });
+
+        return Promise.all(creationPromises).then(function (res) {
+            // update creations which were uploaded
+            var resultCreations = res.filter(function (creation) {
+                return creation !== null;
+            });
+            // update local storage
+            window.localStorage.setItem(data.storageKey, JSON.stringify(resultCreations));
+
+            return resultCreations;
+        });
+    }
+
+    /**
+     * Export tool result on Complete
+     * @param {Object} data
+     * @param {Function} toolCallback
+     */
+    exportResult (data, toolCallback) {
+        var dataArr = data.productData,
+            aiCreations = data.aiCreations;
+
         this._processResultData(dataArr)
             .then((resDataArr) => {
-                if (resDataArr.length) {
-                    this.buildExportResult(resDataArr);
-                    jQuery(document).trigger(this.config.completeEventName, [ this.savedData, this ]);
-                } else {
-                    this.clearItem();
-                }
-                toolCallback();
-                this.close(true);
+                this._processAiCreations(aiCreations)
+                    .then(() => {
+                        if (resDataArr.length) {
+                            this.buildExportResult(resDataArr);
+                            jQuery(document).trigger(this.config.completeEventName, [ this.savedData, this ]);
+                        } else {
+                            this.clearItem();
+                        }
+                        toolCallback();
+                        this.close(true);
+                    });
             });
     }
 

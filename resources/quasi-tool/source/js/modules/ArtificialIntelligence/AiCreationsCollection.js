@@ -121,9 +121,9 @@ export class AiCreationsCollection extends Collection {
             }
         });
 
-        return items.length ? {
+        return {
             storageKey: this.storageKey,
             items: items
-        } : null;
+        };
     }
 }
