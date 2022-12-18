@@ -64,7 +64,7 @@ export const QuasiData = {
                     height: 4978 / (5526 / 500)
                 },
                 ZOOM: {
-                    min: 0.8,
+                    min: 0.6,
                     max: 6
                 }
             },
@@ -78,7 +78,7 @@ export const QuasiData = {
                     height: 4978 / (5526 / 500)
                 },
                 ZOOM: {
-                    min: 0.8,
+                    min: 0.6,
                     max: 6
                 }
             },
@@ -120,7 +120,7 @@ export const QuasiData = {
                     height: 4803 / (3982 / 500)
                 },
                 ZOOM: {
-                    min: 0.8,
+                    min: 0.5,
                     max: 6
                 }
             },
@@ -134,8 +134,8 @@ export const QuasiData = {
                     height: 4803 / (3982 / 500)
                 },
                 ZOOM: {
-                    min: 0.8,
-                    max: 6
+                    min: 0.5,
+                    max: 4
                 }
             },
             'HOODIE-FULL': {
@@ -176,8 +176,8 @@ export const QuasiData = {
                     height: 4978 / (6150 / 500)
                 },
                 ZOOM: {
-                    min: 0.8,
-                    max: 6
+                    min: 0.5,
+                    max: 4
                 }
             },
             'LONG-SLEEVE-BACK': {
@@ -190,7 +190,7 @@ export const QuasiData = {
                     height: 4978 / (6150 / 500)
                 },
                 ZOOM: {
-                    min: 0.8,
+                    min: 0.5,
                     max: 6
                 }
             },
@@ -204,7 +204,7 @@ export const QuasiData = {
                     height: 4978 / (6150 / 500)
                 },
                 ZOOM: {
-                    min: 0.6,
+                    min: 0.5,
                     max: 6
                 }
             },
@@ -218,7 +218,7 @@ export const QuasiData = {
                     height: 4978 / (6150 / 500)
                 },
                 ZOOM: {
-                    min: 0.6,
+                    min: 0.5,
                     max: 6
                 }
             },
