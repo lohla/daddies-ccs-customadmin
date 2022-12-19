@@ -120,7 +120,7 @@ export const QuasiData = {
                     height: 4803 / (3982 / 500)
                 },
                 ZOOM: {
-                    min: 0.5,
+                    min: 0.4,
                     max: 6
                 }
             },
@@ -134,7 +134,7 @@ export const QuasiData = {
                     height: 4803 / (3982 / 500)
                 },
                 ZOOM: {
-                    min: 0.5,
+                    min: 0.4,
                     max: 4
                 }
             },
@@ -148,7 +148,7 @@ export const QuasiData = {
                     height: 4803 / (3982 / 500)
                 },
                 ZOOM: {
-                    min: 0.5,
+                    min: 0.4,
                     max: 4
                 }
             },
@@ -162,7 +162,7 @@ export const QuasiData = {
                     height: 4803 / (3982 / 500)
                 },
                 ZOOM: {
-                    min: 0.5,
+                    min: 0.4,
                     max: 4
                 }
             },
@@ -176,7 +176,7 @@ export const QuasiData = {
                     height: 4978 / (6150 / 500)
                 },
                 ZOOM: {
-                    min: 0.5,
+                    min: 0.4,
                     max: 4
                 }
             },
@@ -190,7 +190,7 @@ export const QuasiData = {
                     height: 4978 / (6150 / 500)
                 },
                 ZOOM: {
-                    min: 0.5,
+                    min: 0.4,
                     max: 6
                 }
             },
@@ -204,7 +204,7 @@ export const QuasiData = {
                     height: 4978 / (6150 / 500)
                 },
                 ZOOM: {
-                    min: 0.5,
+                    min: 0.4,
                     max: 6
                 }
             },
@@ -218,7 +218,7 @@ export const QuasiData = {
                     height: 4978 / (6150 / 500)
                 },
                 ZOOM: {
-                    min: 0.5,
+                    min: 0.4,
                     max: 6
                 }
             },
