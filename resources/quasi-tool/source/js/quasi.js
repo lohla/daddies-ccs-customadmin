@@ -115,6 +115,10 @@ export class Main extends MainApp {
         if (app.config.tools.itemsLibrary && app.config.tools.itemsLibrary.navigateAfterInit) {
             app.router.navigate(app.router.ROUTE_PATH.ADD_ITEMS);
         }
+        if (app.config.tools.aiImage && app.config.tools.aiImage.navigateAfterInit
+            && app.aiCollection && !app.aiCollection.isLimitExceeded()) {
+            app.router.navigate(app.router.ROUTE_PATH.AI_GENERATOR, { silent: false }, { infoRequired: true });
+        }
         return this;
     }
 

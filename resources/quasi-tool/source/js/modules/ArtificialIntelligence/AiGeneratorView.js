@@ -19,6 +19,7 @@ export class AiGeneratorView extends View {
         };
 
         this.mobile = !!options.mobile;
+        this.infoRequired = options.infoRequired;
         this.promptScreen = false;
         this.infoPopup = null;
         this.hiddenClass = 'hiddenCustomizationTool';
@@ -53,7 +54,7 @@ export class AiGeneratorView extends View {
             this.promptWrap = this.el.querySelector('.aiGeneratorPrompt');
             this.textInput = this.promptWrap.querySelector('.textAreaInput');
 
-            if (data.skipInfo) {
+            if (data.skipInfo && !this.infoRequired) {
                 this.showPromptScreen();
             } else {
                 this.showInfoScreen();

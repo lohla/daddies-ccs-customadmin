@@ -303,7 +303,7 @@ export default class QuasiUiResolver extends UiResolver {
      * @param {Boolean} mobile
      * @param {Object|null} model
      * */
-    aiGenerator (mobile, model) {
+    aiGenerator (mobile, options) {
         if (!app.config.tools.aiImage) {
             this.router.navigateHome();
             return;
@@ -318,7 +318,7 @@ export default class QuasiUiResolver extends UiResolver {
         window.Promise.all(promises).then((loader) => {
             const view = new loader[0].AiGeneratorView({
                 mobile: mobile,
-                model: model
+                infoRequired: !!((options || {}).infoRequired),
             });
             DomHelper.cleanAppend(this.toolsWrapper, view.el);
         }, console.warn.bind(console));
