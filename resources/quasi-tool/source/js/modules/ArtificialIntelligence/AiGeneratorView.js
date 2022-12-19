@@ -126,8 +126,14 @@ export class AiGeneratorView extends View {
      */
     focusTextarea () {
         setTimeout(() => {
-            this.textInput.focus();
-            this.textInput.setSelectionRange(this.textInput.value.length, this.textInput.value.length);
+            if (this.mobile) {
+                this.textInput.setAttribute('autofocus', 'autofocus');
+                this.textInput.click();
+                this.textInput.focus();
+            } else {
+                this.textInput.focus();
+                this.textInput.setSelectionRange(this.textInput.value.length, this.textInput.value.length);
+            }
         }, 0);
     }
 
