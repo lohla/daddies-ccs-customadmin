@@ -870,21 +870,32 @@
             .aiImagesList {
                 .bct_tile {
                     flex-basis: 25%;
-                    min-width: calc(25% - 0.5em);
+                    min-width: auto;
+                    max-width: calc(25% - 0.5em);
                     border: none;
 
                     .items_ai_image {
+                        display: flex;
+                        align-items: center;
+                        justify-content: stretch;
                         padding: 0;
-                        border: 1px solid $silver-gray;
-                        border-radius: 0.5em;
+                        overflow: hidden;
 
                         img {
+                            width: 100%;
+                            max-height: none;
+                            border: 1px solid $silver-gray;
                             border-radius: 0.5em;
+                            object-fit: initial;
                         }
 
                         &.selected {
-                            border-color: $steel-gray;
-                            padding: 1px;
+                            border: 1px solid $steel-gray;
+                            border-radius: 0.5em;
+
+                            img {
+                                border-color: $white;
+                            }
                         }
                     }
                 }
