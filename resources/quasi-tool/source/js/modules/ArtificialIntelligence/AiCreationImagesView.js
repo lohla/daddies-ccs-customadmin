@@ -125,7 +125,7 @@ export class AiCreationImagesView extends ItemsLibraryView {
                     content: target.innerHTML,
                     buttons: [{
                         title: 'Place Image on Artboard',
-                        cssClass: 'bct_button bct_secondary',
+                        cssClass: 'bct_button btn_white',
                         callback: () => {
                             if (this.selected) {
                                 this.addItemToArtboard(this.selected, null, null);

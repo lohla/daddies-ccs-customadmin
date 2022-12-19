@@ -253,23 +253,29 @@
                 height: 100%;
                 max-height: 100%;
                 margin: 0;
+                padding: 2em;
                 border-radius: 0;
 
                 .bct_popup_content {
+                    flex-grow: 0;
+                    padding: 0;
+
                     img {
                         display: block;
+                        width: auto;
                         max-width: 100%;
-                        padding: 0 0.5em;
+                        max-height: 100%;
+                        margin: 0 auto;
                     }
                 }
 
                 .bct_popup_actions {
                     flex-direction: column;
                     padding: 0;
-                    margin: 0;
+                    margin: 2em 0 0 0;
 
                     .bct_button {
-                        margin: 0 0.5em 1em 0.5em;
+                        margin: 1em 0.5em 0 0.5em;
 
                         &:not([class*="btn_link"]) {
                             padding-left: 1.75em;

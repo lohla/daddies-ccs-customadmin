@@ -870,7 +870,7 @@
             .aiImagesList {
                 .bct_tile {
                     flex-basis: 25%;
-                    min-width: 6.5em;
+                    min-width: calc(25% - 0.5em);
                     border: none;
 
                     .items_ai_image {
