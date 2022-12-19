@@ -23,8 +23,10 @@ class Product extends Model
         'special_collab' => 'array',
         'change_image' => 'array',
         'edit_text' => 'array',
+        'ai_image' => 'array',
         'custom_top' => 'array',
-        'patches_library_tool' => 'array',
+        'custom_top_ai_image' => 'array',
+        'patches_library_tool' => 'array'
     ];
 
     public function getToolOptions(): array
@@ -50,11 +52,11 @@ class Product extends Model
             'backgroundSelector' => $this->enable_background ? ['type' => 'simple', 'label' => null] : false,
             'addImage' => (bool)$this->enable_add_image,
             'addText' => (bool)$this->enable_add_text,
-            'aiImage' => (bool)$this->enable_ai_image,
             'itemsLibrary' => $this->getToolConfig($this->image_library),
             'collabConfig' => $this->getToolConfig($this->special_collab),
             'customImageChange' => $this->getChangeImageConfig(),
             'customText' => $this->getEditTextConfig(),
+            'aiImage' => $this->getAiImageConfig($this->ai_image),
         ];
         $cbn = $this->getColorByNumberConfig();
 
@@ -337,7 +339,6 @@ class Product extends Model
         $options['tools'] = [
             'addImage' => (bool)$this->custom_add_image,
             'addText' => (bool)$this->custom_add_text,
-            'aiImage' => (bool)$this->custom_ai_image,
             'itemsLibrary' => $this->isCustomTopToolEnabled() ? $this->getToolConfig($this->custom_top) : false,
             'artistSeries' => false,
             'artboardDirection' => false,
@@ -346,6 +347,7 @@ class Product extends Model
             'collabConfig' => false,
             'customImageChange' => false,
             'customText' => false,
+            'aiImage' => $this->getAiImageConfig($this->custom_top_ai_image),
         ];
 
         return $options;
@@ -537,6 +539,13 @@ class Product extends Model
         }
 
         return false;
+    }
+
+    protected function getAiImageConfig($value)
+    {
+        return isset($value) && isset($value['enabled']) && (bool)($value['enabled'] ?? false) ?
+            ['navigateAfterInit' => (bool)($value['open'] ?? false)] :
+            null;
     }
 
     protected function setCustomBackgroundConfig(array &$options) {

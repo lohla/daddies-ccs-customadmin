@@ -20,18 +20,18 @@ class ProductConfigPage extends adminQuasiTool {
             exportWithBg: $('#quasi_export_with_background', form),
             addImageTool: $('#quasi_enable_add_image', form),
             addTextTool: $('#quasi_enable_add_text', form),
-            aiImageTool: $('#quasi_enable_ai_image', form),
             cbnTool: $('#quasi_color_by_number', form),
             imageLibTool: $('#quasi_image_library', form),
             collabTool: $('#quasi_special_collab', form),
             changeTextTool: $('#quasi_change_text', form),
             changeImageTool: $('#quasi_change_image', form),
+            aiImageTool: $('#quasi_ai_image', form),
 
             topEnabled: $('#quasi_custom_top_enabled', form),
             topAddImageTool: $('#quasi_top_add_image', form),
             topAddTextTool: $('#quasi_top_add_text', form),
-            topAiImageTool: $('#quasi_top_ai_image', form),
             topImageLibTool: $('#quasi_top_image_library', form),
+            topAiImageTool: $('#custom_top_ai_image', form),
 
             patchesEnabled: $('#patches_enabled', form),
             patchesCanvasType: $('#patches_canvas_type', form),
@@ -49,7 +49,9 @@ class ProductConfigPage extends adminQuasiTool {
         this.initChangeText(this.toolsConfig.changeText);
         this.initChangeImage(this.toolsConfig.changeImage);
         this.initSimpleToolWithConfig(this.formFields.imageLibTool);
+        this.initSimpleToolWithConfig(this.formFields.aiImageTool);
         this.initSimpleToolWithConfig(this.formFields.topImageLibTool);
+        this.initSimpleToolWithConfig(this.formFields.topAiImageTool);
         this.initSimpleToolWithConfig(this.formFields.patchesLibTool);
     }
 
@@ -140,9 +142,9 @@ class ProductConfigPage extends adminQuasiTool {
             const enabled = this.formFields.topEnabled.val();
             this.formFields.topAddImageTool.val(enabled);
             this.formFields.topAddTextTool.val(enabled);
-            this.formFields.topAiImageTool.val(enabled);
             if (!enabled || enabled !== '1') {
                 this.formFields.topImageLibTool.val("").trigger('change');
+                this.formFields.topAiImageTool.val("").trigger('change');
             }
         });
 

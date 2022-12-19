@@ -138,19 +138,6 @@
                             </select>
                             <div class="invalid-feedback" role="alert">{{ $errors->first('enable_add_text') }}</div>
                         </div>
-                        <div class="form-group col-12 col-md-6">
-                            <label class="form-control-label h6 mb-1" for="quasi_enable_ai_image">{{ __('DALL·E AI Image Tool') }}</label>
-                            <select name="enable_ai_image" id="quasi_enable_ai_image"
-                                    class="custom-select{{ $errors->has('enable_ai_image') ? ' is-invalid' : '' }}">
-                                <option value="1" @if (old('enable_ai_image', $product->enable_ai_image ?? false)) selected @endif>
-                                    {{ __('Enabled') }}
-                                </option>
-                                <option value="0" @if (!old('enable_ai_image', $product->enable_ai_image ?? false)) selected @endif>
-                                    {{ __('Disabled') }}
-                                </option>
-                            </select>
-                            <div class="invalid-feedback" role="alert">{{ $errors->first('enable_ai_image') }}</div>
-                        </div>
                     </div>
                     <div class="form-group">
                         <label class="form-control-label h6 mb-1" for="quasi_color_by_number">{{ __('Color by Number Tool') }}</label>
@@ -351,6 +338,29 @@
 
                         <div class="invalid-feedback" role="alert">{{ $errors->first('change_image') }}</div>
                     </div>
+                    <div class="form-group">
+                        <label class="form-control-label h6 mb-1" for="quasi_ai_image">{{ __('DALL·E AI Image Tool') }}</label>
+                        <select name="ai_image[enabled]" id="quasi_ai_image"
+                                class="custom-select{{ $errors->has('ai_image') ? ' is-invalid' : '' }}">
+                            <option value="1" @if (old('ai_image[enabled]', $product->ai_image['enabled'] ?? false)) selected @endif>
+                                {{ __('Enabled') }}
+                            </option>
+                            <option value="" @if (!old('ai_image[enabled]', $product->ai_image['enabled'] ?? false)) selected @endif>
+                                {{ __('Disabled') }}
+                            </option>
+                        </select>
+
+                        <div class="quasi-tool-config d-flex flex-wrap justify-content-between align-items-end visually-hidden">
+                            <div class="custom-control custom-checkbox mt-1">
+                                <input type="checkbox" name="ai_image[open]" id="ai_image_open"
+                                       class="custom-control-input"
+                                       value="1" @if (old('ai_image[open]', $product->ai_image['open'] ?? false )) checked="checked" @endif />
+                                <label class="custom-control-label" for="ai_image_open">{{ __('Open by Default') }}</label>
+                            </div>
+                        </div>
+
+                        <div class="invalid-feedback" role="alert">{{ $errors->first('ai_image') }}</div>
+                    </div>
 
                     <div class="form-row mt-3 justify-content-center">
                         <a href="#" class="show-preview-btn btn btn-outline-dark w-50" type="button" data-tool-type="main">
@@ -407,19 +417,6 @@
                             </select>
                             <div class="invalid-feedback" role="alert">{{ $errors->first('custom_add_text') }}</div>
                         </div>
-                        <div class="form-group col-12 col-md-6">
-                            <label class="form-control-label h6 mb-1" for="quasi_top_ai_image">{{ __('DALL·E AI Image Tool') }}</label>
-                            <select name="custom_ai_image" id="quasi_top_ai_image"
-                                    class="custom-select{{ $errors->has('custom_ai_image') ? ' is-invalid' : '' }}">
-                                <option value="1" @if (old('custom_ai_image', $product->custom_ai_image ?? false)) selected @endif>
-                                    {{ __('Enabled') }}
-                                </option>
-                                <option value="0" @if (!old('custom_ai_image', $product->custom_ai_image ?? false)) selected @endif>
-                                    {{ __('Disabled') }}
-                                </option>
-                            </select>
-                            <div class="invalid-feedback" role="alert">{{ $errors->first('custom_ai_image') }}</div>
-                        </div>
                     </div>
                     <div class="form-group">
                         <label class="form-control-label h6 mb-1" for="quasi_top_image_library">{{ __('Image Library Tool') }}</label>
@@ -443,6 +440,29 @@
                         </div>
 
                         <div class="invalid-feedback" role="alert">{{ $errors->first('custom_top') }}</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-control-label h6 mb-1" for="custom_top_ai_image">{{ __('DALL·E AI Image Tool') }}</label>
+                        <select name="custom_top_ai_image[enabled]" id="custom_top_ai_image"
+                                class="custom-select{{ $errors->has('custom_top_ai_image') ? ' is-invalid' : '' }}">
+                            <option value="1" @if (old('custom_top_ai_image[enabled]', $product->custom_top_ai_image['enabled'] ?? false)) selected @endif>
+                                {{ __('Enabled') }}
+                            </option>
+                            <option value="" @if (!old('custom_top_ai_image[enabled]', $product->custom_top_ai_image['enabled'] ?? false)) selected @endif>
+                                {{ __('Disabled') }}
+                            </option>
+                        </select>
+
+                        <div class="quasi-tool-config d-flex flex-wrap justify-content-between align-items-end visually-hidden">
+                            <div class="custom-control custom-checkbox mt-1">
+                                <input type="checkbox" name="custom_top_ai_image[open]" id="custom_top_ai_image_open"
+                                       class="custom-control-input"
+                                       value="1" @if (old('custom_top_ai_image[open]', $product->custom_top_ai_image['open'] ?? false )) checked="checked" @endif />
+                                <label class="custom-control-label" for="custom_top_ai_image_open">{{ __('Open by Default') }}</label>
+                            </div>
+                        </div>
+
+                        <div class="invalid-feedback" role="alert">{{ $errors->first('custom_top_ai_image') }}</div>
                     </div>
 
                     <div class="form-row mt-3 justify-content-center">

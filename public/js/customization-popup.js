@@ -37,7 +37,7 @@ class CustomizationToolPopup {
                     },
                     addImage: true,
                     addText: true,
-                    aiImage: false,
+                    aiImage: null,
                     colorByNumber: false,	// object with available colors, patterns, image
                     colorByArea: false,		// object with available colors, patterns, image
                     itemsLibrary: false,	// object with library images
