@@ -7,7 +7,7 @@ export class AiCreationsCollection extends Collection {
         this.models = models || [];
         this.storageKey = options.storageKey || '__ccs_ai_creations';
         this.expiration = 1*24*60*60*1000;   // 1 day
-        this.limit = options.limit || 3;
+        this.limit = options.limit || 10;
 
         this.current = null;
 
