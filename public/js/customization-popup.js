@@ -304,14 +304,23 @@ class CustomizationToolPopup {
     initCustomizationTool () {
         this.setConfigJsonModel(this.savedData);
 
+        // Do not initialise 'Customization Tool' instance unless popup is inserted into DOM
+        // Use case - `initCustomizationTool` is called manually
+        if (!this.popup.content.get(0).closest('body'))
+            return;
+
         var toolOpts = {
-            el: this.popup.content[0],
+            el: this.popup.content.get(0),
             config: this.config.toolOptions,
             exportResult: this.exportResult.bind(this),
             closeTool: this.close.bind(this)
         };
         this.setCustomBackgroundConfig(toolOpts);
 
+        if (this.toolInstance) {
+            this.toolInstance.destroy();
+            this.toolInstance = null;
+        }
         this.toolInstance = new this.toolInstanceClass.Main(toolOpts);
     }
 
