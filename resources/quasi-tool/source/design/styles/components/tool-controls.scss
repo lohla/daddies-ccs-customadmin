@@ -335,6 +335,9 @@
     .aiGeneratorInfo {
         .ai_generator_icon {
             @include ai-tool-icon();
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
             margin-bottom: 1em;
 
             &:before {
@@ -342,6 +345,17 @@
                 display: block;
                 width: 4.75em;
                 height: 1em;
+            }
+
+            &:after {
+                content: 'BETA';
+                display: block;
+                padding: 0.1em 0.4em;
+                background: $green-mid;
+                border-radius: 0.2em;
+                font-size: 0.9em;
+                color: $white;
+                line-height: 1em;
             }
         }
 

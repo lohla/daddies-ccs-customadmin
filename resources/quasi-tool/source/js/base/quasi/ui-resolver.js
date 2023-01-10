@@ -309,7 +309,7 @@ export default class QuasiUiResolver extends UiResolver {
             return;
         }
 
-        app.sidebarHeaderView.title = 'Enter a Detailed Description';
+        app.sidebarHeaderView.title = 'Enter Description';
         app.itemsCollection.removeTransformers();
         const promises = [
             import('/{{%VERSION%}}/js/modules/ArtificialIntelligence/AiGeneratorView.js')

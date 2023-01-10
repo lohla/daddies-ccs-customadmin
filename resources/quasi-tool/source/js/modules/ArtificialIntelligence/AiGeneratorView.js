@@ -98,7 +98,7 @@ export class AiGeneratorView extends View {
      * Show AI Generator text description
      */
     showPromptScreen () {
-        app.sidebarHeaderView.title = 'Enter a Detailed Description';
+        app.sidebarHeaderView.title = 'Enter Description';
         this.infoWrap.classList.add(this.hiddenClass);
         this.promptWrap.classList.remove(this.hiddenClass);
         this.promptScreen = true;
