@@ -132,7 +132,8 @@ class ChangeTextPage extends adminQuasiTool {
         };
         return config;
     }
-    _exportChangeTextData(dataArr, toolCallback) {
+    _exportChangeTextData(data, toolCallback) {
+        const dataArr = (data || {}).productData;
         let model = dataArr[0].model.items.find((i) => {
             return i.type === this.quasiTool.BaseEnums.TOOL_TYPE.CUSTOM_TEXT
         });

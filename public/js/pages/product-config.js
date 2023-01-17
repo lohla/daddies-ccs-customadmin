@@ -665,7 +665,8 @@ var ProductConfigPage = /*#__PURE__*/function (_adminQuasiTool) {
     }
   }, {
     key: "_exportColorByNumber",
-    value: function _exportColorByNumber(obj, dataArr, toolCallback) {
+    value: function _exportColorByNumber(obj, data, toolCallback) {
+      var dataArr = (data || {}).productData;
       var model = (dataArr || [])[0].model.items[0];
       var size = {
         width: model.size.width * model.scale.x,
@@ -769,7 +770,8 @@ var ProductConfigPage = /*#__PURE__*/function (_adminQuasiTool) {
     }
   }, {
     key: "_exportChangeText",
-    value: function _exportChangeText(obj, dataArr, toolCallback) {
+    value: function _exportChangeText(obj, data, toolCallback) {
+      var dataArr = (data || {}).productData;
       var model = dataArr[0].model.items[0];
       obj.fields.offsetX.val(parseInt(model.position.x));
       obj.fields.offsetY.val(parseInt(model.position.y));
@@ -894,7 +896,8 @@ var ProductConfigPage = /*#__PURE__*/function (_adminQuasiTool) {
     }
   }, {
     key: "_exportChangeImage",
-    value: function _exportChangeImage(obj, dataArr, toolCallback) {
+    value: function _exportChangeImage(obj, data, toolCallback) {
+      var dataArr = (data || {}).productData;
       var items = dataArr[0].model.items || [];
 
       for (var i = 0; i < items.length; i++) {

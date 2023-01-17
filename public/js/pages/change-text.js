@@ -689,9 +689,10 @@ var ChangeTextPage = /*#__PURE__*/function (_adminQuasiTool) {
     }
   }, {
     key: "_exportChangeTextData",
-    value: function _exportChangeTextData(dataArr, toolCallback) {
+    value: function _exportChangeTextData(data, toolCallback) {
       var _this3 = this;
 
+      var dataArr = (data || {}).productData;
       var model = dataArr[0].model.items.find(function (i) {
         return i.type === _this3.quasiTool.BaseEnums.TOOL_TYPE.CUSTOM_TEXT;
       });

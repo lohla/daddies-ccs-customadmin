@@ -403,7 +403,8 @@ class ProductConfigPage extends adminQuasiTool {
         obj.preview.imgInp.val('');
         obj.preview.showCheckbox.attr('checked', null).trigger('change');
     }
-    _exportColorByNumber (obj, dataArr, toolCallback) {
+    _exportColorByNumber (obj, data, toolCallback) {
+        const dataArr = (data || {}).productData;
         const model = (dataArr || [])[0].model.items[0];
         const size = {
             width: model.size.width * model.scale.x,
@@ -494,7 +495,8 @@ class ProductConfigPage extends adminQuasiTool {
         obj.fields.offsetY.val('');
         obj.fields.scale.val('');
     }
-    _exportChangeText (obj, dataArr, toolCallback) {
+    _exportChangeText (obj, data, toolCallback) {
+        const dataArr = (data || {}).productData;
         const model = dataArr[0].model.items[0];
 
         obj.fields.offsetX.val(parseInt(model.position.x));
@@ -600,7 +602,8 @@ class ProductConfigPage extends adminQuasiTool {
         obj.fields.imageSizeW.val('');
         obj.fields.imageSizeH.val('');
     }
-    _exportChangeImage (obj, dataArr, toolCallback) {
+    _exportChangeImage (obj, data, toolCallback) {
+        const dataArr = (data || {}).productData;
         const items = dataArr[0].model.items || [];
         for (let i = 0; i < items.length; i++) {
             const model = dataArr[0].model.items[i];
