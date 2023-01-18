@@ -512,28 +512,11 @@
 
         // Faq & Guideline
         .faqPopup.bct_popup_wrap {
-            top: unset;
-            left: 0;
-            bottom: 0;
-            transform: none;
-            width: 100%;
-            max-width: 100%;
+            @include info-popup-slideBottom();
             max-height: 78%;
             background: $white;
-            border-radius: 0;
             color: $steel-gray;
             text-align: left;
-            @include animation-slideBottom;
-
-            &:before {
-                content: '';
-                display: block;
-                height: 1.55em;
-                background: $pearl-gray;
-                border: 0.7em solid $steel-gray;
-                border-width: 0.7em 45vw;
-                box-sizing: border-box;
-            }
 
             .bct_popup_title {
                 padding: 1.2em 1.5em;
@@ -689,8 +672,6 @@
                     color: $white;
                 }
             }
-
-
         }
 
         // Faq

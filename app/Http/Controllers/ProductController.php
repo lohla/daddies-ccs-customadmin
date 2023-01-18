@@ -12,6 +12,13 @@ use Psr\Log\LoggerInterface;
 
 class ProductController extends Controller
 {
+    /**
+     * Retrieve JSON-config for customization tool
+     * @param LoggerInterface $logger
+     * @param string $sku
+     * @param Request $request
+     * @return \Illuminate\Http\JsonResponse
+     */
     public function get(LoggerInterface $logger, string $sku, Request $request)
     {
         try {
@@ -21,9 +28,15 @@ class ProductController extends Controller
                 return response()->json('Product not found', 404);
             }
 
-            $config = $request->input('topGraphic') ?
-                ($product->isCustomTopToolEnabled() ? $product->getCustomTopToolOptions() : null) :
-                $product->getToolOptions();
+            $config = null;
+            if ($request->input('topGraphic')) {
+                $config = $product->isCustomTopToolEnabled() ? $product->getCustomTopToolOptions() : null;
+            } else if ($request->input('patches')) {
+                $config = $product->isPatchesToolEnabled() ? $product->getPatchesToolOptions() : null;
+            } else {
+                $config = $product->getToolOptions();
+            }
+
             return response()->json($config);
         } catch (\Throwable $e) {
             $logger->error($e);

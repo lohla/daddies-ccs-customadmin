@@ -62,6 +62,17 @@
             }
         }
 
+        &.btn_green {
+            background-color: $green-mid;
+            border: 1px solid $green-mid;
+            color: $white;
+
+            &:hover {
+                background-color: $green-muted;
+                border-color: $green-muted;
+            }
+        }
+
         &.btn_outline {
             background-color: $white;
             border: 1px solid $dim-gray;
@@ -79,6 +90,20 @@
 
             &:hover {
                 border-color: $white-alabaster;
+            }
+        }
+
+        &.btn_link_white {
+            padding: 0;
+            background-color: transparent;
+            border: none;
+            border-bottom: 1px solid $silver-gray;
+            border-radius: 0;
+            color: $white;
+            line-height: 1.2;
+
+            &:hover {
+                border-color: $white;
             }
         }
     }

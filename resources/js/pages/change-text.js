@@ -132,7 +132,8 @@ class ChangeTextPage extends adminQuasiTool {
         };
         return config;
     }
-    _exportChangeTextData(dataArr, toolCallback) {
+    _exportChangeTextData(data, toolCallback) {
+        const dataArr = (data || {}).productData;
         let model = dataArr[0].model.items.find((i) => {
             return i.type === this.quasiTool.BaseEnums.TOOL_TYPE.CUSTOM_TEXT
         });
@@ -164,8 +165,9 @@ class ChangeTextPage extends adminQuasiTool {
             this.formFields.imgSizeH.val(Math.round(imgModel.size.height * imgModel.scale.y));
         }
 
-        this.formFields.previewInp.val(dataArr[0].image.src);
-        $('.preview_image_container', this.form).html('<img src="' + dataArr[0].image.src + '" height="250" />');
+        const imgSrc = dataArr[0].images[0].src;
+        this.formFields.previewInp.val(imgSrc);
+        $('.preview_image_container', this.form).html('<img src="' + imgSrc + '" height="250" />');
 
         toolCallback();
         this.closeCustomizationPopup();

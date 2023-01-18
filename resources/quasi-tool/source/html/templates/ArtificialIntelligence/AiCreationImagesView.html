@@ -1,0 +1,23 @@
+<%if(!mobile){%>
+<div class="aiImagesDescription">
+    <input type="text" value="<%= description %>" readonly disabled />
+</div>
+<%}%>
+<div class="itemsLibrary">
+    <div class="aiImagesList itemsLibraryList bct_tool_tiles_list bct_tool_edit_view" data-columns="<%= columnsNum %>">
+        <%for(var i = 0; i < items.length; i++){%>
+        <div class="bct_tile" title="<%-items[i].title%>">
+            <div class="items_ai_image items_lib_image" data-uid="<%- items[i].uid %>">
+                <img src="<%= items[i].path || items[i].src %>" alt="<%- items[i].title %>" />
+            </div>
+        </div>
+        <%}%>
+    </div>
+</div>
+
+<div class="bct_tool_buttons">
+    <%if(canCreateNew){%>
+    <a href="/aiGenerator" class="bct_generate bct_button <%- mobile ? 'btn_outline' : 'bct_secondary' %>">New Description</a>
+    <%}%>
+    <a href="/" class="bct_done bct_button bct_primary">Done</a>
+</div>

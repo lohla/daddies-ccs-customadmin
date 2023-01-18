@@ -99,6 +99,6 @@ export class CustomTextView extends View {
         this.render();
     }
     back () {
-        app.router.navigate(app.router.ROUTE_PATH.MAIN);
+        app.main.navigateHome();
     }
 }

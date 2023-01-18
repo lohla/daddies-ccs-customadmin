@@ -1,0 +1,22 @@
+<% if(mobile) {%>
+<div class="PatchShapeOpts bct_tool_content bct_tool_tiles_list">
+    <div class="bct_tile shape-option" data-value="circle"><span class="shape-icon-circle"></span> Circle</div>
+    <div class="bct_tile shape-option" data-value="rectangle"><span class="shape-icon-rectangle"></span> Rectangle</div>
+    <div class="bct_tile shape-option" data-value="square"><span class="shape-icon-square"></span> Square</div>
+</div>
+<div class="bct_tool_buttons">
+    <div class="bct_done bct_button bct_primary">Done</div>
+</div>
+<% } else { %>
+<div class="bct_patchShape_tool bct_tool_item bct_dropdown_trigger">
+    <span>Patch Shape</span>
+</div>
+<div class="bct_dropdown_content">
+    <div class="bct_canvas_tool_title hidden-desktop"><strong>Patch Shape</strong></div>
+    <div class="PatchShapeOpts">
+        <div class="shape-option" data-value="circle"><span class="shape-icon-circle"></span> Circle</div>
+        <div class="shape-option" data-value="rectangle"><span class="shape-icon-rectangle"></span> Rectangle</div>
+        <div class="shape-option" data-value="square"><span class="shape-icon-square"></span> Square</div>
+    </div>
+</div>
+<% } %>

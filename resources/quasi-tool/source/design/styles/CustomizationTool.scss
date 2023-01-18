@@ -76,6 +76,11 @@
                     z-index: 6;
                 }
 
+                &.bct_cruiser_front_img {
+                    background-image: url("../images/stage-cruiser-image.png");
+                    z-index: 6;
+                }
+
                 &.bct_griptape_front_img {
                     background-image: url("../images/stage-board-image.png");
                     background-size: 90% 97%;
@@ -127,6 +132,7 @@
             }
         }
 
+        // Tabs
         .bct_artboard_tabs_wrapper {
             position: fixed;
             padding: 0;
@@ -203,6 +209,30 @@
         &.bct_main_with_tabs {
             .bct_artboard_tabs_wrapper {
                 visibility: visible;
+            }
+        }
+
+        // Other styles
+        &.bct_main_controls_hidden {
+            ~ .bct_clearButton,
+            ~ .bct_main_canvas_tools {
+                display: none;
+            }
+        }
+
+        .bct_canvas_description {
+            display: none;
+            text-align: center;
+            font-weight: 500;
+        }
+        &.bct_main_with_desc {
+            .bct_canvas_description {
+                display: block;
+                position: absolute;
+                top: 1em;
+                left: 0;
+                right: 0;
+                margin: 0;
             }
         }
     }

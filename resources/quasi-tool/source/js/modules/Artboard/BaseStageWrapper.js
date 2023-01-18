@@ -11,13 +11,15 @@ export class BaseStageWrapper extends Abstract {
         this.size = options.size;
         this.defaultFillColor = options.defaultFillColor || '#FFFFFF';
         this.fillColor = options.fillColor || this.defaultFillColor;
+        this.placements = [];
+
         this.stage = this.initStage(this.size);
         this.layer = this.initLayer();
         this.stage.add(this.layer);
         this.background = this.getBackgroundShape();
         this.backgroundImageFunc = this.getBackgroundImageFunc();
         this.setBackground();
-        
+
         return this;
     }
     initStage (size) {
@@ -66,5 +68,12 @@ export class BaseStageWrapper extends Abstract {
     clear () {
         this.layer.destroyChildren();
         this.layer.batchDraw();
+    }
+
+    destroy() {
+        this.stage.destroy();
+        this.layer.destroy();
+
+        super.destroy();
     }
 }

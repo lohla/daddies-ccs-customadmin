@@ -19,7 +19,8 @@
             <a href="{{ route('products') }}">&laquo; Back</a>
         </div>
         <div class="card-body form-row">
-            <div class="form-group col-12 col-lg-6 mb-4">
+            <!-- Product SKU -->
+            <div class="form-group col-12 col-lg-8 mb-4">
                 <label class="form-control-label h6" for="input-sku">{{ __('Product SKU') }}<aterix class="text-danger">*</aterix></label>
                 <input type="text" name="sku" id="input-sku"
                        class="form-control {{ $errors->has('sku') ? ' is-invalid' : '' }}"
@@ -28,8 +29,10 @@
                        required autofocus />
                 <div class="invalid-feedback" role="alert">{{ $errors->first('sku') }}</div>
             </div>
-            <div class="form-group col-12 col-lg-6 mb-0"></div>
-            <div class="form-group col-12 col-lg-6">
+            <div class="form-group col-12 col-lg-4 mb-0"></div>
+
+            <!-- Custom Tool -->
+            <div class="form-group col-12 col-lg-4">
                 <fieldset class="card bg-light h-100 p-3">
                     <legend class="fieldset-legend text-muted">{{ __('Customization Tools') }}</legend>
 
@@ -335,6 +338,29 @@
 
                         <div class="invalid-feedback" role="alert">{{ $errors->first('change_image') }}</div>
                     </div>
+                    <div class="form-group">
+                        <label class="form-control-label h6 mb-1" for="quasi_ai_image">{{ __('DALL·E AI Image Tool') }}</label>
+                        <select name="ai_image[enabled]" id="quasi_ai_image"
+                                class="custom-select{{ $errors->has('ai_image') ? ' is-invalid' : '' }}">
+                            <option value="1" @if (old('ai_image[enabled]', $product->ai_image['enabled'] ?? false)) selected @endif>
+                                {{ __('Enabled') }}
+                            </option>
+                            <option value="" @if (!old('ai_image[enabled]', $product->ai_image['enabled'] ?? false)) selected @endif>
+                                {{ __('Disabled') }}
+                            </option>
+                        </select>
+
+                        <div class="quasi-tool-config d-flex flex-wrap justify-content-between align-items-end visually-hidden">
+                            <div class="custom-control custom-checkbox mt-1">
+                                <input type="checkbox" name="ai_image[open]" id="ai_image_open"
+                                       class="custom-control-input"
+                                       value="1" @if (old('ai_image[open]', $product->ai_image['open'] ?? false )) checked="checked" @endif />
+                                <label class="custom-control-label" for="ai_image_open">{{ __('Open by Default') }}</label>
+                            </div>
+                        </div>
+
+                        <div class="invalid-feedback" role="alert">{{ $errors->first('ai_image') }}</div>
+                    </div>
 
                     <div class="form-row mt-3 justify-content-center">
                         <a href="#" class="show-preview-btn btn btn-outline-dark w-50" type="button" data-tool-type="main">
@@ -344,7 +370,9 @@
                     </div>
                 </fieldset>
             </div>
-            <div class="form-group col-12 col-lg-6">
+
+            <!-- Top Graphic -->
+            <div class="form-group col-12 col-lg-4">
                 <fieldset class="card bg-light h-100 p-3">
                     <legend class="fieldset-legend text-muted">{{ __('Custom Top Graphic') }}</legend>
 
@@ -413,12 +441,118 @@
 
                         <div class="invalid-feedback" role="alert">{{ $errors->first('custom_top') }}</div>
                     </div>
+                    <div class="form-group">
+                        <label class="form-control-label h6 mb-1" for="custom_top_ai_image">{{ __('DALL·E AI Image Tool') }}</label>
+                        <select name="custom_top_ai_image[enabled]" id="custom_top_ai_image"
+                                class="custom-select{{ $errors->has('custom_top_ai_image') ? ' is-invalid' : '' }}">
+                            <option value="1" @if (old('custom_top_ai_image[enabled]', $product->custom_top_ai_image['enabled'] ?? false)) selected @endif>
+                                {{ __('Enabled') }}
+                            </option>
+                            <option value="" @if (!old('custom_top_ai_image[enabled]', $product->custom_top_ai_image['enabled'] ?? false)) selected @endif>
+                                {{ __('Disabled') }}
+                            </option>
+                        </select>
+
+                        <div class="quasi-tool-config d-flex flex-wrap justify-content-between align-items-end visually-hidden">
+                            <div class="custom-control custom-checkbox mt-1">
+                                <input type="checkbox" name="custom_top_ai_image[open]" id="custom_top_ai_image_open"
+                                       class="custom-control-input"
+                                       value="1" @if (old('custom_top_ai_image[open]', $product->custom_top_ai_image['open'] ?? false )) checked="checked" @endif />
+                                <label class="custom-control-label" for="custom_top_ai_image_open">{{ __('Open by Default') }}</label>
+                            </div>
+                        </div>
+
+                        <div class="invalid-feedback" role="alert">{{ $errors->first('custom_top_ai_image') }}</div>
+                    </div>
 
                     <div class="form-row mt-3 justify-content-center">
                         <a href="#" class="show-preview-btn btn btn-outline-dark w-50" type="button" data-tool-type="top-graphic">
                             <span class="spinner-border spinner-border-sm mr-1 d-none" role="status" aria-hidden="true"></span>
                             {{ __('Preview') }}
                         </a>
+                    </div>
+                </fieldset>
+            </div>
+
+            <!-- Patches -->
+            <div class="form-group col-12 col-lg-4">
+                <fieldset class="card bg-light h-100 p-3">
+                    <legend class="fieldset-legend text-muted">{{ __('Custom Patches') }}</legend>
+
+                    <div class="form-group">
+                        <label class="form-control-label h6 mb-1" for="patches_enabled">{{ __('Enable Custom Patches') }}</label>
+                        <select name="patches_enabled" id="patches_enabled"
+                                class="custom-select{{ $errors->has('patches_enabled') ? ' is-invalid' : '' }}">
+                            <option value="1" @if (old('patches_enabled', $product->patches_enabled ?? false)) selected @endif>
+                                {{ __('Yes') }}
+                            </option>
+                            <option value="0" @if (!old('patches_enabled', $product->patches_enabled ?? false)) selected @endif>
+                                {{ __('No') }}
+                            </option>
+                        </select>
+                        <div class="invalid-feedback" role="alert">{{ $errors->first('patches_enabled') }}</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-control-label h6 mb-1" for="patches_canvas_type">{{ __('Canvas Type') }}</label>
+                        <select name="patches_canvas_type" id="patches_canvas_type"
+                                class="custom-select{{ $errors->has('patches_canvas_type') ? ' is-invalid' : '' }}">
+                            @foreach(\App\Product\PatchesCanvasType::getAllOptions() as $value => $label)
+                                <option value="{{ $value }}" @if ($value == ($product->patches_canvas_type ?? '')) selected @endif>
+                                    {{ $label }}
+                                </option>
+                            @endforeach
+                        </select>
+                        <div class="invalid-feedback" role="alert">{{ $errors->first('patches_canvas_type') }}</div>
+                    </div>
+                    <hr />
+                    <div class="form-group">
+                        <label class="form-control-label h6 mb-1" for="patches_enable_background">{{ __('Enable Background Tool') }}</label>
+                        <select name="patches_enable_background" id="patches_enable_background"
+                                class="custom-select{{ $errors->has('patches_enable_background') ? ' is-invalid' : '' }}">
+                            <option value="1" @if (old('patches_enable_background', $product->patches_enable_background ?? false)) selected @endif>
+                                {{ __('Yes') }}
+                            </option>
+                            <option value="0" @if (!old('patches_enable_background', $product->patches_enable_background ?? false)) selected @endif>
+                                {{ __('No') }}
+                            </option>
+                        </select>
+                        <div class="invalid-feedback" role="alert">{{ $errors->first('patches_enable_background') }}</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-control-label h6 mb-1" for="patches_custom_tool">{{ __('Custom Patch Tool') }}</label>
+                        <select name="patches_enable_custom_tool" id="patches_custom_tool"
+                                class="custom-select{{ $errors->has('patches_enable_custom_tool') ? ' is-invalid' : '' }}">
+                            <option value="1" @if (old('patches_enable_custom_tool', $product->patches_enable_custom_tool ?? false)) selected @endif>
+                                {{ __('Enabled') }}
+                            </option>
+                            <option value="0" @if (!old('patches_enable_custom_tool', $product->patches_enable_custom_tool ?? false)) selected @endif>
+                                {{ __('Disabled') }}
+                            </option>
+                        </select>
+                        <div class="invalid-feedback" role="alert">{{ $errors->first('patches_enable_custom_tool') }}</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-control-label h6 mb-1" for="patches_library_tool">{{ __('Premade Patches Tool') }}</label>
+                        <select name="patches_library_tool[type]" id="patches_library_tool"
+                                class="custom-select{{ $errors->has('patches_library_tool') ? ' is-invalid' : '' }}">
+                            <option value="" @if (!old('patches_library_tool[type]', $product->patches_library_tool['type'] ?? '')) selected @endif>{{ __('Disabled') }}</option>
+                            @foreach(\App\Quasi::where('type', \App\Quasi\PatchesLibrary::TYPE_CODE)->orderBy('title')->get() as $q)
+                                <option value="{{ $q->id }}" @if ($q->id == old('patches_library_tool[type]', $product->patches_library_tool['type'] ?? '')) selected @endif>
+                                    {{ $q->title }}
+                                </option>
+                            @endforeach
+                        </select>
+
+                        <div class="quasi-tool-config d-flex flex-wrap justify-content-between align-items-end visually-hidden">
+                            <div class="custom-control custom-checkbox mt-1">
+                                <input type="checkbox" name="patches_library_tool[open]" id="patches_library_tool_open"
+                                       class="custom-control-input"
+                                       value="1" @if (old('patches_library_tool[open]', $product->patches_library_tool['open'] ?? false )) checked="checked" @endif />
+                                <label class="custom-control-label" for="patches_library_tool_open">{{ __('Open by Default') }}</label>
+                            </div>
+                        </div>
+
+                        <div class="invalid-feedback" role="alert">{{ $errors->first('patches_library_tool') }}</div>
                     </div>
                 </fieldset>
             </div>

@@ -14,6 +14,7 @@ export class LayersCollectionView extends View {
 
         this.render().then(() => {
             //this.collection.on('add', this.addOne, this);
+            this.collection.on('items:rendered', this.render, this);
             this.collection.on('reset', this.render, this);
             this.collection.on('update', this.updateCount, this);
         });

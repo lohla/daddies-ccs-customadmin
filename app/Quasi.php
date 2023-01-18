@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Storage;
 class Quasi extends Model
 {
     const TYPE_CODE = null;
+    const TYPE_NAME = null;
 
     protected $table = 'quasi';
     protected $typeModel;
@@ -29,6 +30,16 @@ class Quasi extends Model
         }
 
         parent::__construct($attributes);
+    }
+
+    /**
+     * Returns human readable tool name
+     *
+     * @return mixed
+     */
+    public function getToolName()
+    {
+        return $this::TYPE_NAME;
     }
 
     /**

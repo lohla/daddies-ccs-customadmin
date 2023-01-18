@@ -10,7 +10,7 @@ export class CustomBackgroundSelectorView extends View {
     initialize(options) {
         this.importTemplate = template;
         this.templateName = 'CustomBackgroundSelectorView';
-        this.className = 'backgroundColorTool backgroundColorWrap hidden-mobile';
+        this.className = 'backgroundColorTool backgroundColorCustom backgroundColorWrap hidden-mobile';
         this.label = options.label || 'Background Color';
         this.itemsList = options.itemsList || [];
         this.defaultOptionId = options.defaultOptionId || null;
@@ -24,6 +24,8 @@ export class CustomBackgroundSelectorView extends View {
         this.events = {
             'click .bg-color-swatch': 'setActiveElement',
         };
+
+        app.artboard.on('background:cleared', this.onClear, this);
 
         this.dropdown = null;
         this.render();
@@ -116,10 +118,23 @@ export class CustomBackgroundSelectorView extends View {
     updateArtboard(colorInfo) {
         const {id, hex} = colorInfo;
 
-        app.artboard.setBackgroundColor({id, hex});
+        if (app.artboard.background.current !== hex) {
+            app.artboard.setBackgroundColor(hex);
+        }
+    }
+
+    onClear (color) {
+        const selectedOption = this.itemsList.find((item) => {
+            return item.hex === color;
+        });
+        this.selectedOptionId = selectedOption ? selectedOption.id : this.defaultOptionId;
+
+        this.resetActiveElement();
+        this.setDefaultItem(this.selectedOptionId);
     }
 
     remove () {
+        app.artboard.off('background:cleared', this.onClear);
         if (this.dropdown) {
             this.dropdown.destroy();
         }

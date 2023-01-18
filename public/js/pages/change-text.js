@@ -689,9 +689,10 @@ var ChangeTextPage = /*#__PURE__*/function (_adminQuasiTool) {
     }
   }, {
     key: "_exportChangeTextData",
-    value: function _exportChangeTextData(dataArr, toolCallback) {
+    value: function _exportChangeTextData(data, toolCallback) {
       var _this3 = this;
 
+      var dataArr = (data || {}).productData;
       var model = dataArr[0].model.items.find(function (i) {
         return i.type === _this3.quasiTool.BaseEnums.TOOL_TYPE.CUSTOM_TEXT;
       });
@@ -723,8 +724,9 @@ var ChangeTextPage = /*#__PURE__*/function (_adminQuasiTool) {
         this.formFields.imgSizeH.val(Math.round(imgModel.size.height * imgModel.scale.y));
       }
 
-      this.formFields.previewInp.val(dataArr[0].image.src);
-      $('.preview_image_container', this.form).html('<img src="' + dataArr[0].image.src + '" height="250" />');
+      var imgSrc = dataArr[0].images[0].src;
+      this.formFields.previewInp.val(imgSrc);
+      $('.preview_image_container', this.form).html('<img src="' + imgSrc + '" height="250" />');
       toolCallback();
       this.closeCustomizationPopup();
     }
@@ -748,7 +750,7 @@ var ChangeTextPage = /*#__PURE__*/function (_adminQuasiTool) {
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! c:\workspace\daddies-standalone\resources\js\pages\change-text.js */"./resources/js/pages/change-text.js");
+module.exports = __webpack_require__(/*! /Users/alexandrahoncharenko/work/daddies/www/resources/js/pages/change-text.js */"./resources/js/pages/change-text.js");
 
 
 /***/ })

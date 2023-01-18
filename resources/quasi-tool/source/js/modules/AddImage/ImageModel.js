@@ -22,6 +22,8 @@ export class ImageModel extends ItemModel {
             if (this.navigateAfterInit) {
                 this.editElement();
             }
+
+            return this;
         });
 
         return this;

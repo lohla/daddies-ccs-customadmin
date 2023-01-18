@@ -8,19 +8,22 @@ import { throttle } from 'underscore';
 
 export class ItemsLibraryView extends View {
     initialize (options) {
-        this.importTemplate = template;
-        this.className = 'itemsLibrary bct_tool_wrap';
+        this.importTemplate = options.importTemplate || template;
+        this.className = options.className || 'itemsLibrary bct_tool_wrap';
         this.items = options.items || [];
         this.maxItemSize = options.maxItemSize;
         this.sidebarConf = Object.assign({ columnsNum: 2, showInfo: false }, options.sidebarConf);
         this.mobile = options.mobile;
-        this.dragDropElements = {
+        this.dragDropConfig = Object.assign({
+            container: app.main.el,
             dropzone: app.artboard.frontImgElem,
-            container: app.main.el
-        };
+            draggableElement: 'img',
+            onDrop: (event, elem, dropzone, coords) => this.itemDropHandler(event, elem, dropzone, coords),
+            onClick: (event, elem) => this.addItemToArtboard(elem)
+        }, options.dragDropConfig);
 
         this.events = {
-            'click .bct_tile': 'itemClickHandler',
+            'click .items_lib_image': 'itemClickHandler',
             'click .bct_done': 'done'
         };
 
@@ -39,43 +42,37 @@ export class ItemsLibraryView extends View {
         };
         this.template(this.constructor.name, model, false).then((html) => {
             this.appendNodesToThisEl(this.parseHtmlString(html));
-            app.sidebarHeaderView.title = this.sidebarConf.title || 'Drag & Drop Tool';
-
-            this.bindDragEvents();
-
-            if (!this.mobile) {
-                this.el.querySelector('.itemsLibraryList').addEventListener('scroll', throttle(() => {
-                    this.onScroll();
-                }, 20, {leading: false}));
-                this.onScroll();
-            }
+            this.afterRender();
         }, console.error.bind(console));
+    }
+
+    afterRender () {
+        app.sidebarHeaderView.title = this.sidebarConf.title || 'Drag & Drop Tool';
+
+        this.bindDragEvents();
+
+        if (!this.mobile) {
+            this.el.querySelector('.itemsLibraryList').addEventListener('scroll', throttle(() => {
+                this.onScroll();
+            }, 20, {leading: false}));
+            this.onScroll();
+        }
     }
 
     bindDragEvents() {
         this.dragDrops = [];
 
-        Array.from(this.el.querySelectorAll('.itemsLibraryList > .bct_tile')).forEach(itemElem => {
+        Array.from(this.el.querySelectorAll('.itemsLibraryList .items_lib_image')).forEach(itemElem => {
             if (!this.mobile) {
                 // Init drag&drop
-                const dragDrop = new DragAndDrop(itemElem, {
-                    container: this.dragDropElements.container,
-                    dropzone: this.dragDropElements.dropzone,
-                    draggableElement: 'img',
-                    onDrop: (event, elem) => {
-                        const coords = {
-                            x: event.x,
-                            y: event.y
-                        };
-                        this.addItemToArtboard(elem, coords);
-                    },
-                    onClick: (event, elem) => {
-                        this.addItemToArtboard(elem);
-                    }
-                });
+                const dragDrop = new DragAndDrop(itemElem, this.dragDropConfig);
                 this.dragDrops.push(dragDrop);
             }
         });
+    }
+
+    itemDropHandler(event, elem, dropzone, coords) {
+        this.addItemToArtboard(elem, coords, dropzone);
     }
 
     itemClickHandler(e, target) {
@@ -86,7 +83,7 @@ export class ItemsLibraryView extends View {
         }
     }
 
-    addItemToArtboard (itemElem, coords) {
+    addItemToArtboard (itemElem, coords, dropzone) {
         const content = itemElem.dataset.content || '';
         const name = itemElem.dataset.name || 'Drag & drop item';
 
@@ -100,30 +97,28 @@ export class ItemsLibraryView extends View {
                     change: false
                 }
             };
-            app.itemsCollection.initImageModel(content, additionalConfig)
+            app.toolHandler.initImageModel(app.itemsCollection, content, additionalConfig)
                 .then((imgModel) => {
-                    imgModel.initialized.then((imgModel) => {
-                        const maxSize = this.maxItemSize ? this.maxItemSize : app.artboard.frontStage.getWorkingArea();
-                        imgModel.set('name', name);
-                        imgModel.set('path', content);
-                        imgModel.fitToSize(maxSize);
-                        if (coords) {
-                            this.setItemPosition(imgModel, coords);
-                        } else {
-                            imgModel.centerElement();
-                        }
-                        imgModel.selectElement();
-                    });
+                    const maxSize = this.maxItemSize ? this.maxItemSize : app.artboard.frontStage.getWorkingArea();
+                    imgModel.set('name', name);
+                    imgModel.set('path', content);
+                    imgModel.fitToSize(maxSize);
+                    if (coords) {
+                        this.setItemPosition(imgModel, coords, dropzone);
+                    } else {
+                        imgModel.centerElement();
+                    }
+                    imgModel.selectElement();
                 });
         }
     }
 
-    setItemPosition (imgModel, absoluteCoords) {
+    setItemPosition (imgModel, absoluteCoords, dropzone) {
         const container = app.artboard;
 
         // Calc drop position relative to the container
-        const containerRect = this.dragDropElements.container.getBoundingClientRect();
-        const dropzoneRect = this.dragDropElements.dropzone.getBoundingClientRect();
+        const dropzoneRect = dropzone.getBoundingClientRect();
+        const containerRect = this.dragDropConfig.container.getBoundingClientRect();
 
         const dropzonePosDiff = {
             x: containerRect.left - dropzoneRect.left,
@@ -183,13 +178,13 @@ export class ItemsLibraryView extends View {
         if (hasScroll && scrollPos > 0) {
             this.el.classList.add(scrollTopClass);
         }
-        if (hasScroll && (scrollPos + listElem.offsetHeight) < listElem.scrollHeight) {
+        if (hasScroll && (scrollPos + listElem.offsetHeight + 5) < listElem.scrollHeight) {
             this.el.classList.add(scrollBottonClass);
         }
     }
 
     done () {
-        app.router.navigate(app.router.ROUTE_PATH.MAIN);
+        app.main.navigateHome();
     }
 
     remove () {

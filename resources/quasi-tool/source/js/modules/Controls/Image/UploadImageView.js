@@ -39,14 +39,12 @@ export class UploadImageView extends View {
             let file = e.target.files[0];
             if (file) {
                 if( regExp.test( file.type ) ) {
-                    modelPromise = app.itemsCollection.initImageModel(file);
+                    modelPromise = app.toolHandler.initImageModel(app.itemsCollection, file);
                 } else {
                     //TODO show some note about not accepting other file types?
                 }
-                modelPromise.then((model) => {
-                    model.initialized.then((imgModel) => {
-                        imgModel.editElement();
-                    });
+                modelPromise.then((imgModel) => {
+                    imgModel.editElement();
                 });
             }
             element.removeEventListener('change', listener);

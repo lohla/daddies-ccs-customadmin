@@ -8,8 +8,30 @@
 export const app = {
     allowRotateOnTouch: false,
     allowScaleOnTouch: true,
+    fontApiKey : 'AIzaSyDVr3RCi9Nuw9eStgkfBpZqtY074C5iYRM',
+    dalleApiConfig: {
+        organization: "org-nrcr7WoZGhh5NWQ1a5Z8VfuX",
+        apiKey: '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'
+    },
+
+    config: {},
+    enums: {},
+    data: {},
     main : null,
+    artboard: null,
     router : null,
+    toolHandler: null,
     itemsCollection : null,
-    fontApiKey : 'AIzaSyDVr3RCi9Nuw9eStgkfBpZqtY074C5iYRM'
+    tabsCollection: null,
+    sidebarHeaderView: null,
+    zoomView: null,
+    artboardTabsView: null,
+
+    // quasi
+    toolPopup: null,
+    aiCollection: null,
+
+    //patches
+    tmpSavedData: null,
+    creationsCollection: null
 };

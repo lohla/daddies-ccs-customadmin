@@ -8,6 +8,7 @@ namespace App\Product;
 class CanvasType
 {
     const SKATEBOARD = 'SKATEBOARD';
+    const CRUISER = 'CRUISER';
     const GRIPTAPE = 'GRIPTAPE';
     const TOP_GRAPHIC = 'TOP_GRAPHIC';
     const T_SHIRT = 'T-SHIRT';
@@ -29,6 +30,7 @@ class CanvasType
         return [
             '' => '',
             self::SKATEBOARD => __('Skateboard'),
+            self::CRUISER => __('Cruiser'),
             self::GRIPTAPE => __('Griptape'),
             self::T_SHIRT => __('T-Shirt - Front'),
             self::T_SHIRT_BACK => __('T-Shirt - Back'),

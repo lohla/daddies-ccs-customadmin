@@ -1,0 +1,24 @@
+<%if(!mobile){%>
+<div class="creationsListTitle">Your Creations</div>
+<%}%>
+
+<div class="creationsList bct_tool_tiles_list bct_tool_edit_view">
+    <%for(var i = 0; i < items.length; i++){%>
+    <div class="bct_tile creationItem"
+         data-name="<%-items[i].name%>">
+        <img src="<%=(items[i].image.path || items[i].image.src)%>" alt="<%-items[i].title%>" />
+        <%if(!mobile){%>
+        <span class="creation-title"><%=items[i].title%></span>
+        <a href="#" class="creation-edit-btn" data-name="<%-items[i].name%>">Edit</a>
+        <%}%>
+    </div>
+    <%}%>
+</div>
+
+<%if(mobile){%>
+<div class="bct_tool_buttons">
+    <div class="bct_edit bct_button btn_outline hiddenCustomizationTool">Edit Design</div>
+    <div class="bct_cancel bct_button bct_secondary hiddenCustomizationTool">Cancel</div>
+    <div class="bct_done bct_button bct_primary">Done</div>
+</div>
+<%}%>
