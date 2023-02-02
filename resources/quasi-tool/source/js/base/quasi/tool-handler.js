@@ -188,55 +188,61 @@ export class QuasiToolHandler extends ToolHandler {
      * @return {Promise<CustomTextModel>}
      */
     initChangeTextTool (collection, additionalConfig = null) {
-        let model = collection.findModelByKey('type', app.enums.TOOL_TYPE.CUSTOM_TEXT);
+        return new Promise((resolve) => {
+            let model = collection.findModelByKey('type', app.enums.TOOL_TYPE.CUSTOM_TEXT);
 
-        if (!model) {
-            const isAdmin = !!app.config.admin;
-            let initConfig = isAdmin ? app.config.tools.adminCustomText : app.config.tools.customText;
-            if (!initConfig.params) {
-                initConfig.params = {
-                    scale: 1,
-                    offset: { x: 0, y: 0 }
-                };
-            }
-            if (initConfig.params.scale === null)
-                initConfig.params.scale = 1;
-            if (initConfig.params.offset.x === null)
-                initConfig.params.offset.x = 0;
-            if (initConfig.params.offset.y === null)
-                initConfig.params.offset.y = 0;
+            if (!model) {
+                const isAdmin = !!app.config.admin;
+                let initConfig = isAdmin ? app.config.tools.adminCustomText : app.config.tools.customText;
+                if (!initConfig.params) {
+                    initConfig.params = {
+                        scale: 1,
+                        offset: {x: 0, y: 0}
+                    };
+                }
+                if (initConfig.params.scale === null)
+                    initConfig.params.scale = 1;
+                if (initConfig.params.offset.x === null)
+                    initConfig.params.offset.x = 0;
+                if (initConfig.params.offset.y === null)
+                    initConfig.params.offset.y = 0;
 
-            let items = [];
-            initConfig.items.forEach((item, i) => {
-                items.push({
-                    text: additionalConfig && additionalConfig.items && additionalConfig.items.hasOwnProperty(i) ? additionalConfig.items[i] : item.text,
-                    initText: item.text,
-                    x: item.x !== null ? item.x : (i * parseInt(collection.frontStage.getWorkingArea().width / initConfig.items.length)),
-                    y: item.y !== null ? item.y : 10
+                let items = [];
+                initConfig.items.forEach((item, i) => {
+                    items.push({
+                        text: additionalConfig && additionalConfig.items && additionalConfig.items.hasOwnProperty(i) ? additionalConfig.items[i] : item.text,
+                        initText: item.text,
+                        x: item.x !== null ? item.x : (i * parseInt(collection.frontStage.getWorkingArea().width / initConfig.items.length)),
+                        y: item.y !== null ? item.y : 10
+                    });
                 });
-            });
 
-            let attributes = {
-                name: items.map((item) => item.text).join(''),
-                style: initConfig.style,
-                items: items,
-                image: isAdmin ? null : (initConfig.image || null),
-                scale: { x: initConfig.params.scale, y: initConfig.params.scale },
-                offset: initConfig.params.offset,
-                backStageItem : null,
-                frontStageItem : null
-            };
-            model = new CustomTextModel(attributes, {
-                collection: collection,
-                required: initConfig.required || false,
-                additionalConfig: additionalConfig,
-                isAdmin: isAdmin,
-                navigateAfterInit: app.config.tools.customText.navigateAfterInit || false
-            });
-            collection.add(model);
-        }
+                let attributes = {
+                    name: items.map((item) => item.text).join(''),
+                    style: initConfig.style,
+                    items: items,
+                    image: isAdmin ? null : (initConfig.image || null),
+                    scale: {x: initConfig.params.scale, y: initConfig.params.scale},
+                    offset: initConfig.params.offset,
+                    backStageItem: null,
+                    frontStageItem: null
+                };
+                model = new CustomTextModel(attributes, {
+                    collection: collection,
+                    required: initConfig.required || false,
+                    additionalConfig: additionalConfig,
+                    isAdmin: isAdmin,
+                    navigateAfterInit: app.config.tools.customText.navigateAfterInit || false
+                });
+                collection.add(model);
 
-        return model;
+                model.initialized.then(() => {
+                    resolve(model);
+                });
+            }
+
+            resolve(model);
+        });
     }
 
     /**

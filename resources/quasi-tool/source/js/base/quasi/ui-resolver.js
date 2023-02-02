@@ -224,11 +224,13 @@ export default class QuasiUiResolver extends UiResolver {
         window.Promise.all(promises).then((loader) => {
             const model = app.toolHandler.initChangeTextTool(app.itemsCollection);
 
-            const view = new loader[0][viewName]({
-                mobile: mobile,
-                model: model
+            model.then((txtModel) => {
+                const view = new loader[0][viewName]({
+                    mobile: mobile,
+                    model: txtModel
+                });
+                DomHelper.cleanAppend(this.toolsWrapper, view.el);
             });
-            DomHelper.cleanAppend(this.toolsWrapper, view.el);
         }, console.warn.bind(console));
     }
 
