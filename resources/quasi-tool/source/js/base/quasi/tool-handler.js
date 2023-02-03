@@ -252,37 +252,43 @@ export class QuasiToolHandler extends ToolHandler {
      * @return {Promise<ChangeImageModel>}
      */
     initChangeImageTool (collection, additionalConfig = null) {
-        let model = collection.findModelByKey('type', app.enums.TOOL_TYPE.CHANGE_IMAGE);
-        let data = app.config.tools.customImageChange;
+        return new Promise((resolve) => {
+            let model = collection.findModelByKey('type', app.enums.TOOL_TYPE.CHANGE_IMAGE);
+            let data = app.config.tools.customImageChange;
 
-        if (!model && data) {
-            const imagePath = additionalConfig ? additionalConfig.path : data.image;
-            const imageName = additionalConfig ? additionalConfig.name : imagePath.substring(imagePath.lastIndexOf('/')+1);
+            if (!model && data) {
+                const imagePath = additionalConfig ? additionalConfig.path : data.image;
+                const imageName = additionalConfig ? additionalConfig.name : imagePath.substring(imagePath.lastIndexOf('/') + 1);
 
-            let attributes = {
-                name: imageName,
-                frame: data.framePath || null,
-                frameSize: data.frameSize || null,
-                framePosition: data.framePosition || null,
-                path: imagePath || null,
-                image: imagePath || null,
-                imagePosition: data.imagePosition || null,
-                imageSize: data.imageSize || null,
-                backStageItem: null,
-                frontStageItem: null
-            };
+                let attributes = {
+                    name: imageName,
+                    frame: data.framePath || null,
+                    frameSize: data.frameSize || null,
+                    framePosition: data.framePosition || null,
+                    path: imagePath || null,
+                    image: imagePath || null,
+                    imagePosition: data.imagePosition || null,
+                    imageSize: data.imageSize || null,
+                    backStageItem: null,
+                    frontStageItem: null
+                };
 
-            model = new ChangeImageModel(attributes, {
-                collection: collection,
-                data: data,
-                required: data.required || false,
-                additionalConfig: additionalConfig,
-                navigateAfterInit: data.navigateAfterInit || false
-            });
-            collection.add(model);
-        }
+                model = new ChangeImageModel(attributes, {
+                    collection: collection,
+                    data: data,
+                    required: data.required || false,
+                    additionalConfig: additionalConfig,
+                    navigateAfterInit: data.navigateAfterInit || false
+                });
+                collection.add(model);
 
-        return model;
+                model.initialized.then(() => {
+                    resolve(model);
+                });
+            }
+
+            resolve(model);
+        });
     }
 
     /**

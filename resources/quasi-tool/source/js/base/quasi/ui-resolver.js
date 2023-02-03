@@ -176,32 +176,34 @@ export default class QuasiUiResolver extends UiResolver {
 
         const model = app.toolHandler.initChangeImageTool(app.itemsCollection);
 
-        if (mobile) {
-            const promises = [
-                import('/{{%VERSION%}}/js/modules/AddImage/AddImageMobileView')
-            ];
-            window.Promise.all(promises).then((loader) => {
-                model.selectElement();
+        model.then((imgModel) => {
+            if (mobile) {
+                const promises = [
+                    import('/{{%VERSION%}}/js/modules/AddImage/AddImageMobileView')
+                ];
+                window.Promise.all(promises).then((loader) => {
+                    imgModel.selectElement();
 
-                const mobileView = new loader[0].AddImageMobileView({
-                    model : model,
-                    title : 'Change Image Tool'
-                });
-                DomHelper.cleanAppend(this.toolsWrapper, mobileView.el);
-            }, console.warn.bind(console));
-        } else {
-            const promises = [
-                import('/{{%VERSION%}}/js/modules/AddImage/AddImageView')
-            ];
-            window.Promise.all(promises).then((loader) => {
-                model.selectElement();
+                    const mobileView = new loader[0].AddImageMobileView({
+                        model : imgModel,
+                        title : 'Change Image Tool'
+                    });
+                    DomHelper.cleanAppend(this.toolsWrapper, mobileView.el);
+                }, console.warn.bind(console));
+            } else {
+                const promises = [
+                    import('/{{%VERSION%}}/js/modules/AddImage/AddImageView')
+                ];
+                window.Promise.all(promises).then((loader) => {
+                    imgModel.selectElement();
 
-                const view = new loader[0].AddImageView({
-                    model : model
-                });
-                DomHelper.cleanAppend(this.toolsWrapper, view.el);
-            }, console.warn.bind(console));
-        }
+                    const view = new loader[0].AddImageView({
+                        model : imgModel
+                    });
+                    DomHelper.cleanAppend(this.toolsWrapper, view.el);
+                }, console.warn.bind(console));
+            }
+        });
     }
 
     /**
