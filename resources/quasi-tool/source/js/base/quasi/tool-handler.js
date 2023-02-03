@@ -82,22 +82,28 @@ export class QuasiToolHandler extends ToolHandler {
      * @return {Promise<ColorByNumberModel>}
      */
     initColorByNumber (collection, additionalConfig = null) {
-        let model = collection.findModelByKey('type', app.enums.TOOL_TYPE.COLOR_BY_NUMBER);
+        return new Promise((resolve) => {
+            let model = collection.findModelByKey('type', app.enums.TOOL_TYPE.COLOR_BY_NUMBER);
 
-        if (!model) {
-            const modelData = this.getColorByAreaModelData(app.enums.TOOL_TYPE.COLOR_BY_NUMBER, app.config.tools.colorByNumber, additionalConfig);
+            if (!model) {
+                const modelData = this.getColorByAreaModelData(app.enums.TOOL_TYPE.COLOR_BY_NUMBER, app.config.tools.colorByNumber, additionalConfig);
 
-            model = new ColorByNumberModel(modelData.attributes, {
-                collection: collection,
-                data: modelData.data,
-                required: modelData.required,
-                navigateAfterInit: modelData.navigateAfterInit,
-                additionalConfig: additionalConfig
-            });
-            collection.add(model);
-        }
+                model = new ColorByNumberModel(modelData.attributes, {
+                    collection: collection,
+                    data: modelData.data,
+                    required: modelData.required,
+                    navigateAfterInit: modelData.navigateAfterInit,
+                    additionalConfig: additionalConfig
+                });
+                collection.add(model);
 
-        return model;
+                model.initialized.then(() => {
+                    resolve(model);
+                });
+            }
+
+            resolve(model);
+        });
     }
 
     /**

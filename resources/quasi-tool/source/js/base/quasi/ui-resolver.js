@@ -252,19 +252,29 @@ export default class QuasiUiResolver extends UiResolver {
         ];
 
         window.Promise.all(promises).then((loader) => {
-            let model = app.toolHandler.initColorByNumber(app.itemsCollection);
+            const mainModel = app.toolHandler.initColorByNumber(app.itemsCollection);
+            const setSidebarView = (model) => {
+                const view = new loader[0].ColorByNumberView({
+                    mobile: mobile,
+                    swatches: app.config.tools.colorByNumber.swatches || [],
+                    model: model
+                });
+                DomHelper.cleanAppend(this.toolsWrapper, view.el);
+            };
 
-            if (mobile && app.toolPopup) {
-                app.toolPopup.open(model);
-                model = app.toolHandler.initColorByNumber(app.toolPopup.itemsCollection);
-            }
+            mainModel.then((cbnModel) => {
+                if (mobile && app.toolPopup) {
+                    // mobile popup
+                    app.toolPopup.open(cbnModel);
+                    const popupModel = app.toolHandler.initColorByNumber(app.toolPopup.itemsCollection);
+                    popupModel.then((resModel) => {
+                        setSidebarView(resModel);
+                    });
+                } else {
+                    setSidebarView(cbnModel);
+                }
 
-            const view = new loader[0].ColorByNumberView({
-                mobile: mobile,
-                swatches: app.config.tools.colorByNumber.swatches || [],
-                model: model
             });
-            DomHelper.cleanAppend(this.toolsWrapper, view.el);
         }, console.warn.bind(console));
     }
 
