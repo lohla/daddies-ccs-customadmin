@@ -48,6 +48,12 @@ export class ToolInstancePopup extends Abstract {
                 fillColor: app.artboard.background.current
             });
 
+            // Hide special collab artboard image
+            if (app.config.tools.collabConfig && app.config.tools.collabConfig.artboardImage
+                && this.frontStage.backgroundImageNode) {
+                this.frontStage.backgroundImageNode.hide();
+            }
+
             this.initScrollEvents();
         }
 
