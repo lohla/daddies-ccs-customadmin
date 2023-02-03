@@ -22,12 +22,11 @@ export class ColorByAreaBaseModel extends ItemModel {
         this.controlsBlockEnabled = app.enums.COLOR_BY_NUMBER_CONTROLS_BLOCK;
 
         this.initialized = this.addToCanvas(options.data).then(() => {
-            this.collection.handleSort(); //FIXME double draw call - issue with z-Index not properly handling on the fly
-            this.redraw();
-
             if (this.navigateAfterInit) {
                 this.editElement();
             }
+
+            return this;
         });
 
         return this;
@@ -138,7 +137,7 @@ export class ColorByAreaBaseModel extends ItemModel {
                     model.image.visible(true);
                     if (fill.type === app.enums.SWATCH_TYPE.COLOR) {
                         var rgb = BaseHelper.hexToRgb(fill.value) || {};
-    
+
                         model.image.cache({
                             pixelRatio: Math.ceil(this.collection.maxZoom)
                         });
@@ -164,7 +163,7 @@ export class ColorByAreaBaseModel extends ItemModel {
                     if (model.image) {
                         model.image.destroy();
                     }
-    
+
                     // create new image instead
                     const areaImg = new KonvaImage({
                         image: img,
@@ -174,10 +173,10 @@ export class ColorByAreaBaseModel extends ItemModel {
 
                     areaImg.off('click tap');
                     areaImg.on('click tap', this.handleClickEvent.bind(this));
-                    
+
                     this.get('frontStageItem').add(model.image);
                     fillModelImage();
-    
+
                     resolve(model);
                 };
                 img.onerror = () => {
