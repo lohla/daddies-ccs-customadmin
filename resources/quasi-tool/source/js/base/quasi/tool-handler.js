@@ -82,22 +82,28 @@ export class QuasiToolHandler extends ToolHandler {
      * @return {Promise<ColorByNumberModel>}
      */
     initColorByNumber (collection, additionalConfig = null) {
-        let model = collection.findModelByKey('type', app.enums.TOOL_TYPE.COLOR_BY_NUMBER);
+        return new Promise((resolve) => {
+            let model = collection.findModelByKey('type', app.enums.TOOL_TYPE.COLOR_BY_NUMBER);
 
-        if (!model) {
-            const modelData = this.getColorByAreaModelData(app.enums.TOOL_TYPE.COLOR_BY_NUMBER, app.config.tools.colorByNumber, additionalConfig);
+            if (!model) {
+                const modelData = this.getColorByAreaModelData(app.enums.TOOL_TYPE.COLOR_BY_NUMBER, app.config.tools.colorByNumber, additionalConfig);
 
-            model = new ColorByNumberModel(modelData.attributes, {
-                collection: collection,
-                data: modelData.data,
-                required: modelData.required,
-                navigateAfterInit: modelData.navigateAfterInit,
-                additionalConfig: additionalConfig
-            });
-            collection.add(model);
-        }
+                model = new ColorByNumberModel(modelData.attributes, {
+                    collection: collection,
+                    data: modelData.data,
+                    required: modelData.required,
+                    navigateAfterInit: modelData.navigateAfterInit,
+                    additionalConfig: additionalConfig
+                });
+                collection.add(model);
 
-        return model;
+                model.initialized.then(() => {
+                    resolve(model);
+                });
+            }
+
+            resolve(model);
+        });
     }
 
     /**
@@ -107,22 +113,28 @@ export class QuasiToolHandler extends ToolHandler {
      * @return {Promise<ColorByAreaModel>}
      */
     initColorByArea (collection, additionalConfig = null) {
-        let model = collection.findModelByKey('type', app.enums.TOOL_TYPE.COLOR_BY_AREA);
+        return new Promise((resolve) => {
+            let model = collection.findModelByKey('type', app.enums.TOOL_TYPE.COLOR_BY_AREA);
 
-        if (!model) {
-            const modelData = this.getColorByAreaModelData(app.enums.TOOL_TYPE.COLOR_BY_AREA, app.config.tools.colorByArea, additionalConfig);
+            if (!model) {
+                const modelData = this.getColorByAreaModelData(app.enums.TOOL_TYPE.COLOR_BY_AREA, app.config.tools.colorByArea, additionalConfig);
 
-            model = new ColorByAreaModel(modelData.attributes, {
-                collection: collection,
-                data: modelData.data,
-                required: modelData.required,
-                navigateAfterInit: modelData.navigateAfterInit,
-                additionalConfig: additionalConfig
-            });
-            collection.add(model);
-        }
+                model = new ColorByAreaModel(modelData.attributes, {
+                    collection: collection,
+                    data: modelData.data,
+                    required: modelData.required,
+                    navigateAfterInit: modelData.navigateAfterInit,
+                    additionalConfig: additionalConfig
+                });
+                collection.add(model);
 
-        return model;
+                model.initialized.then(() => {
+                    resolve(model);
+                });
+            }
+
+            resolve(model);
+        });
     }
 
     /**
@@ -188,55 +200,61 @@ export class QuasiToolHandler extends ToolHandler {
      * @return {Promise<CustomTextModel>}
      */
     initChangeTextTool (collection, additionalConfig = null) {
-        let model = collection.findModelByKey('type', app.enums.TOOL_TYPE.CUSTOM_TEXT);
+        return new Promise((resolve) => {
+            let model = collection.findModelByKey('type', app.enums.TOOL_TYPE.CUSTOM_TEXT);
 
-        if (!model) {
-            const isAdmin = !!app.config.admin;
-            let initConfig = isAdmin ? app.config.tools.adminCustomText : app.config.tools.customText;
-            if (!initConfig.params) {
-                initConfig.params = {
-                    scale: 1,
-                    offset: { x: 0, y: 0 }
-                };
-            }
-            if (initConfig.params.scale === null)
-                initConfig.params.scale = 1;
-            if (initConfig.params.offset.x === null)
-                initConfig.params.offset.x = 0;
-            if (initConfig.params.offset.y === null)
-                initConfig.params.offset.y = 0;
+            if (!model) {
+                const isAdmin = !!app.config.admin;
+                let initConfig = isAdmin ? app.config.tools.adminCustomText : app.config.tools.customText;
+                if (!initConfig.params) {
+                    initConfig.params = {
+                        scale: 1,
+                        offset: {x: 0, y: 0}
+                    };
+                }
+                if (initConfig.params.scale === null)
+                    initConfig.params.scale = 1;
+                if (initConfig.params.offset.x === null)
+                    initConfig.params.offset.x = 0;
+                if (initConfig.params.offset.y === null)
+                    initConfig.params.offset.y = 0;
 
-            let items = [];
-            initConfig.items.forEach((item, i) => {
-                items.push({
-                    text: additionalConfig && additionalConfig.items && additionalConfig.items.hasOwnProperty(i) ? additionalConfig.items[i] : item.text,
-                    initText: item.text,
-                    x: item.x !== null ? item.x : (i * parseInt(collection.frontStage.getWorkingArea().width / initConfig.items.length)),
-                    y: item.y !== null ? item.y : 10
+                let items = [];
+                initConfig.items.forEach((item, i) => {
+                    items.push({
+                        text: additionalConfig && additionalConfig.items && additionalConfig.items.hasOwnProperty(i) ? additionalConfig.items[i] : item.text,
+                        initText: item.text,
+                        x: item.x !== null ? item.x : (i * parseInt(collection.frontStage.getWorkingArea().width / initConfig.items.length)),
+                        y: item.y !== null ? item.y : 10
+                    });
                 });
-            });
 
-            let attributes = {
-                name: items.map((item) => item.text).join(''),
-                style: initConfig.style,
-                items: items,
-                image: isAdmin ? null : (initConfig.image || null),
-                scale: { x: initConfig.params.scale, y: initConfig.params.scale },
-                offset: initConfig.params.offset,
-                backStageItem : null,
-                frontStageItem : null
-            };
-            model = new CustomTextModel(attributes, {
-                collection: collection,
-                required: initConfig.required || false,
-                additionalConfig: additionalConfig,
-                isAdmin: isAdmin,
-                navigateAfterInit: app.config.tools.customText.navigateAfterInit || false
-            });
-            collection.add(model);
-        }
+                let attributes = {
+                    name: items.map((item) => item.text).join(''),
+                    style: initConfig.style,
+                    items: items,
+                    image: isAdmin ? null : (initConfig.image || null),
+                    scale: {x: initConfig.params.scale, y: initConfig.params.scale},
+                    offset: initConfig.params.offset,
+                    backStageItem: null,
+                    frontStageItem: null
+                };
+                model = new CustomTextModel(attributes, {
+                    collection: collection,
+                    required: initConfig.required || false,
+                    additionalConfig: additionalConfig,
+                    isAdmin: isAdmin,
+                    navigateAfterInit: app.config.tools.customText.navigateAfterInit || false
+                });
+                collection.add(model);
 
-        return model;
+                model.initialized.then(() => {
+                    resolve(model);
+                });
+            }
+
+            resolve(model);
+        });
     }
 
     /**
@@ -246,37 +264,43 @@ export class QuasiToolHandler extends ToolHandler {
      * @return {Promise<ChangeImageModel>}
      */
     initChangeImageTool (collection, additionalConfig = null) {
-        let model = collection.findModelByKey('type', app.enums.TOOL_TYPE.CHANGE_IMAGE);
-        let data = app.config.tools.customImageChange;
+        return new Promise((resolve) => {
+            let model = collection.findModelByKey('type', app.enums.TOOL_TYPE.CHANGE_IMAGE);
+            let data = app.config.tools.customImageChange;
 
-        if (!model && data) {
-            const imagePath = additionalConfig ? additionalConfig.path : data.image;
-            const imageName = additionalConfig ? additionalConfig.name : imagePath.substring(imagePath.lastIndexOf('/')+1);
+            if (!model && data) {
+                const imagePath = additionalConfig ? additionalConfig.path : data.image;
+                const imageName = additionalConfig ? additionalConfig.name : imagePath.substring(imagePath.lastIndexOf('/') + 1);
 
-            let attributes = {
-                name: imageName,
-                frame: data.framePath || null,
-                frameSize: data.frameSize || null,
-                framePosition: data.framePosition || null,
-                path: imagePath || null,
-                image: imagePath || null,
-                imagePosition: data.imagePosition || null,
-                imageSize: data.imageSize || null,
-                backStageItem: null,
-                frontStageItem: null
-            };
+                let attributes = {
+                    name: imageName,
+                    frame: data.framePath || null,
+                    frameSize: data.frameSize || null,
+                    framePosition: data.framePosition || null,
+                    path: imagePath || null,
+                    image: imagePath || null,
+                    imagePosition: data.imagePosition || null,
+                    imageSize: data.imageSize || null,
+                    backStageItem: null,
+                    frontStageItem: null
+                };
 
-            model = new ChangeImageModel(attributes, {
-                collection: collection,
-                data: data,
-                required: data.required || false,
-                additionalConfig: additionalConfig,
-                navigateAfterInit: data.navigateAfterInit || false
-            });
-            collection.add(model);
-        }
+                model = new ChangeImageModel(attributes, {
+                    collection: collection,
+                    data: data,
+                    required: data.required || false,
+                    additionalConfig: additionalConfig,
+                    navigateAfterInit: data.navigateAfterInit || false
+                });
+                collection.add(model);
 
-        return model;
+                model.initialized.then(() => {
+                    resolve(model);
+                });
+            }
+
+            resolve(model);
+        });
     }
 
     /**

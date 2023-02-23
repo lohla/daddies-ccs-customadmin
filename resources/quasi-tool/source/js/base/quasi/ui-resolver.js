@@ -176,32 +176,34 @@ export default class QuasiUiResolver extends UiResolver {
 
         const model = app.toolHandler.initChangeImageTool(app.itemsCollection);
 
-        if (mobile) {
-            const promises = [
-                import('/{{%VERSION%}}/js/modules/AddImage/AddImageMobileView')
-            ];
-            window.Promise.all(promises).then((loader) => {
-                model.selectElement();
+        model.then((imgModel) => {
+            if (mobile) {
+                const promises = [
+                    import('/{{%VERSION%}}/js/modules/AddImage/AddImageMobileView')
+                ];
+                window.Promise.all(promises).then((loader) => {
+                    imgModel.selectElement();
 
-                const mobileView = new loader[0].AddImageMobileView({
-                    model : model,
-                    title : 'Change Image Tool'
-                });
-                DomHelper.cleanAppend(this.toolsWrapper, mobileView.el);
-            }, console.warn.bind(console));
-        } else {
-            const promises = [
-                import('/{{%VERSION%}}/js/modules/AddImage/AddImageView')
-            ];
-            window.Promise.all(promises).then((loader) => {
-                model.selectElement();
+                    const mobileView = new loader[0].AddImageMobileView({
+                        model : imgModel,
+                        title : 'Change Image Tool'
+                    });
+                    DomHelper.cleanAppend(this.toolsWrapper, mobileView.el);
+                }, console.warn.bind(console));
+            } else {
+                const promises = [
+                    import('/{{%VERSION%}}/js/modules/AddImage/AddImageView')
+                ];
+                window.Promise.all(promises).then((loader) => {
+                    imgModel.selectElement();
 
-                const view = new loader[0].AddImageView({
-                    model : model
-                });
-                DomHelper.cleanAppend(this.toolsWrapper, view.el);
-            }, console.warn.bind(console));
-        }
+                    const view = new loader[0].AddImageView({
+                        model : imgModel
+                    });
+                    DomHelper.cleanAppend(this.toolsWrapper, view.el);
+                }, console.warn.bind(console));
+            }
+        });
     }
 
     /**
@@ -224,11 +226,13 @@ export default class QuasiUiResolver extends UiResolver {
         window.Promise.all(promises).then((loader) => {
             const model = app.toolHandler.initChangeTextTool(app.itemsCollection);
 
-            const view = new loader[0][viewName]({
-                mobile: mobile,
-                model: model
+            model.then((txtModel) => {
+                const view = new loader[0][viewName]({
+                    mobile: mobile,
+                    model: txtModel
+                });
+                DomHelper.cleanAppend(this.toolsWrapper, view.el);
             });
-            DomHelper.cleanAppend(this.toolsWrapper, view.el);
         }, console.warn.bind(console));
     }
 
@@ -248,19 +252,29 @@ export default class QuasiUiResolver extends UiResolver {
         ];
 
         window.Promise.all(promises).then((loader) => {
-            let model = app.toolHandler.initColorByNumber(app.itemsCollection);
+            const mainModel = app.toolHandler.initColorByNumber(app.itemsCollection);
+            const setSidebarView = (model) => {
+                const view = new loader[0].ColorByNumberView({
+                    mobile: mobile,
+                    swatches: app.config.tools.colorByNumber.swatches || [],
+                    model: model
+                });
+                DomHelper.cleanAppend(this.toolsWrapper, view.el);
+            };
 
-            if (mobile && app.toolPopup) {
-                app.toolPopup.open(model);
-                model = app.toolHandler.initColorByNumber(app.toolPopup.itemsCollection);
-            }
+            mainModel.then((cbnModel) => {
+                if (mobile && app.toolPopup) {
+                    // mobile popup
+                    app.toolPopup.open(cbnModel);
+                    const popupModel = app.toolHandler.initColorByNumber(app.toolPopup.itemsCollection);
+                    popupModel.then((resModel) => {
+                        setSidebarView(resModel);
+                    });
+                } else {
+                    setSidebarView(cbnModel);
+                }
 
-            const view = new loader[0].ColorByNumberView({
-                mobile: mobile,
-                swatches: app.config.tools.colorByNumber.swatches || [],
-                model: model
             });
-            DomHelper.cleanAppend(this.toolsWrapper, view.el);
         }, console.warn.bind(console));
     }
 
@@ -280,20 +294,30 @@ export default class QuasiUiResolver extends UiResolver {
         ];
 
         window.Promise.all(promises).then((loader) => {
-            let model = app.toolHandler.initColorByArea(app.itemsCollection);
-
-            if (mobile && app.toolPopup) {
-                app.toolPopup.open(model);
-                model = app.toolHandler.initColorByArea(app.toolPopup.itemsCollection);
-            }
-
-            model.initialized.then(() => {
-                const view = new loader[0].ColorByAreaView({
-                    mobile: mobile,
-                    swatches: app.config.tools.colorByArea.swatches || [],
-                    model: model
+            const mainModel = app.toolHandler.initColorByArea(app.itemsCollection);
+            const setSidebarView = (model) => {
+                model.initialized.then(() => {
+                    const view = new loader[0].ColorByAreaView({
+                        mobile: mobile,
+                        swatches: app.config.tools.colorByArea.swatches || [],
+                        model: model
+                    });
+                    DomHelper.cleanAppend(this.toolsWrapper, view.el);
                 });
-                DomHelper.cleanAppend(this.toolsWrapper, view.el);
+            };
+
+            mainModel.then((cbaModel) => {
+                if (mobile && app.toolPopup) {
+                    // mobile popup
+                    app.toolPopup.open(cbaModel);
+                    const popupModel = app.toolHandler.initColorByArea(app.toolPopup.itemsCollection);
+                    popupModel.then((resModel) => {
+                        setSidebarView(resModel);
+                    });
+                } else {
+                    setSidebarView(cbaModel);
+                }
+
             });
         }, console.warn.bind(console));
     }

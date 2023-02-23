@@ -55,19 +55,20 @@ export class ItemsCollection extends Collection {
     sortLayersAfterRendering() {
         if (this.renderedComponents.length) {
             Promise.all(this.renderedComponents)
-            .then(() => {
-                this.models.sort((a, b) => {
-                    const order1 = a.additionalConfig ? a.additionalConfig.zIndex : (a.get('backStageItem') ? a.get('backStageItem').zIndex() : 0);
-                    const order2 = b.additionalConfig ? b.additionalConfig.zIndex : (b.get('backStageItem') ? b.get('backStageItem').zIndex() : 0);
-                    return (order1 < order2) ? 1 : -1;
+                .then(() => {
+                    this.models.sort((a, b) => {
+                        const order1 = a.additionalConfig ? a.additionalConfig.zIndex : (a.get('backStageItem') ? a.get('backStageItem').zIndex() : 0);
+                        const order2 = b.additionalConfig ? b.additionalConfig.zIndex : (b.get('backStageItem') ? b.get('backStageItem').zIndex() : 0);
+                        return (order1 < order2) ? 1 : -1;
+                    });
+                    this.handleSort();
+                    this.trigger('reset');
+                    return this;
+                })
+                .then(() => {
+                    this.allRendered = true;
+                    this.trigger('items:rendered');
                 });
-                this.trigger('reset');
-                return this;
-            })
-            .then(() => {
-                this.allRendered = true;
-                this.trigger('items:rendered');
-            });
         } else {
             this.allRendered = true;
             this.trigger('items:rendered');
