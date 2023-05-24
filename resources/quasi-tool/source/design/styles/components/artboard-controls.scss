@@ -601,7 +601,7 @@
                         display: flex;
                         align-items: center;
                         justify-content: center;
-                        width: 4.5em;
+                        width: $main-controls-width-desktop;
                         height: 3.5em;
                         border-bottom: 1px solid $dust-gray;
                         text-align: center;
@@ -609,13 +609,24 @@
 
                         span[class^='icon-'] {
                             font-size: 1.8em;
-                            line-height: 1.25;
+                            line-height: 1;
                         }
                     }
 
                     &:last-child {
                         .bct_canvas_tool_icon {
                             border-bottom: none;
+                        }
+                    }
+
+                    // Layers list
+                    &.LayersView {
+                        .bct_canvas_tool_icon {
+                            span[class^='icon-'] {
+                                &:after {
+                                    top: -3px;
+                                }
+                            }
                         }
                     }
 
@@ -637,7 +648,6 @@
                         .bct_canvas_tool_icon {
                             span[class^='icon-'] {
                                 font-size: 2.25em;
-                                line-height: 1;
                             }
                         }
                     }
