@@ -5,18 +5,22 @@ import { UiPopup } from '/{{%VERSION%}}/js/ui/popup';
 import template from '/{{%VERSION%}}/html/templates/Controls/ClearButton/ClearButtonView.html';
 
 export class ClearButtonView extends View {
-    initialize () {
+    initialize (options) {
         this.importTemplate = template;
-        this.className = 'bct_canvas_tools_wrap bct_clearButton';
+        this.className = options.mobile ?
+            'bct_canvas_tools_wrap bct_clearButton hidden-desktop' :
+            'ClearButton bct_canvas_tool hidden-mobile';
         this.events = {
             'click' : 'openPopup'
         };
+        this.mobile = options.mobile;
         this.popup = null;
+
         this.render();
         return this;
     }
     render () {
-        this.template('ClearButtonView', app.config).then((html) => {
+        this.template('ClearButtonView', { mobile: this.mobile }).then((html) => {
             this.cleanAppendNodesToThisEl(this.parseHtmlString(html));
 
             const activeClassList = 'active';

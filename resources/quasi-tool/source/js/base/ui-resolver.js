@@ -251,30 +251,19 @@ export class UiResolver {
      * @returns {UiResolver}
      */
     initializeFaqGuideline() {
-        const desktopEl = app.main.el.querySelector('.GuidelineFaqView.hidden-mobile');
-        const mobileEl = app.main.el.querySelector('.GuidelineFaqView.hidden-desktop');
-        let nodes = [desktopEl, mobileEl];
+        const nodes = app.main.el.querySelectorAll('.GuidelineFaqView');
 
         if (app.config.type === app.enums.TYPE.SKATEBOARD
             || app.config.type === app.enums.TYPE.CRUISER
             || app.config.type === app.enums.TYPE.GRIPTAPE) {
             const promises = [
-                import('/{{%VERSION%}}/js/modules/Controls/FaqGuideline/FaqGuidelineView'),
-                import('/{{%VERSION%}}/js/modules/Controls/FaqGuideline/FaqGuidelineMobileView'),
-                import('/{{%VERSION%}}/html/templates/Controls/FaqGuideline/FaqGuidelineContentView.html')
+                import('/{{%VERSION%}}/js/modules/Controls/FaqGuideline/FaqGuidelineView')
             ];
             Promise.all(promises).then((loader) => {
-                const faqGuidelineContent = loader[2].default;
-
                 const faqGuidelineView = new loader[0].FaqGuidelineView({
-                    content: faqGuidelineContent
+                    mobile: app.main.isMobile()
                 });
-                DomHelper.replaceNodes([desktopEl], faqGuidelineView.el);
-
-                const faqGuidelineMobileView = new loader[1].FaqGuidelineMobileView({
-                    content: faqGuidelineContent
-                });
-                DomHelper.replaceNodes([mobileEl], faqGuidelineMobileView.el);
+                DomHelper.replaceNodes(nodes, faqGuidelineView.el);
             }, console.warn.bind(console));
         } else {
             DomHelper.removeNodesFromDom(nodes);
@@ -288,13 +277,17 @@ export class UiResolver {
      * @returns {UiResolver}
      */
     initializeClearButton() {
-        let nodes = app.main.el.querySelectorAll('.bct_clearButton');
+        let nodes = app.main.isMobile() ?
+            app.main.el.querySelectorAll('.bct_clearButton') :
+            app.main.el.querySelectorAll('.bct_main_canvas_tools .ClearButton');
 
         const promises = [
             import('/{{%VERSION%}}/js/modules/Controls/ClearButton/ClearButtonView')
         ];
         Promise.all(promises).then((loader) => {
-            const clearButtonView = new loader[0].ClearButtonView();
+            const clearButtonView = new loader[0].ClearButtonView({
+                mobile: app.main.isMobile()
+            });
             DomHelper.replaceNodes(nodes, clearButtonView.el);
         }, console.warn.bind(console));
 
