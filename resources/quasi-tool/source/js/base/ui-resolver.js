@@ -391,7 +391,7 @@ export class UiResolver {
      * @param {Object} config
      * */
     main (mobile, config) {
-        app.sidebarHeaderView.title = config.title || 'Customization Tools';
+        app.sidebarHeaderView.title = (config || {}).title || 'Customization Tools';
         app.itemsCollection.removeTransformers();
         DomHelper.cleanNode(this.toolsWrapper);
     }
