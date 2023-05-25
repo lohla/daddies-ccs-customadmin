@@ -75,7 +75,6 @@ export const PatchesData = {
         },
         TOOL_TYPE: {
             CUSTOM_PATCH: 'customPatch',
-            CUSTOM_EMBROIDERY: 'customEmbroidery',
             PATCHES_LIBRARY: 'patchesLibrary'
         },
         PLACEMENT_SHAPE_DEFAULT: {
@@ -96,7 +95,6 @@ export const PatchesData = {
         let customToolRoutes = {};
         customToolRoutes[app.enums.TOOL_TYPE.CUSTOM_PATCH] = app.router.ROUTE_PATH.CUSTOM_PATCH;
         customToolRoutes[app.enums.TOOL_TYPE.PATCHES_LIBRARY] = app.router.ROUTE_PATH.PATCHES_LIBRARY;
-        customToolRoutes[app.enums.TOOL_TYPE.CUSTOM_EMBROIDERY] = app.router.ROUTE_PATH.CUSTOM_EMBROIDERY;
 
         return customToolRoutes;
     },

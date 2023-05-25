@@ -18,7 +18,6 @@ export class PatchesToolHandler extends ToolHandler {
             switch (itemData.type) {
                 case app.enums.TOOL_TYPE.PATCHES_LIBRARY:
                 case app.enums.TOOL_TYPE.CUSTOM_PATCH:
-                case app.enums.TOOL_TYPE.CUSTOM_EMBROIDERY:
                     if (itemData.placement && itemData.image && (itemData.image.path || itemData.image.src)) {
                         result = this.initPatchModel(collection, itemData.image, itemData, false);
                     }

@@ -66,10 +66,6 @@
                 content: $icon-plus-squared;
             }
 
-            &.bct_customEmbroidery_tool:before {
-                content: $icon-embroidery;
-            }
-
             &.bct_patchesLibrary_tool:before {
                 content: $icon-premade;
             }
@@ -1808,7 +1804,7 @@
             }
         }
 
-        // Custom Patch, Embroidery
+        // Custom Patch
         .bct_custom_patch {
             display: flex;
             flex-direction: column;

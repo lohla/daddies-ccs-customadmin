@@ -9,7 +9,6 @@ export default class PatchesRouter extends AppRouter {
             CUSTOM_PATCH: '/customPatch',
             PATCH_BACKGROUND: '/patch/background',
             PATCH_SHAPE: '/patch/shape',
-            CUSTOM_EMBROIDERY: '/customEmbroidery',
             PATCHES_LIBRARY: '/premadePatches',
             CREATIONS: '/creations'
         });
@@ -28,7 +27,7 @@ export default class PatchesRouter extends AppRouter {
      * @param {Array} args
      */
     navigate (route, options, ...args) {
-        // When inside Custom Patch or Embroidery Patch - navigate to it's main screen
+        // When inside Custom Patch - navigate to it's main screen
         // unless there is `force` flag
         if (!(options || {}).force && route === this.ROUTE_PATH.MAIN && this.homeRoutePath !== this.ROUTE_PATH.MAIN) {
             route = this.homeRoutePath;
