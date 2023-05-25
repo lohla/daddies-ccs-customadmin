@@ -2,15 +2,77 @@
 const path = require('path');
 const webpack = require('webpack');
 
+const TOOL_TYPE = {
+    PATCHES: 'patches',
+    EMBROIDERY: 'embroidery'
+};
+
+/**
+ * Get entry js-script
+ * @param {string|null} toolType
+ * @return {string}
+ */
+function getEntryScriptFile (toolType) {
+    let filename = 'quasi.js';
+    switch (toolType) {
+        case TOOL_TYPE.PATCHES:
+            filename = 'patches.js';
+            break;
+        case TOOL_TYPE.EMBROIDERY:
+            filename = 'embroidery.js';
+            break;
+    }
+
+    return filename;
+}
+
+/**
+ * Get result file-name
+ * @param {string|null} toolType
+ * @return {string}
+ */
+function getResultFilename (toolType) {
+    let filename = 'bundle.js';
+    switch (toolType) {
+        case TOOL_TYPE.PATCHES:
+            filename = 'patches.js';
+            break;
+        case TOOL_TYPE.EMBROIDERY:
+            filename = 'embroidery.js';
+            break;
+    }
+
+    return filename;
+}
+
+/**
+ * Get result object name
+ * @param {string|null} toolType
+ * @return {string}
+ */
+function getResultLibraryName (toolType) {
+    let library = 'CustomizationTool';
+    switch (toolType) {
+        case TOOL_TYPE.PATCHES:
+            library = 'PatchesTool';
+            break;
+        case TOOL_TYPE.EMBROIDERY:
+            library = 'EmbroideryTool';
+            break;
+    }
+
+    return library;
+}
 
 const exportFunction = (env, argv) => {
-    const patches = argv.type === 'patches';
+    const toolType = argv.type;
+
     const devMode = argv.mode === 'development';
     const buildDirectory = devMode ? './build' : '../../public/js/customization_tool';
-    const resFileName = argv.filename ? argv.filename : (patches ? 'patches.js' : 'bundle.js');
+    const resFileName = argv.filename ? argv.filename : getResultFilename(toolType);
     const mediaUrl = argv.mediaUrl ? argv.mediaUrl : '';
     const publicPath = mediaUrl + (devMode ? '/' : '/js/customization_tool/');
-    const entryFileName = patches ? 'patches.js' : 'quasi.js';
+    const entryScript = getEntryScriptFile(toolType);
 
     const babelLoader = {
         test: /\.js$/,
@@ -55,13 +117,13 @@ const exportFunction = (env, argv) => {
 
     const webpackOption = {
         mode: devMode ? 'development' : 'production',
-        entry: './source/js/' + entryFileName,
+        entry: './source/js/' + entryScript,
         output: {
             path: path.resolve(__dirname, buildDirectory),
             filename: resFileName,
             libraryTarget: 'var',
-            library: !patches ? 'CustomizationTool' : 'PatchesTool',
-            publicPath: publicPath /*fixme proper path variable*/
+            library: getResultLibraryName(toolType),
+            publicPath: publicPath
         },
         module: {
             rules: webpack_rules
