@@ -6,8 +6,8 @@ import { UiResolver } from '/{{%VERSION%}}/js/base/ui-resolver';
 export default class EmbroideryUiResolver extends UiResolver {
 
     getHandlers () {
-        const handlers = super.getHandlers();debugger;
-        handlers[this.routePath.EMBROIDERY_TEXT] = this.embroideryText.bind(this);
+        const handlers = super.getHandlers();
+        handlers[this.routePath.EMBROIDERY_TEXT] = this.addText.bind(this);
         handlers[this.routePath.EMBROIDERIES_LIBRARY] = this.embroideriesLibrary.bind(this);
 
         return handlers;
