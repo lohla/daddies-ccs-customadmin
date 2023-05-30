@@ -7,7 +7,7 @@ export default class EmbroideryRouter extends AppRouter {
         const routes = super.getRoutes();
         return Object.assign(routes, {
             EMBROIDERY_TEXT: '/embroideryText',
-            EMBROIDERIES_LIBRARY: '/embroideriesLibrary'
+            EMBROIDERY_ICON: '/embroideryIcon'
         });
     }
 

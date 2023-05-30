@@ -73,6 +73,14 @@
             &.bct_patchShape_tool:before {
                 content: $icon-shapes;
             }
+
+            &.bct_embroideryText_tool:before {
+                content: $icon-add-text;
+            }
+
+            &.bct_embroideryIcon_tool:before {
+                content: $icon-embroidery-lib;
+            }
         }
     }
 

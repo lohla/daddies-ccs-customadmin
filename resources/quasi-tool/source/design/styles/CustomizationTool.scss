@@ -148,25 +148,26 @@
                     flex-grow: 1;
                     display: flex;
                     align-items: center;
-                    justify-content: flex-start;
+                    justify-content: space-between;
                     padding: 15px 20px;
                     background: $white-smoke;
                     border: none;
                     cursor: pointer;
 
                     .tab-item-image {
-                        width: 45px;
-                        margin-right: 20px;
+                        flex-basis: 45%;
 
                         img {
                             display: block;
                             max-width: 100%;
                             max-height: 45px;
-                            margin: 0 auto;
+                            margin: 0;
                         }
                     }
 
                     .tab-item-info {
+                        flex-basis: 50%;
+
                         .tab-item-title {
                             font-weight: bold;
                             white-space: nowrap;

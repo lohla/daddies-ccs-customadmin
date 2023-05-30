@@ -25,7 +25,7 @@ export const EmbroideryData = {
         },
         TOOL_TYPE: {
             EMBROIDERY_TEXT: 'embroideryText',
-            EMBROIDERIES_LIBRARY: 'embroideriesLibrary'
+            EMBROIDERY_ICON: 'embroideryIcon'
         }
     }, BaseData.enums),
 
@@ -36,7 +36,7 @@ export const EmbroideryData = {
     getCustomToolRoutes () {
         let customToolRoutes = {};
         customToolRoutes[app.enums.TOOL_TYPE.EMBROIDERY_TEXT] = app.router.ROUTE_PATH.EMBROIDERY_TEXT;
-        customToolRoutes[app.enums.TOOL_TYPE.EMBROIDERIES_LIBRARY] = app.router.ROUTE_PATH.EMBROIDERIES_LIBRARY;
+        customToolRoutes[app.enums.TOOL_TYPE.EMBROIDERY_ICON] = app.router.ROUTE_PATH.EMBROIDERY_ICON;
 
         return customToolRoutes;
     },

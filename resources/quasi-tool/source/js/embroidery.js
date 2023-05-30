@@ -43,10 +43,10 @@ export class Main extends MainApp {
      */
     navigateAfterInit() {
         if (app.config.tools.embroideryText && app.config.tools.embroideryText.navigateAfterInit) {
-            //app.router.navigate(app.router.ROUTE_PATH.ADD_ITEMS);
+            app.router.navigate(app.router.ROUTE_PATH.EMBROIDERY_TEXT);
         }
-        if (app.config.tools.embroideriesLibrary && app.config.tools.embroideriesLibrary.navigateAfterInit) {
-            //app.router.navigate(app.router.ROUTE_PATH.AI_GENERATOR, { silent: false }, { infoRequired: true });
+        if (app.config.tools.embroideryIcon && app.config.tools.embroideryIcon.navigateAfterInit) {
+            app.router.navigate(app.router.ROUTE_PATH.EMBROIDERY_ICON);
         }
         return this;
     }
