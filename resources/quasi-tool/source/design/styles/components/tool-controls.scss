@@ -625,7 +625,7 @@
                 }
             }
 
-            .FontSelectCollectionMobileView {
+            .fontFamilyView {
                 position: relative;
 
                 &:before,
@@ -1200,7 +1200,7 @@
             }
 
             // Text Tool styles
-            .FontSelectWrapper {
+            .FontFamilyWrapper {
                 .font-value {
                     position: absolute;
                     bottom: 40%;

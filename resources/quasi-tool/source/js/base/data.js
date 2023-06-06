@@ -107,7 +107,8 @@ export const BaseData = {
             {
                 name: 'Arial',
                 fontFamily: 'Arial',
-                className: 'arial'
+                className: 'arial',
+                default: true
             },
             {
                 name: 'Arial Black',
