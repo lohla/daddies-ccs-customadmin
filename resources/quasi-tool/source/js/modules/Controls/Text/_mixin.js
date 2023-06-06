@@ -1,5 +1,5 @@
 'use strict';
-export { ChangeTextView } from './ChangeTextView.js';
+export { EditTextView } from './EditTextView.js';
 export { TextAlignView } from './TextAlignView.js';
 export { TextStyleView } from './TextStyleView.js';
 export { TextOrientationView } from './TextOrientationView.js';
