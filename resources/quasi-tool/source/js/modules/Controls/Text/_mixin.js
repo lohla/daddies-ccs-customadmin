@@ -1,6 +1,6 @@
 'use strict';
 export { ChangeTextView } from './ChangeTextView.js';
-export { AlignmentView } from './AlignmentView.js';
+export { TextAlignView } from './TextAlignView.js';
 export { TextStyleView } from './TextStyleView.js';
 export { TextOrientationView } from './TextOrientationView.js';
 export { FontSizeView } from './FontSizeView.js';
