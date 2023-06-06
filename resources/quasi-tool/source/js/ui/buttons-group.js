@@ -60,6 +60,9 @@ export class UiButtonsGroup {
         this.callbacks = {
             onChanged: conf.onChanged
         };
+        this.events = {
+            buttonClick: this._handleButtonClick.bind(this)
+        };
 
         this._setup();
     }
@@ -88,7 +91,7 @@ export class UiButtonsGroup {
      */
     _bind() {
         Array.from(this.buttons).forEach(btnElem => {
-            btnElem.addEventListener('click', this._handleButtonClick.bind(this), false);
+            btnElem.addEventListener('click', this.events.buttonClick, false);
         });
     }
 
@@ -125,5 +128,17 @@ export class UiButtonsGroup {
         this.element.dispatchEvent(event);
 
         this.callbacks.onChanged(details);
+    }
+
+    /**
+     * Destructor for UiButtonsGroup.
+     */
+    destroy() {
+        this.element.classList.remove(UiButtonsGroup.ELEMENT_CLASS_NAME);
+        Array.from(this.buttons).forEach(btnElem => {
+            btnElem.classList.remove(UiButtonsGroup.BUTTON_CLASS_NAME);
+            btnElem.classList.remove(UiButtonsGroup.ACTIVE_CLASS_NAME);
+            btnElem.removeEventListener('click', this.events.buttonClick, false);
+        });
     }
 }
