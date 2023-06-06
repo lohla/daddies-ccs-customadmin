@@ -8,78 +8,110 @@ export class RotateView extends SharedControlsView {
     initialize (options) {
         this.className = 'rotateView bct_tool_wrap';
         this.importTemplate = template;
-        this.events = {
+
+        this.mobile = !!options.mobile;
+        this.rotationSnaps = options.rotationSnaps || false;
+        this.rotationSnapsStep = options.rotationSnapsStep || 15;
+        this.initialRotation = BaseHelper.normalizeRotationAngle(this.model.getRotation());
+
+        this.events = this.mobile ? {
             'click .weirdSubMenuCancel' : 'cancel',
             'click .weirdSubMenuDone' : 'done'
+        } : {
+            'click .rotate-increment': 'incrementRotation',
+            'click .rotate-decrement': 'decrementRotation',
+            'keydown .rotate-value': 'onlyNumbers',
+            'change .rotate-value': 'onChangeInputValue',
+            'keyup .rotate-value': 'onChangeInputValue'
         };
-        this.activeDrag = false;
-        this.positionX = 0;
-        this.touchListener = null;
-        this.touchEndListener = null;
-        this.render();
-        this.cancelRotationValue = BaseHelper.normalizeRotationAngle(this.model.getRotation());
-        this.sliderView = new SliderView({
-            getCurrentValue : this.getCurrentValue,
-            enableSliderInput : true,
-            maximumValue : 360,
-            minimumValue : 0,
-            currentValue : this.cancelRotationValue,
-            singleStepValue : 1
-        });
-        this.rotationSnaps = options.rotationSnaps || false;
-        this.rotationSnapsStep = options.rotationSnapsStep || 5;
 
-        this.listenTo(this.sliderView, 'change:currentValue', this.changeRotation);
-        this.model.on('customSyncAfter', this.updateRotateValue, this);
+        this.render();
         return this;
     }
+
     render () {
-        this.template('RotateView', this.model.attributes, false).then((html) => {
+        const data = {
+            mobile: this.mobile,
+            rotation: this.initialRotation
+        }
+
+        this.template('RotateView', data, false).then((html) => {
             this.cleanAppendNodesToThisEl(this.parseHtmlString(html));
-            this.el.querySelector('.rotate_input').appendChild(this.sliderView.el);
+            this.initSidebarControl();
         }, console.error.bind(console));
     }
 
-    cancel (e) {
-        e.preventDefault();
-        e.stopPropagation();
-        this.model.changeRotation(this.cancelRotationValue);
-        this.model.trigger('cancel');
-    }
-    done (e) {
-        e.preventDefault();
-        e.stopPropagation();
-        this.model.trigger('done');
+    initSidebarControl () {
+        if (this.mobile) {
+            const sliderElem = this.el.querySelector('.rotate_input');
+            this.sliderView = new SliderView({
+                getCurrentValue: this.getCurrentValue,
+                enableSliderInput: true,
+                maximumValue: 360,
+                minimumValue: 0,
+                currentValue: this.initialRotation,
+                singleStepValue: 1
+            });
+
+            sliderElem.appendChild(this.sliderView.el);
+            this.listenTo(this.sliderView, 'change:currentValue', this.changeRotation);
+        }
+
+        this.model.on('customSyncAfter', this._onChangeRotation, this);
     }
 
     getCurrentValue () {
         return this.currentValue + '°';
     }
 
-    calculateSnaps(degree) {
-        if (this.rotationSnaps) {
-            for (let value of this.rotationSnaps) {
-                if(degree !== value && Math.abs(degree - value) < this.rotationSnapsStep){
-                    this.sliderView.currentValue = value;
-                    degree = value;
-                }
-            }
+    onChangeInputValue (e) {
+        const value = e.target.value;
+        let degree = parseInt(value);
+        if (isNaN(degree)) {
+            degree = this.model.getRotation();
         }
 
-        return degree;
+        this.changeRotation(degree);
     }
 
     changeRotation (degree) {
-        this.model.changeRotation(this.calculateSnaps(degree));
+        this.model.changeRotation(BaseHelper.normalizeRotationAngle(degree));
     }
 
-    updateRotateValue () {
+    _onChangeRotation () {
         const degree = this.model.getRotation();
-        this.sliderView.currentValue = BaseHelper.normalizeRotationAngle(degree);
+        const rotation = BaseHelper.normalizeRotationAngle(degree);
+        if (this.mobile) {
+            if (this.sliderView && this.sliderView.currentValue !== rotation) {
+                this.sliderView.currentValue = rotation;
+            }
+        } else {
+            const elem = this.el.querySelector('input[name="rotation"]');
+            if (elem && elem.value != rotation) {
+                elem.value = rotation;
+            }
+        }
+    }
+
+    done (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        this.model.trigger('done:edit');
+    }
+    cancel (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        this.changeRotation(this.initialRotation);
+        this.model.trigger('cancel:edit');
     }
 
     remove () {
-        this.model.off('customSyncAfter', this.updateRotateValue);
+        this.model.off('customSyncAfter', this._onChangeRotation);
+        if (this.sliderView) {
+            this.stopListening(this.sliderView, 'change:currentValue', this.changeRotation);
+            this.sliderView.destroy();
+            this.sliderView = null;
+        }
 
         super.remove();
     }
