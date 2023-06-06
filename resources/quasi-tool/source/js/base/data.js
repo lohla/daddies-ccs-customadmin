@@ -40,7 +40,156 @@ export const BaseData = {
             change: true,
             reset: false,
             done: true
-        }
+        },
+        TEXT_CONTROLS: {
+            fontFamily: true,
+            fontSize: true,
+            fontStyle: true,
+            color: {
+                simple: true
+            },
+            textAlign: true,
+            textEffect: true,
+            orientation: true,
+            scale: true,
+            rotate: true
+        },
+        TEXT_FONT_SIZES: [
+            {
+                value: 12,
+                label: '12px'
+            }, {
+                value: 16,
+                label: '16px'
+            }, {
+                value: 18,
+                label: '18px'
+            }, {
+                value: 20,
+                label: '20px'
+            }, {
+                value: 24,
+                label: '24px'
+            }, {
+                value: 30,
+                label: '30px'
+            }, {
+                value: 36,
+                label: '36px'
+            }, {
+                value: 42,
+                label: '42px'
+            }, {
+                value: 48,
+                label: '48px'
+            }, {
+                value: 60,
+                label: '60px'
+            }, {
+                value: 72,
+                label: '72px'
+            }, {
+                value: 96,
+                label: '96px'
+            }
+        ],
+        TEXT_FONT_FAMILIES: [
+            {
+                name: 'A love of Thunder',
+                fontFamily: 'A Love of Thunder',
+                className: 'aloveofthunder'
+            },
+            {
+                name: 'Arcade Classic',
+                fontFamily: 'Arcade Classic',
+                className: 'arcadeclassic'
+            },
+            {
+                name: 'Arial',
+                fontFamily: 'Arial',
+                className: 'arial'
+            },
+            {
+                name: 'Arial Black',
+                fontFamily: 'Arial Black',
+                className: 'arialblack'
+            },
+            {
+                name: 'Banco',
+                fontFamily: 'Banco',
+                className: 'banco'
+            },
+            {
+                name: 'Broadway Bold',
+                fontFamily: 'Broadway Bold',
+                className: 'broadwaybold'
+            },
+            {
+                name: 'Comic Sans MS',
+                fontFamily: 'Comic Sans MS',
+                className: 'comicsansms'
+            },
+            {
+                name: 'Cooper Black',
+                fontFamily: 'Cooper Black',
+                className: 'cooperblack'
+            },
+            {
+                name: 'Courier',
+                fontFamily: 'Courier',
+                className: 'courier'
+            },
+            {
+                name: 'Duke Fill',
+                fontFamily: 'Duke Fill',
+                className: 'dukefill'
+            },
+            {
+                name: 'Eames Century Modern-Stencil',
+                fontFamily: 'Eames Century Modern-Stencil',
+                className: 'eamescenturymodernstencil'
+            },
+            {
+                name: 'Edosz',
+                fontFamily: 'Edosz',
+                className: 'edosz'
+            },
+            {
+                name: 'Ex Rounded Bold',
+                fontFamily: 'Ex Rounded Bold',
+                className: 'exroundedbold'
+            },
+            {
+                name: 'Futura LT Bold',
+                fontFamily: 'Futura LT Bold',
+                className: 'futuraltbold'
+            },
+            {
+                name: 'Hucklebuck JF Regular',
+                fontFamily: 'Hucklebuck JF Regular',
+                className: 'hucklebuckjfregular'
+            },
+            {
+                name: 'Impact',
+                fontFamily: 'Impact',
+                className: 'impact'
+            },
+            {
+                name: 'Legend M54',
+                fontFamily: 'Legend M54',
+                className: 'legendm54'
+            },
+            {
+                name: 'Pacifico',
+                fontFamily: 'Pacifico',
+                className: 'pacifico'
+            },
+            {
+                name: 'Times New Roman',
+                fontFamily: 'Times New Roman',
+                className: 'timesnewroman'
+            }
+        ]
     },
 
     /**

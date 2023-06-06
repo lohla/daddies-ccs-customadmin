@@ -1,4 +1,5 @@
 'use strict';
+import { app } from "/{{%VERSION%}}/js/app";
 import { View } from '/{{%VERSION%}}/js/core/core.js';
 import { UiDropdown } from '/{{%VERSION%}}/js/ui/ui-components.js';
 import { SliderView } from '/{{%VERSION%}}/js/modules/Controls/Slider/SliderView.js';
@@ -11,43 +12,7 @@ export class FontSizeView extends View {
 
         this.mobile = !!options.mobile;
         this.units = options.units || 'px';
-        this.sizes = options.sizes || [{
-            value: 12,
-            label: '12px'
-        }, {
-            value: 16,
-            label: '16px'
-        }, {
-            value: 18,
-            label: '18px'
-        }, {
-            value: 20,
-            label: '20px'
-        }, {
-            value: 24,
-            label: '24px'
-        }, {
-            value: 30,
-            label: '30px'
-        }, {
-            value: 36,
-            label: '36px'
-        }, {
-            value: 42,
-            label: '42px'
-        }, {
-            value: 48,
-            label: '48px'
-        }, {
-            value: 60,
-            label: '60px'
-        }, {
-            value: 72,
-            label: '72px'
-        }, {
-            value: 96,
-            label: '96px'
-        }];
+        this.sizes = options.sizes || app.enums.TEXT_FONT_SIZES;
         this.defaultFontSize = options.defaultFontSize || 42;
         this.initialFontSize = this.model.get('fontSize') || this.defaultFontSize;
 
