@@ -1,10 +1,10 @@
 'use strict';
 import { app } from '/{{%VERSION%}}/js/app.js';
 import { UiDropdown } from '/{{%VERSION%}}/js/ui/drop-down.js';
-import { ColorSelectorView } from "/{{%VERSION%}}/js/modules/Controls/ColorSelectorView";
+import { ColorPickerView } from "/{{%VERSION%}}/js/modules/Controls/ColorSelector/ColorPickerView";
 import template from '/{{%VERSION%}}/html/templates/BackgroundColor/BackgroundSelectorView.html';
 
-export class BackgroundSelectorView extends ColorSelectorView {
+export class BackgroundSelectorView extends ColorPickerView {
     initialize (options) {
         super.initialize({
             defaultColor: options.defaultColor || '#FFFFFF',
@@ -37,8 +37,12 @@ export class BackgroundSelectorView extends ColorSelectorView {
         });
     }
 
+    changeBackgroundColor (color) {
+        app.artboard.setBackgroundColor(color);
+    }
+
     onClear (color) {
-        this.setPickerColor(color);
+        this.setSelectedColor(color);
     }
 
     remove () {

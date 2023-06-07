@@ -1,9 +1,8 @@
 'use strict';
-import { app } from '/{{%VERSION%}}/js/app.js';
 import { View } from '/{{%VERSION%}}/js/core/core.js';
 import { UiColorPicker } from '/{{%VERSION%}}/js/ui/color-picker.js';
 
-export class ColorSelectorView extends View {
+export class ColorPickerView extends View {
     initialize (options) {
         this.defaultColor = options.defaultColor || '#FFFFFF';
         this.currentColor = options.color || this.defaultColor;
@@ -39,32 +38,28 @@ export class ColorSelectorView extends View {
             });
         }
 
-        this.setPickerColor(this.currentColor);
+        this.setSelectedColor(this.currentColor);
     }
 
-    getPickerColor () {
+    getSelectedColor () {
         if (!this.picker)
             return null;
 
         return this.picker.color.printHex(false);
     }
 
-    setPickerColor (color) {
+    setSelectedColor (color) {
         if (this.picker) {
             this.picker.setColor(color, false);
         }
     }
 
     onChange () {
-        this.trigger('colorChanged', this.getPickerColor());
+        this.trigger('colorChanged', this.getSelectedColor());
     }
 
     resetToDefaultColor() {
-        this.setPickerColor(this.defaultColor);
+        this.setSelectedColor(this.defaultColor);
         this.onChange();
-    }
-
-    changeBackgroundColor (color) {
-        app.artboard.setBackgroundColor(color);
     }
 }
