@@ -4,15 +4,16 @@ import { View } from '/{{%VERSION%}}/js/core/core.js';
 import { UiDropdown, UiButtonsGroup } from '/{{%VERSION%}}/js/ui/ui-components.js';
 import template from '/{{%VERSION%}}/html/templates/Controls/Text/TextFontView.html';
 
-export class TextFontView extends View {
+export class FontFamilyView extends View {
     initialize (options) {
         this.className = 'textFontView bct_tool_wrap';
         this.importTemplate = template;
 
         this.mobile = !!options.mobile;
         this.fontFamilies = options.fontFamilies || app.enums.TEXT_FONT_FAMILIES;
-        this.initialFont = this.model.get('fontFamily') ||
+        this.defaultFont = options.defaultFont ||
             (this.fontFamilies.find((f) => { return !!f.default }) || this.fontFamilies[0]).name;
+        this.initialFont = this.model.get('fontFamily') || this.defaultFont;
         this.selectedFont = null;
 
         this.dropdown = null;
@@ -35,7 +36,7 @@ export class TextFontView extends View {
             fonts: this.fontFamilies
         };
 
-        this.template('TextFontView', data, false).then((html) => {
+        this.template('FontFamilyView', data, false).then((html) => {
             this.cleanAppendNodesToThisEl(this.parseHtmlString(html));
             this.setSelectedFont(this.initialFont);
             this.initSidebarControl();

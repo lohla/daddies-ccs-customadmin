@@ -5,6 +5,6 @@ export { TextStyleView } from './TextStyleView.js';
 export { TextOrientationView } from './TextOrientationView.js';
 export { FontSizeView } from './FontSizeView.js';
 export { TextColorView } from './TextColorView.js';
-export { TextFontView } from './TextFontView.js';
+export { FontFamilyView } from './FontFamilyView.js';
 export { RotateView } from '../Rotate/RotateView.js';
 export { ScaleView } from '../Scale/ScaleView.js';

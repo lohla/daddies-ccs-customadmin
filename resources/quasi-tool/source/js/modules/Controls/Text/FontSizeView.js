@@ -13,7 +13,8 @@ export class FontSizeView extends View {
         this.mobile = !!options.mobile;
         this.units = options.units || 'px';
         this.sizes = options.sizes || app.enums.TEXT_FONT_SIZES;
-        this.defaultFontSize = options.defaultFontSize || 42;
+        this.defaultFontSize = options.defaultFontSize ||
+            (this.sizes.find((f) => { return !!f.default }) || this.sizes[0]).value;
         this.initialFontSize = this.model.get('fontSize') || this.defaultFontSize;
 
         if (this.mobile) {

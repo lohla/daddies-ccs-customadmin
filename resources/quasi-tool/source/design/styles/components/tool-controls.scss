@@ -645,7 +645,7 @@
                 }
 
                 .fontSelect {
-                    max-height: 13.3vh;
+                    max-height: calc(#{$sidebar-height} - 8.75em);
                     margin-top: -0.15em;
                     text-align: center;
                     overflow: auto;

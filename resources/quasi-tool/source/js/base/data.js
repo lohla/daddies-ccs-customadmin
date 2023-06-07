@@ -79,7 +79,8 @@ export const BaseData = {
                 label: '36px'
             }, {
                 value: 42,
-                label: '42px'
+                label: '42px',
+                default: true
             }, {
                 value: 48,
                 label: '48px'
