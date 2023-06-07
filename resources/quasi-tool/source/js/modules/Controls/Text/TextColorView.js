@@ -5,7 +5,7 @@ import template from '/{{%VERSION%}}/html/templates/Controls/Text/TextColorView.
 
 export class TextColorView extends View {
     initialize (options) {
-        this.className = 'TextColorWrapper bct_tool_wrap';
+        this.className = 'TextColorWrapper bct_tool_wrap ';
         this.importTemplate = template;
 
         this.mobile = !!options.mobile;
@@ -42,12 +42,28 @@ export class TextColorView extends View {
      * @param {Function} callback
      */
     initColorSelector (callback) {
+        const pickerElem = this.el.querySelector('.color-picker-box');
+        const pickerInput = this.el.querySelector('.color-input');
+
         if ((this.palette || []).length) {
+            import('/{{%VERSION%}}/js/modules/Controls/ColorSelector/ColorSwatchesView').then((loader) => {
+                const colorSwatchesView = new loader.ColorSwatchesView({
+                    palette: this.palette,
+                    defaultColor: this.defaultColor,
+                    color: this.initialColor,
+                    sampleElement: pickerInput,
+                    mobile: this.mobile
+                });
+                colorSwatchesView.rendered.then((view) => {
+                    if (!view)
+                        return;
 
+                    this.colorSelectorView = view;
+                    pickerElem.replaceWith(this.colorSelectorView.el);
+                    callback.call(this, this.colorSelectorView);
+                });
+            }, console.warn.bind(console));
         } else {
-            const pickerElem = this.el.querySelector('.color-picker-box');
-            const pickerInput = this.el.querySelector('.color-input');
-
             import('/{{%VERSION%}}/js/modules/Controls/ColorSelector/ColorPickerView').then((loader) => {
                 this.colorSelectorView = new loader.ColorPickerView({
                     defaultColor: this.defaultColor,

@@ -2,6 +2,81 @@
 import { app } from "/{{%VERSION%}}/js/app";
 import { BaseData } from '/{{%VERSION%}}/js/base/data';
 
+const COLORS_PALETTE = [
+    {
+        hex: '#000000',
+        name: 'Black'
+    },
+    {
+        hex: '#ffffff',
+        name: 'White'
+    },
+    {
+        hex: '#c2c2c2',
+        name: 'Light Gray'
+    },
+    {
+        hex: '#555555',
+        name: 'Dark Gray'
+    },
+    {
+        hex: '#ed1c24',
+        name: 'Red'
+    },
+    {
+        hex: '#ff8400',
+        name: 'Orange'
+    },
+    {
+        hex: '#e4b617',
+        name: 'Mustard'
+    },
+    {
+        hex: '#fff200',
+        name: 'Yellow'
+    },
+    {
+        hex: '#94e364',
+        name: 'Conifer'
+    },
+    {
+        hex: '#00a651',
+        name: 'Green'
+    },
+    {
+        hex: '#1c7c87',
+        name: 'Ocean'
+    },
+    {
+        hex: '#00aeef',
+        name: 'Blue'
+    },
+    {
+        hex: '#262646',
+        name: 'Steel Blue'
+    },
+    {
+        hex: '#2e3192',
+        name: 'Blueberry'
+    },
+    {
+        hex: '#92278f',
+        name: 'Purple'
+    },
+    {
+        hex: '#9f80c4',
+        name: 'Lavender'
+    },
+    {
+        hex: '#ec008c',
+        name: 'Pink'
+    },
+    {
+        hex: '#e99ac9',
+        name: 'Pink Rose'
+    }
+];
+
 export const EmbroideryData = {
     enums: BaseData.mergeDeep({
         TYPE: {
@@ -41,7 +116,148 @@ export const EmbroideryData = {
         TOOL_TYPE: {
             EMBROIDERY_TEXT: 'embroideryText',
             EMBROIDERY_ICON: 'embroideryIcon'
-        }
+        },
+        TEXT_CONTROLS: {
+            fontFamily: true,
+            fontSize: true,
+            fontStyle: false,
+            color: {
+                simple: false,
+                palette: COLORS_PALETTE
+            },
+            textAlign: false,
+            textEffect: true,
+            orientation: false,
+            scale: false,
+            rotate: false
+        },
+        TEXT_FONT_SIZES: [
+            {
+                value: 8,
+                label: '8px'
+            }, {
+                value: 10,
+                label: '10px'
+            }, {
+                value: 12,
+                label: '12px'
+            }, {
+                value: 14,
+                label: '14px'
+            }, {
+                value: 16,
+                label: '16px'
+            }, {
+                value: 18,
+                label: '18px'
+            }, {
+                value: 20,
+                label: '20px'
+            }, {
+                value: 22,
+                label: '22px'
+            }, {
+                value: 24,
+                label: '24px'
+            }, {
+                value: 26,
+                label: '26px'
+            }, {
+                value: 28,
+                label: '28px'
+            }, {
+                value: 30,
+                label: '30px',
+                default: true
+            }, {
+                value: 32,
+                label: '32px'
+            }, {
+                value: 34,
+                label: '34px'
+            }, {
+                value: 36,
+                label: '36px'
+            }
+        ],
+        TEXT_FONT_FAMILIES: [
+            {
+                name: 'A love of Thunder',
+                fontFamily: 'A Love of Thunder',
+                className: 'aloveofthunder'
+            },
+            {
+                name: 'Arcade Classic',
+                fontFamily: 'Arcade Classic',
+                className: 'arcadeclassic'
+            },
+            {
+                name: 'Arial',
+                fontFamily: 'Arial',
+                className: 'arial',
+                default: true
+            },
+            {
+                name: 'Banco',
+                fontFamily: 'Banco',
+                className: 'banco'
+            },
+            {
+                name: 'Broadway Bold',
+                fontFamily: 'Broadway Bold',
+                className: 'broadwaybold'
+            },
+            {
+                name: 'Comic Sans MS',
+                fontFamily: 'Comic Sans MS',
+                className: 'comicsansms'
+            },
+            {
+                name: 'Cooper Black',
+                fontFamily: 'Cooper Black',
+                className: 'cooperblack'
+            },
+            {
+                name: 'Eames Century Modern-Stencil',
+                fontFamily: 'Eames Century Modern-Stencil',
+                className: 'eamescenturymodernstencil'
+            },
+            {
+                name: 'Edosz',
+                fontFamily: 'Edosz',
+                className: 'edosz'
+            },
+            {
+                name: 'Ex Rounded Bold',
+                fontFamily: 'Ex Rounded Bold',
+                className: 'exroundedbold'
+            },
+            {
+                name: 'Futura LT Bold',
+                fontFamily: 'Futura LT Bold',
+                className: 'futuraltbold'
+            },
+            {
+                name: 'Hucklebuck JF Regular',
+                fontFamily: 'Hucklebuck JF Regular',
+                className: 'hucklebuckjfregular'
+            },
+            {
+                name: 'Impact',
+                fontFamily: 'Impact',
+                className: 'impact'
+            },
+            {
+                name: 'Pacifico',
+                fontFamily: 'Pacifico',
+                className: 'pacifico'
+            },
+            {
+                name: 'Times New Roman',
+                fontFamily: 'Times New Roman',
+                className: 'timesnewroman'
+            }
+        ]
     }, BaseData.enums),
 
     /**
