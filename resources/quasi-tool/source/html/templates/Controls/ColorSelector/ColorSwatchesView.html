@@ -1,0 +1,8 @@
+<div class="colorSwatchesView">
+    <div class="color-swatch-row">
+    <%for(var i = 0; i < swatches.length; i++){%>
+        <div class="color-swatch-item <%-swatches[i].class%>" data-value="<%-swatches[i].hex%>" style="<%-swatches[i].css%>" title="<%-swatches[i].name%>"></div>
+        <%if(mobile && (i + 1) == Math.ceil(swatches.length / 2)){%></div><div class="color-swatch-row"><%}%>
+    <%}%>
+    </div>
+</div>

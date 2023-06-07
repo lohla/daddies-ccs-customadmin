@@ -113,6 +113,39 @@
         }
     }
 
+    // Color swatches styles
+    .colorSwatchesView {
+        .color-swatch-row {
+            display: flex;
+            align-items: flex-start;
+            justify-content: flex-start;
+        }
+
+        .color-swatch-item {
+            position: relative;
+            display: block;
+            border: 1px solid transparent;
+            border-radius: 50%;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            cursor: pointer;
+
+            &.selected {
+                outline: 2px solid $black;
+            }
+
+            &.swatch-item-white {
+                border-color: $rgba-light-dark;
+            }
+            &.swatch-item-black {
+                &.selected {
+                    outline: 2px solid $aged-gray;
+                }
+            }
+        }
+    }
+
     // Background Color tool
     .backgroundColorWrap {
         .bg-color-icon {
@@ -683,6 +716,26 @@
             }
         }
 
+        // Color swatches styles
+        .colorSwatchesView {
+            .color-swatch-row {
+                flex-wrap: nowrap;
+                margin: 0 0 0.75em 0;
+
+                &:last-child {
+                    margin-bottom: 0;
+                }
+            }
+
+            .color-swatch-item {
+                width: 2em;
+                height: 2em;
+                min-width: 2.85em;
+                min-height: 2.85em;
+                margin: 0 0 0 1em;
+            }
+        }
+
         // Background Color tool
         .backgroundColorWrap {
             .bg-color-swatch-wrap {
@@ -1227,6 +1280,10 @@
                         transform: translateY(-50%);
                     }
                 }
+
+                .bct_dropdown_content {
+                    background: $bright-gray;
+                }
             }
 
             .TextStyleWrapper {
@@ -1247,6 +1304,25 @@
                 .orientation-option {
                     flex-basis: 50%;
                     font-size: 1.75em;
+                }
+            }
+        }
+
+        // Color swatches styles
+        .colorSwatchesView {
+            .color-swatch-row {
+                flex-wrap: wrap;
+                margin: 0.6em;
+            }
+
+            .color-swatch-item {
+                width: calc(100% / 6 - 1.2em);
+                margin: 0.6em;
+
+                &:after {
+                    content: '';
+                    display: block;
+                    padding-bottom: 100%;
                 }
             }
         }
