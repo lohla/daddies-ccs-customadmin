@@ -1,7 +1,18 @@
-<div class="TextColorSelectorMobileView bct_tool_content">
+<% if (mobile) { %>
+<div class="ColorSelectorMobileView bct_tool_wrap">
+    <div class="colorPickerMobileWrapper bct_tool_content bct_tool_edit_view">
+        <div class="color-picker-box"></div>
+    </div>
 </div>
 <div class="weirdSubMenuControls bct_tool_buttons">
-    <!--<div class="btn_gray color-picker_reset">Reset</div>-->
     <div class="weirdSubMenuCancel bct_button btn_outline">Cancel</div>
     <div class="weirdSubMenuDone bct_button bct_primary">Done</div>
 </div>
+<% } else { %>
+<div class="bct_tool_field bct_dropdown_trigger" aria-label="Color">
+    <div class="color-input"></div>
+</div>
+<div class="bct_dropdown_content">
+    <div class="color-picker-box"></div>
+</div>
+<% } %>

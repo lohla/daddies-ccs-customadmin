@@ -46,7 +46,8 @@ export const BaseData = {
             fontSize: true,
             fontStyle: true,
             color: {
-                simple: true
+                simple: true,
+                palette: null
             },
             textAlign: true,
             textEffect: true,
