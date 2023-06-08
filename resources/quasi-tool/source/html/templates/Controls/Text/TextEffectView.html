@@ -1,0 +1,27 @@
+<% if (mobile) { %>
+<div class="bct_tool_tiles_list bct_tool_edit_view">
+    <% for(var i = 0; i < effects.length; i++){ %>
+    <div class="bct_tile bct_tool_tile text-effect-option text-effect-<%-effects[i].value%>" data-value="<%-effects[i].value%>" title="<%-effects[i].label%>">
+        <img src="<%-effects[i].image%>" alt="<%-effects[i].label%>" />
+    </div>
+    <% } %>
+</div>
+<div class="bct_tool_buttons">
+    <div class="weirdSubMenuCancel bct_button btn_outline">Cancel</div>
+    <div class="weirdSubMenuDone bct_button bct_primary">Done</div>
+</div>
+<% } else { %>
+<div class="TextEffectWrapper">
+    <div class="bct_tool_field bct_dropdown_trigger" aria-label="Text Effect">
+        <span class="text-effect-value"></span>
+    </div>
+    <div class="bct_dropdown_content">
+        <% for(var i = 0; i < effects.length; i++){ %>
+        <div class="text-effect-option textEffect<%-effects[i].label%>" data-value="<%-effects[i].value%>">
+            <img src="<%-effects[i].image%>" alt="<%-effects[i].label%>" />
+        </div>
+        <% } %>
+    </div>
+</div>
+<% } %>
+

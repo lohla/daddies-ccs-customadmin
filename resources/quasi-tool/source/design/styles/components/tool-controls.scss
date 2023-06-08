@@ -697,6 +697,15 @@
                 }
             }
 
+            .textEffectView {
+                .text-effect-option {
+                    img {
+                        display: block;
+                        max-width: 9em;
+                    }
+                }
+            }
+
             // Image Tool styles
             .changeImageView {
                 .icon-cancel {
@@ -1304,6 +1313,37 @@
                 .orientation-option {
                     flex-basis: 50%;
                     font-size: 1.75em;
+                }
+            }
+
+            .TextEffectWrapper {
+                .text-effect-value {
+                    font-weight: bold;
+                }
+
+                &.bct_dropdown_opened {
+                    .bct_dropdown_content {
+                        display: flex;
+                        align-items: stretch;
+                        justify-content: stretch;
+
+                        .text-effect-option {
+                            flex-basis: 100%;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            padding: 1.5em 1.75em;
+                            background: $bright-gray;
+
+                            &.selected {
+                                background: $black;
+
+                                img {
+                                    filter: invert(1);
+                                }
+                            }
+                        }
+                    }
                 }
             }
         }
