@@ -3,38 +3,60 @@
         <span class="icon-edit"></span>
         <span>Edit Text</span>
     </div>
+    <% if (controls.fontFamily) { %>
     <div class="bct_tile bct_tool_tile changeFont">
         <span class="icon-font-family"></span>
         <span>Change Font</span>
     </div>
+    <% } %>
+    <% if (controls.fontSize) { %>
     <div class="bct_tile bct_tool_tile changeSize">
         <span class="icon-font-size"></span>
         <span>Font Size</span>
     </div>
+    <% } %>
+    <% if (controls.color) { %>
     <div class="bct_tile bct_tool_tile changeColor">
         <span class="icon-color-fill"></span>
         <span>Color</span>
     </div>
+    <% } %>
+    <% if (controls.fontStyle) { %>
     <div class="bct_tile bct_tool_tile changeStyle">
         <span class="icon-font-style"></span>
         <span>Font Style</span>
     </div>
+    <% } %>
+    <% if (controls.textAlign) { %>
+    <div class="bct_tile bct_tool_tile changeAlignment">
+        <span class="icon-text-align-left"></span>
+        <span>Alignment</span>
+    </div>
+    <% } %>
+    <% if (controls.orientation) { %>
     <div class="bct_tile bct_tool_tile changeOrientation">
         <span class="icon-text-horizontal"></span>
         <span>Orientation</span>
     </div>
-    <!--<div class="bct_tile bct_tool_tile changeAlignment">
-        <span class="icon-text-align-left"></span>
-        <span>Alignment</span>
-    </div>-->
+    <% } %>
+    <% if (controls.textEffect) { %>
+    <div class="bct_tile bct_tool_tile changeEffect">
+        <span class="icon-embroidery"></span>
+        <span>Text Effect</span>
+    </div>
+    <% } %>
+    <% if (controls.scale) { %>
     <div class="bct_tile bct_tool_tile changeScale">
         <span class="icon-scale"></span>
         <span>Scale</span>
     </div>
+    <% } %>
+    <% if (controls.rotate) { %>
     <div class="bct_tile bct_tool_tile changeRotation">
         <span class="icon-repeat"></span>
         <span>Rotation</span>
     </div>
+    <% } %>
     <!--<div class="bct_tile bct_tool_tile centerImage">
         <span class="icon-pos-center"></span>
         <span>Center text</span>

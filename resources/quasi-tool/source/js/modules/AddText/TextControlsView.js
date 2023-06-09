@@ -1,91 +1,173 @@
 'use strict';
-import { app } from '/{{%VERSION%}}/js/app.js';
-import { BaseHelper } from '/{{%VERSION%}}/js/modules/Base/Helper.js';
 import { SharedControlsView } from "/{{%VERSION%}}/js/modules/Controls/SharedContolsView.js";
+import { EditTextView, FontFamilyView, FontSizeView, TextColorView, TextStyleView, TextAlignView, TextOrientationView, TextEffectView } from '/{{%VERSION%}}/js/modules/Controls/Text/_mixin.js';
 
 export class TextControlsView extends SharedControlsView {
-    changeText (e) {;
-        const text = e.target.value;
-        this.model.setText(text);
-    }
 
-    deleteText () {
-        this.model.deleteElement();
-        app.main.navigateHome();
-    }
-
-    changeFont (model) {
-        const family = model.get('fontFamily');
-        this.model.setFont(family);
-    }
-
-    getTextColor () {
-        const hex = this.model.get('backStageItem').fill();
-        return BaseHelper.isValidHex(hex) ? hex : null; // do not return 'black', 'white' etc. values
-    }
-
-    changeColor (color) {
-        if (this.model) {
-            this.model.changeColor(color);
-        }
-    }
-
-    changeTextOrientation (e) {
-        const target = this.nodeLookup(e.target, 'textOrientationOption');
-        if (target) {
-            const orientationValue = target.dataset.value;
-            const span = target.querySelector('span').cloneNode();
-            const currentNode = this.el.querySelector('.textOrientation > span.current > span');
-            currentNode.parentNode.replaceChild(span, currentNode);
-            this.model.changeOrientationValue(orientationValue);
-        }
-    }
-
-    bold () {
-        this.model.toggleBold();
-    }
-    italic () {
-        this.model.toggleItalic();
-    }
-    underline () {
-        this.model.toggleUnderline();
-    }
-
-    toggleFontAlignment (e) {
-        const target = this.nodeLookup(e.target, 'fonAlignmentOption');
-        if (target) {
-            const value = target.dataset.value;
-            this.removeActiveFontAlignment();
-            target.classList.add('active');
-            this.model.changeFontAlignment(value);
-        }
-    }
-    removeActiveFontAlignment () {
-        const nodes = this.el.querySelectorAll('.fontAlignment > div.active');
-        nodes.forEach((node) => {
-            node.classList.remove('active');
+    /**
+     * Render "Edit Text" control in sidebar
+     * @param {HTMLElement} element
+     * @return {View}
+     */
+    initEditText (element) {
+        const editTextView = new EditTextView({
+            mobile: this.mobile,
+            model: this.model
         });
+        this._renderControl(editTextView, element);
+
+        return editTextView;
     }
 
-    nodeLookup (target, containsToken) {
-        let end = false;
-        while (target && !end) {
-            if (target.classList.contains(containsToken)) {
-                end = true;
-            } else if (target === this.el) {
-                end = true;
-                target = null;
-            } else {
-                target = target.parentNode;
-            }
-        }
-        return target;
+    /**
+     * Render "Font" control in sidebar
+     * @param {HTMLElement} element
+     * @return {View}
+     */
+    initFontFamily (element) {
+        if (!this.controls.fontFamily)
+            return null;
+
+        const fontFamilyView = new FontFamilyView({
+            mobile: this.mobile,
+            model: this.model
+        });
+        this._renderControl(fontFamilyView, element);
+
+        return fontFamilyView;
     }
 
-    setFocus(selector) {
-        const input = this.el.querySelector(selector);
-        if (input) {
-            input.focus();
-        }
+    /**
+     * Render "Text Color" control in sidebar
+     * @param {HTMLElement} element
+     * @param {Object} config
+     * @return {View}
+     */
+    initTextColor (element, config = {}) {
+        if (!this.controls.color)
+            return null;
+
+        const textColorView = new TextColorView({
+            mobile: this.mobile,
+            palette: config.simple ? null : (config.palette || null),
+            model: this.model
+        });
+        this._renderControl(textColorView, element);
+
+        return textColorView;
+    }
+
+    /**
+     * Render "Font Size" control in sidebar
+     * @param {HTMLElement} element
+     * @return {View}
+     */
+    initFontSize (element) {
+        if (!this.controls.fontSize)
+            return null;
+
+        const fontSizeView = new FontSizeView({
+            mobile: this.mobile,
+            model: this.model
+        });
+        this._renderControl(fontSizeView, element);
+
+        return fontSizeView;
+    }
+
+    /**
+     * Render "Font Style" control in sidebar
+     * @param {HTMLElement} element
+     * @return {View}
+     */
+    initFontStyle (element) {
+        if (!this.controls.fontStyle)
+            return null;
+
+        const fontStyleView = new TextStyleView({
+            mobile: this.mobile,
+            model: this.model
+        });
+        this._renderControl(fontStyleView, element);
+
+        return fontStyleView;
+    }
+
+    /**
+     * Render "Text Align" control in sidebar
+     * @param {HTMLElement} element
+     * @return {View}
+     */
+    initTextAlign (element) {
+        if (!this.controls.textAlign)
+            return null;
+
+        const textAlignView = new TextAlignView({
+            mobile: this.mobile,
+            model: this.model
+        });
+        this._renderControl(textAlignView, element);
+
+        return textAlignView;
+    }
+
+    /**
+     * Render "Text Orientation" control in sidebar
+     * @param {HTMLElement} element
+     * @return {View}
+     */
+    initTextOrientation (element) {
+        if (!this.controls.orientation)
+            return null;
+
+        const textOrientationView = new TextOrientationView({
+            mobile: this.mobile,
+            model: this.model
+        });
+        this._renderControl(textOrientationView, element);
+
+        return textOrientationView;
+    }
+
+    /**
+     * Render "Text Effect" control in sidebar
+     * @param {HTMLElement} element
+     * @return {View}
+     */
+    initTextEffect (element) {
+        if (!this.controls.textEffect)
+            return null;
+
+        const textEffectView = new TextEffectView({
+            mobile: this.mobile,
+            model: this.model
+        });
+        this._renderControl(textEffectView, element);
+
+        return textEffectView;
+    }
+
+    /**
+     * Render "Scale Text" control in sidebar
+     * @param {HTMLElement} element
+     * @return {View}
+     */
+    initTextScale (element) {
+        if (!this.controls.scale)
+            return null;
+
+        return this.initScaleControl(element);
+    }
+
+    /**
+     * Render "Rotate Text" control in sidebar
+     * @param {HTMLElement} element
+     * @return {View}
+     */
+    initTextRotate (element) {
+        if (!this.controls.rotate)
+            return null;
+
+        return this.initRotateControl(element);
     }
 }

@@ -1,106 +1,154 @@
 'use strict';
 import { app } from '/{{%VERSION%}}/js/app.js';
-import { EditTextView } from './EditTextView.js';
-import { ChangeTextView, TextFontView, TextColorView, FontSizeView, TextOrientationView, TextStyleView, AlignmentView, RotateView, ScaleView } from '/{{%VERSION%}}/js/modules/Controls/Text/_mixin.js';
+import { TextControlsView } from "./TextControlsView.js";
 import template from '/{{%VERSION%}}/html/templates/AddText/EditTextMobileView.html';
 
-export class EditTextMobileView extends EditTextView {
-    initialize () {
+export class EditTextMobileView extends TextControlsView {
+    initialize (options) {
         this.className = 'bct_text bct_tool_wrap bct_text_mobile hidden-desktop';
         this.importTemplate = template;
-        this.rotationSnaps = [0, 45, 90, 135, 180, 225, 270, 315, 360];
+
+        this.mobile = true;
+        this.controls = Object.assign({}, app.enums.TEXT_CONTROLS, options.controls);
+
         this.events = {
-            'click .editText' : 'goToChange',
-            'click .changeFont' : 'goToChangeFont',
-            'click .changeColor' : 'goToChangeColor',
-            'click .changeSize' : 'goToChangeSize',
-            'click .changeOrientation' : 'goToChangeOrientation',
-            'click .changeStyle' : 'goToChangeStyle',
-            'click .changeAlignment' : 'goToChangeAlignment',
-            'click .changeScale' : 'goToChangeScale',
-            'click .changeRotation' : 'goToChangeRotation',
-            'click .centerImage' : 'centerElement',
-            'click .weirdSubMenuDone' : 'back',
-            'click .nextStep' : 'initTextModel'
+            'click .editText': 'goToChange',
+            'click .changeFont': 'goToChangeFont',
+            'click .changeSize': 'goToChangeSize',
+            'click .changeColor': 'goToChangeColor',
+            'click .changeStyle': 'goToChangeStyle',
+            'click .changeAlignment': 'goToChangeAlignment',
+            'click .changeOrientation': 'goToChangeOrientation',
+            'click .changeEffect': 'goToChangeEffect',
+            'click .changeScale': 'goToChangeScale',
+            'click .changeRotation': 'goToChangeRotation',
+            'click .centerImage': 'centerElement',
+            'click .weirdSubMenuDone': 'back'
         };
+
+        this.model.on('done:edit', this.render, this);
+        this.model.on('cancel:edit', this.render, this);
+
         this.render();
-        this.model.on('done', this.render, this);
-        this.model.on('cancel', this.render, this);
         return this;
     }
+
     render () {
         const data = Object.assign({}, this.model ? this.model.attributes : {});
         data.name = data.name || '';
+        data.controls = this.controls;
+
         this.template('AddTextMobileView', data, false).then((html) => {
             this.cleanAppendNodesToThisEl(this.parseHtmlString(html));
             app.sidebarHeaderView.title = 'Text Tool';
             app.main.refreshBoardView();
         }, console.error.bind(console));
     }
+
     goToChange () {
-        const changeTextView = new ChangeTextView({ model: this.model });
-        this.cleanNode(this.el);
-        this.el.appendChild(changeTextView.el);
-        app.sidebarHeaderView.title = 'Edit Text';
+        const editTextView = this.initEditText(this.el);
+        if (editTextView) {
+            app.sidebarHeaderView.title = 'Edit Text';
+        }
     }
+
+    /**
+     * Navigate to the "Font Family" screen
+     */
     goToChangeFont () {
-        const textFontView = new TextFontView({ model: this.model });
-        this.cleanNode(this.el);
-        this.el.appendChild(textFontView.el);
-        app.sidebarHeaderView.title = 'Change Font';
+        const fontFamilyView = this.initFontFamily(this.el);
+        if (fontFamilyView) {
+            app.sidebarHeaderView.title = 'Change Font';
+        }
     }
-    goToChangeColor () {
-        const textColorView = new TextColorView({ model: this.model });
-        this.cleanNode(this.el);
-        this.el.appendChild(textColorView.el);
-        app.sidebarHeaderView.title = 'Text Color';
-    }
+
+    /**
+     * Navigate to the "Font Size" screen
+     */
     goToChangeSize () {
-        const fontSizeView = new FontSizeView({ model: this.model });
-        this.cleanNode(this.el);
-        this.el.appendChild(fontSizeView.el);
-        app.sidebarHeaderView.title = 'Font Size';
+        const fontSizeView = this.initFontSize(this.el);
+        if (fontSizeView) {
+            app.sidebarHeaderView.title = 'Font Size';
+        }
     }
-    goToChangeOrientation () {
-        const textOrientationView = new TextOrientationView({ model: this.model });
-        this.cleanNode(this.el);
-        this.el.appendChild(textOrientationView.el);
-        app.sidebarHeaderView.title = 'Text Orientation';
+
+    /**
+     * Navigate to the "Text Color" screen
+     */
+    goToChangeColor () {
+        const textColorView = this.initTextColor(this.el, this.controls.color);
+        if (textColorView) {
+            app.sidebarHeaderView.title = 'Text Color';
+        }
     }
+
+    /**
+     * Navigate to the "Text Style" screen
+     */
     goToChangeStyle () {
-        const textStyleView = new TextStyleView({ model: this.model });
-        this.cleanNode(this.el);
-        this.el.appendChild(textStyleView.el);
-        app.sidebarHeaderView.title = 'Change Style';
+        const styleView = this.initFontStyle(this.el);
+        if (styleView) {
+            app.sidebarHeaderView.title = 'Change Style';
+        }
     }
+
+    /**
+     * Navigate to the "Text Alignment" screen
+     */
     goToChangeAlignment () {
-        const alignmentView = new AlignmentView({ model: this.model });
-        this.cleanNode(this.el);
-        this.el.appendChild(alignmentView.el);
-        app.sidebarHeaderView.title = 'Text Alignment';
+        const alignmentView = this.initTextAlign(this.el);
+        if (alignmentView) {
+            app.sidebarHeaderView.title = 'Text Alignment';
+        }
     }
+
+    /**
+     * Navigate to the "Text Orientation" screen
+     */
+    goToChangeOrientation () {
+        const orientView = this.initTextOrientation(this.el);
+        if (orientView) {
+            app.sidebarHeaderView.title = 'Text Orientation';
+        }
+    }
+
+    /**
+     * Navigate to the "Text Effect" screen
+     */
+    goToChangeEffect () {
+        const effectView = this.initTextEffect(this.el);
+        if (effectView) {
+            app.sidebarHeaderView.title = 'Text Effect';
+        }
+    }
+
+    /**
+     * Navigate to the "Scale Text" screen
+     */
     goToChangeScale () {
-        const scaleView = new ScaleView({ model: this.model });
-        this.cleanNode(this.el);
-        this.el.appendChild(scaleView.el);
-        app.sidebarHeaderView.title = 'Scale';
+        const scaleView = this.initTextScale(this.el);
+        if (scaleView) {
+            app.sidebarHeaderView.title = 'Scale';
+        }
     }
+
+    /**
+     * Navigate to the "Rotate Text" screen
+     */
     goToChangeRotation () {
-        const rotateView = new RotateView({
-            model: this.model,
-            rotationSnaps: this.rotationSnaps
-        });
-        this.cleanNode(this.el);
-        this.el.appendChild(rotateView.el);
-        app.sidebarHeaderView.title = 'Rotate';
+        const rotateView = this.initTextRotate(this.el);
+        if (rotateView) {
+            app.sidebarHeaderView.title = 'Rotate';
+        }
     }
+
     back () {
         app.main.navigateHome();
     }
 
     remove () {
-        this.model.off('done', this.render);
-        this.model.off('cancel', this.render);
+        this.model.off('done:edit', this.render);
+        this.model.off('cancel:edit', this.render);
 
         super.remove();
     }

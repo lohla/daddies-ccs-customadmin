@@ -41,6 +41,7 @@ export const BaseData = {
             reset: false,
             done: true
         },
+
         TEXT_CONTROLS: {
             fontFamily: true,
             fontSize: true,
@@ -49,8 +50,8 @@ export const BaseData = {
                 simple: true,
                 palette: null
             },
-            textAlign: true,
-            textEffect: true,
+            textAlign: false,
+            textEffect: false,
             orientation: true,
             scale: true,
             rotate: true
