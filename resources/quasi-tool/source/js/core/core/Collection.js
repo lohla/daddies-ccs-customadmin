@@ -60,7 +60,7 @@ export class Collection extends Abstract {
             const addMethod = this.addMethod();
             addMethod.call(this.models, model);
             addMethod.call(res, model);
-            this.listenTo(model, 'all', this.eventsHoisting); //is this necessary? Just proxies all of the models events onto a collection
+            //this.listenTo(model, 'all', this.eventsHoisting); //seems not necessary - this method just proxies all of the models events onto a collection
 
             if (!options.silent) {
                 this.trigger('add', model, this, options);
@@ -173,7 +173,7 @@ export class Collection extends Abstract {
 
     destroy () {
         this.remove(this.getModelsArray());
-        
+
         super.destroy();
     }
 }
