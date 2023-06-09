@@ -1,6 +1,5 @@
 'use strict';
 import { TextControlsView } from "/{{%VERSION%}}/js/modules/AddText/TextControlsView.js";
-import { FontSelectModel, FontSelectCollection, FontSelectCollectionView } from '/{{%VERSION%}}/js/modules/Controls/FontSelect/_mixin.js';
 import template from '/{{%VERSION%}}/html/templates/CustomText/CustomTextAdminView.html';
 
 export class CustomTextAdminView extends TextControlsView {
