@@ -1,38 +1,20 @@
 <div class="addTextOptions">
     <div class="bct_tool_section">
-        <div class="FontSelectCollectionView"></div>
+        <% if (controls.fontFamily) { %>
+        <div class="fontFamilyViewWrap"></div>
+        <% } %>
 
-        <div class="FontSizeWrapper">
-            <div class="bct_tool_field bct_dropdown_trigger" aria-label="Size">
-                <span class="font-size-value"><span>42px</span></span>
-            </div>
-            <div class="bct_dropdown_content">
-                <div class="size-option" data-value="12"><span>12px</span></div>
-                <div class="size-option" data-value="16"><span>16px</span></div>
-                <div class="size-option" data-value="18"><span>18px</span></div>
-                <div class="size-option" data-value="20"><span>20px</span></div>
-                <div class="size-option" data-value="24"><span>24px</span></div>
-                <div class="size-option" data-value="30"><span>30px</span></div>
-                <div class="size-option" data-value="32"><span>32px</span></div>
-                <div class="size-option" data-value="36"><span>36px</span></div>
-                <div class="size-option" data-value="42"><span>42px</span></div>
-                <div class="size-option" data-value="48"><span>48px</span></div>
-                <div class="size-option" data-value="60"><span>60px</span></div>
-                <div class="size-option" data-value="72"><span>72px</span></div>
-                <div class="size-option" data-value="96"><span>96px</span></div>
-            </div>
-        </div>
+        <% if (controls.fontSize) { %>
+        <div class="fontSizeViewWrap"></div>
+        <% } %>
 
-        <div class="TextColorWrapper"></div>
+        <% if (controls.color) { %>
+        <div class="textColorViewWrap"></div>
+        <% } %>
 
-        <div class="TextStyleWrapper bct_tool_field">
-            <span class="bct_tool_field_lbl">Editing Tools:</span>
-            <div class="bct_tool_field_opts textStyle">
-                <div class="style-option" data-value="bold"><span class="icon-text-bold"></span></div>
-                <div class="style-option" data-value="italic"><span class="icon-text-italic"></span></div>
-                <div class="style-option" data-value="underline"><span class="icon-text-underline"></span></div>
-            </div>
-        </div>
+        <% if (controls.fontStyle) { %>
+        <div class="textStyleViewWrap"></div>
+        <% } %>
     </div>
 
     <div class="bct_tool_section_bottom">
