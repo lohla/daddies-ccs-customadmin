@@ -1,10 +1,10 @@
 'use strict';
-import { SharedControlsView } from "/{{%VERSION%}}/js/modules/Controls/SharedContolsView.js";
+import { View } from '/{{%VERSION%}}/js/core/core.js';
 import { SliderView } from '/{{%VERSION%}}/js/modules/Controls/Slider/SliderView.js';
 import { BaseHelper } from '/{{%VERSION%}}/js/modules/Base/Helper.js';
 import template from '/{{%VERSION%}}/html/templates/Controls/Rotate/RotateView.html';
 
-export class RotateView extends SharedControlsView {
+export class RotateView extends View {
     initialize (options) {
         this.className = 'rotateView bct_tool_wrap';
         this.importTemplate = template;
@@ -76,6 +76,14 @@ export class RotateView extends SharedControlsView {
 
     changeRotation (degree) {
         this.model.changeRotation(BaseHelper.normalizeRotationAngle(degree));
+    }
+
+    decrementRotation () {
+        this.model.changeRotationByDelta(-1);
+    }
+
+    incrementRotation () {
+        this.model.changeRotationByDelta(1);
     }
 
     _onChangeRotation () {

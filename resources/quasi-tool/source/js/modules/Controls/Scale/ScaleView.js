@@ -1,9 +1,9 @@
 'use strict';
-import { SharedControlsView } from "/{{%VERSION%}}/js/modules/Controls/SharedContolsView.js";
+import { View } from '/{{%VERSION%}}/js/core/core.js';
 import { SliderView } from '/{{%VERSION%}}/js/modules/Controls/Slider/SliderView.js';
 import template from '/{{%VERSION%}}/html/templates/Controls/Scale/ScaleView.html';
 
-export class ScaleView extends SharedControlsView {
+export class ScaleView extends View {
     initialize (options) {
         this.className = 'scaleView bct_tool_wrap';
         this.importTemplate = template;
@@ -22,6 +22,7 @@ export class ScaleView extends SharedControlsView {
         this.render();
         return this;
     }
+
     render () {
         const data = {
             mobile: this.mobile
@@ -56,6 +57,14 @@ export class ScaleView extends SharedControlsView {
             y : scale
         };
         this.model.changeScale(scaleObj);
+    }
+
+    decrementScale () {
+        this.model.changeScaleByDelta(-1);
+    }
+
+    incrementScale () {
+        this.model.changeScaleByDelta(1);
     }
 
     _onChangeScale () {
