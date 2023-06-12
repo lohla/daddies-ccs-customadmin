@@ -78,7 +78,7 @@ const COLORS_PALETTE = [
 ];
 
 export const EmbroideryData = {
-    enums: BaseData.mergeDeep({
+    enums: BaseData.mergeDeep({}, BaseData.enums, {
         TYPE: {
             HAT_FULL: 'HAT-FULL',
             HAT_FRONT_BACK: 'HAT-FRONT-BACK'
@@ -117,6 +117,7 @@ export const EmbroideryData = {
             EMBROIDERY_TEXT: 'embroideryText',
             EMBROIDERY_ICON: 'embroideryIcon'
         },
+
         TEXT_CONTROLS: {
             fontFamily: true,
             fontSize: true,
@@ -133,51 +134,57 @@ export const EmbroideryData = {
         },
         TEXT_FONT_SIZES: [
             {
-                value: 8,
-                label: '8px'
+                value: 42,
+                label: '42px'
             }, {
-                value: 10,
-                label: '10px'
+                value: 50,
+                label: '50px'
             }, {
-                value: 12,
-                label: '12px'
+                value: 58,
+                label: '58px'
             }, {
-                value: 14,
-                label: '14px'
+                value: 65,
+                label: '65px'
             }, {
-                value: 16,
-                label: '16px'
+                value: 72,
+                label: '72px'
             }, {
-                value: 18,
-                label: '18px'
+                value: 80,
+                label: '80px'
             }, {
-                value: 20,
-                label: '20px'
+                value: 90,
+                label: '90px'
             }, {
-                value: 22,
-                label: '22px'
-            }, {
-                value: 24,
-                label: '24px'
-            }, {
-                value: 26,
-                label: '26px'
-            }, {
-                value: 28,
-                label: '28px'
-            }, {
-                value: 30,
-                label: '30px',
+                value: 98,
+                label: '98px',
                 default: true
             }, {
-                value: 32,
-                label: '32px'
+                value: 115,
+                label: '115px'
             }, {
-                value: 34,
-                label: '34px'
+                value: 124,
+                label: '124px'
             }, {
-                value: 36,
-                label: '36px'
+                value: 132,
+                label: '132px'
+            }, {
+                value: 140,
+                label: '140px'
+            }, {
+                value: 148,
+                label: '148px'
+            }, {
+                value: 155,
+                label: '155px'
+            }, {
+                value: 162,
+                label: '162px'
+            }, {
+                value: 170,
+                label: '170px'
+            }, {
+                value: 180,
+                label: '180px'
             }
         ],
         TEXT_FONT_FAMILIES: [
@@ -194,8 +201,7 @@ export const EmbroideryData = {
             {
                 name: 'Arial',
                 fontFamily: 'Arial',
-                className: 'arial',
-                default: true
+                className: 'arial'
             },
             {
                 name: 'Banco',
@@ -245,7 +251,8 @@ export const EmbroideryData = {
             {
                 name: 'Impact',
                 fontFamily: 'Impact',
-                className: 'impact'
+                className: 'impact',
+                default: true
             },
             {
                 name: 'Pacifico',
@@ -258,7 +265,7 @@ export const EmbroideryData = {
                 className: 'timesnewroman'
             }
         ]
-    }, BaseData.enums),
+    }),
 
     /**
      * Retrieve custom tool routes

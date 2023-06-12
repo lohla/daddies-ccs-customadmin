@@ -6,13 +6,29 @@ import { Text } from 'konva';
 export class TextModel extends ItemModel {
     initialize (options) {
         super.initialize({
-            type: app.enums.TOOL_TYPE.TEXT
+            type: options.type || app.enums.TOOL_TYPE.TEXT,
+            draggable: options.hasOwnProperty('draggable') ? options.draggable : true,
+            transformer: options.transformer || {
+                enabled: true,
+                config: {
+                    rotateEnabled: true,
+                    resizeEnabled: true,
+                    removeEnabled: true
+                }
+            }
         });
-
         this.additionalConfig = options.additionalConfig || null;
 
         this.initialized = this.addTextToCanvas().then(() => {
             this.afterInitialization();
+
+            this.updateStageItems();
+            this.collection.handleSort(); //FIXME double draw call - issue with z-Index not properly handling on the fly
+            this.syncElements();
+            this.redraw();
+
+            this.bindEvents();
+
             return this;
         });
 
@@ -44,12 +60,12 @@ export class TextModel extends ItemModel {
         } else {
             this.centerElement();
         }
+    }
 
-        this.updateStageItems();
-        this.collection.handleSort(); //FIXME double draw call - issue with z-Index not properly handling on the fly
-        this.syncElements();
-        this.redraw();
-
+    /**
+     * Bind model events
+     */
+    bindEvents () {
         this.on('change:backStageItem', this.updateStageItems, this);
         this.on('change:frontStageItem', this.updateStageItems, this);
         this.on('set:text', this.setText, this);
@@ -68,13 +84,17 @@ export class TextModel extends ItemModel {
      * Get parameters for the Text node
      * @return {Object}
      */
-    getInitialTextConfig() {
+    getInitialTextConfig () {
         const config = {
             text: this.get('name'),
             fontSize: this.get('fontSize')
         };
         if (this.additionalConfig) {
-            Object.assign(config, this.deleteEmptyPropertiesFromObject(this.additionalConfig.textStyles));
+            const textStyles = this.deleteEmptyPropertiesFromObject(this.additionalConfig.textStyles);
+            Object.assign(config, textStyles);
+            for (let attr in textStyles) {
+                this.set(attr, textStyles[attr])
+            }
         }
 
         return config;

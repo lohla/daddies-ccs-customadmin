@@ -7,7 +7,7 @@ export default class EmbroideryUiResolver extends UiResolver {
 
     getHandlers () {
         const handlers = super.getHandlers();
-        handlers[this.routePath.EMBROIDERY_TEXT] = this.embroideryText.bind(this);
+        handlers[this.routePath.EMBROIDERY_TEXT] = this.embroideryTextResolver.bind(this);
         handlers[this.routePath.EMBROIDERY_ICON] = this.embroideryIcon.bind(this);
 
         return handlers;
@@ -29,33 +29,37 @@ export default class EmbroideryUiResolver extends UiResolver {
 
     /*----------- HANDLERS -----------*/
     /**
-     * Add Text tool
+     * Embroidery Text tool
      * @param {Boolean} mobile
      * */
-    embroideryText (mobile) {
-        this.addText(mobile);
-        return;
-
+    embroideryTextResolver (mobile) {
         if (!app.config.tools.embroideryText) {
             this.router.navigateHome();
             return;
         }
 
-        app.sidebarHeaderView.title = 'Add Text';
+        let model = app.itemsCollection.findModelByKey('type', app.enums.TOOL_TYPE.EMBROIDERY_TEXT);
+        if (model) {
+            window.setTimeout(() => model.editElement(), 0);
+        } else {
+            app.toolHandler.parseText(app.itemsCollection, { name: '' }).then((textModel) => {
+                this.addEmbroideryText(mobile, textModel);
+            });
+        }
+    }
 
-        /*const promises = [
-            import('/{{%VERSION%}}/js/modules/Patches/Premade/PremedePatchesView')
+    addEmbroideryText (mobile, model) {
+        app.sidebarHeaderView.title = 'Text Tool';
+        const promises = [
+            import('/{{%VERSION%}}/js/modules/EmbroideryText/EmbroideryTextView.js')
         ];
-
-        Promise.all(promises).then((loader) => {
-            const view = new loader[0].PremadePatchesView({
-                mobile: mobile,
-                items: app.config.tools.patchesLibrary.items || [],
-                sidebarConf: app.config.tools.patchesLibrary.sidebar,
-                maxItemSize: app.config.tools.patchesLibrary.maxItemSize
+        window.Promise.all(promises).then((loader) => {
+            const view = new loader[0].EmbroideryTextView({
+                model: model,
+                attachedElement: app.artboard.mainElem
             });
             DomHelper.cleanAppend(this.toolsWrapper, view.el);
-        }, console.warn.bind(console));*/
+        }, console.warn.bind(console));
     }
 
     /**
