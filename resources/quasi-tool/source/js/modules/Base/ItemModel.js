@@ -74,12 +74,12 @@ export class ItemModel extends Model {
     }
 
     changeScale(scaleObj, shouldBeCentered = true) {
-        if (this.getScale() !== scaleObj) {
+        if (JSON.stringify(this.getScale()) !== JSON.stringify(scaleObj)) {
             //TODO add minimum / maximum scale?
             const relativeSize = this.getRelativeSize();
             this.referenceUpdate('scale', scaleObj);
 
-            if(shouldBeCentered) {
+            if (shouldBeCentered) {
                 this.centerElement(relativeSize);
             }
         }
