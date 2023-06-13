@@ -52,6 +52,13 @@ class Type
             'patchesLibrary',
             false,
         ],
+        EmbroideriesLibrary::TYPE_CODE => [
+            EmbroideriesLibrary::TYPE_NAME,
+            EmbroideriesLibrary::class,
+            'quasi.embroideries_library',
+            'embroideriesLibrary',
+            false,
+        ],
     ];
 
     /**

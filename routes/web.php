@@ -52,6 +52,11 @@ Route::put('/patches-library', [Edit\PatchesLibraryController::class, 'update'])
 Route::post('/patches-library', [Edit\PatchesLibraryController::class, 'update'])->name('patcheslib.post');
 Route::post('/patches-library/upload', [Edit\PatchesLibraryController::class, 'upload'])->name('patcheslib.upload');
 
+Route::get('/embroideries-library/create', [Edit\EmbroideriesLibraryController::class, 'create'])->name('embroiderieslib.create');
+Route::put('/embroideries-library', [Edit\EmbroideriesLibraryController::class, 'update'])->name('embroiderieslib.put');
+Route::post('/embroideries-library', [Edit\EmbroideriesLibraryController::class, 'update'])->name('embroiderieslib.post');
+Route::post('/embroideries-library/upload', [Edit\EmbroideriesLibraryController::class, 'upload'])->name('embroiderieslib.upload');
+
 Route::get('/{id}/edit', [Edit\ChangeImageController::class, 'edit'])->name('edit');
 Route::get('/{id}/delete', [Edit\ChangeImageController::class, 'delete'])->name('delete');
 
