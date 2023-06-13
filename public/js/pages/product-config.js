@@ -242,7 +242,12 @@ var ProductConfigPage = /*#__PURE__*/function (_adminQuasiTool) {
       patchesCanvasType: $('#patches_canvas_type', form),
       patchesBgTool: $('#patches_enable_background', form),
       patchesCustomTool: $('#patches_custom_tool', form),
-      patchesLibTool: $('#patches_library_tool', form)
+      patchesLibTool: $('#patches_library_tool', form),
+      embroideryEnabled: $('#embroidery_enabled', form),
+      embroideryCanvasType: $('#embroidery_canvas_type', form),
+      embroideryBgTool: $('#embroidery_enable_background', form),
+      embroideryTextTool: $('#embroidery_text_tool', form),
+      embroideryIconsTool: $('#embroidery_icons_tool', form)
     };
     _this.toolsConfig = toolsConfig;
     _this.previewRequest = previewRequest;
@@ -266,6 +271,10 @@ var ProductConfigPage = /*#__PURE__*/function (_adminQuasiTool) {
     _this.initSimpleToolWithConfig(_this.formFields.topAiImageTool);
 
     _this.initSimpleToolWithConfig(_this.formFields.patchesLibTool);
+
+    _this.initSimpleToolWithConfig(_this.formFields.embroideryTextTool);
+
+    _this.initSimpleToolWithConfig(_this.formFields.embroideryIconsTool);
 
     return _this;
   }
@@ -387,6 +396,26 @@ var ProductConfigPage = /*#__PURE__*/function (_adminQuasiTool) {
             var firstType = _this2.formFields.patchesCanvasType.children().eq(1);
 
             _this2.formFields.patchesCanvasType.val(firstType.val());
+          }
+        }
+      }); // Embroidery
+
+      this.formFields.embroideryEnabled.on('change', function () {
+        var enabled = _this2.formFields.embroideryEnabled.val();
+
+        _this2.formFields.embroideryBgTool.val(enabled);
+
+        _this2.formFields.embroideryTextTool.val(enabled).trigger('change');
+
+        if (!enabled || enabled !== '1') {
+          _this2.formFields.embroideryCanvasType.val("").trigger('change');
+
+          _this2.formFields.embroideryIconsTool.val("").trigger('change');
+        } else {
+          if (!_this2.formFields.embroideryCanvasType.val()) {
+            var firstType = _this2.formFields.embroideryCanvasType.children().eq(1);
+
+            _this2.formFields.embroideryCanvasType.val(firstType.val());
           }
         }
       });

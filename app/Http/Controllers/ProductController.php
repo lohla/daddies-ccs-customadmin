@@ -75,6 +75,9 @@ class ProductController extends Controller
             if (!$request->has('export_with_background')) {
                 $request['export_with_background'] = false;
             }
+            if ($request->has('embroidery_enabled') && $request['embroidery_enabled'] && !$request->has('embroidery_export_with_bg')) {
+                $request['embroidery_export_with_bg'] = false;
+            }
 
             if (!$request->id) {
                 $product = Product::create($request->all());

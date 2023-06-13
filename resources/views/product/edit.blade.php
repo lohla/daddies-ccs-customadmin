@@ -20,7 +20,7 @@
         </div>
         <div class="card-body form-row">
             <!-- Product SKU -->
-            <div class="form-group col-12 col-lg-8 mb-4">
+            <div class="form-group col-12 col-lg-6 mb-4">
                 <label class="form-control-label h6" for="input-sku">{{ __('Product SKU') }}<aterix class="text-danger">*</aterix></label>
                 <input type="text" name="sku" id="input-sku"
                        class="form-control {{ $errors->has('sku') ? ' is-invalid' : '' }}"
@@ -32,9 +32,9 @@
             <div class="form-group col-12 col-lg-4 mb-0"></div>
 
             <!-- Custom Tool -->
-            <div class="form-group col-12 col-lg-4">
+            <div class="form-group col-12 col-lg-6">
                 <fieldset class="card bg-light h-100 p-3">
-                    <legend class="fieldset-legend text-muted">{{ __('Customization Tools') }}</legend>
+                    <legend class="fieldset-legend text-muted">{{ __('Customization Tool') }}</legend>
 
                     <div class="form-row">
                         <div class="form-group col-12 col-md-12">
@@ -372,7 +372,7 @@
             </div>
 
             <!-- Top Graphic -->
-            <div class="form-group col-12 col-lg-4">
+            <div class="form-group col-12 col-lg-6">
                 <fieldset class="card bg-light h-100 p-3">
                     <legend class="fieldset-legend text-muted">{{ __('Custom Top Graphic') }}</legend>
 
@@ -475,7 +475,7 @@
             </div>
 
             <!-- Patches -->
-            <div class="form-group col-12 col-lg-4">
+            <div class="form-group col-12 col-lg-6">
                 <fieldset class="card bg-light h-100 p-3">
                     <legend class="fieldset-legend text-muted">{{ __('Custom Patches') }}</legend>
 
@@ -553,6 +553,111 @@
                         </div>
 
                         <div class="invalid-feedback" role="alert">{{ $errors->first('patches_library_tool') }}</div>
+                    </div>
+                </fieldset>
+            </div>
+
+            <!-- Embroidery -->
+            <div class="form-group col-12 col-lg-6">
+                <fieldset class="card bg-light h-100 p-3">
+                    <legend class="fieldset-legend text-muted">{{ __('Embroidery Tool') }}</legend>
+
+                    <div class="form-group">
+                        <label class="form-control-label h6 mb-1" for="embroidery_enabled">{{ __('Enable Embroidery Tool') }}</label>
+                        <select name="embroidery_enabled" id="embroidery_enabled"
+                                class="custom-select{{ $errors->has('embroidery_enabled') ? ' is-invalid' : '' }}">
+                            <option value="1" @if (old('embroidery_enabled', $product->embroidery_enabled ?? false)) selected @endif>
+                                {{ __('Yes') }}
+                            </option>
+                            <option value="0" @if (!old('embroidery_enabled', $product->embroidery_enabled ?? false)) selected @endif>
+                                {{ __('No') }}
+                            </option>
+                        </select>
+                        <div class="invalid-feedback" role="alert">{{ $errors->first('embroidery_enabled') }}</div>
+                    </div>
+                    <div class="form-group mb-2">
+                        <label class="form-control-label h6 mb-1" for="embroidery_canvas_type">{{ __('Embroidery Canvas Type') }}</label>
+                        <select name="embroidery_canvas_type" id="embroidery_canvas_type"
+                                class="custom-select{{ $errors->has('embroidery_canvas_type') ? ' is-invalid' : '' }}">
+                            @foreach(\App\Product\EmbroideryCanvasType::getAllOptions() as $value => $label)
+                                <option value="{{ $value }}" @if ($value == ($product->embroidery_canvas_type ?? '')) selected @endif>
+                                    {{ $label }}
+                                </option>
+                            @endforeach
+                        </select>
+                        <div class="invalid-feedback" role="alert">{{ $errors->first('embroidery_canvas_type') }}</div>
+                    </div>
+                    <div class="form-group">
+                        <div class="custom-control custom-checkbox">
+                            <input type="checkbox"
+                                   name="embroidery_export_with_bg"
+                                   id="embroidery_export_with_bg"
+                                   class="custom-control-input"
+                                   value="1" @if (old('embroidery_export_with_bg', $product->embroidery_export_with_bg ?? false )) checked="checked" @endif />
+                            <label class="custom-control-label" for="embroidery_export_with_bg">{{ __('Export Result with Background') }}</label>
+                        </div>
+                        <div class="invalid-feedback" role="alert">{{ $errors->first('embroidery_export_with_bg') }}</div>
+                    </div>
+                    <hr />
+                    <div class="form-group mt-2">
+                        <label class="form-control-label h6 mb-1" for="embroidery_enable_background">{{ __('Enable Background Tool') }}</label>
+                        <select name="embroidery_enable_background" id="embroidery_enable_background"
+                                class="custom-select{{ $errors->has('embroidery_enable_background') ? ' is-invalid' : '' }}">
+                            <option value="1" @if (old('embroidery_enable_background', $product->embroidery_enable_background ?? false)) selected @endif>
+                                {{ __('Yes') }}
+                            </option>
+                            <option value="0" @if (!old('embroidery_enable_background', $product->embroidery_enable_background ?? false)) selected @endif>
+                                {{ __('No') }}
+                            </option>
+                        </select>
+                        <div class="invalid-feedback" role="alert">{{ $errors->first('embroidery_enable_background') }}</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-control-label h6 mb-1" for="embroidery_text_tool">{{ __('Add Text Tool') }}</label>
+                        <select name="embroidery_text_tool[enabled]" id="embroidery_text_tool"
+                                class="custom-select{{ $errors->has('embroidery_text_tool') ? ' is-invalid' : '' }}">
+
+                            <option value="" @if (!old('embroidery_text_tool[enabled]', $product->embroidery_text_tool['enabled'] ?? false)) selected @endif>
+                                {{ __('Disabled') }}
+                            </option>
+                            <option value="1" @if (old('embroidery_text_tool[enabled]', $product->embroidery_text_tool['enabled'] ?? false)) selected @endif>
+                                {{ __('Enabled') }}
+                            </option>
+                        </select>
+
+                        <div class="quasi-tool-config d-flex flex-wrap justify-content-between align-items-end visually-hidden">
+                            <div class="custom-control custom-checkbox mt-1">
+                                <input type="checkbox" name="embroidery_text_tool[open]" id="embroidery_text_tool_open"
+                                       class="custom-control-input"
+                                       value="1" @if (old('embroidery_text_tool[open]', $product->embroidery_text_tool['open'] ?? false )) checked="checked" @endif />
+                                <label class="custom-control-label" for="embroidery_text_tool_open">{{ __('Open by Default') }}</label>
+                            </div>
+                        </div>
+
+                        <div class="invalid-feedback" role="alert">{{ $errors->first('embroidery_text_tool') }}</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-control-label h6 mb-1" for="embroidery_icons_tool">{{ __('Add Icon Tool') }}</label>
+                        <select name="embroidery_icons_tool[type]" id="embroidery_icons_tool"
+                                class="custom-select{{ $errors->has('embroidery_icons_tool') ? ' is-invalid' : '' }}">
+                            <option value="" @if (!old('embroidery_icons_tool[type]', $product->embroidery_icons_tool['type'] ?? '')) selected @endif>{{ __('Disabled') }}</option>
+                            @foreach(\App\Quasi::where('type', \App\Quasi\EmbroideriesLibrary::TYPE_CODE)->orderBy('title')->get() as $q)
+                                <option value="{{ $q->id }}" @if ($q->id == old('embroidery_icons_tool[type]', $product->embroidery_icons_tool['type'] ?? '')) selected @endif>
+                                    {{ $q->title }}
+                                </option>
+                            @endforeach
+                        </select>
+
+                        <div class="quasi-tool-config d-flex flex-wrap justify-content-between align-items-end visually-hidden">
+                            <div class="custom-control custom-checkbox mt-1">
+                                <input type="checkbox" name="embroidery_icons_tool[open]" id="embroidery_icons_tool_open"
+                                       class="custom-control-input"
+                                       value="1" @if (old('embroidery_icons_tool[open]', $product->embroidery_icons_tool['open'] ?? false )) checked="checked" @endif />
+                                <label class="custom-control-label" for="embroidery_icons_tool_open">{{ __('Open by Default') }}</label>
+                            </div>
+                        </div>
+
+                        <div class="invalid-feedback" role="alert">{{ $errors->first('embroidery_icons_tool') }}</div>
                     </div>
                 </fieldset>
             </div>

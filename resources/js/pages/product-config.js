@@ -37,7 +37,13 @@ class ProductConfigPage extends adminQuasiTool {
             patchesCanvasType: $('#patches_canvas_type', form),
             patchesBgTool: $('#patches_enable_background', form),
             patchesCustomTool: $('#patches_custom_tool', form),
-            patchesLibTool: $('#patches_library_tool', form)
+            patchesLibTool: $('#patches_library_tool', form),
+
+            embroideryEnabled: $('#embroidery_enabled', form),
+            embroideryCanvasType: $('#embroidery_canvas_type', form),
+            embroideryBgTool: $('#embroidery_enable_background', form),
+            embroideryTextTool: $('#embroidery_text_tool', form),
+            embroideryIconsTool: $('#embroidery_icons_tool', form)
         };
         this.toolsConfig = toolsConfig;
         this.previewRequest = previewRequest;
@@ -53,6 +59,8 @@ class ProductConfigPage extends adminQuasiTool {
         this.initSimpleToolWithConfig(this.formFields.topImageLibTool);
         this.initSimpleToolWithConfig(this.formFields.topAiImageTool);
         this.initSimpleToolWithConfig(this.formFields.patchesLibTool);
+        this.initSimpleToolWithConfig(this.formFields.embroideryTextTool);
+        this.initSimpleToolWithConfig(this.formFields.embroideryIconsTool);
     }
 
     /*----- Basic Custom Fields -----*/
@@ -160,6 +168,22 @@ class ProductConfigPage extends adminQuasiTool {
                 if (!this.formFields.patchesCanvasType.val()) {
                     const firstType = this.formFields.patchesCanvasType.children().eq(1);
                     this.formFields.patchesCanvasType.val(firstType.val());
+                }
+            }
+        });
+
+        // Embroidery
+        this.formFields.embroideryEnabled.on('change', () => {
+            const enabled = this.formFields.embroideryEnabled.val();
+            this.formFields.embroideryBgTool.val(enabled);
+            this.formFields.embroideryTextTool.val(enabled).trigger('change');
+            if (!enabled || enabled !== '1') {
+                this.formFields.embroideryCanvasType.val("").trigger('change');
+                this.formFields.embroideryIconsTool.val("").trigger('change');
+            } else {
+                if (!this.formFields.embroideryCanvasType.val()) {
+                    const firstType = this.formFields.embroideryCanvasType.children().eq(1);
+                    this.formFields.embroideryCanvasType.val(firstType.val());
                 }
             }
         });

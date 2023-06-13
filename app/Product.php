@@ -26,7 +26,10 @@ class Product extends Model
         'ai_image' => 'array',
         'custom_top' => 'array',
         'custom_top_ai_image' => 'array',
-        'patches_library_tool' => 'array'
+        'patches_library_tool' => 'array',
+        'embroidery_export_with_bg' => 'boolean',
+        'embroidery_text_tool' => 'array',
+        'embroidery_icons_tool' => 'array'
     ];
 
     public function getToolOptions(): array
