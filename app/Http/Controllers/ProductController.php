@@ -33,6 +33,8 @@ class ProductController extends Controller
                 $config = $product->isCustomTopToolEnabled() ? $product->getCustomTopToolOptions() : null;
             } else if ($request->input('patches')) {
                 $config = $product->isPatchesToolEnabled() ? $product->getPatchesToolOptions() : null;
+            } else if ($request->input('embroidery')) {
+                $config = $product->isEmbroideryToolEnabled() ? $product->getEmbroideryToolOptions() : null;
             } else {
                 $config = $product->getToolOptions();
             }
