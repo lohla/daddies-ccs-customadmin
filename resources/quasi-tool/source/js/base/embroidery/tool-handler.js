@@ -2,6 +2,8 @@
 import { app } from '/{{%VERSION%}}/js/app';
 import { ToolHandler } from '/{{%VERSION%}}/js/base/tool-handler';
 import { EmbroideryTextModel } from "/{{%VERSION%}}/js/modules/EmbroideryText/EmbroideryTextModel";
+import { EmbroideryIconModel } from "/{{%VERSION%}}/js/modules/EmbroideryIcon/EmbroideryIconModel";
+import { ImageHelper } from "/{{%VERSION%}}/js/Helpers/Image";
 
 export class EmbroideryToolHandler extends ToolHandler {
 
@@ -20,10 +22,10 @@ export class EmbroideryToolHandler extends ToolHandler {
                     result = this.parseText(collection, itemData, true);
                     break;
                 case app.enums.TOOL_TYPE.EMBROIDERY_ICON:
-                    /*const image = itemData.path || itemData.src;
+                    const image = itemData.path || itemData.src;
                     if (image) {
-                        result = this.initImageModel(collection, image, itemData);
-                    }*/
+                        result = this.initEmbroideryIcon(collection, image, itemData);
+                    }
                     break;
             }
         }
@@ -67,6 +69,36 @@ export class EmbroideryToolHandler extends ToolHandler {
             } else {
                 resolve(model);
             }
+        });
+    }
+
+    /**
+     * Initialize Embroidery Icon tool model
+     * @param {ItemsCollection} collection
+     * @param {String} image
+     * @param {Object|null} additionalConfig
+     * @return {Promise<EmbroideryIconModel>}
+     */
+    initEmbroideryIcon (collection, image, additionalConfig = null) {
+        return new Promise((resolve) => {
+            ImageHelper.parseImage(image)
+                .then(attributes => {
+                    Object.assign(attributes, {
+                        backStageItem: null,
+                        frontStageItem: null,
+                        selectedSwatch: null
+                    });
+                    const model = new EmbroideryIconModel(attributes, {
+                        collection: collection,
+                        additionalConfig,
+                        navigateAfterInit: false
+                    });
+
+                    model.initialized.then(() => {
+                        collection.add(model);
+                        resolve(model);
+                    });
+                });
         });
     }
 }

@@ -118,6 +118,8 @@ export const EmbroideryData = {
             EMBROIDERY_ICON: 'embroideryIcon'
         },
 
+        COLORS_PALETTE: COLORS_PALETTE,
+
         TEXT_CONTROLS: {
             fontFamily: true,
             fontSize: true,
@@ -274,7 +276,7 @@ export const EmbroideryData = {
     getCustomToolRoutes () {
         let customToolRoutes = {};
         customToolRoutes[app.enums.TOOL_TYPE.EMBROIDERY_TEXT] = app.router.ROUTE_PATH.EMBROIDERY_TEXT;
-        customToolRoutes[app.enums.TOOL_TYPE.EMBROIDERY_ICON] = app.router.ROUTE_PATH.EMBROIDERY_ICON;
+        customToolRoutes[app.enums.TOOL_TYPE.EMBROIDERY_ICON] = app.router.ROUTE_PATH.ADD_EMBROIDERY_ICON;
 
         return customToolRoutes;
     },

@@ -6,6 +6,7 @@ import { EmbroideryData } from '/{{%VERSION%}}/js/base/embroidery/data';
 import { EmbroideryToolHandler } from "/{{%VERSION%}}/js/base/embroidery/tool-handler";
 import Router from '/{{%VERSION%}}/js/base/embroidery/router';
 import html from '/{{%VERSION%}}/embroidery.html';
+import embroideryCss from '/{{%VERSION%}}/design/styles/embroidery.scss';
 
 export const BaseEnums = Object.freeze(EmbroideryData.enums);
 
@@ -44,9 +45,8 @@ export class Main extends MainApp {
     navigateAfterInit() {
         if (app.config.tools.embroideryText && app.config.tools.embroideryText.navigateAfterInit) {
             app.router.navigate(app.router.ROUTE_PATH.EMBROIDERY_TEXT);
-        }
-        if (app.config.tools.embroideryIcon && app.config.tools.embroideryIcon.navigateAfterInit) {
-            app.router.navigate(app.router.ROUTE_PATH.EMBROIDERY_ICON);
+        } else if (app.config.tools.embroideryIcon && app.config.tools.embroideryIcon.navigateAfterInit) {
+            app.router.navigate(app.router.ROUTE_PATH.ADD_EMBROIDERY_ICON);
         }
         return this;
     }

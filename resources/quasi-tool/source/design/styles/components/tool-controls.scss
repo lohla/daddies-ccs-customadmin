@@ -1525,7 +1525,7 @@
             &.shadowBottom:after {
                 content: "";
                 position: absolute;
-                top: calc(100% - 5.65em);
+                top: calc(100% - 5.85em);
                 left: 2px;
                 right: 2px;
                 height: 1.5em;
@@ -1541,13 +1541,15 @@
             flex-wrap: wrap;
             max-height: calc(100vh - 8.65em);
             margin: 0 0 1em 0;
-            padding: 0 2px 2px 0;
+            padding: 0;
+            border: 2px solid $bright-gray;
             overflow: auto;
 
             .bct_tile {
-                margin: 0 -2px -2px 0;
-                border: 2px solid $bright-gray;
+                margin: 0;
+                border: none;
                 border-radius: 0;
+                outline: 2px solid $bright-gray;
 
                 .items_lib_image {
                     position: relative;

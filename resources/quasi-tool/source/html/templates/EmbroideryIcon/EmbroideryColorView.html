@@ -1,0 +1,18 @@
+<% if (mobile) { %>
+<div class="ColorSelectorBtn bct_button btn_outline">
+    <div>Color</div>
+    <div class="color-input"></div>
+</div>
+<div class="ColorSelectorMobileView bct_tool_wrap">
+    <div class="colorPickerMobileWrapper bct_tool_content bct_tool_edit_view">
+        <div class="color-picker-box"></div>
+    </div>
+</div>
+<% } else { %>
+<div class="bct_tool_field bct_dropdown_trigger" aria-label="Color">
+    <div class="color-input"></div>
+</div>
+<div class="bct_dropdown_content">
+    <div class="color-picker-box"></div>
+</div>
+<% } %>

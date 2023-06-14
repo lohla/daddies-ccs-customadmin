@@ -211,7 +211,10 @@ export class EmbroideryTextModel extends TextModel {
      */
     convertToJSON () {
         let res = super.convertToJSON();
+
         res.textStyles.textEffect = this.get('textEffect');
+        delete res.scale;
+        delete res.rotation;
 
         return res;
     }
