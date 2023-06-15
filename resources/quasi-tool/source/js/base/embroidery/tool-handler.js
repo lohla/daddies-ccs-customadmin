@@ -52,7 +52,7 @@ export class EmbroideryToolHandler extends ToolHandler {
                 };
 
                 const defaultStyles = {
-                    fontFamily: (app.enums.TEXT_FONT_FAMILIES.find((f) => { return !!f.default }) || this.app.enums.TEXT_FONT_FAMILIES[0]).name,
+                    fontFamily: (app.enums.TEXT_FONT_FAMILIES.find((f) => { return !!f.default }) || this.app.enums.TEXT_FONT_FAMILIES[0]).fontFamily,
                     fontSize: (app.enums.TEXT_FONT_SIZES.find((f) => { return !!f.default }) || app.enums.TEXT_FONT_SIZES[0]).value
                 };
                 additionalConfig.textStyles = Object.assign(defaultStyles, additionalConfig.textStyles || {});

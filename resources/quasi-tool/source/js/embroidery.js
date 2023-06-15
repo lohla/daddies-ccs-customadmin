@@ -7,7 +7,7 @@ import { EmbroideryToolHandler } from "/{{%VERSION%}}/js/base/embroidery/tool-ha
 import { UiPopup } from "/{{%VERSION%}}/js/ui/popup";
 import Router from '/{{%VERSION%}}/js/base/embroidery/router';
 import html from '/{{%VERSION%}}/embroidery.html';
-import embroideryCss from '/{{%VERSION%}}/design/styles/embroidery.scss';
+import embroideryCss from '/{{%VERSION%}}/design/styles/embroidery/main.scss';
 
 export const BaseEnums = Object.freeze(EmbroideryData.enums);
 

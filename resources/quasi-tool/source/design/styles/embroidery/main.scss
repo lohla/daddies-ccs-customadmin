@@ -1,7 +1,9 @@
-@import "./components/imports/breakpoints";
-@import "./components/imports/mixins";
-@import "./components/imports/colors";
-@import "./components/imports/variables";
+@import "../components/imports/breakpoints";
+@import "../components/imports/mixins";
+@import "../components/imports/colors";
+@import "../components/imports/variables";
+
+@import "./fontSelector";   // Custom Fonts
 
 /*--- Common ---*/
 .CustomizationTool {

@@ -152,14 +152,14 @@ export const EmbroideryData = {
                 label: '72px'
             }, {
                 value: 80,
-                label: '80px'
+                label: '80px',
+                default: true
             }, {
                 value: 90,
                 label: '90px'
             }, {
                 value: 98,
-                label: '98px',
-                default: true
+                label: '98px'
             }, {
                 value: 115,
                 label: '115px'
@@ -191,80 +191,82 @@ export const EmbroideryData = {
         ],
         TEXT_FONT_FAMILIES: [
             {
-                name: 'A love of Thunder',
-                fontFamily: 'A Love of Thunder',
-                className: 'aloveofthunder'
+                name: 'Times',
+                fontFamily: 'Times New Roman',
+                className: 'timesnewroman-bold',
+                bold: true
             },
             {
                 name: 'Arcade Classic',
                 fontFamily: 'Arcade Classic',
-                className: 'arcadeclassic'
-            },
-            {
-                name: 'Arial',
-                fontFamily: 'Arial',
-                className: 'arial'
-            },
-            {
-                name: 'Banco',
-                fontFamily: 'Banco',
-                className: 'banco'
-            },
-            {
-                name: 'Broadway Bold',
-                fontFamily: 'Broadway Bold',
-                className: 'broadwaybold'
-            },
-            {
-                name: 'Comic Sans MS',
-                fontFamily: 'Comic Sans MS',
-                className: 'comicsansms'
-            },
-            {
-                name: 'Cooper Black',
-                fontFamily: 'Cooper Black',
-                className: 'cooperblack'
-            },
-            {
-                name: 'Eames Century Modern-Stencil',
-                fontFamily: 'Eames Century Modern-Stencil',
-                className: 'eamescenturymodernstencil'
-            },
-            {
-                name: 'Edosz',
-                fontFamily: 'Edosz',
-                className: 'edosz'
-            },
-            {
-                name: 'Ex Rounded Bold',
-                fontFamily: 'Ex Rounded Bold',
-                className: 'exroundedbold'
-            },
-            {
-                name: 'Futura LT Bold',
-                fontFamily: 'Futura LT Bold',
-                className: 'futuraltbold'
-            },
-            {
-                name: 'Hucklebuck JF Regular',
-                fontFamily: 'Hucklebuck JF Regular',
-                className: 'hucklebuckjfregular'
+                className: 'arcadeclassic',
+                bold: false
             },
             {
                 name: 'Impact',
                 fontFamily: 'Impact',
                 className: 'impact',
+                bold: false
+            },
+            {
+                name: 'Arial',
+                fontFamily: 'Arial',
+                className: 'arial-bold',
+                bold: true
+            },
+            {
+                name: 'Cooper Black',
+                fontFamily: 'Cooper Black',
+                className: 'cooperblack',
+                bold: false
+            },
+            {
+                name: 'Revue',
+                fontFamily: 'Revue Regular',
+                className: 'revue-regular',
                 default: true
             },
             {
-                name: 'Pacifico',
-                fontFamily: 'Pacifico',
-                className: 'pacifico'
+                name: 'Futura',
+                fontFamily: 'Futura LT Bold',
+                className: 'futuraltbold',
+                bold: false
             },
             {
-                name: 'Times New Roman',
-                fontFamily: 'Times New Roman',
-                className: 'timesnewroman'
+                name: 'Old English',
+                fontFamily: 'Canterbury',
+                className: 'canterbury',
+                bold: false
+            },
+            {
+                name: 'Brush',
+                fontFamily: 'BrushScriptOpti',
+                className: 'brush-script-opti',
+                bold: false
+            },
+            {
+                name: 'Bauhaus',
+                fontFamily: 'Bauhaus Demi',
+                className: 'bauhaus-demi',
+                bold: false
+            },
+            {
+                name: 'Souvenir',
+                fontFamily: 'Souvenir B',
+                className: 'souvenir-b',
+                bold: false
+            },
+            {
+                name: 'Typewriter',
+                fontFamily: 'American Typewriter',
+                className: 'american-typewriter',
+                bold: false
+            },
+            {
+                name: 'Tango',
+                fontFamily: 'Tango BT',
+                className: 'tango-bt',
+                bold: false
             }
         ]
     }),
