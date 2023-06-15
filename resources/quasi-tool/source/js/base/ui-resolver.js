@@ -49,7 +49,9 @@ export class UiResolver {
         if (!handler || typeof (handler) !== 'function')
             return false;
 
-        this.beforeChangeRoute(true);
+        if (!this.beforeChangeRoute(true, route)) {
+            return false;
+        }
 
         enquire.register(this.mediaQueries.mobile, {
             match : function() {
@@ -69,12 +71,16 @@ export class UiResolver {
     /**
      * Some actions before navigate to the new route
      * @param {Boolean} unsetMediaCheck
+     * @param {String} route
+     * @return {Boolean}
      */
-    beforeChangeRoute (unsetMediaCheck) {
+    beforeChangeRoute (unsetMediaCheck, route) {
         if (unsetMediaCheck) {
             enquire.unregister(this.mediaQueries.mobile);
             enquire.unregister(this.mediaQueries.desktop);
         }
+
+        return true;
     }
 
     /*----------- UI controls & tools -----------*/

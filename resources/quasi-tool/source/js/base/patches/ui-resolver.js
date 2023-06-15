@@ -19,12 +19,16 @@ export default class PatchesUiResolver extends UiResolver {
     /**
      * Some actions before navigate to the new route
      * @param {Boolean} unsetMediaCheck
+     * @param {String} route
+     * @return {Boolean}
      */
-    beforeChangeRoute (unsetMediaCheck) {
-        super.beforeChangeRoute(unsetMediaCheck);
+    beforeChangeRoute (unsetMediaCheck, route) {
+        const res = super.beforeChangeRoute(unsetMediaCheck, route);
 
         // Un-highlight creations
         app.artboard.frontStage.unhighlightPlacements();
+
+        return res;
     }
 
     /**
