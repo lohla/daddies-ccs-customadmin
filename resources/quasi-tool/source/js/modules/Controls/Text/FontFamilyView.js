@@ -2,7 +2,7 @@
 import { app } from "/{{%VERSION%}}/js/app.js";
 import { View } from '/{{%VERSION%}}/js/core/core.js';
 import { UiDropdown, UiButtonsGroup } from '/{{%VERSION%}}/js/ui/ui-components.js';
-import template from '/{{%VERSION%}}/html/templates/Controls/Text/TextFontView.html';
+import template from '/{{%VERSION%}}/html/templates/Controls/Text/FontFamilyView.html';
 
 export class FontFamilyView extends View {
     initialize (options) {
@@ -12,7 +12,7 @@ export class FontFamilyView extends View {
         this.mobile = !!options.mobile;
         this.fontFamilies = options.fontFamilies || app.enums.TEXT_FONT_FAMILIES;
         this.defaultFont = options.defaultFont ||
-            (this.fontFamilies.find((f) => { return !!f.default }) || this.fontFamilies[0]).name;
+            (this.fontFamilies.find((f) => { return !!f.default }) || this.fontFamilies[0]).fontFamily;
         this.initialFont = this.model.get('fontFamily') || this.defaultFont;
         this.selectedFont = null;
 
@@ -95,14 +95,20 @@ export class FontFamilyView extends View {
     }
 
     changeFontFamily (fontFamily) {
+        const font = this.fontFamilies.find((f) => { return f.fontFamily === fontFamily });
+
         this.model.trigger('set:fontFamily', fontFamily, this);
+        if (font && font.hasOwnProperty('bold')) {
+            this.model.trigger('set:fontStyle:bold', font.bold, this);
+        }
+
         this.setSelectedFont(fontFamily);
         this.updateSidebarControl(false);
     }
 
     setSelectedFont (fontFamily) {
         this.selectedFont = fontFamily ?
-            this.fontFamilies.find((f) => { return f.name === fontFamily }) :
+            this.fontFamilies.find((f) => { return f.fontFamily === fontFamily }) :
             null;
     }
 

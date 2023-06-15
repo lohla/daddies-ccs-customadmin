@@ -98,8 +98,8 @@ export const BaseData = {
         ],
         TEXT_FONT_FAMILIES: [
             {
-                name: 'A love of Thunder',
-                fontFamily: 'A Love of Thunder',
+                name: 'A Love of Thunder',
+                fontFamily: 'A love of Thunder',
                 className: 'aloveofthunder'
             },
             {

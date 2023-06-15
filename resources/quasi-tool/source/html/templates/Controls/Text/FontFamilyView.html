@@ -2,7 +2,7 @@
 <div class="fontFamilyView bct_tool_content">
     <div class="fontSelect fontsList">
         <% for(var i = 0; i < fonts.length; i++){ %>
-        <div class="font-option font-type-<%-fonts[i].className%>" data-value="<%-fonts[i].name%>">
+        <div class="font-option font-type-<%-fonts[i].className%>" data-value="<%-fonts[i].fontFamily%>">
             <span><%-fonts[i].name%></span>
         </div>
         <% } %>
@@ -19,7 +19,7 @@
     </div>
     <div class="fontFamilyView bct_dropdown_content">
         <% for(var i = 0; i < fonts.length; i++){ %>
-        <div class="font-option font-type-<%-fonts[i].className%>" data-value="<%-fonts[i].name%>">
+        <div class="font-option font-type-<%-fonts[i].className%>" data-value="<%-fonts[i].fontFamily%>">
             <span><%-fonts[i].name%></span>
         </div>
         <% } %>
