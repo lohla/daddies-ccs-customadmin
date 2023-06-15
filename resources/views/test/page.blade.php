@@ -5,12 +5,12 @@
 @section('content')
 <div id="accordion">
     <div class="card">
-        <div class="card-header" id="headingOne">
-            <h5 class="mb-0 text-uppercase" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+        <div class="card-header" id="headingQuasi">
+            <h5 class="mb-0 text-uppercase" data-toggle="collapse" data-target="#collapseQuasi" aria-expanded="true" aria-controls="collapseQuasi">
                 {{ __('Quasi') }}
             </h5>
         </div>
-        <div id="collapseOne" class="collapse show" aria-labelledby="headingOne" data-parent="#accordion">
+        <div id="collapseQuasi" class="collapse show" aria-labelledby="headingQuasi" data-parent="#accordion">
             <div class="card-body tool-fieldset" data-tool="quasi">
                 <div class="form-row">
                     <div class="form-group col-12 col-md-12">
@@ -31,12 +31,12 @@
     </div>
 
     <div class="card">
-        <div class="card-header" id="headingTwo">
-            <h5 class="mb-0 text-uppercase collapsed" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+        <div class="card-header" id="headingTopGraphic">
+            <h5 class="mb-0 text-uppercase collapsed" data-toggle="collapse" data-target="#collapseTopGraphic" aria-expanded="false" aria-controls="collapseTopGraphic">
                 {{ __('Top Graphic') }}
             </h5>
         </div>
-        <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordion">
+        <div id="collapseTopGraphic" class="collapse" aria-labelledby="headingTopGraphic" data-parent="#accordion">
             <div class="card-body tool-fieldset" data-tool="top_graphic">
                 <div class="form-row">
                     <div class="form-group col-12 col-md-12">
@@ -57,12 +57,12 @@
     </div>
 
     <div class="card">
-        <div class="card-header" id="headingThree">
-            <h5 class="mb-0 text-uppercase collapsed" data-toggle="collapse" data-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+        <div class="card-header" id="headingPatches">
+            <h5 class="mb-0 text-uppercase collapsed" data-toggle="collapse" data-target="#collapsePatches" aria-expanded="false" aria-controls="collapsePatches">
                 {{ __('Patches') }}
             </h5>
         </div>
-        <div id="collapseThree" class="collapse" aria-labelledby="headingThree" data-parent="#accordion">
+        <div id="collapsePatches" class="collapse" aria-labelledby="headingPatches" data-parent="#accordion">
             <div class="card-body tool-fieldset" data-tool="patches">
                 <div class="form-row">
                     <div class="form-group col-12 col-md-12">
@@ -77,6 +77,32 @@
 
                 <div class="result-row bg-light mt-3 p-3 invisible">
                     <!-- PDP Emulator (Patches Tool) will be here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header" id="headingEmbroidery">
+            <h5 class="mb-0 text-uppercase collapsed" data-toggle="collapse" data-target="#collapseEmbroidery" aria-expanded="false" aria-controls="collapseEmbroidery">
+                {{ __('Embroidery') }}
+            </h5>
+        </div>
+        <div id="collapseEmbroidery" class="collapse" aria-labelledby="headingEmbroidery" data-parent="#accordion">
+            <div class="card-body tool-fieldset" data-tool="embroidery">
+                <div class="form-row">
+                    <div class="form-group col-12 col-md-12">
+                        <label class="form-control-label h6 mb-1" for="embroidery_json_config">{{ __('Embroidery Config') }}</label>
+                        <textarea class="form-control tool-config" id="embroidery_json_config" rows="5"></textarea>
+                    </div>
+                    <div class="form-group col-12 col-md-12">
+                        <button type="button" class="btn btn-primary btn-config-apply" data-input="embroidery_json_config">{{ __('Apply Config') }}</button>
+                        <button type="button" class="btn btn-outline-dark btn-config-clear" data-input="embroidery_json_config">{{ __('Clear') }}</button>
+                    </div>
+                </div>
+
+                <div class="result-row bg-light mt-3 p-3 invisible">
+                    <!-- PDP Emulator (Embroidery Tool) will be here -->
                 </div>
             </div>
         </div>
