@@ -15,18 +15,63 @@ export default class EmbroideryUiResolver extends UiResolver {
     }
 
     /**
+     * Initialize Sidebar tools
+     * @returns {UiResolver}
+     */
+    initSidebarTools () {
+        super.initSidebarTools();
+
+        // Enable/disable main tools
+        app.itemsCollection.on('update', this.setMainToolsAvailability, this);
+        this.setMainToolsAvailability();
+
+        return this;
+    }
+
+    /**
      * Some actions before navigate to the new route
      * @param {Boolean} unsetMediaCheck
+     * @param {String} route
+     * @return {Boolean}
      */
-    /*beforeChangeRoute (unsetMediaCheck) {
-        super.beforeChangeRoute(unsetMediaCheck);
+    beforeChangeRoute (unsetMediaCheck, route) {
+        let res = super.beforeChangeRoute(unsetMediaCheck, route);
 
-        // close tool popup
-        if (app.toolPopup && app.toolPopup.opened) {
-            app.toolPopup.close(true);
+        // Check tool availability and show warning if not
+        if (res) {
+            let checkToolType = null;
+            switch (route) {
+                case this.routePath.EMBROIDERY_TEXT:
+                    checkToolType = app.enums.TOOL_TYPE.EMBROIDERY_TEXT;
+                    break;
+                case this.routePath.ADD_EMBROIDERY_ICON:
+                case this.routePath.EDIT_EMBROIDERY_ICON:
+                    checkToolType = app.enums.TOOL_TYPE.EMBROIDERY_ICON;
+                    break;
+            }
+            if (checkToolType) {
+                res = !app.main.checkToolIsDisabled(checkToolType, app.itemsCollection, true);
+            }
         }
-    }*/
 
+        return res;
+    }
+
+    /**
+     * Disable main tools in sidebar based on added items
+     */
+    setMainToolsAvailability() {
+        const sidebarTools = this.mainToolsBox.querySelectorAll('.bct_tool_item[data-tool]');
+
+        sidebarTools.forEach((toolElem) => {
+            const isDisabled = app.main.checkToolIsDisabled(toolElem.dataset.tool, app.itemsCollection, false);
+            if (isDisabled) {
+                toolElem.setAttribute('disabled', 'disabled');
+            } else {
+                toolElem.removeAttribute('disabled')
+            }
+        });
+    }
 
     /*----------- HANDLERS -----------*/
     /**

@@ -19,6 +19,10 @@
                 line-height: 1;
             }
 
+            &[disabled="disabled"] {
+                color: #bbbbbb;
+            }
+
             &.bct_addImage_tool:before {
                 content: $icon-add-image;
                 font-size: 22px;

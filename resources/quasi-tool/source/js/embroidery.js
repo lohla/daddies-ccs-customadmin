@@ -4,6 +4,7 @@ import { app } from '/{{%VERSION%}}/js/app';
 import { Main as MainApp } from '/{{%VERSION%}}/js/base/main';
 import { EmbroideryData } from '/{{%VERSION%}}/js/base/embroidery/data';
 import { EmbroideryToolHandler } from "/{{%VERSION%}}/js/base/embroidery/tool-handler";
+import { UiPopup } from "/{{%VERSION%}}/js/ui/popup";
 import Router from '/{{%VERSION%}}/js/base/embroidery/router';
 import html from '/{{%VERSION%}}/embroidery.html';
 import embroideryCss from '/{{%VERSION%}}/design/styles/embroidery.scss';
@@ -44,10 +45,41 @@ export class Main extends MainApp {
      */
     navigateAfterInit() {
         if (app.config.tools.embroideryText && app.config.tools.embroideryText.navigateAfterInit) {
-            app.router.navigate(app.router.ROUTE_PATH.EMBROIDERY_TEXT);
+            if (!this.checkToolIsDisabled(BaseEnums.TOOL_TYPE.EMBROIDERY_TEXT, app.itemsCollection, false)) {
+                app.router.navigate(app.router.ROUTE_PATH.EMBROIDERY_TEXT);
+            }
         } else if (app.config.tools.embroideryIcon && app.config.tools.embroideryIcon.navigateAfterInit) {
-            app.router.navigate(app.router.ROUTE_PATH.ADD_EMBROIDERY_ICON);
+            if (!this.checkToolIsDisabled(BaseEnums.TOOL_TYPE.EMBROIDERY_ICON, app.itemsCollection, false)) {
+                app.router.navigate(app.router.ROUTE_PATH.ADD_EMBROIDERY_ICON);
+            }
         }
         return this;
+    }
+
+    /**
+     * Determine tool is disabled and show warning message
+     * @param {String} toolType
+     * @param {Object} collection
+     * @param {Boolean} showWarning
+     */
+    checkToolIsDisabled (toolType, collection, showWarning = false) {
+        const addedItems = (collection.models || []).map((item) => item.type);
+        const availableTools = Object.values(BaseEnums.TOOL_TYPE);
+        const isDisabled = addedItems.length
+            && availableTools.indexOf(toolType) !== -1
+            && addedItems.indexOf(toolType) === -1;
+
+        if (isDisabled && showWarning) {
+            if (!this.toolsLimitPopup) {
+                this.toolsLimitPopup = new UiPopup({
+                    cssClass: 'toolsLimitPopup',
+                    title: 'Cannot Add Item',
+                    content: 'You cannot add both text and an icon to the same artboard.<br />Remove existing item to add another.'
+                });
+            }
+            this.toolsLimitPopup.open(null);
+        }
+
+        return isDisabled;
     }
 }
