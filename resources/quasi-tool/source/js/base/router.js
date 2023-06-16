@@ -60,6 +60,7 @@ export default class AppRouter extends Router {
         if (route && !(options || {}).silent) {
             this.routeToGo = route;
 
+            this.trigger('navigateTo', route);
             if (this.uiResolver.changeTo(route, ...args)) {
                 this.currentRoute = route;
                 this.routeToGo = null;

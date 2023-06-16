@@ -1,4 +1,5 @@
 'use strict';
+import { app } from "/{{%VERSION%}}/js/app";
 import { AddTextView } from '/{{%VERSION%}}/js/modules/AddText/AddTextView.js';
 import template from '/{{%VERSION%}}/html/templates/AddText/AddTextView.html';
 
@@ -14,6 +15,7 @@ export class EmbroideryTextView extends AddTextView {
             'click .backToItems': 'onCancel'
         };
 
+        this.listenTo(app.router, 'navigateTo', this.onNavigateAway);
         this.render();
 
         return this;
@@ -25,7 +27,6 @@ export class EmbroideryTextView extends AddTextView {
 
         this.model.setText(newText);
         this.model.selectElement();
-
     }
 
     onComplete () {
@@ -33,6 +34,20 @@ export class EmbroideryTextView extends AddTextView {
     }
 
     onCancel () {
-        this.model.trigger('delete:textModel', this);
+        if (this.model) {
+            this.model.trigger('delete:textModel', this);
+        }
+    }
+
+    onNavigateAway (route) {
+        if (route !== app.router.ROUTE_PATH.EMBROIDERY_TEXT
+            && (this.model && !this.model.get('name').length)) {
+            this.onCancel();
+        }
+    }
+
+    remove () {
+        this.stopListening(app.router, 'navigateTo', this.onNavigateAway);
+        super.remove();
     }
 }
