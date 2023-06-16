@@ -1339,6 +1339,11 @@
                             padding: 1.5em 1.75em;
                             background: $bright-gray;
 
+                            img {
+                                display: block;
+                                max-width: 100%;
+                            }
+
                             &.selected {
                                 background: $black;
 

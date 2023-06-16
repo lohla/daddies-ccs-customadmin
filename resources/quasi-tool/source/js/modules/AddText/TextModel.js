@@ -203,8 +203,8 @@ export class TextModel extends ItemModel {
      * Set/unset "bold" text style
      * @param {Boolean} flag
      */
-    toggleBold (flag = false) {
-        const boldFlag = flag ? flag : !this.get('bold');
+    toggleBold (flag) {
+        const boldFlag = typeof(flag) !== 'undefined' ? flag : !this.get('bold');
         const boldCommand = boldFlag ? 'bold' : '';
         const italicCommand = this.get('italic') ? ' italic' : '';
         this.referenceUpdate('fontStyle', boldCommand + italicCommand);
@@ -217,8 +217,8 @@ export class TextModel extends ItemModel {
      * Set/unset "italic" text style
      * @param {Boolean} flag
      */
-    toggleItalic (flag = false) {
-        const italicFlag = flag ? flag : !this.get('italic');
+    toggleItalic (flag) {
+        const italicFlag = typeof(flag) !== 'undefined' ? flag : !this.get('italic');
         const italicCommand = italicFlag ? ' italic' : '';
         const boldCommand = this.get('bold') ? ' bold' : '';
         this.referenceUpdate('fontStyle', boldCommand + italicCommand);
@@ -231,8 +231,8 @@ export class TextModel extends ItemModel {
      * Set/unset "underline" text style
      * @param {Boolean} flag
      */
-    toggleUnderline (flag= false) {
-        const decorationFlag = flag ? flag : !this.get('underline');
+    toggleUnderline (flag) {
+        const decorationFlag = typeof(flag) !== 'undefined' ? flag : !this.get('underline');
         const decoration = decorationFlag ? 'underline' : '';
         this.referenceUpdate('textDecoration', decoration);
         this.set('underline', decorationFlag);

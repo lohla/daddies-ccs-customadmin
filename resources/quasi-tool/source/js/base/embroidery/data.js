@@ -224,6 +224,7 @@ export const EmbroideryData = {
                 name: 'Revue',
                 fontFamily: 'Revue Regular',
                 className: 'revue-regular',
+                bold: false,
                 default: true
             },
             {
