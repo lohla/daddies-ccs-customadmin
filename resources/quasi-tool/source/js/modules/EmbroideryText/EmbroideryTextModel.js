@@ -181,7 +181,10 @@ export class EmbroideryTextModel extends TextModel {
         };
         switch (this.get('textEffect')) {
             case 'arched':
-                middlePoint.y = startPos.y - mainText.fontSize() * 0.35;
+                const diffY = mainText.fontSize() * 0.35;
+                startPos.y = startPos.y + diffY / 4;
+                endPos.y = startPos.y;
+                middlePoint.y = startPos.y - diffY;
                 break;
         }
         const linePath = 'M ' + startPos.x + ' ' + startPos.y + ' Q ' + middlePoint.x + ' ' + middlePoint.y + ' ' + endPos.x + ' ' + endPos.y;
