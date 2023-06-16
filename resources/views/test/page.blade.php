@@ -129,6 +129,14 @@
         padding: 5px;
         border: 1px solid #ccc;
     }
+    .action_lbl .thumbnail-json {
+        display: block;
+        max-width: 250px;
+        padding: 4px;
+        margin-top: -10px;
+        border: 1px solid #ccc;
+        font-size: 10px;
+    }
 </style>
 @endsection
 
@@ -136,8 +144,10 @@
     @push('js')
         <script src="{{ asset('/js/customization_tool/bundle.js') }}"></script>
         <script src="{{ asset('/js/customization_tool/patches.js') }}"></script>
+        <script src="{{ asset('/js/customization_tool/embroidery.js') }}"></script>
         <script src="{{ asset('/js/customization-popup.js') }}"></script>
         <script src="{{ asset('/js/custom-patches-popup.js') }}"></script>
+        <script src="{{ asset('/js/custom-embroidery-popup.js') }}"></script>
 
         <script type="text/javascript">
             (function ($) {
@@ -159,23 +169,23 @@
                         e.preventDefault();
 
                         $.post(e.currentTarget.href)
-                        .then((result) => {
-                            if (result && result.success) {
-                                alert('Storage cleared');
-                            } else {
-                                alert(result.error_message || 'Error!');
-                            }
-                        });
+                            .then((result) => {
+                                if (result && result.success) {
+                                    alert('Storage cleared');
+                                } else {
+                                    alert(result.error_message || 'Error!');
+                                }
+                            });
                     });
                 });
 
                 // Tool instance
                 const initCustomTool = (fieldset, toolName) => {
-                    const isPatches = toolName === 'patches';
                     const configInp = $('.tool-config', fieldset);
                     const applyBtn = $('.btn-config-apply', fieldset);
                     const clearBtn = $('.btn-config-clear', fieldset);
                     const resultRow = $('.result-row', fieldset);
+
                     const removeToolObject = () => {
                         if (window.customTools[toolName]) {
                             window.customTools[toolName].destroy();
@@ -184,6 +194,21 @@
                         }
                         resultRow.html('');
                     };
+
+                    const onExportComplete = (event, savedData, toolInstance) => {
+                        console.log(savedData);
+                        if (toolName === 'embroidery') {
+                            if (savedData && (savedData.models || []).length) {
+                                savedData.models.forEach((model) => {
+                                    if (!model.filename || !model.data)
+                                        return;
+
+                                    const resImg = resultRow.find('img[src="' + model.filename + '"]');
+                                    resImg.after($('<code class="thumbnail-json" />').html(JSON.stringify(model.data.items)));
+                                })
+                            }
+                        }
+                    }
 
                     clearBtn.off('click')
                         .on('click', (e) => {
@@ -236,7 +261,7 @@
                                 resultInp: "#" + toolDataInp.attr('id'),
                                 resultWrap: resultRow,
                                 resultElem: "#" + toolResultElem.attr('id'),
-                                additionalPrice: { "first": 0, "additional": 10 },
+                                additionalPrice: { "first": 0, "additional": 0 },
                                 completeEventName: toolName + ":customizationTool:complete",
                                 clearEventName: toolName + ":customizationTool:clear",
                                 errorEventName: toolName + ":customizationTool:error",
@@ -271,14 +296,22 @@
                                 }],
                                 toolOptions: toolOptions
                             };
-                            window.customTools[toolName] = isPatches ?
-                                new PatchesToolPopup(toolConfig) :
-                                new CustomizationToolPopup(toolConfig);
+
+                            switch (toolName) {
+                                case 'patches':
+                                    window.customTools[toolName] = new PatchesToolPopup(toolConfig);
+                                    break;
+                                case 'embroidery':
+                                    window.customTools[toolName] = new EmbroideryToolPopup(toolConfig);
+                                    break;
+                                default:
+                                    toolConfig.additionalPrice = { "first": 0, "additional": 10 };
+                                    window.customTools[toolName] = new CustomizationToolPopup(toolConfig);
+                                    break;
+                            }
 
                             $(document).off(toolConfig.completeEventName)
-                                .on(toolConfig.completeEventName, function (event, savedData, toolInstance) {
-                                    console.log(savedData);
-                                });
+                                .on(toolConfig.completeEventName, onExportComplete);
                         });
                 };
             }(jQuery));
