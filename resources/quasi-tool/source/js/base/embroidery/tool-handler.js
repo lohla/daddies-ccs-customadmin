@@ -4,6 +4,7 @@ import { ToolHandler } from '/{{%VERSION%}}/js/base/tool-handler';
 import { EmbroideryTextModel } from "/{{%VERSION%}}/js/modules/EmbroideryText/EmbroideryTextModel";
 import { EmbroideryIconModel } from "/{{%VERSION%}}/js/modules/EmbroideryIcon/EmbroideryIconModel";
 import { ImageHelper } from "/{{%VERSION%}}/js/Helpers/Image";
+import { BaseHelper } from "/{{%VERSION%}}/js/modules/Base/Helper";
 
 export class EmbroideryToolHandler extends ToolHandler {
 
@@ -14,8 +15,9 @@ export class EmbroideryToolHandler extends ToolHandler {
      * @return {Promise<Model>}
      */
     parseFromJson (itemData, collection) {
-        let result = super.parseFromJson(itemData, collection);
+        this._normalizeInchValues(itemData);
 
+        let result = super.parseFromJson(itemData, collection);
         if (!result) {
             switch (itemData.type) {
                 case app.enums.TOOL_TYPE.EMBROIDERY_TEXT:
@@ -100,5 +102,50 @@ export class EmbroideryToolHandler extends ToolHandler {
                     });
                 });
         });
+    }
+
+    /**
+     * Normalize size, position parameters (convert `inches` to `px`)
+     * @param {Object|null} config
+     * @private
+     */
+    _normalizeInchValues (config) {
+        if (config && config.size) {
+            if ((config.size.width || '').toString().indexOf('in') !== -1) {
+                config.size = {
+                    width: BaseHelper.inchesToPx(config.size.width),
+                    height: BaseHelper.inchesToPx(config.size.height)
+                }
+            }
+        }
+
+        if (config && config.position) {
+            if ((config.position.x || '').toString().indexOf('in') !== -1) {
+                config.position = {
+                    x: BaseHelper.inchesToPx(config.position.x),
+                    y: BaseHelper.inchesToPx(config.position.y)
+                }
+            }
+        }
+    }
+
+    /**
+     * De-normalize size, position parameters (convert `px` to `inches`)
+     * @param {Object|null} config
+     * @private
+     */
+    _denormalizePxValues (config) {
+        if (config && config.size) {
+            config.size = {
+                width: BaseHelper.pxToInches(config.size.width, ' in'),
+                height: BaseHelper.pxToInches(config.size.height, ' in')
+            }
+        }
+        if (config && config.position) {
+            config.position = {
+                x: BaseHelper.pxToInches(config.position.x, ' in'),
+                y: BaseHelper.pxToInches(config.position.y, ' in')
+            }
+        }
     }
 }

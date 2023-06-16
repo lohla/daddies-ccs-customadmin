@@ -1,8 +1,6 @@
 'use strict';
 import { app } from '/{{%VERSION%}}/js/app';
 import { ImageModel } from "/{{%VERSION%}}/js/modules/AddImage/ImageModel";
-import { Image } from 'konva';
-import { ImageHelper } from '/{{%VERSION%}}/js/Helpers/Image';
 import { BaseHelper } from "/{{%VERSION%}}/js/modules/Base/Helper";
 
 export class EmbroideryIconModel extends ImageModel {
@@ -90,8 +88,9 @@ export class EmbroideryIconModel extends ImageModel {
      */
     convertToJSON () {
         let res = super.convertToJSON();
-
         res.color = this.get('color');
+
+        app.toolHandler._denormalizePxValues(res);
         delete res.scale;
         delete res.rotation;
 

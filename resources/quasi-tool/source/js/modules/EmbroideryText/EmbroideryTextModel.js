@@ -211,8 +211,9 @@ export class EmbroideryTextModel extends TextModel {
      */
     convertToJSON () {
         let res = super.convertToJSON();
-
         res.textStyles.textEffect = this.get('textEffect');
+
+        app.toolHandler._denormalizePxValues(res);
         delete res.scale;
         delete res.rotation;
 
