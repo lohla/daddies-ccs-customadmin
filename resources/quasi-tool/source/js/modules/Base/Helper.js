@@ -1,16 +1,12 @@
 'use strict';
 
 export const BaseHelper = {
-    changeRotation: function (node, degrees) {
-        const relativeSize = this.getRelativeSize(node);
 
-        node.rotation(degrees);
-        this.centerToRelative(node, relativeSize);
-
-        node.batchDraw();
-        return degrees;
-    },
-
+    /**
+     * Center node according to parent size
+     * @param {Konva.Node} node
+     * @param {Object} relativeSize
+     */
     centerToRelative: function (node, relativeSize) {
         const scaledRelativeAngledMiddlePoint = this.getNodeRelativeMiddlePoint(node);
         let position = {
@@ -20,6 +16,11 @@ export const BaseHelper = {
         node.position(position);
     },
 
+    /**
+     * Get node size taking into consideration scale and rotation
+     * @param {Konva.Node} node
+     * @return {{width: number, height: number}}
+     */
     getRelativeSize: function (node) {
         const position = node.position();
         const oldMiddlePoint = this.getNodeRelativeMiddlePoint(node);
@@ -28,8 +29,16 @@ export const BaseHelper = {
             height: (position.y + oldMiddlePoint.y) * 2
         };
     },
+
+    /**
+     * Get top left position after applying rotation
+     * @param {Number} x
+     * @param {Number} y
+     * @param {Number} degrees
+     * @return {{x: number, y: number}}
+     */
     getRotatedCoords: function (x, y, degrees) {
-        const rad = (degrees * Math.PI) / 180;
+        const rad = this.degreesToRadians(degrees);
         const cos = Math.cos(rad);
         const sin = Math.sin(rad);
         return {
@@ -38,6 +47,13 @@ export const BaseHelper = {
         };
     },
 
+    /**
+     * Get object size taking into consideration scale and rotation parameters
+     * @param {Object} size
+     * @param {Object|Number} scale
+     * @param {Number} degrees
+     * @return {{width: number, height: number}}
+     */
     getRotatedScaledSize: function (size, scale, degrees) {
         if (typeof (scale) === 'number') {
             scale = {
@@ -46,7 +62,7 @@ export const BaseHelper = {
             };
         }
 
-        const rad = (degrees * Math.PI) / 180;
+        const rad = this.degreesToRadians(degrees);
         const angle = ((rad > Math.PI * 0.5 && rad < Math.PI * 1) || (rad > Math.PI * 1.5 && rad < Math.PI * 2)) ? Math.PI - rad : rad;
         const scaledSize = {
             w: size.width * scale.x,
@@ -58,6 +74,13 @@ export const BaseHelper = {
         };
     },
 
+    /**
+     * Get center of the object by size, scale and rotation parameters
+     * @param {Object} size
+     * @param {Object|Number} scale
+     * @param {Number|null} rotation
+     * @return {{x: number, y: number}}
+     */
     getRotatedScaledRelativeMiddlePoint: function (size, scale, rotation) {
         if (typeof (scale) === 'number') {
             scale = {
@@ -78,19 +101,48 @@ export const BaseHelper = {
         };
     },
 
+    /**
+     * Get center of the node taking into consideration scale and rotation
+     * @param {Konva.Node} node
+     * @return {{x: number, y: number}}
+     */
     getNodeRelativeMiddlePoint: function (node) {
         return this.getRotatedScaledRelativeMiddlePoint(node.size(), node.scale(), node.rotation());
     },
 
+    /**
+     * Normalize rotation angle to the positive value
+     * @param {Number} angle
+     * @return {Number}
+     */
     normalizeRotationAngle: function (angle) {
         // force it to be the positive remainder, so that 0 <= angle < 360
         return (Math.round(angle) + 360) % 360;
     },
 
+    /**
+     * Convert degrees to radians
+     * @param {Number} degrees
+     * @return {Number}
+     */
+    degreesToRadians: function (degrees) {
+        return (degrees * Math.PI) / 180;
+    },
+
+    /**
+     * Check provided string is a valid HEX color-code
+     * @param {String} str
+     * @return {Boolean}
+     */
     isValidHex: function (str) {
         return /^#[0-9A-F]{6}$/i.test(str);
     },
 
+    /**
+     * Converts HEX color-code to RGB object
+     * @param {String} hex
+     * @return {{r: number, b: number, g: number}|null}
+     */
     hexToRgb: function (hex) {
         let result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
         return result ? {

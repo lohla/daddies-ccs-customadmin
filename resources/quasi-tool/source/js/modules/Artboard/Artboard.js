@@ -111,7 +111,7 @@ export class Artboard extends Abstract {
         let zoomIncreased = zoom > this.zoom;
         if (useAnimation) {
             const diff = zoomIncreased ? (zoom / this.zoom) : (this.zoom / zoom);
-            const duration = Math.round(Math.tan(diff * Math.PI / 180) * 400);  // see `tan` graphic
+            const duration = Math.round(Math.tan(BaseHelper.degreesToRadians(diff * 5)) * 400);  // see `tan` graphic (we use scaling diff as degrees value)
 
             animation = {
                 duration: Math.min(Math.max(10, duration), 40),
