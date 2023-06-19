@@ -1,7 +1,6 @@
 'use strict';
-import { throttle } from 'underscore';
-import { View } from '/{{%VERSION%}}/js/core/core.js';
 import { app } from '/{{%VERSION%}}/js/app.js';
+import { View } from '/{{%VERSION%}}/js/core/core.js';
 import { UiDropdown } from '/{{%VERSION%}}/js/ui/drop-down.js';
 import { SliderView } from '/{{%VERSION%}}/js/modules/Controls/Slider/SliderView.js';
 import template from '/{{%VERSION%}}/html/templates/Controls/Zoom/ZoomView.html';
@@ -74,11 +73,12 @@ export class ZoomView extends View {
             maximumValue : this.maximumScale * this.percentFactor,
             minimumValue : this.minimumScale * this.percentFactor,
             currentValue : this.targetObj.zoom * this.percentFactor, //100% - normal zoom
-            singleStepValue : this.singleStepValue * this.percentFactor
+            singleStepValue : this.singleStepValue * this.percentFactor,
+            delay: 5
         });
         this.el.querySelector('.ZoomHandlerView').appendChild(this.sliderView.el);
 
-        this.listenTo(this.sliderView, 'change:currentValue', throttle((zoom) => { this.setZoom(zoom); }, 20, { leading: false}) );
+        this.listenTo(this.sliderView, 'change:currentValue', this.setZoom.bind(this));
         this.sliderView.el.addEventListener('wheel', this.wheelHandler.bind(this));
     }
 
@@ -92,7 +92,12 @@ export class ZoomView extends View {
 
     setZoom (percent) {
         const zoom = percent / this.percentFactor;
-        this.targetObj.setZoom(zoom);
+        const currentZoom = this.targetObj.zoom;
+
+        if (zoom === currentZoom)
+            return;
+
+        this.targetObj.setZoom(zoom, true);
     }
 
     getZoom () {
@@ -122,9 +127,12 @@ export class ZoomView extends View {
     remove () {
         if (this.sliderView) {
             this.sliderView.el.removeEventListener('wheel', this.wheelHandler.bind(this));
+            this.sliderView.remove();
+            this.sliderView = null;
         }
         if (this.dropdown) {
             this.dropdown.destroy();
+            this.dropdown = null;
         }
 
         super.remove();

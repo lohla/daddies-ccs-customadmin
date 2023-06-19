@@ -76,22 +76,60 @@ export class Artboard extends Abstract {
         }
     }
 
-    setZoom (zoom) {
-        this.zoom = zoom;
-        [this.backStage, this.frontStage].forEach((obj) => {
-            if (!obj) return;
-            const newSize = BaseHelper.getRotatedScaledSize(this.stageSize, zoom, this.rotationAngle);
-            const newPos = {
-                x: obj.stage.x() / obj.stage.scaleX() * zoom,
-                y: obj.stage.y() / obj.stage.scaleY() * zoom
-            };
+    /**
+     * Change zoom and apply animation to the front (if flag is set)
+     * @param {Number} zoom
+     * @param {Boolean} useAnimation
+     */
+    setZoom (zoom, useAnimation = false) {
+        if (this.zoom === zoom)
+            return;
 
-            obj.stage.size(newSize);
-            obj.stage.scale({ x: zoom, y: zoom });
-            obj.stage.position(newPos);
-            obj.stage.batchDraw();
-        });
-        this.refreshArtboardView();
+        const _adjustZoom = () => {
+            [this.backStage, this.frontStage].forEach((obj) => {
+                if (!obj) return;
+                const newSize = BaseHelper.getRotatedScaledSize(this.stageSize, zoom, this.rotationAngle);
+                const newPos = {
+                    x: obj.stage.x() / obj.stage.scaleX() * zoom,
+                    y: obj.stage.y() / obj.stage.scaleY() * zoom
+                };
+
+                obj.stage.size(newSize);
+                obj.stage.scale({ x: zoom, y: zoom });
+                obj.stage.position(newPos);
+                obj.stage.batchDraw();
+            });
+
+            this.setParentSize();
+            this.setBackStageSize();
+            if (app.itemsCollection) {
+                app.itemsCollection.updateTransformers();
+            }
+        };
+
+        let animation = null;
+        let zoomIncreased = zoom > this.zoom;
+        if (useAnimation) {
+            const diff = zoomIncreased ? (zoom / this.zoom) : (this.zoom / zoom);
+            const duration = Math.round(Math.tan(diff * Math.PI / 180) * 400);  // see `tan` graphic
+
+            animation = {
+                duration: Math.min(Math.max(10, duration), 40),
+                iterations: 1,
+                easing: "linear"
+            };
+        }
+
+        this.zoom = zoom;
+        this.setFrontImgSize(animation);
+
+        if (animation && zoomIncreased) {
+            window.setTimeout(() => {
+                _adjustZoom();
+            }, animation.duration);
+        } else {
+            _adjustZoom();
+        }
     }
 
     setDirection (direction) {
@@ -421,10 +459,34 @@ export class Artboard extends Abstract {
         main.batchDraw();
     }
 
-    setFrontImgSize () {
+    setFrontImgSize (animation = null) {
         const size = BaseHelper.getRotatedScaledSize(this.stageSize, this.zoom, 0);//this.getZoomedSize(this.boardStage.stage, this.zoom);
-        this.frontImgElem.style.width = Math.ceil(size.width) + 'px';
-        this.frontImgElem.style.height = Math.ceil(size.height) + 'px';
+        const frontImgSize = {
+            width: Math.ceil(size.width) + 'px',
+            height: Math.ceil(size.height) + 'px'
+        };
+        const _setSizeFunc = () => {
+            this.frontImgElem.style.width = frontImgSize.width;
+            this.frontImgElem.style.height = frontImgSize.height;
+        }
+
+        // cancel previous animations
+        this.frontImgElem.getAnimations().map((anim) => {
+            if (!anim.finished) {
+                anim.commitStyles();
+                anim.cancel();
+            }
+        });
+
+        // apply new size (via animation or immediately)
+        if (animation && this.frontImgElem.style.width && this.frontImgElem.style.height) {
+            animation.duration *= 2.5;  // increase duration for more 'smooth' effect
+            this.frontImgElem.animate(frontImgSize, animation).onfinish = () => {
+                _setSizeFunc();
+            };
+        } else {
+            _setSizeFunc();
+        }
     }
 
     setScroll () {
