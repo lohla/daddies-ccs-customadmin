@@ -5,6 +5,9 @@
 
 @import "./fontSelector";   // Custom Fonts
 
+/*--- Variables ---*/
+$sidebar-height-compact: 180px;
+
 /*--- Common ---*/
 .CustomizationTool {
 
@@ -76,6 +79,49 @@
 /*--- Mobile ---*/
 @include media-breakpoint-down($desktop-breakpoint) {
     .CustomizationTool {
+
+        // General UI changes
+        .bct_main {
+            &.bct_main_with_tabs {
+                margin-bottom: 0;
+            }
+        }
+
+        .bct_sidebar {
+            max-height: $sidebar-height-compact;
+            padding-top: 0;
+
+            .bct_sidebar_header {
+                display: none;
+            }
+        }
+
+        .bct_tool_instance_popup {
+            bottom: $sidebar-height-compact;
+        }
+
+        // Main controls (top bar)
+        .bct_canvas_tools_wrap {
+            &.bct_main_canvas_tools {
+                .bct_canvas_tool {
+                    &.ClearButton {
+                        .bct_canvas_tool_icon {
+                            color: $red-deep;
+                            font-size: 1.7em;
+                        }
+                    }
+
+                    &.FaqView {
+                        display: flex;
+
+                        .icon-faq-bubble {
+                            font-size: 1.2em;
+                            margin-top: 0.15em;
+                        }
+                    }
+                }
+            }
+        }
 
         // Add Embroidery Icon
         .embroideryIconsLibrary {
