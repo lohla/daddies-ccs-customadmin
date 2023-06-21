@@ -8,8 +8,8 @@ export class ClearButtonView extends View {
     initialize (options) {
         this.importTemplate = template;
         this.className = options.mobile ?
-            'bct_canvas_tools_wrap bct_clearButton hidden-desktop' :
-            'ClearButton bct_canvas_tool hidden-mobile';
+            'bct_canvas_tools_wrap bct_clearButton' :
+            'ClearButton bct_canvas_tool';
         this.events = {
             'click' : 'openPopup'
         };

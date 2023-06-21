@@ -73,6 +73,48 @@ export default class EmbroideryUiResolver extends UiResolver {
         });
     }
 
+    /*----------- UI controls & tools (overrides) -----------*/
+    /**
+     * Initialize Clear control
+     * @returns {UiResolver}
+     */
+    initializeClearButton() {
+        let nodes = app.main.el.querySelectorAll('.bct_main_canvas_tools .ClearButton');
+
+        const promises = [
+            import('/{{%VERSION%}}/js/modules/Controls/ClearButton/ClearButtonView')
+        ];
+        Promise.all(promises).then((loader) => {
+            const clearButtonView = new loader[0].ClearButtonView({
+                mobile: false
+            });
+            DomHelper.replaceNodes(nodes, clearButtonView.el);
+        }, console.warn.bind(console));
+
+        return this;
+    }
+
+    /**
+     * Initialize Faq control if it's not Admin View
+     * otherwise insert admin instructions
+     * @returns {UiResolver}
+     */
+    initializeFaq() {
+        const nodes = app.main.el.querySelectorAll('.FaqView');
+        const promises = [
+            import('/{{%VERSION%}}/js/modules/Controls/Faq/FaqView')
+        ];
+        Promise.all(promises).then((loader) => {
+            const faqView = new loader[0].FaqView({
+                contentBaseUrl: app.config.faqContentBaseUrl,
+                showDropdown: app.main.isMobile()
+            });
+            DomHelper.replaceNodes(nodes, faqView.el);
+        }, console.warn.bind(console));
+
+        return this;
+    }
+
     /*----------- HANDLERS -----------*/
     /**
      * Embroidery Text tool

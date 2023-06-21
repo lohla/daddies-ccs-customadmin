@@ -276,32 +276,33 @@
         cursor: pointer;
     }
 
+    .FaqContentView {
+        > .question {
+            margin: 0 0 1.5em 0;
+
+            &:last-child {
+                margin-bottom: 0;
+            }
+
+            h4 {
+                margin: 0 0 0.3em 0;
+                text-transform: unset;
+            }
+
+            p {
+                margin: 0;
+            }
+
+            img {
+                max-width: 100%;
+            }
+        }
+    }
+
     .faqPopup.bct_popup_wrap {
         .bct_popup_content {
             margin-bottom: 1em;
             text-align: left;
-        }
-        .faqExtend_col {
-            > .question {
-                margin: 0 0 1.5em 0;
-
-                &:last-child {
-                    margin-bottom: 0;
-                }
-
-                h4 {
-                    margin: 0 0 0.3em 0;
-                    text-transform: unset;
-                }
-
-                p {
-                    margin: 0;
-                }
-
-                img {
-                    max-width: 100%;
-                }
-            }
         }
     }
 
@@ -337,13 +338,6 @@
                     border-top: 2px solid $red;
                 }
             }
-        }
-
-        .guideline-icon {
-            margin: 0 -0.2em 0 0.2em;
-            font-size: 1.1em;
-            color: $aged-gray;
-            line-height: 1;
         }
     }
 
@@ -501,13 +495,10 @@
             }
         }
 
-        // Guideline
+        // Faq & Guideline
+        .FaqView,
         .GuidelineFaqView {
             &.bct_dropdown_opened {
-                .guideline-icon {
-                    color: $silver-gray;
-                }
-
                 .bct_dropdown_content {
                     max-height: calc(100% - #{$main-controls-height-mobile});
                     padding: 1.25em;
@@ -515,7 +506,14 @@
             }
         }
 
-        // Faq & Guideline
+        .FaqContentView {
+            & > .question {
+                h4 {
+                    font-size: 1em;
+                }
+            }
+        }
+
         .faqPopup.bct_popup_wrap {
             @include info-popup-slideBottom();
             max-height: 78%;
@@ -543,14 +541,6 @@
                     margin: 0;
                     background: $black;
                     color: $white;
-                }
-            }
-
-            .faqExtend_col {
-                & > .question {
-                    h4 {
-                        font-size: 1em;
-                    }
                 }
             }
         }
