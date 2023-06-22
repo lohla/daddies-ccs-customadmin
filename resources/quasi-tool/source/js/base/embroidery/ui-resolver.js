@@ -115,6 +115,41 @@ export default class EmbroideryUiResolver extends UiResolver {
         return this;
     }
 
+    /**
+     * Initialize Artboard Tabs based on config.tabs parameter
+     * otherwise delete the control
+     * @returns {UiResolver}
+     */
+    initializeArtboardTabs () {
+        if (!app.main.isMobile()) {
+            super.initializeArtboardTabs();
+            return this;
+        }
+
+        const tabsWrapper = app.main.el.querySelector('.TabsButton');
+        if ((app.config.tabs || []).length > 1) {
+            const tabsContent = tabsWrapper.querySelector('.TabsDropdownView');
+            const promises = [
+                import('/{{%VERSION%}}/js/modules/ArtboardTabs/ArtboardTabsDropdownView')
+            ];
+            Promise.all(promises).then((loader) => {
+                app.artboardTabsView = new loader[0].ArtboardTabsDropdownView({
+                    tabs: app.config.tabs,
+                    collection: app.tabsCollection,
+                    className: 'TabsDropdownView',
+                    parentElem: tabsWrapper,
+                    tabsCarousel: false,
+                    dropdownOpen: true
+                });
+                DomHelper.replaceNodes([tabsContent], app.artboardTabsView.el);
+            }, console.warn.bind(console));
+        } else {
+            DomHelper.cleanNode(tabsWrapper);
+        }
+
+        return this;
+    }
+
     /*----------- HANDLERS -----------*/
     /**
      * Embroidery Text tool

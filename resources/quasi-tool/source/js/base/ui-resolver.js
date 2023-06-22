@@ -315,7 +315,8 @@ export class UiResolver {
             Promise.all(promises).then((loader) => {
                 app.artboardTabsView = new loader[0].ArtboardTabsView({
                     tabs: app.config.tabs,
-                    collection: app.tabsCollection
+                    collection: app.tabsCollection,
+                    tabsCarousel: app.main.isMobile()
                 });
                 DomHelper.replaceNodes([wrapper], app.artboardTabsView.el);
             }, console.warn.bind(console));

@@ -81,23 +81,68 @@ $sidebar-height-compact: 180px;
     .CustomizationTool {
 
         // General UI changes
-        .bct_main {
-            &.bct_main_with_tabs {
-                margin-bottom: 0;
+        & {
+            .bct_main {
+                &.bct_main_with_tabs {
+                    margin-bottom: 0;
+                }
+            }
+
+            .bct_sidebar {
+                max-height: $sidebar-height-compact;
+                padding-top: 0;
+
+                .bct_sidebar_header {
+                    display: none;
+                }
+            }
+
+            .bct_tool_instance_popup {
+                bottom: $sidebar-height-compact;
             }
         }
 
-        .bct_sidebar {
-            max-height: $sidebar-height-compact;
-            padding-top: 0;
-
-            .bct_sidebar_header {
+        // Artboard Tabs
+        .TabsDropdownView {
+            .tab-prev-btn,
+            .tab-next-btn {
                 display: none;
             }
-        }
 
-        .bct_tool_instance_popup {
-            bottom: $sidebar-height-compact;
+            .tab-items {
+                display: flex;
+                align-items: stretch;
+                justify-content: stretch;
+                padding: 0 0 1em 0;
+
+                .tab-item {
+                    flex-basis: 100%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    padding: 0 4%;
+                    border: none;
+
+                    &:not(:first-child) {
+                        border-left: 1px solid $pearl-gray;
+                    }
+
+                    .tab-item-info {
+                        display: none;
+                    }
+
+                    img {
+                        display: block;
+                        max-height: 2.5em;
+                    }
+
+                    &:not(.active) {
+                        img {
+                            opacity: 0.2;
+                        }
+                    }
+                }
+            }
         }
 
         // Main controls (top bar)
@@ -161,6 +206,11 @@ $sidebar-height-compact: 180px;
 /*--- Desktop ---*/
 @include media-breakpoint-up($desktop-breakpoint) {
     .CustomizationTool {
+
+        // Artboard Tabs
+        .TabsButton {
+            display: none;
+        }
 
         // Add Embroidery Icon
         .embroideryIconsLibrary {
