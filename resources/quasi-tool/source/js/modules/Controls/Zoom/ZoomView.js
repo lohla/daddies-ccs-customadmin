@@ -106,9 +106,9 @@ export class ZoomView extends View {
             this.targetObj.zoom;
     }
 
-    fitToScreen () {
+    fitToScreen (fitWorkingArea = false, useAnimation = false) {
         const step = this.singleStepValue / this.percentFactor;
-        let properScale = this.targetObj.getZoomToFitScreen(step);
+        let properScale = this.targetObj.getZoomToFitScreen(step, fitWorkingArea);
 
         if (properScale < this.minimumScale) {
             properScale = this.minimumScale;
@@ -117,7 +117,7 @@ export class ZoomView extends View {
         }
 
         const zoom = properScale * this.percentFactor;
-        this.setZoom(zoom, false);
+        this.setZoom(zoom, useAnimation);
         if (this.sliderView && this.sliderView.currentValue !== zoom) {
             this.sliderView.currentValue = zoom;
         }

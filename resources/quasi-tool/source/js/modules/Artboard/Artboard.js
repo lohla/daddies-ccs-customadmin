@@ -114,7 +114,7 @@ export class Artboard extends Abstract {
             const duration = Math.round(Math.tan(BaseHelper.degreesToRadians(diff * 5)) * 400);  // see `tan` graphic (we use scaling diff as degrees value)
 
             animation = {
-                duration: Math.min(Math.max(10, duration), 40),
+                duration: Math.min(Math.max(10, duration), 35),
                 iterations: 1,
                 easing: "linear"
             };
@@ -149,8 +149,27 @@ export class Artboard extends Abstract {
         this.refreshArtboardView();
     }
 
-    getZoomToFitScreen (step) {
-        const dimensions = this.stageSize;
+    getZoomToFitScreen (step, fitWorkingArea = false) {
+        const stageSize = this.stageSize;
+        let dimensions = stageSize;
+        let additionalIncrease = this.minParentSizePercents;
+
+        if (fitWorkingArea) {
+            dimensions = this.frontStage.getWorkingArea();
+            additionalIncrease = { x: 1.05, y: 1.05 }
+
+            // adjust working area size relatively to the center
+            const rightPos = stageSize.width - dimensions.x - dimensions.width;
+            const bottomPos = stageSize.height - dimensions.y - dimensions.height;
+
+            if (dimensions.x !== rightPos) {
+                dimensions.width = stageSize.width - 2 * Math.min(dimensions.x, rightPos);
+            }
+            if (dimensions.y !== bottomPos) {
+                dimensions.height = stageSize.height - 2 * Math.min(dimensions.y, bottomPos);
+            }
+        }
+
         const isVertical = this.direction === app.enums.DIRECTION.VERTICAL;
         const getZoom = (fitSize, size) => {
             const ratio = fitSize / size;
@@ -166,11 +185,11 @@ export class Artboard extends Abstract {
         const screenW = this.mainElem.clientWidth;
         const screenH = this.mainElem.clientHeight - this.getTabsElementSize().height;
 
-        const size1 = dimensions.height * this.minParentSizePercents.y;
+        const size1 = dimensions.height * additionalIncrease.y;
         const fitSize1 = isVertical ? screenH : screenW;
         const zoom1 = getZoom(fitSize1, size1);
 
-        const size2 = dimensions.width * this.minParentSizePercents.x;
+        const size2 = dimensions.width * additionalIncrease.x;
         const fitSize2 = isVertical ? screenW : screenH;
         const zoom2 = getZoom(fitSize2, size2);
 
