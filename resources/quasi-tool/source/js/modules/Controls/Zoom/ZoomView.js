@@ -90,14 +90,14 @@ export class ZoomView extends View {
         }
     }
 
-    setZoom (percent) {
+    setZoom (percent, useAnimation = true) {
         const zoom = percent / this.percentFactor;
         const currentZoom = this.targetObj.zoom;
 
         if (zoom === currentZoom)
             return;
 
-        this.targetObj.setZoom(zoom, true);
+        this.targetObj.setZoom(zoom, useAnimation);
     }
 
     getZoom () {
@@ -117,10 +117,9 @@ export class ZoomView extends View {
         }
 
         const zoom = properScale * this.percentFactor;
-        if (this.sliderView) {
+        this.setZoom(zoom, false);
+        if (this.sliderView && this.sliderView.currentValue !== zoom) {
             this.sliderView.currentValue = zoom;
-        } else {
-            this.setZoom(zoom)
         }
     }
 
