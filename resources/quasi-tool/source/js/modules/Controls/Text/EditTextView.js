@@ -8,24 +8,24 @@ export class EditTextView extends View {
         this.importTemplate = template;
 
         this.mobile = !!options.mobile;
-        this.initialText = this.model.get('name');
+        this.initialText = this.model.get('name') || '';
         this.textInput = null;
         this.events = {
-            'change .textAreaInput' : 'onChangeText',
-            'keyup .textAreaInput' : 'onChangeText',
-            'input .textAreaInput' : 'onChangeText'
+            'change .textAreaInput': 'onChangeText',
+            'keyup .textAreaInput': 'onChangeText',
+            'input .textAreaInput': 'onChangeText'
         };
         if (this.mobile) {
             this.className += ' bct_tool_wrap';
             this.events = Object.assign(this.events, {
-                'click .weirdSubMenuDone' : 'done',
-                'click .weirdSubMenuCancel' : 'cancel'
+                'click .weirdSubMenuDone': 'done',
+                'click .weirdSubMenuCancel': 'cancel'
             });
         } else {
             this.className += ' bct_tool_section bct_tool_edit_block';
             this.events = Object.assign(this.events, {
-                'click .edit' : 'enableTextInput',
-                'click .delete' : 'onDeleteText'
+                'click .edit': 'enableTextInput',
+                'click .delete': 'onDeleteText'
             });
         }
 
@@ -35,9 +35,10 @@ export class EditTextView extends View {
     render () {
         const data = {
             mobile: this.mobile,
-            text: this.initialText
+            text: this.initialText,
+            isNew: !!this.model.get('isNew')
         };
-        this.template('ChangeTextView', data, false).then((html) => {
+        this.template('EditTextControlView', data, false).then((html) => {
             this.cleanAppendNodesToThisEl(this.parseHtmlString(html));
 
             this.textInput = this.el.querySelector('.textAreaInput');
@@ -78,13 +79,25 @@ export class EditTextView extends View {
     done (e) {
         e.preventDefault();
         e.stopPropagation();
-        this.model.trigger('done:edit');
+
+        if (!this.model.get('name').trim().length) {
+            this.setFocus();
+        } else {
+            this.model.trigger('done:edit');
+        }
     }
 
     cancel (e) {
         e.preventDefault();
         e.stopPropagation();
-        this.model.setText(this.initialText);
-        this.model.trigger('cancel:edit');
+
+        if (this.model && this.model.get('isNew')) {
+            window.setTimeout(() => {
+                this.model.trigger('delete:textModel', this);
+            }, 0);
+        } else {
+            this.model.trigger('set:text', this.initialText, this);
+            this.model.trigger('cancel:edit');
+        }
     }
 }

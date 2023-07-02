@@ -12,7 +12,12 @@ export class EditTextView extends TextControlsView {
         this.controls = Object.assign({}, app.enums.TEXT_CONTROLS, options.controls);
         this.controlViews = [];
 
-        this.listenTo(app.router, 'navigate', this.stopListeningEverything);
+        this.events = {
+            'click .bct_done': 'onDone',
+            'click .bct_cancel': 'onCancel'
+        };
+
+        this.listenTo(app.router, 'navigateTo', this.onNavigateAway);
 
         this.render();
         return this;
@@ -29,6 +34,9 @@ export class EditTextView extends TextControlsView {
         }, console.error.bind(console));
     }
 
+    /**
+     * Set Edit Text sidebar
+     */
     setSidebar () {
         app.sidebarHeaderView.title = 'Text Tool';
 
@@ -45,6 +53,10 @@ export class EditTextView extends TextControlsView {
         });
     }
 
+    /**
+     * Set text controls based on config
+     * @return {Array}
+     */
     getSidebarControls () {
         return [
             {
@@ -100,13 +112,58 @@ export class EditTextView extends TextControlsView {
         ];
     }
 
-    stopListeningEverything () {
-        this.stopListening();
-        this.off();
+    /**
+     * "Done" button click event-handler
+     */
+    onDone () {
+        if (!this.model)
+            return;
+
+        if (!this.model.get('name').trim().length) {
+            this.model.trigger('delete:textModel', this);
+            return;
+        }
+
+        if (this.model.get('isNew')) {
+            this.model.set('isNew', false);
+        }
+
+        this.stopListening(app.router, 'navigateTo', this.onNavigateAway);
+        app.main.navigateHome();
+    }
+
+    /**
+     * "Cancel" button click event-handler
+     * @param {Event|null} e
+     */
+    onCancel (e = null) {
+        if (!this.model)
+            return;
+
+        if (this.model && this.model.get('isNew')) {
+            this.model.trigger('delete:textModel', this);
+        } else {
+            this.controlViews.forEach((controlView) => {
+                if (typeof(controlView.cancel) === 'function')
+                controlView.cancel(e || new Event('click'));
+            });
+            this.stopListening(app.router, 'navigateTo', this.onNavigateAway);
+            app.main.navigateHome();
+        }
+    }
+
+    /**
+     * Before navigating to another route
+     * @param {String} route
+     */
+    onNavigateAway (route) {
+        if (this.model) {
+            this.onDone();
+        }
     }
 
     remove () {
-        this.stopListening(app.router, 'navigate', this.stopListeningEverything);
+        this.stopListening(app.router, 'navigateTo', this.onNavigateAway);
 
         this.controlViews.forEach((controlView) => {
             controlView.remove();

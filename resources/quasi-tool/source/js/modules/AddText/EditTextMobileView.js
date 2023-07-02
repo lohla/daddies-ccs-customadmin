@@ -23,17 +23,18 @@ export class EditTextMobileView extends TextControlsView {
             'click .changeScale': 'goToChangeScale',
             'click .changeRotation': 'goToChangeRotation',
             'click .centerImage': 'centerElement',
-            'click .weirdSubMenuDone': 'back'
+            'click .weirdSubMenuDone': 'onComplete'
         };
 
-        this.model.on('done:edit', this.render, this);
-        this.model.on('cancel:edit', this.render, this);
+        this.model.on('done:edit', this.onControlExit, this);
+        this.model.on('cancel:edit', this.onControlExit, this);
+        this.listenTo(app.router, 'navigateTo', this.onNavigateAway);
 
-        this.render();
+        this.render(true);
         return this;
     }
 
-    render () {
+    render (initialRender = false) {
         const data = Object.assign({}, this.model ? this.model.attributes : {});
         data.name = data.name || '';
         data.controls = this.controls;
@@ -41,7 +42,10 @@ export class EditTextMobileView extends TextControlsView {
         this.template('AddTextMobileView', data, false).then((html) => {
             this.cleanAppendNodesToThisEl(this.parseHtmlString(html));
             app.sidebarHeaderView.title = 'Text Tool';
-            app.main.refreshBoardView();
+
+            if (initialRender && this.model && this.model.get('isNew')) {
+                this.goToChange();
+            }
         }, console.error.bind(console));
     }
 
@@ -142,13 +146,56 @@ export class EditTextMobileView extends TextControlsView {
         }
     }
 
-    back () {
+    /**
+     * Control Done/Cancel button event-handler
+     * @param {Event} e
+     */
+    onControlExit (e) {
+        this.render(false);
+    }
+
+    /**
+     * Done button event-handler (on text control level)
+     */
+    onControlDone () {
+        if (this.model && this.model.get('isNew')) {
+            if (this.model.get('name').trim().length) {
+                this.model.set('isNew', false);
+            } else {
+                this.model.trigger('delete:textModel', this);
+                return;
+            }
+        }
+
+        this.render();
+    }
+
+    /**
+     * Done button event-handler
+     */
+    onComplete () {
+        if (this.model.get('isNew')) {
+            this.model.set('isNew', false);
+        }
+
+        this.stopListening(app.router, 'navigateTo', this.onNavigateAway);
         app.main.navigateHome();
     }
 
+    /**
+     * Before navigating to another route
+     * @param {String} route
+     */
+    onNavigateAway (route) {
+        if (this.model && this.model.get('isNew')) {
+            this.onControlDone();
+        }
+    }
+
     remove () {
-        this.model.off('done:edit', this.render);
-        this.model.off('cancel:edit', this.render);
+        this.model.off('done:edit', this.onControlExit);
+        this.model.off('cancel:edit', this.onControlExit);
+        this.stopListening(app.router, 'navigateTo', this.onNavigateAway);
 
         super.remove();
     }

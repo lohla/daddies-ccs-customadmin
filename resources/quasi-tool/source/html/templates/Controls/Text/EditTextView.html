@@ -8,10 +8,12 @@
 </div>
 <% } else { %>
 <div class="bct_tool_edit_item">
-    <textarea name="textInput" class="textAreaInput" disabled><%-text%></textarea>
+    <textarea name="textInput" class="textAreaInput" <% if (!isNew) { %>disabled<% } %>><%-text%></textarea>
 </div>
-<div class="bct_tool_edit_controls">
-    <div class="edit bct_tool_edit_icon" title="Edit"><span class="icon-edit"></span></div>
-    <div class="delete bct_tool_edit_icon" title="Delete"><span class="icon-delete"></span></div>
-</div>
+    <% if (!isNew) { %>
+    <div class="bct_tool_edit_controls">
+        <div class="edit bct_tool_edit_icon" title="Edit"><span class="icon-edit"></span></div>
+        <div class="delete bct_tool_edit_icon" title="Delete"><span class="icon-delete"></span></div>
+    </div>
+    <% } %>
 <% } %>

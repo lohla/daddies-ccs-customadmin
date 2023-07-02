@@ -23,10 +23,16 @@ export class TextStyleView extends View {
         }];
         this.mobile = !!options.mobile;
         this.buttonsGroup = null;
+        this.initialStyles = {
+            bold: !!this.model.get('bold'),
+            italic: !!this.model.get('italic'),
+            underline: !!this.model.get('underline')
+        }
 
         if (this.mobile) {
             this.events = {
-                'click .weirdSubMenuDone': 'done'
+                'click .weirdSubMenuDone': 'done',
+                'click .weirdSubMenuCancel': 'cancel'
             };
         }
 
@@ -76,6 +82,15 @@ export class TextStyleView extends View {
         e.preventDefault();
         e.stopPropagation();
         this.model.trigger('done:edit');
+    }
+
+    cancel (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        for (let styleName in this.initialStyles) {
+            this.changeFontStyle(styleName, this.initialStyles[styleName]);
+        }
+        this.model.trigger('cancel:edit');
     }
 
     remove () {

@@ -140,6 +140,18 @@ export class TextModel extends ItemModel {
     }
 
     /**
+     * Update frontStage, backStage node property
+     * @param {String} method
+     * @param {*} value
+     */
+    referenceUpdate(method, value) {
+        super.referenceUpdate(method, value);
+        if (this.get('isNew')) {
+            this.centerElement();
+        }
+    }
+
+    /**
      * Set text (take into consideration 'orientation')
      * @param {String} text
      */
@@ -272,6 +284,7 @@ export class TextModel extends ItemModel {
      */
     convertToJSON () {
         let res = super.convertToJSON();
+
         Object.assign(res, {
             name: this.get('name'),
             textStyles: {
@@ -286,6 +299,9 @@ export class TextModel extends ItemModel {
             }
         });
 
+        if (res.hasOwnProperty('isNew')) {
+            delete res.isNew;
+        }
         this.deleteEmptyPropertiesFromObject(res.textStyles);
         return res;
     }

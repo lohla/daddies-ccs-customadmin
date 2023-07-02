@@ -426,17 +426,9 @@ export class UiResolver {
      * Add Text tool
      * */
     addText () {
-        app.sidebarHeaderView.title = 'Add Text';
-        const promises = [
-            import('/{{%VERSION%}}/js/modules/AddText/AddTextView.js')
-        ];
-
-        window.Promise.all(promises).then((loader) => {
-            const view = new loader[0].AddTextView({
-                attachedElement: app.artboard.mainElem
-            });
-            DomHelper.cleanAppend(this.toolsWrapper, view.el);
-        }, console.warn.bind(console));
+        app.toolHandler.parseText(app.itemsCollection, { name: '', isNew: true, center: true }).then((textModel) => {
+            textModel.editElement();
+        });
     }
 
     /**
