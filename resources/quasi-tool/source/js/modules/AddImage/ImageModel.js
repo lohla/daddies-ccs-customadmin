@@ -29,64 +29,9 @@ export class ImageModel extends ItemModel {
         return this;
     }
 
-    loadFromSavedConfig() {
-        return !!this.additionalConfig;
-    }
-
     initImagesAdding() {
         return this.addImageToCanvas()
             .then(() => this.afterInitialization());
-    }
-
-    afterInitialization() {
-        this.adjustStageItemsPosition();
-        this.updateStageItems();
-
-        this.collection.handleSort(); //FIXME double draw call - issue with z-Index not properly handling on the fly
-        this.syncElements();
-        this.redraw();
-
-        this.on('change:backStageItem', this.updateStageItems, this);
-        this.on('change:frontStageItem', this.updateStageItems, this);
-
-        return this;
-    }
-
-    /**
-     * Update StageItems position, scale, size based on additionalConfig
-     * OR fit inside the workingArea
-     */
-    adjustStageItemsPosition() {
-        if(this.initFromAdditionalConfig && this.additionalConfig) {
-            this.updateFromJSON(this.additionalConfig);
-        } else {
-            this.fit();
-        }
-
-        this.initFromAdditionalConfig = false;
-    }
-
-    /**
-     * Update Front & Back images after images have been changed
-     * @param { Object } image
-     * @returns {Promise<ImageModel>}
-     */
-    updateModelImages(image) {
-        return this.loadImage(image)
-            .then(()=> this.initImagesAdding());
-    }
-
-    loadImage(image) {
-        return ImageHelper.readImageFromBlob(image)
-            .then(target => {
-                this.off();
-                this.destroyItems();
-
-                this.set('name', image.name);
-                this.set('image', target.result);
-
-                return image;
-            });
     }
 
     /**
@@ -101,6 +46,62 @@ export class ImageModel extends ItemModel {
                 resolve();
             });
         });
+    }
+
+    /**
+     * Callback fired after Image is initialized and added
+     */
+    afterInitialization() {
+        this.adjustStageItemsPosition();
+        this.updateStageItems();
+
+        this.collection.handleSort(); //FIXME double draw call - issue with z-Index not properly handling on the fly
+        this.syncElements();
+        this.redraw();
+
+        this.bindEvents();
+
+        return this;
+    }
+
+    /**
+     * Bind model events
+     */
+    bindEvents () {
+        this.on('change:backStageItem', this.updateStageItems, this);
+        this.on('change:frontStageItem', this.updateStageItems, this);
+    }
+
+    loadFromSavedConfig() {
+        return !!this.additionalConfig;
+    }
+
+    /**
+     * Load Image from Blob
+     * @param {Blob} image
+     * @return {Promise<Object>}
+     */
+    loadImage(image) {
+        return ImageHelper.readImageFromBlob(image)
+            .then(target => {
+                this.off();
+                this.destroyItems();
+
+                this.set('name', image.name);
+                this.set('image', target.result);
+
+                return image;
+            });
+    }
+
+    /**
+     * Update Front & Back images after images have been changed
+     * @param { Object } image
+     * @returns {Promise<ImageModel>}
+     */
+    updateModelImages(image) {
+        return this.loadImage(image)
+            .then(()=> this.initImagesAdding());
     }
 
     updateFromJSON (config) {
@@ -129,6 +130,11 @@ export class ImageModel extends ItemModel {
         }
     }
 
+    /**
+     * Set image controls
+     * @param {Object} options
+     * @return {{fit: boolean, rotate: boolean, center: boolean, change: boolean, scale: boolean, reset: boolean, fill: boolean, done: boolean}}
+     */
     prepareControls (options) {
         if (options && options.controlsBlockEnabled) {
             return Object.assign({}, app.enums.IMAGE_CONTROLS_BLOCK, options.controlsBlockEnabled);
@@ -137,8 +143,41 @@ export class ImageModel extends ItemModel {
         return app.enums.IMAGE_CONTROLS_BLOCK;
     }
 
+    /**
+     * Update StageItems position, scale, size based on additionalConfig
+     * OR fit inside the workingArea
+     */
+    adjustStageItemsPosition() {
+        if(this.initFromAdditionalConfig && this.additionalConfig) {
+            this.updateFromJSON(this.additionalConfig);
+        } else {
+            this.fit();
+        }
+
+        this.initFromAdditionalConfig = false;
+    }
+
+    /**
+     * Navigate to Edit Image screen
+     */
     editElement () {
         super.editElement(this.routePath || app.router.ROUTE_PATH.ADD_IMAGE);
+    }
+
+    /**
+     * Change image size to fit into working area
+     */
+    fitImage () {
+        this.fit();
+        this.redraw();
+    }
+
+    /**
+     * Change image size to fill entire working area
+     */
+    fillImage () {
+        this.fill();
+        this.redraw();
     }
 
     /**
@@ -154,6 +193,10 @@ export class ImageModel extends ItemModel {
         super.onDeleteElement();
     }
 
+    /**
+     * Converts Image item to JSON-object
+     * @return {Object}
+     */
     convertToJSON () {
         let res = super.convertToJSON();
         res.name = this.get('name');

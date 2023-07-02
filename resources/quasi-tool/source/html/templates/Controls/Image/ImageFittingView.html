@@ -1,9 +1,10 @@
-<div class="bct_tool_tiles_list bct_tool_edit_view">
-    <div class="bct_tile bct_tool_tile fit">
+<% if (mobile) { %>
+<div class="ImageFittingWrapper bct_tool_tiles_list bct_tool_edit_view">
+    <div class="bct_tile bct_tool_tile fitting-option" data-value="fit">
         <span class="icon-fit"></span>
         <span>Fit</span>
     </div>
-    <div class="bct_tile bct_tool_tile fill">
+    <div class="bct_tile bct_tool_tile fitting-option" data-value="fill">
         <span class="icon-fill"></span>
         <span>Fill</span>
     </div>
@@ -11,3 +12,12 @@
 <div class="bct_tool_buttons">
     <div class="weirdSubMenuDone bct_button bct_primary">Done</div>
 </div>
+<% } else { %>
+<div class="ImageFittingWrapper bct_tool_field">
+    <span class="bct_tool_field_lbl">Fitting:</span>
+    <div class="bct_tool_field_opts textOrientation">
+        <div class="fitting-option" data-value="fit">Fit</div>
+        <div class="fitting-option" data-value="fill">Fill</div>
+    </div>
+</div>
+<% } %>
