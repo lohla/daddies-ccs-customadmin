@@ -55,10 +55,14 @@ export default class EmbroideryUiResolver extends UiResolver {
         }
 
         // Zoom-in to fit working area (or zoom-out to fit entire stage)
-        if (res && app.zoomView && route !== this.routePath.BACKGROUND) {
-            const fitWorkingArea = route !== this.routePath.MAIN;
-            const zoomAnimation = fitWorkingArea;
-            app.zoomView.fitToScreen(fitWorkingArea, zoomAnimation);
+        if (res && route !== this.routePath.BACKGROUND) {
+            window.setTimeout(() => {
+                if (app.zoomView) {
+                    const fitWorkingArea = route !== this.routePath.MAIN;
+                    const zoomAnimation = fitWorkingArea;
+                    app.zoomView.fitToScreen(fitWorkingArea, zoomAnimation);
+                }
+            }, 0);
         }
 
         return res;
@@ -172,29 +176,10 @@ export default class EmbroideryUiResolver extends UiResolver {
         if (model) {
             window.setTimeout(() => model.editElement(), 0);
         } else {
-            app.toolHandler.parseText(app.itemsCollection, { name: '' }).then((textModel) => {
-                this.addEmbroideryText(mobile, textModel);
+            app.toolHandler.parseText(app.itemsCollection, { name: '', isNew: true }).then((textModel) => {
+                textModel.editElement();
             });
         }
-    }
-
-    /**
-     * Add Embroidery Text tool
-     * @param {Boolean} mobile
-     * @param {Object} model
-     * */
-    addEmbroideryText (mobile, model) {
-        app.sidebarHeaderView.title = 'Text Tool';
-        const promises = [
-            import('/{{%VERSION%}}/js/modules/EmbroideryText/EmbroideryTextView.js')
-        ];
-        window.Promise.all(promises).then((loader) => {
-            const view = new loader[0].EmbroideryTextView({
-                model: model,
-                attachedElement: app.artboard.mainElem
-            });
-            DomHelper.cleanAppend(this.toolsWrapper, view.el);
-        }, console.warn.bind(console));
     }
 
     /**

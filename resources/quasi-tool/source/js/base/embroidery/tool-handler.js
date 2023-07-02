@@ -21,7 +21,7 @@ export class EmbroideryToolHandler extends ToolHandler {
         if (!result) {
             switch (itemData.type) {
                 case app.enums.TOOL_TYPE.EMBROIDERY_TEXT:
-                    result = this.parseText(collection, itemData, true);
+                    result = this.parseText(collection, itemData);
                     break;
                 case app.enums.TOOL_TYPE.EMBROIDERY_ICON:
                     const image = itemData.path || itemData.src;
@@ -42,7 +42,7 @@ export class EmbroideryToolHandler extends ToolHandler {
      * @param {Boolean} fromJSON
      * @return {Promise<TextModel>}
      */
-    parseText (collection, additionalConfig = {}, fromJSON = false) {
+    parseText (collection, additionalConfig = {}) {
         return new Promise((resolve) => {
             let model = collection.findModelByKey('type', app.enums.TOOL_TYPE.EMBROIDERY_TEXT);
             if (!model) {
@@ -50,7 +50,8 @@ export class EmbroideryToolHandler extends ToolHandler {
                     type: app.enums.TOOL_TYPE.EMBROIDERY_TEXT,
                     backStageItem: null,
                     frontStageItem: null,
-                    name: (additionalConfig || {}).name || ''
+                    name: (additionalConfig || {}).name || '',
+                    isNew: !!(additionalConfig || {}).isNew
                 };
 
                 const defaultStyles = {
@@ -66,7 +67,7 @@ export class EmbroideryToolHandler extends ToolHandler {
                 collection.add(model);
 
                 model.initialized.then(() => {
-                    resolve(model, !!fromJSON);
+                    resolve(model);
                 });
             } else {
                 resolve(model);
