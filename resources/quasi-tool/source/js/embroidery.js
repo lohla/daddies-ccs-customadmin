@@ -50,7 +50,7 @@ export class Main extends MainApp {
             }
         } else if (app.config.tools.embroideryIcon && app.config.tools.embroideryIcon.navigateAfterInit) {
             if (!this.checkToolIsDisabled(BaseEnums.TOOL_TYPE.EMBROIDERY_ICON, app.itemsCollection, false)) {
-                app.router.navigate(app.router.ROUTE_PATH.ADD_EMBROIDERY_ICON);
+                app.router.navigate(app.router.ROUTE_PATH.EMBROIDERY_ICON);
             }
         }
         return this;

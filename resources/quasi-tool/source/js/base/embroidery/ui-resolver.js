@@ -8,8 +8,7 @@ export default class EmbroideryUiResolver extends UiResolver {
     getHandlers () {
         const handlers = super.getHandlers();
         handlers[this.routePath.EMBROIDERY_TEXT] = this.embroideryTextResolver.bind(this);
-        handlers[this.routePath.ADD_EMBROIDERY_ICON] = this.addEmbroideryIcon.bind(this);
-        handlers[this.routePath.EDIT_EMBROIDERY_ICON] = this.editEmbroideryIcon.bind(this);
+        handlers[this.routePath.EMBROIDERY_ICON] = this.embroideryIcon.bind(this);
 
         return handlers;
     }
@@ -44,8 +43,7 @@ export default class EmbroideryUiResolver extends UiResolver {
                 case this.routePath.EMBROIDERY_TEXT:
                     checkToolType = app.enums.TOOL_TYPE.EMBROIDERY_TEXT;
                     break;
-                case this.routePath.ADD_EMBROIDERY_ICON:
-                case this.routePath.EDIT_EMBROIDERY_ICON:
+                case this.routePath.EMBROIDERY_ICON:
                     checkToolType = app.enums.TOOL_TYPE.EMBROIDERY_ICON;
                     break;
             }
@@ -183,55 +181,32 @@ export default class EmbroideryUiResolver extends UiResolver {
     }
 
     /**
-     * Add Embroidery Icon
+     * Embroidery Icon tool
      * @param {Boolean} mobile
+     * @param {Object|null} model
      * */
-    addEmbroideryIcon (mobile) {
+    embroideryIcon (mobile, model) {
         if (!app.config.tools.embroideryIcon) {
             this.router.navigateHome();
             return;
         }
 
-        const model = app.itemsCollection.findModelByKey('type', app.enums.TOOL_TYPE.EMBROIDERY_ICON);
-        if (model) {
-            window.setTimeout(() => model.editElement(), 0);
-            return;
+        // If no icon model is passed - try to find already added icon
+        if (!model) {
+            model = app.itemsCollection.findModelByKey('type', app.enums.TOOL_TYPE.EMBROIDERY_ICON);
         }
 
         const promises = [
-            import('/{{%VERSION%}}/js/modules/EmbroideryIcon/EmbroideryAddIconView')
+            import('/{{%VERSION%}}/js/modules/EmbroideryIcon/EmbroideryIconView')
         ];
         Promise.all(promises).then((loader) => {
-            const view = new loader[0].EmbroideryAddIconView({
+            const view = new loader[0].EmbroideryIconView({
+                model: model,
                 mobile: mobile,
                 items: app.config.tools.embroideryIcon.items || [],
                 sidebarConf: app.config.tools.embroideryIcon.sidebar
             });
             DomHelper.cleanAppend(this.toolsWrapper, view.el);
-        }, console.warn.bind(console));
-    }
-
-    /**
-     * Edit Embroidery Icon
-     * @param {Boolean} mobile
-     * @param {Object} model
-     * */
-    editEmbroideryIcon (mobile, model) {
-        if (!app.config.tools.embroideryIcon) {
-            this.router.navigateHome();
-            return;
-        }
-
-        const promises = [
-            import('/{{%VERSION%}}/js/modules/EmbroideryIcon/EmbroideryEditIconView')
-        ];
-        Promise.all(promises).then((loader) => {
-            const view = new loader[0].EmbroideryEditIconView({
-                mobile: mobile,
-                model: model
-            });
-            DomHelper.cleanAppend(this.toolsWrapper, view.el);
-            app.sidebarHeaderView.title = 'Add Icon';
         }, console.warn.bind(console));
     }
 }
