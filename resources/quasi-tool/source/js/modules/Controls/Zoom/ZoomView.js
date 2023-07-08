@@ -11,7 +11,7 @@ export class ZoomView extends View {
         this.importTemplate = template;
         this.className = 'ZoomView bct_canvas_tool bct_canvas_zoom';
 
-        this.percentFactor = options.percentFactor || 5; //easier to maintain values for slider
+        this.percentFactor = options.percentFactor || 1; //easier to maintain values for slider
         this.minimumScale = options.minimumScale || 0;
         this.maximumScale = options.maximumScale || 10;
 
@@ -27,7 +27,7 @@ export class ZoomView extends View {
                 }
             }
         }
-        this.singleStepValue = (this.maximumScale - this.minimumScale) * this.percentFactor / 100; // single step - 5% zoom
+        this.singleStepValue = (this.maximumScale - this.minimumScale) * this.percentFactor / 100; // single step - 1% zoom
 
         this.sliderView = null;
         this.dropdown = null;
@@ -97,7 +97,9 @@ export class ZoomView extends View {
         if (zoom === currentZoom)
             return;
 
-        this.targetObj.setZoom(zoom, useAnimation);
+        // Apply animation only when zoom is changed significantly
+        const bigZoomDiff = Math.abs(zoom-currentZoom) / this.singleStepValue > 5;
+        this.targetObj.setZoom(zoom, useAnimation && bigZoomDiff);
     }
 
     getZoom () {
