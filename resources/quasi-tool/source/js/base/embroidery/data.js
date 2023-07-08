@@ -94,7 +94,7 @@ export const EmbroideryData = {
                     height: 480
                 },
                 ZOOM: {
-                    min: 0.6,
+                    min: 0.4,
                     max: 8
                 }
             },
@@ -161,6 +161,9 @@ export const EmbroideryData = {
                 value: 98,
                 label: '98px'
             }, {
+                value: 108,
+                label: '115px'
+            }, {
                 value: 115,
                 label: '115px'
             }, {
@@ -212,7 +215,8 @@ export const EmbroideryData = {
                 name: 'Arial',
                 fontFamily: 'Arial',
                 className: 'arial-bold',
-                bold: true
+                bold: true,
+                default: true
             },
             {
                 name: 'Cooper Black',
@@ -224,8 +228,7 @@ export const EmbroideryData = {
                 name: 'Revue',
                 fontFamily: 'Revue Regular',
                 className: 'revue-regular',
-                bold: false,
-                default: true
+                bold: false
             },
             {
                 name: 'Futura',
@@ -279,7 +282,7 @@ export const EmbroideryData = {
     getCustomToolRoutes () {
         let customToolRoutes = {};
         customToolRoutes[app.enums.TOOL_TYPE.EMBROIDERY_TEXT] = app.router.ROUTE_PATH.EMBROIDERY_TEXT;
-        customToolRoutes[app.enums.TOOL_TYPE.EMBROIDERY_ICON] = app.router.ROUTE_PATH.ADD_EMBROIDERY_ICON;
+        customToolRoutes[app.enums.TOOL_TYPE.EMBROIDERY_ICON] = app.router.ROUTE_PATH.EMBROIDERY_ICON;
 
         return customToolRoutes;
     },
@@ -317,7 +320,7 @@ export const EmbroideryData = {
                         break;
                     case "left":
                         obj = {
-                            x: 0.5115 * size.width,
+                            x: 0.511825 * size.width,
                             y: 0.4975 * size.height,
                             width: 0.23785 * size.width,
                             height: 0.338 * size.height
@@ -325,7 +328,7 @@ export const EmbroideryData = {
                         break;
                     case "right":
                         obj = {
-                            x: 0.25 * size.width,
+                            x: 0.250325 * size.width,
                             y: 0.4975 * size.height,
                             width: 0.23785 * size.width,
                             height: 0.338 * size.height
@@ -369,5 +372,33 @@ export const EmbroideryData = {
         }
 
         return backImg;
+    },
+
+    /**
+     * Retrieve min and max zoom level based on product type.
+     * @param {String} type
+     * @param {Boolean} useDefault
+     * @param {Array} ...args
+     * @return {{min: number, max: number}}
+     */
+    getMinMaxZoom: function (type, useDefault, ...args) {
+        const stageZoom = Object.assign({}, (app.enums.STAGE[type] || {}).ZOOM);
+        const minMaxZoom = stageZoom || BaseData.getMinMaxZoom();
+        if (useDefault)
+            return minMaxZoom;
+
+        const activeTab = args.length ? args.shift() : null;
+        switch (type) {
+            case this.enums.TYPE.HAT_FULL:
+                switch (activeTab) {
+                    case "front":
+                    case "back":
+                        minMaxZoom.min = app.enums.STAGE['HAT-FRONT-BACK'].ZOOM.min;
+                        break;
+                }
+                break;
+        }
+
+        return minMaxZoom;
     }
 }

@@ -154,6 +154,7 @@ export class UiResolver {
         const stageSize = app.artboard.frontStage.getWorkingArea();
         const maxW = (stageSize.width * app.artboard.minParentSizePercents.x);
         const maxH = (stageSize.height * app.artboard.minParentSizePercents.y);
+        const zoomParams = app.artboard.frontStage.getMinMaxZoom(true);
         const nodes = app.main.el.querySelectorAll('.bct_main ~ .bct_main_canvas_tools .ZoomView');
 
         const promises = [
@@ -163,8 +164,8 @@ export class UiResolver {
             app.zoomView = new loader[0].ZoomView({
                 targetObj: app.artboard,
                 stageSize: { width: maxW, height: maxH },
-                minimumScale : (app.enums.STAGE[app.artboard.type].ZOOM || {}).min || 0.6,
-                maximumScale : (app.enums.STAGE[app.artboard.type].ZOOM || {}).max || 6
+                minimumScale : zoomParams.min,
+                maximumScale : zoomParams.max
             });
             DomHelper.replaceNodes(nodes, app.zoomView.el);
 

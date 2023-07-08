@@ -375,6 +375,10 @@ export class Artboard extends Abstract {
         if (newData && newData.items && (newData.items || []).length) {
             app.itemsCollection.restoreSavedData(newData.items);
         }
+
+        if (app.zoomView) {
+            app.zoomView.fitToScreen();
+        }
     }
 
     refreshArtboardView () {
@@ -558,14 +562,14 @@ export class Artboard extends Abstract {
         if (workingAreaCentered.x && workingAreaCentered.y)
             return;
 
-        const additionalSpace = {
-            x: Math.round((workingAreaRect.x + workingAreaRect.x2) / 2),
-            y: Math.round((workingAreaRect.y + workingAreaRect.y2) / 2),
-        };
-        workingAreaRect.x -= additionalSpace.x;
-        workingAreaRect.x2 -= additionalSpace.x;
-        workingAreaRect.y -= additionalSpace.y;
-        workingAreaRect.y2 -= additionalSpace.y;
+        const additionalSpace = Math.min(
+            Math.round((workingAreaRect.x + workingAreaRect.x2) / 4),
+            Math.round((workingAreaRect.y + workingAreaRect.y2) / 4),
+        );
+        workingAreaRect.x -= additionalSpace;
+        workingAreaRect.x2 -= additionalSpace;
+        workingAreaRect.y -= additionalSpace;
+        workingAreaRect.y2 -= additionalSpace;
 
         // Calculate offset - working area position relative to main screen
         const parentPos = this.mainElem.getBoundingClientRect();

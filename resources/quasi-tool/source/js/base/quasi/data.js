@@ -1,4 +1,5 @@
 'use strict';
+import { app } from "/{{%VERSION%}}/js/app";
 import { BaseData } from '/{{%VERSION%}}/js/base/data';
 
 export const QuasiData = {
@@ -612,5 +613,15 @@ export const QuasiData = {
         ctx.bezierCurveTo(630.5 * _xScaling,-0.5 * _yScaling,630.5 * _xScaling,-0.5 * _yScaling,630.5 * _xScaling,-0.5 * _yScaling,);
 
         ctx.stroke();
+    },
+
+    /**
+     * Retrieve min and max zoom level based on product type.
+     * @param {String} type
+     * @return {{min: number, max: number}}
+     */
+    getMinMaxZoom: function (type) {
+        const stageZoom = Object.assign({}, (app.enums.STAGE[type] || {}).ZOOM);
+        return stageZoom || BaseData.getMinMaxZoom();
     }
 }

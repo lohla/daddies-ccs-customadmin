@@ -687,5 +687,15 @@ export const PatchesData = {
         }
 
         return backImg;
+    },
+
+    /**
+     * Retrieve min and max zoom level based on product type.
+     * @param {String} type
+     * @return {{min: number, max: number}}
+     */
+    getMinMaxZoom: function (type) {
+        const stageZoom = Object.assign({}, (app.enums.STAGE[type] || {}).ZOOM);
+        return stageZoom || BaseData.getMinMaxZoom();
     }
 }

@@ -275,5 +275,13 @@ export const BaseData = {
         const size = stage.SIZE_ORIG;
 
         return "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' xml:space='preserve' version='1.1' width='" + size.width + "' height='" + size.height + "' viewBox='0 0 100 " + size.height + "'%3E%3Crect x='0' y='0' width='" + size.width + "' height='" + size.height + "' stroke-width='0' fill='" + encodeURIComponent(color) + "'/%3E%3C/svg%3E\")";
+    },
+
+    /**
+     * Get default min|max zoom level.
+     * @return {{min: number, max: number}}
+     */
+    getMinMaxZoom: function () {
+        return { min: 0.6, max: 6 }
     }
 }
