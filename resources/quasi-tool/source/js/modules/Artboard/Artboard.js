@@ -156,18 +156,7 @@ export class Artboard extends Abstract {
 
         if (fitWorkingArea) {
             dimensions = this.frontStage.getWorkingArea();
-            additionalIncrease = { x: 1.05, y: 1.05 }
-
-            // adjust working area size relatively to the center
-            const rightPos = stageSize.width - dimensions.x - dimensions.width;
-            const bottomPos = stageSize.height - dimensions.y - dimensions.height;
-
-            if (dimensions.x !== rightPos) {
-                dimensions.width = stageSize.width - 2 * Math.min(dimensions.x, rightPos);
-            }
-            if (dimensions.y !== bottomPos) {
-                dimensions.height = stageSize.height - 2 * Math.min(dimensions.y, bottomPos);
-            }
+            additionalIncrease = app.main.isMobile() ? { x: 1.05, y: 1.05 } : { x: 1.2, y: 1.2 };
         }
 
         const isVertical = this.direction === app.enums.DIRECTION.VERTICAL;
@@ -446,6 +435,9 @@ export class Artboard extends Abstract {
             this.parentElem.style.width = minSize.width + 'px';
             this.parentElem.style.height = minSize.height + 'px';
             this.setScroll();
+            this.setOffcenterPosition(false);
+        } else {
+            this.setOffcenterPosition(true);
         }
     }
 
@@ -531,15 +523,104 @@ export class Artboard extends Abstract {
         }
     }
 
+    /**
+     * Calculate offset to make working area centered on zoom
+     */
+    setOffcenterPosition (skipOffset = false) {
+        const setChildrenOffset = (offset = false) => {
+            const offsetMargin = offset ?
+                ('' + offset.y + 'px 0 0 ' + offset.x + 'px') :
+                '0';
+            this.parentElem.querySelectorAll('div').forEach((child) => {
+                child.style.margin = offsetMargin;
+            });
+        };
+
+        // cancel offset for accurate calculation
+        setChildrenOffset(null);
+        if (skipOffset)
+            return;
+
+        const workingArea = this.frontStage.getWorkingArea();
+        const workingAreaRect = {
+            width: workingArea.width * this.zoom,
+            height: workingArea.height * this.zoom,
+            x: workingArea.x * this.zoom,
+            y: workingArea.y * this.zoom,
+            x2: (this.stageSize.width - workingArea.x - workingArea.width) * this.zoom,
+            y2: (this.stageSize.height - workingArea.y - workingArea.height) * this.zoom
+        };
+        const workingAreaCentered = {
+            x: Math.round(workingAreaRect.x) === Math.round(workingAreaRect.x2),
+            y: Math.round(workingAreaRect.y) === Math.round(workingAreaRect.y2)
+        }
+        // skip off-centering in case workingArea is centered
+        if (workingAreaCentered.x && workingAreaCentered.y)
+            return;
+
+        const additionalSpace = {
+            x: Math.round((workingAreaRect.x + workingAreaRect.x2) / 2),
+            y: Math.round((workingAreaRect.y + workingAreaRect.y2) / 2),
+        };
+        workingAreaRect.x -= additionalSpace.x;
+        workingAreaRect.x2 -= additionalSpace.x;
+        workingAreaRect.y -= additionalSpace.y;
+        workingAreaRect.y2 -= additionalSpace.y;
+
+        // Calculate offset - working area position relative to main screen
+        const parentPos = this.mainElem.getBoundingClientRect();
+        const childPos  = this.frontStage.el.getBoundingClientRect();
+        const relativePos = {
+            left: childPos.left - parentPos.left + workingAreaRect.x,
+            right: workingAreaRect.x2 - (childPos.right - parentPos.right),
+            top: childPos.top - parentPos.top + workingAreaRect.y,
+            bottom: workingAreaRect.y2 - (childPos.bottom - parentPos.bottom)
+        };
+
+        const offset = { x: 0, y: 0 };
+        if (!workingAreaCentered.x && (relativePos.left < 0 || relativePos.right < 0)) {
+            if (relativePos.left < 0) {
+                offset.x = Math.round(-1 * relativePos.left);
+                const newRight = relativePos.right - offset.x;
+                if (newRight < 0) {
+                    offset.x = Math.round(-1 * (relativePos.left - relativePos.right) / 2);
+                }
+            } else if (relativePos.right < 0) {
+                offset.x = Math.round(relativePos.right);
+                const newLeft = relativePos.left + offset.x;
+                if (newLeft < 0) {
+                    offset.x = Math.round(-1 * (relativePos.left - relativePos.right) / 2);
+                }
+            }
+        }
+        if (!workingAreaCentered.y && (relativePos.top < 0 || relativePos.bottom < 0)) {
+            if (relativePos.top < 0) {
+                offset.y = Math.round(-1 * relativePos.top);
+                const newBottom = relativePos.bottom - offset.y;
+                if (newBottom < 0) {
+                    offset.y = Math.round(-1 * (relativePos.top - relativePos.bottom) / 2);
+                }
+            } else if (relativePos.bottom < 0) {
+                offset.y = Math.round(relativePos.bottom);
+                const newTop = relativePos.bottom + offset.y;
+                if (newTop < 0) {
+                    offset.y = Math.round(-1 * (relativePos.top - relativePos.bottom) / 2);
+                }
+            }
+        }
+
+        setChildrenOffset(offset);
+    }
+
     destroyPinchInstance() {
-        if(this.pinchInstance) {
+        if (this.pinchInstance) {
             this.pinchInstance.destroy();
             this.pinchInstance = null;
         }
     }
 
     onActiveLayerReceive() {
-        if(this.activeLayer) {
+        if (this.activeLayer) {
             this.initPinch();
             this.bindPinchEvents();
         }
