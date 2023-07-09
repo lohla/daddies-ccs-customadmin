@@ -21,7 +21,8 @@ mix.js('resources/js/app.js', 'public/js')
     .copyDirectory('resources/assets/examples', 'public/examples')
     .copyDirectory('resources/assets/quasi-faq', 'public/quasi-faq')
     .copy('public/js/customization_tool/shopify-bundle.js', 'public/js')
-    .copy('public/js/customization_tool/shopify-patches.js', 'public/js');
+    .copy('public/js/customization_tool/shopify-patches.js', 'public/js')
+    .copy('public/js/customization_tool/shopify-embroidery.js', 'public/js');
 
 if (mix.inProduction()) {
     mix.version();

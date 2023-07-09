@@ -6,5 +6,6 @@
     "/js/pages/image-library.js": "/js/pages/image-library.js",
     "/js/pages/product-config.js": "/js/pages/product-config.js",
     "/js/shopify-bundle.js": "/js/shopify-bundle.js",
-    "/js/shopify-patches.js": "/js/shopify-patches.js"
+    "/js/shopify-patches.js": "/js/shopify-patches.js",
+    "/js/shopify-embroidery.js": "/js/shopify-embroidery.js"
 }
