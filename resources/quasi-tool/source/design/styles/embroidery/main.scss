@@ -230,14 +230,10 @@ $sidebar-height-compact: 180px;
                 max-height: calc(100vh - 12.5em);
 
                 .bct_tile {
-                    background: $white-alabaster;
+                    background: $white-smoke;
 
                     &[data-added="true"] {
                         background: $white;
-
-                        .items_lib_image {
-                            box-shadow: inset 0 0 1px 1px $black;
-                        }
                     }
                 }
             }
