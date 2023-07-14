@@ -24,7 +24,6 @@ export class EditTextView extends View {
         } else {
             this.className += ' bct_tool_section bct_tool_edit_block';
             this.events = Object.assign(this.events, {
-                'click .edit': 'enableTextInput',
                 'click .delete': 'onDeleteText'
             });
         }
@@ -42,7 +41,9 @@ export class EditTextView extends View {
             this.cleanAppendNodesToThisEl(this.parseHtmlString(html));
 
             this.textInput = this.el.querySelector('.textAreaInput');
-            this.setFocus();
+            if (this.mobile || this.model.get('isNew')) {
+                this.setFocus();
+            }
         }, console.error.bind(console));
     }
 
@@ -58,13 +59,6 @@ export class EditTextView extends View {
             this.textInput.focus();
             this.textInput.setSelectionRange(this.textInput.value.length, this.textInput.value.length);
         }
-    }
-
-    enableTextInput () {
-        if (this.textInput && this.textInput.disabled) {
-            this.textInput.removeAttribute('disabled');
-        }
-        this.setFocus();
     }
 
     onChangeText () {
