@@ -110,7 +110,9 @@ export class ZoomView extends View {
 
     fitToScreen (fitWorkingArea = false, useAnimation = false) {
         const step = this.singleStepValue / this.percentFactor;
-        const zoomParams = this.targetObj.frontStage.getMinMaxZoom(false);
+        const zoomParams = this.targetObj.frontStage ?
+            this.targetObj.frontStage.getMinMaxZoom(false) :
+            { min: this.minimumScale, max: this.maximumScale };
         let properScale = this.targetObj.getZoomToFitScreen(step, fitWorkingArea);
 
         if (properScale < zoomParams.min) {
