@@ -154,7 +154,7 @@ export class Artboard extends Abstract {
         let dimensions = stageSize;
         let additionalIncrease = this.minParentSizePercents;
 
-        if (fitWorkingArea) {
+        if (fitWorkingArea && this.frontStage) {
             dimensions = this.frontStage.getWorkingArea();
             additionalIncrease = app.main.isMobile() ? { x: 1.05, y: 1.05 } : { x: 1.2, y: 1.2 };
         }

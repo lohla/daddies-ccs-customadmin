@@ -621,7 +621,7 @@ export const QuasiData = {
      * @return {{min: number, max: number}}
      */
     getMinMaxZoom: function (type) {
-        const stageZoom = Object.assign({}, (app.enums.STAGE[type] || {}).ZOOM);
-        return stageZoom || BaseData.getMinMaxZoom();
+        const stageZoom = (app.enums.STAGE[type] || {}).ZOOM;
+        return Object.assign(BaseData.getMinMaxZoom(), stageZoom);
     }
 }
