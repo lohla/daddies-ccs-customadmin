@@ -693,14 +693,7 @@
                         </div>
                     </fieldset>
                 </div>
-            </div>
-
-
-
-
-            <!-- Embroidery -->
-            <div class="form-group col-12 col-lg-6">
-
+                
             </div>
         </div>
         <div class="card-footer border-0 text-center">
