@@ -55,13 +55,11 @@ export default class EmbroideryUiResolver extends UiResolver {
 
         // Zoom-in to fit working area (or zoom-out to fit entire stage)
         if (res && route !== this.routePath.BACKGROUND) {
-            window.setTimeout(() => {
-                if (app.zoomView) {
-                    const fitWorkingArea = route !== this.routePath.MAIN;
-                    const zoomAnimation = fitWorkingArea;
-                    app.zoomView.fitToScreen(fitWorkingArea, zoomAnimation);
-                }
-            }, 0);
+            if (app.zoomView) {
+                const fitWorkingArea = route !== this.routePath.MAIN;
+                const zoomAnimation = fitWorkingArea;
+                app.zoomView.fitToScreen(fitWorkingArea, zoomAnimation);
+            }
         }
 
         return res;

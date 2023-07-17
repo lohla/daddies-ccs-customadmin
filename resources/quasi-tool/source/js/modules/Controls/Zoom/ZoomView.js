@@ -32,10 +32,12 @@ export class ZoomView extends View {
         this.sliderView = null;
         this.dropdown = null;
         this.isNotActiveSlider = true;
-        this.lastDistance = null;
+        this._initialFitToScreenDone = false;
 
         this.render().then(() => {
-            this.fitToScreen();
+            if (!this._initialFitToScreenDone) {
+                this.fitToScreen();
+            }
         });
 
         return this;
@@ -126,6 +128,7 @@ export class ZoomView extends View {
         if (this.sliderView && this.sliderView.currentValue !== zoom) {
             this.sliderView.currentValue = zoom;
         }
+        this._initialFitToScreenDone = true;
     }
 
     remove () {

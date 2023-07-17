@@ -495,7 +495,7 @@ export class Artboard extends Abstract {
 
         // apply new size (via animation or immediately)
         if (animation && this.frontImgElem.style.width && this.frontImgElem.style.height) {
-            animation.duration *= 2.5;  // increase duration for more 'smooth' effect
+            animation.duration *= 2;  // increase duration for more 'smooth' effect
             this.frontImgElem.animate(frontImgSize, animation).onfinish = () => {
                 _setSizeFunc();
             };
