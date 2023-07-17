@@ -153,6 +153,7 @@ export default class EmbroideryUiResolver extends UiResolver {
                 DomHelper.replaceNodes([tabsContent], app.artboardTabsView.el);
             }, console.warn.bind(console));
         } else {
+            tabsWrapper.classList.add('hiddenCustomizationTool')
             DomHelper.cleanNode(tabsWrapper);
         }
 

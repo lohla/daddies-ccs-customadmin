@@ -7,15 +7,17 @@ namespace App\Product;
 
 class EmbroideryCanvasType
 {
-    const HAT_FULL = 'HAT-FULL';
+    const HAT_FRONT = 'HAT-FRONT';
     const HAT_FRONT_BACK = 'HAT-FRONT-BACK';
+    const HAT_FULL = 'HAT-FULL';
 
     static public function getAllOptions()
     {
         return [
             '' => '',
-            self::HAT_FULL => __('Hat - Full'),
-            self::HAT_FRONT_BACK => __('Hat - Front/Back')
+            self::HAT_FRONT => __('Hat - Front'),
+            self::HAT_FRONT_BACK => __('Hat - Front/Back'),
+            self::HAT_FULL => __('Hat - Full')
         ];
     }
 }

@@ -430,6 +430,15 @@
                         font-size: 1em;
                     }
 
+                    &.FaqView,
+                    &.GuidelineFaqView {
+                        &:not(.bct_dropdown_opened) {
+                            .bct_canvas_tool_icon {
+                                background: $white-smoke;
+                            }
+                        }
+                    }
+
                     // active state
                     &.bct_dropdown_opened {
                         .bct_dropdown_content {
