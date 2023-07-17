@@ -41,6 +41,7 @@ export default class EmbroideryUiResolver extends UiResolver {
             let checkToolType = null;
             switch (route) {
                 case this.routePath.EMBROIDERY_TEXT:
+                case this.routePath.EDIT_TEXT:
                     checkToolType = app.enums.TOOL_TYPE.EMBROIDERY_TEXT;
                     break;
                 case this.routePath.EMBROIDERY_ICON:

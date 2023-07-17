@@ -44,15 +44,18 @@ export class Main extends MainApp {
      * It's a workaround for views which do not have models
      */
     navigateAfterInit() {
-        if (app.config.tools.embroideryText && app.config.tools.embroideryText.navigateAfterInit) {
-            if (!this.checkToolIsDisabled(BaseEnums.TOOL_TYPE.EMBROIDERY_TEXT, app.itemsCollection, false)) {
-                app.router.navigate(app.router.ROUTE_PATH.EMBROIDERY_TEXT);
-            }
-        } else if (app.config.tools.embroideryIcon && app.config.tools.embroideryIcon.navigateAfterInit) {
-            if (!this.checkToolIsDisabled(BaseEnums.TOOL_TYPE.EMBROIDERY_ICON, app.itemsCollection, false)) {
-                app.router.navigate(app.router.ROUTE_PATH.EMBROIDERY_ICON);
-            }
-        }
+        Promise.all(app.itemsCollection.renderedComponents)
+            .then(() => {
+                if (app.config.tools.embroideryText && app.config.tools.embroideryText.navigateAfterInit) {
+                    if (!this.checkToolIsDisabled(BaseEnums.TOOL_TYPE.EMBROIDERY_TEXT, app.itemsCollection, false)) {
+                        app.router.navigate(app.router.ROUTE_PATH.EMBROIDERY_TEXT);
+                    }
+                } else if (app.config.tools.embroideryIcon && app.config.tools.embroideryIcon.navigateAfterInit) {
+                    if (!this.checkToolIsDisabled(BaseEnums.TOOL_TYPE.EMBROIDERY_ICON, app.itemsCollection, false)) {
+                        app.router.navigate(app.router.ROUTE_PATH.EMBROIDERY_ICON);
+                    }
+                }
+            })
         return this;
     }
 
