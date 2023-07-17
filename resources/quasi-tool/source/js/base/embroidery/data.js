@@ -151,60 +151,63 @@ export const EmbroideryData = {
         },
         TEXT_FONT_SIZES: [
             {
-                value: 42,
-                label: '42px'
-            }, {
                 value: 50,
                 label: '50px'
             }, {
-                value: 58,
-                label: '58px'
+                value: 60,
+                label: '60px'
             }, {
-                value: 65,
-                label: '65px'
+                value: 68,
+                label: '68px'
             }, {
-                value: 72,
-                label: '72px'
+                value: 76,
+                label: '76px'
             }, {
-                value: 80,
-                label: '80px',
+                value: 85,
+                label: '85px'
+            }, {
+                value: 95,
+                label: '95px',
                 default: true
             }, {
-                value: 90,
-                label: '90px'
-            }, {
-                value: 98,
-                label: '98px'
-            }, {
-                value: 108,
-                label: '115px'
+                value: 106,
+                label: '106px'
             }, {
                 value: 115,
                 label: '115px'
             }, {
-                value: 124,
-                label: '124px'
+                value: 125,
+                label: '125px'
             }, {
-                value: 132,
-                label: '132px'
-            }, {
-                value: 140,
-                label: '140px'
+                value: 136,
+                label: '136px'
             }, {
                 value: 148,
                 label: '148px'
             }, {
-                value: 155,
-                label: '155px'
+                value: 156,
+                label: '156px'
             }, {
-                value: 162,
-                label: '162px'
+                value: 165,
+                label: '165px'
             }, {
-                value: 170,
-                label: '170px'
+                value: 175,
+                label: '175px'
             }, {
-                value: 180,
-                label: '180px'
+                value: 184,
+                label: '184px'
+            }, {
+                value: 192,
+                label: '192px'
+            }, {
+                value: 200,
+                label: '200px'
+            }, {
+                value: 210,
+                label: '210px'
+            }, {
+                value: 220,
+                label: '220px'
             }
         ],
         TEXT_FONT_FAMILIES: [
@@ -322,7 +325,7 @@ export const EmbroideryData = {
                     x: 0.362 * size.width,
                     y: 0.2835 * size.height,
                     width: 0.2775 * size.width,
-                    height: 0.4225 * size.height
+                    height: 0.4226 * size.height
                 };
 
                 switch (activeTab) {
@@ -331,7 +334,7 @@ export const EmbroideryData = {
                             x: 0.3605 * size.width,
                             y: 0.2655 * size.height,
                             width: 0.2775 * size.width,
-                            height: 0.169 * size.height
+                            height: 0.1695 * size.height
                         };
                         break;
                     case "left":
@@ -339,7 +342,7 @@ export const EmbroideryData = {
                             x: 0.511825 * size.width,
                             y: 0.4975 * size.height,
                             width: 0.23785 * size.width,
-                            height: 0.338 * size.height
+                            height: 0.3385 * size.height
                         };
                         break;
                     case "right":
@@ -347,7 +350,7 @@ export const EmbroideryData = {
                             x: 0.250325 * size.width,
                             y: 0.4975 * size.height,
                             width: 0.23785 * size.width,
-                            height: 0.338 * size.height
+                            height: 0.3385 * size.height
                         };
                         break;
                 }
