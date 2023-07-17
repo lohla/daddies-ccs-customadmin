@@ -334,10 +334,6 @@ class CustomizationToolPopup {
         } else {
             this.toolInstance.navigateHome();
         }
-
-        window.setTimeout(function () { // fit to screen right after the popup is rendered
-            this.toolInstance.refreshBoardView(true);
-        }.bind(this), 100);
     }
 
     close (success) {
