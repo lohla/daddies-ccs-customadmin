@@ -15,7 +15,7 @@ export class ToolInstancePopup extends Abstract {
         this.backStageElem = this.el.querySelector('.bct_tool_canvas_back');
         this.frontStageElem = this.el.querySelector('.bct_tool_canvas_front');
         this.scrollContainer = this.el.querySelector('.bct_tool_canvas_wrapper');
-        this.zoomElement = this.el.querySelector('.ZoomView');
+        this.zoomElement = this.el.querySelector('.ZoomViewWrap');
 
         this.backStage = null;
         this.frontStage = null;
@@ -160,8 +160,7 @@ export class ToolInstancePopup extends Abstract {
             minimumScale : 0.6,
             maximumScale : 50
         });
-        this.zoomElement.parentNode.replaceChild(this.zoomView.el, this.zoomElement);
-        this.zoomElement = this.zoomView.el;
+        this.zoomElement.appendChild(this.zoomView.el, this.zoomElement);
 
         this.itemsCollection.minZoom = this.zoomView.minimumScale;
         this.itemsCollection.maxZoom = this.zoomView.maximumScale;
@@ -241,12 +240,13 @@ export class ToolInstancePopup extends Abstract {
         }
 
         if (this.zoomView) {
-            this.zoomElement.innerHTML = '';
+            this.zoomView.remove();
             this.zoomView = null;
         }
 
-        this.el.style.display = 'none';
+        this.zoom = 1;
         this.opened = false;
+        this.el.style.display = 'none';
 
         super.destroy();
     }
