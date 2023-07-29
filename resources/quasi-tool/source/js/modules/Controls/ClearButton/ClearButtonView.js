@@ -27,7 +27,7 @@ export class ClearButtonView extends View {
             this.popup = new UiPopup({
                 cssClass: 'clearPopup',
                 title: 'Start from Scratch',
-                content: 'Are you sure you want to clear the artboard?',
+                content: 'Are you sure you want to clear the entire artboard?',
                 buttons: [{
                     title: 'Cancel',
                     cssClass: 'bct_button btn_white_outline'
