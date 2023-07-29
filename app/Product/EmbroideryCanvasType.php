@@ -10,6 +10,10 @@ class EmbroideryCanvasType
     const HAT_FRONT = 'HAT-FRONT';
     const HAT_FRONT_BACK = 'HAT-FRONT-BACK';
     const HAT_FULL = 'HAT-FULL';
+    const HAT_RIGHT_LEFT = 'HAT-RIGHT-LEFT';
+    const HAT_LEFT = 'HAT-LEFT';
+    const HAT_RIGHT = 'HAT-RIGHT';
+    const HAT_RIGHT_LEFT_BACK = 'HAT-RIGHT-LEFT-BACK';
 
     static public function getAllOptions()
     {
@@ -17,7 +21,11 @@ class EmbroideryCanvasType
             '' => '',
             self::HAT_FRONT => __('Hat - Front'),
             self::HAT_FRONT_BACK => __('Hat - Front/Back'),
-            self::HAT_FULL => __('Hat - Full')
+            self::HAT_FULL => __('Hat - Full'),
+            self::HAT_RIGHT_LEFT => __('Hat - Both Sides'),
+            self::HAT_LEFT => __('Hat - Left Side'),
+            self::HAT_RIGHT => __('Hat - Right Side'),
+            self::HAT_RIGHT_LEFT_BACK => __('Hat - Sides + Back')
         ];
     }
 }

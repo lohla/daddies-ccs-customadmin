@@ -453,51 +453,55 @@ class Product extends Model
         $options['button_edit_text'] = __('Edit Embroidery');
         $options['required'] = false;
 
+        $hatAllTabs = [
+            [
+                "name" => "front",
+                "title" => __("Hat Front"),
+                "fullTitle" => __("Hat Front"),
+                "image" => $this->getSkinUrl('images/quasi-tabs/hat-front.png')
+            ],
+            [
+                "name" => "back",
+                "title" => __("Hat Back"),
+                "fullTitle" => __("Hat Back"),
+                "image" => $this->getSkinUrl('images/quasi-tabs/hat-back.png')
+            ],
+            [
+                "name" => "right",
+                "title" => __("Hat Right"),
+                "fullTitle" => __("Hat Right"),
+                "image" => $this->getSkinUrl('images/quasi-tabs/hat-right.png')
+            ],
+            [
+                "name" => "left",
+                "title" => __("Hat Left"),
+                "fullTitle" => __("Hat Left"),
+                "image" => $this->getSkinUrl('images/quasi-tabs/hat-left.png')
+            ]
+        ];
 
         // Set specific options based on Type
         switch ($options['type']) {
+            case EmbroideryCanvasType::HAT_FULL:
+                $options['tabs'] = $hatAllTabs;
+                break;
             case EmbroideryCanvasType::HAT_FRONT_BACK:
                 $options['tabs'] = [
-                    [
-                        "name" => "front",
-                        "title" => __("Hat Front"),
-                        "fullTitle" => __("Hat Front"),
-                        "image" => $this->getSkinUrl('images/quasi-tabs/hat-front.png')
-                    ],
-                    [
-                        "name" => "back",
-                        "title" => __("Hat Back"),
-                        "fullTitle" => __("Hat Back"),
-                        "image" => $this->getSkinUrl('images/quasi-tabs/hat-back.png')
-                    ]
+                    $hatAllTabs[0],
+                    $hatAllTabs[1]
                 ];
                 break;
-            case EmbroideryCanvasType::HAT_FULL:
+            case EmbroideryCanvasType::HAT_RIGHT_LEFT:
                 $options['tabs'] = [
-                    [
-                        "name" => "front",
-                        "title" => __("Hat Front"),
-                        "fullTitle" => __("Hat Front"),
-                        "image" => $this->getSkinUrl('images/quasi-tabs/hat-front.png')
-                    ],
-                    [
-                        "name" => "back",
-                        "title" => __("Hat Back"),
-                        "fullTitle" => __("Hat Back"),
-                        "image" => $this->getSkinUrl('images/quasi-tabs/hat-back.png')
-                    ],
-                    [
-                        "name" => "right",
-                        "title" => __("Hat Right"),
-                        "fullTitle" => __("Hat Right"),
-                        "image" => $this->getSkinUrl('images/quasi-tabs/hat-right.png')
-                    ],
-                    [
-                        "name" => "left",
-                        "title" => __("Hat Left"),
-                        "fullTitle" => __("Hat Left"),
-                        "image" => $this->getSkinUrl('images/quasi-tabs/hat-left.png')
-                    ]
+                    $hatAllTabs[2],
+                    $hatAllTabs[3]
+                ];
+                break;
+            case EmbroideryCanvasType::HAT_RIGHT_LEFT_BACK:
+                $options['tabs'] = [
+                    $hatAllTabs[2],
+                    $hatAllTabs[3],
+                    $hatAllTabs[1]
                 ];
                 break;
         }
