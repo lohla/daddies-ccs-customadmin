@@ -48,14 +48,29 @@ export class FaqView extends View {
     }
 
     loadContent () {
-        const contentUrl = this.contentBaseUrl + '/' + app.config.type.toLowerCase() + '.html';
+        const contentRequest = (isDefault = false) => {
+            const contentUrl = this.contentBaseUrl + '/' + (isDefault ? 'default' : app.config.type.toLowerCase()) + '.html';
+            return fetch(contentUrl, {
+                //mode: 'no-cors'
+            });
+        };
 
-        return fetch(contentUrl, {
-            //mode: 'no-cors'
-        }).then(res => {
-            return res.text();
-        }).catch(function(err) {
-            console.warn(err)
+        return new Promise((resolve) => {
+            contentRequest(false)
+                .then((res) => {
+                    if (res.ok) {
+                        resolve(res.text());
+                    } else {
+                        contentRequest(true).then((res) => {
+                            resolve(res.text());
+                        });
+                    }
+                })
+                .catch(function(err) {
+                    contentRequest(true).then((res) => {
+                        resolve(res.text());
+                    });
+                });
         });
     }
 
