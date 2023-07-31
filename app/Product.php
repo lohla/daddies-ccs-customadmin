@@ -690,7 +690,15 @@ class Product extends Model
             switch ($this->embroidery_canvas_type) {
                 case EmbroideryCanvasType::HAT_FULL:
                 case EmbroideryCanvasType::HAT_FRONT_BACK:
+                case EmbroideryCanvasType::HAT_RIGHT_LEFT:
+                case EmbroideryCanvasType::HAT_RIGHT_LEFT_BACK:
+                case EmbroideryCanvasType::HAT_FRONT:
+                case EmbroideryCanvasType::HAT_LEFT:
+                case EmbroideryCanvasType::HAT_RIGHT:
                     $title = 'Hat';
+                    break;
+                case EmbroideryCanvasType::WORK_SHIRT:
+                    $title = 'Work Shirt';
                     break;
             }
 

@@ -14,6 +14,7 @@ class EmbroideryCanvasType
     const HAT_LEFT = 'HAT-LEFT';
     const HAT_RIGHT = 'HAT-RIGHT';
     const HAT_RIGHT_LEFT_BACK = 'HAT-RIGHT-LEFT-BACK';
+    const WORK_SHIRT = 'WORK-SHIRT';
 
     static public function getAllOptions()
     {
@@ -25,7 +26,8 @@ class EmbroideryCanvasType
             self::HAT_RIGHT_LEFT => __('Hat - Both Sides'),
             self::HAT_LEFT => __('Hat - Left Side'),
             self::HAT_RIGHT => __('Hat - Right Side'),
-            self::HAT_RIGHT_LEFT_BACK => __('Hat - Sides + Back')
+            self::HAT_RIGHT_LEFT_BACK => __('Hat - Sides + Back'),
+            self::WORK_SHIRT => __('Work Shirt')
         ];
     }
 }
