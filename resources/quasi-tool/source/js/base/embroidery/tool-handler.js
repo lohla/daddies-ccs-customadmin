@@ -58,6 +58,10 @@ export class EmbroideryToolHandler extends ToolHandler {
                     fontFamily: (app.enums.TEXT_FONT_FAMILIES.find((f) => { return !!f.default }) || this.app.enums.TEXT_FONT_FAMILIES[0]).fontFamily,
                     fontSize: (app.enums.TEXT_FONT_SIZES.find((f) => { return !!f.default }) || app.enums.TEXT_FONT_SIZES[0]).value
                 };
+
+                if (app.config.type === app.enums.TYPE.WORK_SHIRT) {
+                    defaultStyles.fontSize = 42;
+                }
                 additionalConfig.textStyles = Object.assign(defaultStyles, additionalConfig.textStyles || {});
 
                 model = new EmbroideryTextModel(attributes, {

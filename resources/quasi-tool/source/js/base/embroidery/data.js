@@ -209,14 +209,12 @@ export const EmbroideryData = {
                     height: 2906
                 },
                 SIZE_INIT: {
-                    /*width: 1242,
-                    height: 1060*/
-                    width: 3405,
-                    height: 2906
+                    width: 1242,
+                    height: 1060
                 },
                 ZOOM: {
-                    min: 0.115,
-                    max: 6
+                    min: 0.3,
+                    max: 8
                 }
             }
         },
@@ -243,6 +241,18 @@ export const EmbroideryData = {
         },
         TEXT_FONT_SIZES: [
             {
+                value: 20,
+                label: '20px'
+            }, {
+                value: 28,
+                label: '28px'
+            }, {
+                value: 35,
+                label: '35px'
+            }, {
+                value: 42,
+                label: '42px'
+            }, {
                 value: 50,
                 label: '50px'
             }, {
