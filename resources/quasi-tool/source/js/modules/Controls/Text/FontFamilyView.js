@@ -10,7 +10,7 @@ export class FontFamilyView extends View {
         this.importTemplate = template;
 
         this.mobile = !!options.mobile;
-        this.fontFamilies = options.fontFamilies || app.enums.TEXT_FONT_FAMILIES;
+        this.fontFamilies = options.fontFamilies || app.data.getTextToolFontFamilies(app.artboard.type);
         this.defaultFont = options.defaultFont ||
             (this.fontFamilies.find((f) => { return !!f.default }) || this.fontFamilies[0]).fontFamily;
         this.initialFont = this.model.get('fontFamily') || this.defaultFont;

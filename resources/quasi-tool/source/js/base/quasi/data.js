@@ -623,5 +623,23 @@ export const QuasiData = {
     getMinMaxZoom: function (type) {
         const stageZoom = (app.enums.STAGE[type] || {}).ZOOM;
         return Object.assign(BaseData.getMinMaxZoom(), stageZoom);
+    },
+
+    /**
+     * Get "Add Text" tool Font Family options.
+     * @param {String} type
+     * @return {Array}
+     */
+    getTextToolFontFamilies: function (type) {
+        return BaseData.getTextToolFontFamilies.call(this, type);
+    },
+
+    /**
+     * Get "Add Text" tool Font Size options.
+     * @param {String} type
+     * @return {Array}
+     */
+    getTextToolFontSizes: function (type) {
+        return BaseData.getTextToolFontSizes.call(this, type);
     }
 }

@@ -56,47 +56,24 @@ export const BaseData = {
             scale: true,
             rotate: true
         },
-        TEXT_FONT_SIZES: [
-            {
-                value: 12,
-                label: '12px'
-            }, {
-                value: 16,
-                label: '16px'
-            }, {
-                value: 18,
-                label: '18px'
-            }, {
-                value: 20,
-                label: '20px'
-            }, {
-                value: 24,
-                label: '24px'
-            }, {
-                value: 30,
-                label: '30px'
-            }, {
-                value: 36,
-                label: '36px'
-            }, {
-                value: 42,
-                label: '42px',
-                default: true
-            }, {
-                value: 48,
-                label: '48px'
-            }, {
-                value: 60,
-                label: '60px'
-            }, {
-                value: 72,
-                label: '72px'
-            }, {
-                value: 96,
-                label: '96px'
-            }
-        ],
-        TEXT_FONT_FAMILIES: [
+        TEXT_FONT_SIZES: {
+            DEFAULT: [
+                { value: 12, label: '12px' },
+                { value: 16, label: '16px' },
+                { value: 18, label: '18px' },
+                { value: 20, label: '20px' },
+                { value: 24, label: '24px' },
+                { value: 30, label: '30px' },
+                { value: 36, label: '36px' },
+                { value: 42, label: '42px', default: true },
+                { value: 48, label: '48px' },
+                { value: 60, label: '60px' },
+                { value: 72, label: '72px' },
+                { value: 96, label: '96px' }
+            ]
+        },
+        TEXT_FONT_FAMILIES: {
+            DEFAULT: [
             {
                 name: 'A Love of Thunder',
                 fontFamily: 'A love of Thunder',
@@ -193,7 +170,7 @@ export const BaseData = {
                 fontFamily: 'Times New Roman',
                 className: 'timesnewroman'
             }
-        ]
+        ]}
     },
 
     /**
@@ -283,5 +260,27 @@ export const BaseData = {
      */
     getMinMaxZoom: function () {
         return { min: 0.6, max: 6 }
+    },
+
+    /**
+     * Get "Add Text" tool Font Family options.
+     * @param {String} type
+     * @return {Array}
+     */
+    getTextToolFontFamilies: function (type) {
+        return this.enums.TEXT_FONT_FAMILIES.hasOwnProperty(type) ?
+            this.enums.TEXT_FONT_FAMILIES[type] :
+            this.enums.TEXT_FONT_FAMILIES.DEFAULT;
+    },
+
+    /**
+     * Get "Add Text" tool Font Size options.
+     * @param {String} type
+     * @return {Array}
+     */
+    getTextToolFontSizes: function (type) {
+        return this.enums.TEXT_FONT_SIZES.hasOwnProperty(type) ?
+            this.enums.TEXT_FONT_SIZES[type] :
+            this.enums.TEXT_FONT_SIZES.DEFAULT;
     }
 }

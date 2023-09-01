@@ -239,80 +239,45 @@ export const EmbroideryData = {
             scale: false,
             rotate: false
         },
-        TEXT_FONT_SIZES: [
-            {
-                value: 20,
-                label: '20px'
-            }, {
-                value: 28,
-                label: '28px'
-            }, {
-                value: 35,
-                label: '35px'
-            }, {
-                value: 42,
-                label: '42px'
-            }, {
-                value: 50,
-                label: '50px'
-            }, {
-                value: 60,
-                label: '60px'
-            }, {
-                value: 68,
-                label: '68px'
-            }, {
-                value: 76,
-                label: '76px'
-            }, {
-                value: 85,
-                label: '85px'
-            }, {
-                value: 95,
-                label: '95px',
-                default: true
-            }, {
-                value: 106,
-                label: '106px'
-            }, {
-                value: 115,
-                label: '115px'
-            }, {
-                value: 125,
-                label: '125px'
-            }, {
-                value: 136,
-                label: '136px'
-            }, {
-                value: 148,
-                label: '148px'
-            }, {
-                value: 156,
-                label: '156px'
-            }, {
-                value: 165,
-                label: '165px'
-            }, {
-                value: 175,
-                label: '175px'
-            }, {
-                value: 184,
-                label: '184px'
-            }, {
-                value: 192,
-                label: '192px'
-            }, {
-                value: 200,
-                label: '200px'
-            }, {
-                value: 210,
-                label: '210px'
-            }, {
-                value: 220,
-                label: '220px'
-            }
-        ],
-        TEXT_FONT_FAMILIES: [
+        TEXT_FONT_SIZES: {
+            DEFAULT: [
+                { value: 50, label: '50px' },
+                { value: 60, label: '60px' },
+                { value: 68, label: '68px' },
+                { value: 76, label: '76px' },
+                { value: 85, label: '85px' },
+                { value: 95, label: '95px', default: true },
+                { value: 106, label: '106px' },
+                { value: 115, label: '115px' },
+                { value: 125, label: '125px' },
+                { value: 136, label: '136px' },
+                { value: 148, label: '148px' },
+                { value: 156, label: '156px' },
+                { value: 165, label: '165px' },
+                { value: 175, label: '175px' },
+                { value: 184, label: '184px' },
+                { value: 192, label: '192px' },
+                { value: 200, label: '200px' },
+                { value: 210, label: '210px' },
+                { value: 220, label: '220px' }
+            ],
+            'WORK-SHIRT': [
+                { value: 12, label: '12px' },
+                { value: 16, label: '16px' },
+                { value: 18, label: '18px' },
+                { value: 20, label: '20px' },
+                { value: 24, label: '24px' },
+                { value: 30, label: '30px' },
+                { value: 36, label: '36px' },
+                { value: 42, label: '42px', default: true },
+                { value: 48, label: '48px' },
+                { value: 60, label: '60px' },
+                { value: 72, label: '72px' },
+                { value: 96, label: '96px' }
+            ]
+        },
+        TEXT_FONT_FAMILIES: {
+            DEFAULT: [
             {
                 name: 'Times',
                 fontFamily: 'Times New Roman',
@@ -392,7 +357,7 @@ export const EmbroideryData = {
                 className: 'tango-bt',
                 bold: false
             }
-        ]
+        ]}
     }),
 
     /**
@@ -553,5 +518,23 @@ export const EmbroideryData = {
         }
 
         return minMaxZoom;
+    },
+
+    /**
+     * Get "Add Text" tool Font Family options.
+     * @param {String} type
+     * @return {Array}
+     */
+    getTextToolFontFamilies: function (type) {
+        return BaseData.getTextToolFontFamilies.call(this, type);
+    },
+
+    /**
+     * Get "Add Text" tool Font Size options.
+     * @param {String} type
+     * @return {Array}
+     */
+    getTextToolFontSizes: function (type) {
+        return BaseData.getTextToolFontSizes.call(this, type);
     }
 }
