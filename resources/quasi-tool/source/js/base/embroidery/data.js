@@ -209,12 +209,12 @@ export const EmbroideryData = {
                     height: 2906
                 },
                 SIZE_INIT: {
-                    width: 1242,
-                    height: 1060
+                    width: 574,
+                    height: 490
                 },
                 ZOOM: {
-                    min: 0.3,
-                    max: 8
+                    min: 0.65,
+                    max: 10
                 }
             }
         },
@@ -262,18 +262,22 @@ export const EmbroideryData = {
                 { value: 220, label: '220px' }
             ],
             'WORK-SHIRT': [
+                { value: 8, label: '8px' },
+                { value: 10, label: '10px' },
                 { value: 12, label: '12px' },
+                { value: 14, label: '14px' },
                 { value: 16, label: '16px' },
                 { value: 18, label: '18px' },
-                { value: 20, label: '20px' },
+                { value: 20, label: '20px', default: true },
+                { value: 22, label: '22px' },
                 { value: 24, label: '24px' },
+                { value: 26, label: '26px' },
+                { value: 28, label: '28px' },
                 { value: 30, label: '30px' },
+                { value: 32, label: '32px' },
+                { value: 34, label: '34px' },
                 { value: 36, label: '36px' },
-                { value: 42, label: '42px', default: true },
-                { value: 48, label: '48px' },
-                { value: 60, label: '60px' },
-                { value: 72, label: '72px' },
-                { value: 96, label: '96px' }
+                { value: 40, label: '40px' }
             ]
         },
         TEXT_FONT_FAMILIES: {
