@@ -33,7 +33,6 @@ export class SidebarControlsView extends View {
                     callback: () => this.closeTool()
                 }]
             });
-            app.main.refreshBoardView();
         }, console.error.bind(console));
     }
 

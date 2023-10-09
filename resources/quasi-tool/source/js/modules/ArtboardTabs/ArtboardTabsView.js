@@ -1,6 +1,5 @@
 'use strict';
 import { View } from '/{{%VERSION%}}/js/core/core.js';
-import { app } from '/{{%VERSION%}}/js/app';
 import { UiPopup } from '/{{%VERSION%}}/js/ui/popup';
 import { UiCarousel } from '/{{%VERSION%}}/js/ui/carousel';
 import template from '/{{%VERSION%}}/html/templates/ArtboardTabs/ArtboardTabsView.html';
@@ -9,9 +8,10 @@ export class ArtboardTabsView extends View {
     initialize (options) {
         this.tabs = options.tabs || [];
         this.importTemplate = template;
-        this.className = 'bct_artboard_tabs_wrapper';
+        this.className = options.className || 'bct_artboard_tabs_wrapper';
         this.activeClass = 'active';
 
+        this.tabsCarousel = !!options.tabsCarousel;
         this.events = {
             'click .tab-item-clear-btn' : 'clearTab',
             'click .tab-item' : 'selectTab'
@@ -28,14 +28,24 @@ export class ArtboardTabsView extends View {
     render () {
         this.template('ArtboardTabsView', { tabs: this.tabs }).then((html) => {
             this.appendNodesToThisEl(this.parseHtmlString(html));
-            this.refreshTabsView();
-
-            if (app.main.isMobile()) {
-                this.initTabsCarousel();
-            }
+            this.afterTabsRender();
         }, console.error.bind(console));
     }
 
+    /**
+     * Init Tabs UI (simple list or mobile-slides)
+     */
+    afterTabsRender () {
+        this.refreshTabsView();
+
+        if (this.tabsCarousel) {
+            this.initTabsCarousel();
+        }
+    }
+
+    /**
+     * Update Tabs UI based on currently active tab
+     */
     refreshTabsView () {
         const models = this.collection.getModelsArray();
 
@@ -65,15 +75,9 @@ export class ArtboardTabsView extends View {
         });
     }
 
-    selectTab (e, target) {
-        e.preventDefault();
-        if (e.target.tagName.toLocaleLowerCase() === 'a' && e.target.classList.contains('tab-item-clear-btn'))
-            return;
-
-        this.collection.changeActiveTab(target.getAttribute('data-name'));
-        this.refreshTabsView();
-    }
-
+    /**
+     * Init Tabs slider (mobile view)
+     */
     initTabsCarousel () {
         const tabElems = this.el.querySelectorAll('.tab-item');
         this.carousel = new UiCarousel(this.el, {
@@ -87,6 +91,25 @@ export class ArtboardTabsView extends View {
         })
     }
 
+    /**
+     * Select Tab event-handler
+     * @param {Event} e
+     * @param {HTMLElement} target
+     */
+    selectTab (e, target) {
+        e.preventDefault();
+        if (e.target.tagName.toLocaleLowerCase() === 'a' && e.target.classList.contains('tab-item-clear-btn'))
+            return;
+
+        this.collection.changeActiveTab(target.getAttribute('data-name'));
+        this.refreshTabsView();
+    }
+
+    /**
+     * Clear Tab event-handler
+     * @param {Event} e
+     * @param {HTMLElement} target
+     */
     clearTab (e, target) {
         e.preventDefault();
         e.stopPropagation();
@@ -116,6 +139,7 @@ export class ArtboardTabsView extends View {
         }
         this.popup.open();
     }
+
     remove () {
         this.collection.off('refresh', this.refreshTabsView);
         super.remove();

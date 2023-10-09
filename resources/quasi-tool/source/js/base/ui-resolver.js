@@ -49,7 +49,9 @@ export class UiResolver {
         if (!handler || typeof (handler) !== 'function')
             return false;
 
-        this.beforeChangeRoute(true);
+        if (!this.beforeChangeRoute(true, route)) {
+            return false;
+        }
 
         enquire.register(this.mediaQueries.mobile, {
             match : function() {
@@ -69,12 +71,16 @@ export class UiResolver {
     /**
      * Some actions before navigate to the new route
      * @param {Boolean} unsetMediaCheck
+     * @param {String} route
+     * @return {Boolean}
      */
-    beforeChangeRoute (unsetMediaCheck) {
+    beforeChangeRoute (unsetMediaCheck, route) {
         if (unsetMediaCheck) {
             enquire.unregister(this.mediaQueries.mobile);
             enquire.unregister(this.mediaQueries.desktop);
         }
+
+        return true;
     }
 
     /*----------- UI controls & tools -----------*/
@@ -148,6 +154,7 @@ export class UiResolver {
         const stageSize = app.artboard.frontStage.getWorkingArea();
         const maxW = (stageSize.width * app.artboard.minParentSizePercents.x);
         const maxH = (stageSize.height * app.artboard.minParentSizePercents.y);
+        const zoomParams = app.artboard.frontStage.getMinMaxZoom(true);
         const nodes = app.main.el.querySelectorAll('.bct_main ~ .bct_main_canvas_tools .ZoomView');
 
         const promises = [
@@ -157,8 +164,8 @@ export class UiResolver {
             app.zoomView = new loader[0].ZoomView({
                 targetObj: app.artboard,
                 stageSize: { width: maxW, height: maxH },
-                minimumScale : (app.enums.STAGE[app.artboard.type].ZOOM || {}).min || 0.6,
-                maximumScale : (app.enums.STAGE[app.artboard.type].ZOOM || {}).max || 6
+                minimumScale : zoomParams.min,
+                maximumScale : zoomParams.max
             });
             DomHelper.replaceNodes(nodes, app.zoomView.el);
 
@@ -251,30 +258,19 @@ export class UiResolver {
      * @returns {UiResolver}
      */
     initializeFaqGuideline() {
-        const desktopEl = app.main.el.querySelector('.GuidelineFaqView.hidden-mobile');
-        const mobileEl = app.main.el.querySelector('.GuidelineFaqView.hidden-desktop');
-        let nodes = [desktopEl, mobileEl];
+        const nodes = app.main.el.querySelectorAll('.GuidelineFaqView');
 
         if (app.config.type === app.enums.TYPE.SKATEBOARD
             || app.config.type === app.enums.TYPE.CRUISER
             || app.config.type === app.enums.TYPE.GRIPTAPE) {
             const promises = [
-                import('/{{%VERSION%}}/js/modules/Controls/FaqGuideline/FaqGuidelineView'),
-                import('/{{%VERSION%}}/js/modules/Controls/FaqGuideline/FaqGuidelineMobileView'),
-                import('/{{%VERSION%}}/html/templates/Controls/FaqGuideline/FaqGuidelineContentView.html')
+                import('/{{%VERSION%}}/js/modules/Controls/FaqGuideline/FaqGuidelineView')
             ];
             Promise.all(promises).then((loader) => {
-                const faqGuidelineContent = loader[2].default;
-
                 const faqGuidelineView = new loader[0].FaqGuidelineView({
-                    content: faqGuidelineContent
+                    mobile: app.main.isMobile()
                 });
-                DomHelper.replaceNodes([desktopEl], faqGuidelineView.el);
-
-                const faqGuidelineMobileView = new loader[1].FaqGuidelineMobileView({
-                    content: faqGuidelineContent
-                });
-                DomHelper.replaceNodes([mobileEl], faqGuidelineMobileView.el);
+                DomHelper.replaceNodes(nodes, faqGuidelineView.el);
             }, console.warn.bind(console));
         } else {
             DomHelper.removeNodesFromDom(nodes);
@@ -288,13 +284,17 @@ export class UiResolver {
      * @returns {UiResolver}
      */
     initializeClearButton() {
-        let nodes = app.main.el.querySelectorAll('.bct_clearButton');
+        let nodes = app.main.isMobile() ?
+            app.main.el.querySelectorAll('.bct_clearButton') :
+            app.main.el.querySelectorAll('.bct_main_canvas_tools .ClearButton');
 
         const promises = [
             import('/{{%VERSION%}}/js/modules/Controls/ClearButton/ClearButtonView')
         ];
         Promise.all(promises).then((loader) => {
-            const clearButtonView = new loader[0].ClearButtonView();
+            const clearButtonView = new loader[0].ClearButtonView({
+                mobile: app.main.isMobile()
+            });
             DomHelper.replaceNodes(nodes, clearButtonView.el);
         }, console.warn.bind(console));
 
@@ -316,7 +316,8 @@ export class UiResolver {
             Promise.all(promises).then((loader) => {
                 app.artboardTabsView = new loader[0].ArtboardTabsView({
                     tabs: app.config.tabs,
-                    collection: app.tabsCollection
+                    collection: app.tabsCollection,
+                    tabsCarousel: app.main.isMobile()
                 });
                 DomHelper.replaceNodes([wrapper], app.artboardTabsView.el);
             }, console.warn.bind(console));
@@ -398,7 +399,7 @@ export class UiResolver {
      * @param {Object} config
      * */
     main (mobile, config) {
-        app.sidebarHeaderView.title = config.title || 'Customization Tools';
+        app.sidebarHeaderView.title = (config || {}).title || 'Customization Tools';
         app.itemsCollection.removeTransformers();
         DomHelper.cleanNode(this.toolsWrapper);
     }
@@ -426,17 +427,9 @@ export class UiResolver {
      * Add Text tool
      * */
     addText () {
-        app.sidebarHeaderView.title = 'Add Text';
-        const promises = [
-            import('/{{%VERSION%}}/js/modules/AddText/AddTextView.js')
-        ];
-
-        window.Promise.all(promises).then((loader) => {
-            const view = new loader[0].AddTextView({
-                attachedElement: app.artboard.mainElem
-            });
-            DomHelper.cleanAppend(this.toolsWrapper, view.el);
-        }, console.warn.bind(console));
+        app.toolHandler.parseText(app.itemsCollection, { name: '', isNew: true, center: true }).then((textModel) => {
+            textModel.editElement();
+        });
     }
 
     /**

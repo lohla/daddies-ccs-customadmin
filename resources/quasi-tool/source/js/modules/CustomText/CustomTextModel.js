@@ -22,10 +22,8 @@ export class CustomTextModel extends ItemModel {
         this.controlsBlockEnabled = app.enums.CHANGE_TEXT_CONTROLS_BLOCK;
 
         this.initialized = this.addToCanvas().then(() => {
-            if (this.navigateAfterInit) {
-                this.editElement();
-            }
-
+            this.redraw();
+            this.afterInitialization();
             return this;
         });
 
@@ -60,10 +58,12 @@ export class CustomTextModel extends ItemModel {
             this.collection.frontStage.addElement(frontGroup);
 
             if (this.get('image')) {
-                this.addImageToCanvas(this.get('image'), frontGroup);
+                this.addImageToCanvas(this.get('image'), frontGroup).then(() => {
+                    resolve(this);
+                });
+            } else {
+                resolve(this);
             }
-
-            resolve();
         });
     }
 
@@ -110,9 +110,26 @@ export class CustomTextModel extends ItemModel {
                 img.y(data.position.y * this.get('scale').y + this.get('offset').y);
                 group.add(img);
 
-                resolve();
+                resolve(img);
             });
         });
+    }
+
+    afterInitialization () {
+        if (this.isAdmin) {
+            this.setAdminControlsProps();
+
+            this.on('set:fontFamily', this.setFontFamily, this);
+            this.on('set:fontSize', this.setFontSize, this);
+            this.on('set:textColor', this.setTextColor, this);
+            this.on('set:fontStyle:bold', this.toggleBold, this);
+            this.on('set:fontStyle:italic', this.toggleItalic, this);
+            this.on('set:fontStyle:underline', this.toggleUnderline, this);
+        }
+
+        if (this.navigateAfterInit) {
+            this.editElement();
+        }
     }
 
     editElement () {
@@ -137,6 +154,16 @@ export class CustomTextModel extends ItemModel {
         this.redraw();
     }
 
+    setTextFromConfig (array = this.get('items')) {
+        array.forEach((item, index) => {
+            if(typeof item === 'string') {
+                this.setText(index, item);
+            } else {
+                this.setText(index, item.initText);
+            }
+        });
+    }
+
     setStyleProperty (propName, value) {
         const backItems = this.get('backItems');
         const frontItems = this.get('frontItems');
@@ -150,30 +177,51 @@ export class CustomTextModel extends ItemModel {
             }
         });
 
+        if (this.isAdmin) {
+            this.setAdminControlsProps();
+        }
+
         this.redraw();
+    }
+
+    setAdminControlsProps () {
+        // set properties for sidebar controls (such as 'fontFamily', 'fontSize' etc.)
+        if (this.isAdmin) {
+            const allStyles = this.get('style');
+            for (let textProp in allStyles) {
+                this.set(textProp === 'color' ? 'fill' : textProp, allStyles[textProp]);
+            }
+        }
     }
 
     setFontFamily (fontFamily) {
         this.setStyleProperty('fontFamily', fontFamily);
-        this.get('style').fontFamily = fontFamily;
+        this.set('fontFamily', fontFamily);
     }
 
     setFontSize (fontSize) {
         this.setStyleProperty('fontSize', fontSize);
-        this.get('style').fontSize = fontSize;
+        this.set('fontSize', fontSize);
     }
 
-    setFontStyle (bold, italic, underline) {
-        this.setStyleProperty('fontStyle', [(bold ? 'bold' : ''), (italic ? 'italic' : '')].join(' ').trim());
-        this.setStyleProperty('textDecoration', underline ? 'underline' : '');
-        this.get('style').bold = bold;
-        this.get('style').italic = italic;
-        this.get('style').underline = underline;
-    }
-
-    setColor (color) {
+    setTextColor (color) {
         this.setStyleProperty('fill', color);
-        this.get('style').color = color;
+        this.set('color', color);
+    }
+
+    toggleBold (enabled = false) {
+        this.get('style').bold = enabled;
+        this.setStyleProperty('fontStyle', [(this.get('style').bold ? 'bold' : ''), (this.get('style').italic ? 'italic' : '')].join(' ').trim());
+    }
+
+    toggleItalic (enabled = false) {
+        this.get('style').italic = enabled;
+        this.setStyleProperty('fontStyle', [(this.get('style').bold ? 'bold' : ''), (this.get('style').italic ? 'italic' : '')].join(' ').trim());
+    }
+
+    toggleUnderline (enabled = false) {
+        this.setStyleProperty('textDecoration', enabled ? 'underline' : '');
+        this.get('style').underline = enabled;
     }
 
     syncTextPosition (e) {
@@ -187,7 +235,7 @@ export class CustomTextModel extends ItemModel {
     }
 
     resetElement (toDefault = false) {
-        if(toDefault) {
+        if (toDefault) {
             this.additionalConfig = null;
         }
 
@@ -196,16 +244,6 @@ export class CustomTextModel extends ItemModel {
         } else {
             this.setTextFromConfig();
         }
-    }
-
-    setTextFromConfig(array = this.get('items')) {
-        array.forEach((item, index) => {
-            if(typeof item === 'string') {
-                this.setText(index, item);
-            } else {
-                this.setText(index, item.initText);
-            }
-        });
     }
 
     convertToJSON () {

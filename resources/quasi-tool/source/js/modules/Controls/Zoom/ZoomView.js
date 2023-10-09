@@ -1,7 +1,6 @@
 'use strict';
-import { throttle } from 'underscore';
-import { View } from '/{{%VERSION%}}/js/core/core.js';
 import { app } from '/{{%VERSION%}}/js/app.js';
+import { View } from '/{{%VERSION%}}/js/core/core.js';
 import { UiDropdown } from '/{{%VERSION%}}/js/ui/drop-down.js';
 import { SliderView } from '/{{%VERSION%}}/js/modules/Controls/Slider/SliderView.js';
 import template from '/{{%VERSION%}}/html/templates/Controls/Zoom/ZoomView.html';
@@ -12,7 +11,7 @@ export class ZoomView extends View {
         this.importTemplate = template;
         this.className = 'ZoomView bct_canvas_tool bct_canvas_zoom';
 
-        this.percentFactor = options.percentFactor || 5; //easier to maintain values for slider
+        this.percentFactor = options.percentFactor || 1; //easier to maintain values for slider
         this.minimumScale = options.minimumScale || 0;
         this.maximumScale = options.maximumScale || 10;
 
@@ -28,15 +27,17 @@ export class ZoomView extends View {
                 }
             }
         }
-        this.singleStepValue = (this.maximumScale - this.minimumScale) * this.percentFactor / 100; // single step - 5% zoom
+        this.singleStepValue = (this.maximumScale - this.minimumScale) * this.percentFactor / 100; // single step - 1% zoom
 
         this.sliderView = null;
         this.dropdown = null;
         this.isNotActiveSlider = true;
-        this.lastDistance = null;
+        this._initialFitToScreenDone = false;
 
         this.render().then(() => {
-            this.fitToScreen();
+            if (!this._initialFitToScreenDone) {
+                this.fitToScreen();
+            }
         });
 
         return this;
@@ -74,11 +75,12 @@ export class ZoomView extends View {
             maximumValue : this.maximumScale * this.percentFactor,
             minimumValue : this.minimumScale * this.percentFactor,
             currentValue : this.targetObj.zoom * this.percentFactor, //100% - normal zoom
-            singleStepValue : this.singleStepValue * this.percentFactor
+            singleStepValue : this.singleStepValue * this.percentFactor,
+            delay: 5
         });
         this.el.querySelector('.ZoomHandlerView').appendChild(this.sliderView.el);
 
-        this.listenTo(this.sliderView, 'change:currentValue', throttle((zoom) => { this.setZoom(zoom); }, 20, { leading: false}) );
+        this.listenTo(this.sliderView, 'change:currentValue', this.setZoom.bind(this));
         this.sliderView.el.addEventListener('wheel', this.wheelHandler.bind(this));
     }
 
@@ -90,9 +92,16 @@ export class ZoomView extends View {
         }
     }
 
-    setZoom (percent) {
+    setZoom (percent, useAnimation = true) {
         const zoom = percent / this.percentFactor;
-        this.targetObj.setZoom(zoom);
+        const currentZoom = this.targetObj.zoom;
+
+        if (zoom === currentZoom)
+            return;
+
+        // Apply animation only when zoom is changed significantly
+        const bigZoomDiff = Math.abs(zoom-currentZoom) / this.singleStepValue > 5;
+        this.targetObj.setZoom(zoom, useAnimation && bigZoomDiff);
     }
 
     getZoom () {
@@ -101,30 +110,37 @@ export class ZoomView extends View {
             this.targetObj.zoom;
     }
 
-    fitToScreen () {
+    fitToScreen (fitWorkingArea = false, useAnimation = false) {
         const step = this.singleStepValue / this.percentFactor;
-        let properScale = this.targetObj.getZoomToFitScreen(step);
+        const zoomParams = Object.assign(
+            { min: this.minimumScale, max: this.maximumScale },
+            (this.targetObj.frontStage ? this.targetObj.frontStage.getMinMaxZoom(false) : null)
+        );
+        let properScale = this.targetObj.getZoomToFitScreen(step, fitWorkingArea);
 
-        if (properScale < this.minimumScale) {
-            properScale = this.minimumScale;
-        } else if (properScale > this.maximumScale) {
-            properScale = this.maximumScale;
+        if (properScale < zoomParams.min) {
+            properScale = zoomParams.min;
+        } else if (properScale > zoomParams.max) {
+            properScale = zoomParams.max;
         }
 
         const zoom = properScale * this.percentFactor;
-        if (this.sliderView) {
+        this.setZoom(zoom, useAnimation);
+        if (this.sliderView && this.sliderView.currentValue !== zoom) {
             this.sliderView.currentValue = zoom;
-        } else {
-            this.setZoom(zoom)
         }
+        this._initialFitToScreenDone = true;
     }
 
     remove () {
         if (this.sliderView) {
             this.sliderView.el.removeEventListener('wheel', this.wheelHandler.bind(this));
+            this.sliderView.remove();
+            this.sliderView = null;
         }
         if (this.dropdown) {
             this.dropdown.destroy();
+            this.dropdown = null;
         }
 
         super.remove();

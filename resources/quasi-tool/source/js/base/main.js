@@ -270,15 +270,6 @@ export class Main {
         this.el.querySelector('.bct_overlay').style.display = show ? 'block' : 'none';
     }
 
-    refreshBoardView (fitToScreen) {
-        // TODO: why do we need it ???
-        if (fitToScreen) {
-            app.zoomView.fitToScreen();
-        } else {
-            app.artboard.refreshStages();
-        }
-    }
-
     /**
      * Converts artboard items to JSON-object and result image
      * @return {Object}

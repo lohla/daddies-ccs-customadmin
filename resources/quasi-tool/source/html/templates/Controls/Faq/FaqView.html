@@ -1,2 +1,9 @@
-<div class="faq-button">FAQ</div>
-<span class="icon-faq-bubble"></span>
+<div class="bct_canvas_tool_icon <% if(showDropdown) { %>bct_dropdown_trigger<% } %>">
+    <span class="icon-faq-bubble"></span>
+    <span class="bct_canvas_tool_label">FAQ</span>
+</div>
+<% if(showDropdown) { %>
+<div class="bct_dropdown_content">
+    <%= content %>
+</div>
+<% } %>

@@ -355,9 +355,7 @@ export class CreationsListView extends View {
         if (creation) {
             app.creationsCollection.trigger('creation:unselect', null);
 
-            const routePath = creation.type === app.enums.TOOL_TYPE.CUSTOM_EMBROIDERY ?
-                app.router.ROUTE_PATH.CUSTOM_EMBROIDERY :
-                app.router.ROUTE_PATH.CUSTOM_PATCH;
+            const routePath = app.router.ROUTE_PATH.CUSTOM_PATCH;
 
             this.collection.setCurrent(creation);
             app.router.navigate(routePath);

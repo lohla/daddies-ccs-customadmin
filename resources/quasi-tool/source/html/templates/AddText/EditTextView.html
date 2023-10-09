@@ -1,85 +1,49 @@
 <div class="addTextOptions">
-    <div class="textInputWrapper bct_tool_section bct_tool_edit_block">
-        <div class="bct_tool_edit_item">
-            <textarea name="textInput" class="textAreaInput" disabled><%-name%></textarea>
-        </div>
-        <div class="bct_tool_edit_controls">
-            <div class="edit bct_tool_edit_icon" title="Edit"><span class="icon-edit"></span></div>
-            <div class="delete bct_tool_edit_icon" title="Delete"><span class="icon-delete"></span></div>
-        </div>
+    <div class="editTextViewWrap">
     </div>
 
     <div class="bct_tool_section">
-        <div class="FontSelectCollectionView"></div>
+        <% if (controls.fontFamily) { %>
+        <div class="fontFamilyViewWrap"></div>
+        <% } %>
 
-        <div class="FontSizeWrapper">
-            <div class="bct_tool_field bct_dropdown_trigger" aria-label="Size">
-                <span class="font-size-value"><span>42px</span></span>
-            </div>
-            <div class="bct_dropdown_content">
-                <div class="size-option" data-value="12"><span>12px</span></div>
-                <div class="size-option" data-value="16"><span>16px</span></div>
-                <div class="size-option" data-value="18"><span>18px</span></div>
-                <div class="size-option" data-value="20"><span>20px</span></div>
-                <div class="size-option" data-value="24"><span>24px</span></div>
-                <div class="size-option" data-value="30"><span>30px</span></div>
-                <div class="size-option" data-value="36"><span>36px</span></div>
-                <div class="size-option" data-value="42"><span>42px</span></div>
-                <div class="size-option" data-value="48"><span>48px</span></div>
-                <div class="size-option" data-value="60"><span>60px</span></div>
-                <div class="size-option" data-value="72"><span>72px</span></div>
-                <div class="size-option" data-value="96"><span>96px</span></div>
-            </div>
-        </div>
+        <% if (controls.fontSize) { %>
+        <div class="fontSizeViewWrap"></div>
+        <% } %>
 
-        <div class="TextColorWrapper"></div>
+        <% if (controls.color) { %>
+        <div class="textColorViewWrap"></div>
+        <% } %>
 
-        <div class="TextStyleWrapper bct_tool_field">
-            <span class="bct_tool_field_lbl">Editing Tools:</span>
-            <div class="bct_tool_field_opts textStyle">
-                <div class="style-option" data-value="bold"><span class="icon-text-bold"></span></div>
-                <div class="style-option" data-value="italic"><span class="icon-text-italic"></span></div>
-                <div class="style-option" data-value="underline"><span class="icon-text-underline"></span></div>
-            </div>
-        </div>
+        <% if (controls.fontStyle) { %>
+        <div class="textStyleViewWrap"></div>
+        <% } %>
 
-        <!--<div class="TextAlignWrapper bct_tool_field">
-            <span class="bct_tool_field_lbl">Alignment:</span>
-            <div class="bct_tool_field_opts textAlign">
-                <div class="align-option" data-value="left"><span class="icon-text-align-left"></span></div>
-                <div class="align-option" data-value="center"><span class="icon-text-align-center"></span></div>
-                <div class="align-option" data-value="right"><span class="icon-text-align-right"></span></div>
-            </div>
-        </div>-->
+        <% if (controls.textAlign) { %>
+        <div class="textAlignmentViewWrap"></div>
+        <% } %>
 
-        <div class="TextOrientationWrapper bct_tool_field">
-            <span class="bct_tool_field_lbl">Orientation:</span>
-            <div class="bct_tool_field_opts textOrientation">
-                <div class="orientation-option horizontal" data-value="l-t-r"><span class="icon-text-horizontal"></span></div>
-                <div class="orientation-option vertical" data-value="u-t-d"><span class="icon-text-vertical"></span></div>
-            </div>
-        </div>
+        <% if (controls.orientation) { %>
+        <div class="textOrientationViewWrap"></div>
+        <% } %>
+
+        <% if (controls.textEffect) { %>
+        <div class="textEffectViewWrap"></div>
+        <% } %>
     </div>
 
     <div class="bct_tool_section">
-        <div class="ScaleControlView bct_tool_field bct_setting_gray">
-            <span class="bct_tool_field_lbl">Scale:</span>
-            <div class="bct_tool_field_opts scaleControl">
-                <div class="scale-icon scale-decrement">&ndash;</div>
-                <div class="scale-icon scale-increment">+</div>
-            </div>
-        </div>
-        <div class="RotateControlView bct_tool_field bct_setting_gray">
-            <span class="bct_tool_field_lbl">Rotate:</span>
-            <div class="bct_tool_field_opts rotateControl">
-                <div class="rotate-icon rotate-decrement"><span class="icon-left"></span></div>
-                <div class="rotate-value"><input type="text" name="rotation" value="0" maxlength="3" /></div>
-                <div class="rotate-icon rotate-increment"><span class="icon-right"></span></div>
-            </div>
-        </div>
+        <% if (controls.scale) { %>
+        <div class="textScaleViewWrap"></div>
+        <% } %>
+
+        <% if (controls.rotate) { %>
+        <div class="textRotateViewWrap"></div>
+        <% } %>
     </div>
 
-    <div class="bct_tool_section_bottom">
-        <a href="/" class="bct_button bct_primary bct_done hidden-mobile">Done</a>
+    <div class="bct_tool_section_bottom" data-col-btns="2">
+        <a href="/" class="bct_button bct_primary bct_done">Done</a>
+        <a href="/" class="bct_button bct_secondary bct_cancel">Cancel</a>
     </div>
 </div>

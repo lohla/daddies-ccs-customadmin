@@ -61,6 +61,11 @@ export class FrontStageWrapper extends BaseStageWrapper {
         }
     }
 
+    getMinMaxZoom (useDefault = false) {
+        const activeTab = app.main.getActiveTabName();
+        return app.data.getMinMaxZoom(this.type, useDefault, activeTab);
+    }
+
     getBackgroundShape () {
         // No background for product patches
         if (this.placements.length)

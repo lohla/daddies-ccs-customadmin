@@ -75,7 +75,6 @@ export const PatchesData = {
         },
         TOOL_TYPE: {
             CUSTOM_PATCH: 'customPatch',
-            CUSTOM_EMBROIDERY: 'customEmbroidery',
             PATCHES_LIBRARY: 'patchesLibrary'
         },
         PLACEMENT_SHAPE_DEFAULT: {
@@ -96,7 +95,6 @@ export const PatchesData = {
         let customToolRoutes = {};
         customToolRoutes[app.enums.TOOL_TYPE.CUSTOM_PATCH] = app.router.ROUTE_PATH.CUSTOM_PATCH;
         customToolRoutes[app.enums.TOOL_TYPE.PATCHES_LIBRARY] = app.router.ROUTE_PATH.PATCHES_LIBRARY;
-        customToolRoutes[app.enums.TOOL_TYPE.CUSTOM_EMBROIDERY] = app.router.ROUTE_PATH.CUSTOM_EMBROIDERY;
 
         return customToolRoutes;
     },
@@ -689,5 +687,33 @@ export const PatchesData = {
         }
 
         return backImg;
+    },
+
+    /**
+     * Retrieve min and max zoom level based on product type.
+     * @param {String} type
+     * @return {{min: number, max: number}}
+     */
+    getMinMaxZoom: function (type) {
+        const stageZoom = (app.enums.STAGE[type] || {}).ZOOM;
+        return Object.assign(BaseData.getMinMaxZoom(), stageZoom);
+    },
+
+    /**
+     * Get "Add Text" tool Font Family options.
+     * @param {String} type
+     * @return {Array}
+     */
+    getTextToolFontFamilies: function (type) {
+        return BaseData.getTextToolFontFamilies.call(this, type);
+    },
+
+    /**
+     * Get "Add Text" tool Font Size options.
+     * @param {String} type
+     * @return {Array}
+     */
+    getTextToolFontSizes: function (type) {
+        return BaseData.getTextToolFontSizes.call(this, type);
     }
 }

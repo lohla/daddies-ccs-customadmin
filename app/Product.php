@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 use App\Product\CanvasType;
 use App\Product\Direction;
 use App\Product\PatchesCanvasType;
+use App\Product\EmbroideryCanvasType;
 use Illuminate\Support\Facades\Storage;
 
 class Product extends Model
@@ -26,7 +27,10 @@ class Product extends Model
         'ai_image' => 'array',
         'custom_top' => 'array',
         'custom_top_ai_image' => 'array',
-        'patches_library_tool' => 'array'
+        'patches_library_tool' => 'array',
+        'embroidery_export_with_bg' => 'boolean',
+        'embroidery_text_tool' => 'array',
+        'embroidery_icons_tool' => 'array'
     ];
 
     public function getToolOptions(): array
@@ -56,7 +60,7 @@ class Product extends Model
             'collabConfig' => $this->getToolConfig($this->special_collab),
             'customImageChange' => $this->getChangeImageConfig(),
             'customText' => $this->getEditTextConfig(),
-            'aiImage' => $this->getAiImageConfig($this->ai_image),
+            'aiImage' => $this->getToolConfigWithEnabledFlag($this->ai_image),
         ];
         $cbn = $this->getColorByNumberConfig();
 
@@ -347,7 +351,7 @@ class Product extends Model
             'collabConfig' => false,
             'customImageChange' => false,
             'customText' => false,
-            'aiImage' => $this->getAiImageConfig($this->custom_top_ai_image),
+            'aiImage' => $this->getToolConfigWithEnabledFlag($this->custom_top_ai_image),
         ];
 
         return $options;
@@ -427,6 +431,84 @@ class Product extends Model
         return $options;
     }
 
+    public function getEmbroideryToolOptions(): array
+    {
+        $options = [];
+        $options['type'] = $this->embroidery_canvas_type;
+        $options['direction'] = Direction::VERTICAL;
+        $options['background'] = null;
+        $options['exportWithBackground'] = $this->embroidery_export_with_bg;
+        $options['faqContentBaseUrl'] = $this->getFaqContentBaseUrl($this->embroidery_canvas_type, 'embroidery');
+
+        $options['tools'] = [
+            'artboardDirection' => false,
+            'layersList' => false,
+            'backgroundSelector' => $this->embroidery_enable_background ? ['type' => 'simple', 'label' => null] : false,
+            'embroideryText' => $this->getToolConfigWithEnabledFlag($this->embroidery_text_tool),
+            'embroideryIcon' => $this->getToolConfig($this->embroidery_icons_tool),
+        ];
+        $this->setEmbroideryBackgroundConfig($options);
+
+        $options['button_create_text'] = __('Customize Embroidery');
+        $options['button_edit_text'] = __('Edit Embroidery');
+        $options['required'] = false;
+
+        $hatAllTabs = [
+            [
+                "name" => "front",
+                "title" => __("Hat Front"),
+                "fullTitle" => __("Hat Front"),
+                "image" => $this->getSkinUrl('images/quasi-tabs/hat-front.png')
+            ],
+            [
+                "name" => "back",
+                "title" => __("Hat Back"),
+                "fullTitle" => __("Hat Back"),
+                "image" => $this->getSkinUrl('images/quasi-tabs/hat-back.png')
+            ],
+            [
+                "name" => "right",
+                "title" => __("Hat Right"),
+                "fullTitle" => __("Hat Right"),
+                "image" => $this->getSkinUrl('images/quasi-tabs/hat-right.png')
+            ],
+            [
+                "name" => "left",
+                "title" => __("Hat Left"),
+                "fullTitle" => __("Hat Left"),
+                "image" => $this->getSkinUrl('images/quasi-tabs/hat-left.png')
+            ]
+        ];
+
+        // Set specific options based on Type
+        switch ($options['type']) {
+            case EmbroideryCanvasType::HAT_FULL:
+                $options['tabs'] = $hatAllTabs;
+                break;
+            case EmbroideryCanvasType::HAT_FRONT_BACK:
+                $options['tabs'] = [
+                    $hatAllTabs[0],
+                    $hatAllTabs[1]
+                ];
+                break;
+            case EmbroideryCanvasType::HAT_RIGHT_LEFT:
+                $options['tabs'] = [
+                    $hatAllTabs[2],
+                    $hatAllTabs[3]
+                ];
+                break;
+            case EmbroideryCanvasType::HAT_RIGHT_LEFT_BACK:
+                $options['tabs'] = [
+                    $hatAllTabs[2],
+                    $hatAllTabs[3],
+                    $hatAllTabs[1]
+                ];
+                break;
+        }
+
+        return $options;
+    }
+
     public function isCustomTopToolEnabled(): bool
     {
         return $this->custom_top_enabled && $this->custom_top;
@@ -435,6 +517,11 @@ class Product extends Model
     public function isPatchesToolEnabled(): bool
     {
         return $this->patches_enabled && $this->patches_canvas_type;
+    }
+
+    public function isEmbroideryToolEnabled(): bool
+    {
+        return $this->embroidery_enabled && $this->embroidery_canvas_type;
     }
 
     public function setPreviewImageAttribute(?string $image)
@@ -541,8 +628,7 @@ class Product extends Model
         return false;
     }
 
-    protected function getAiImageConfig($value)
-    {
+    protected function getToolConfigWithEnabledFlag($value) {
         return isset($value) && isset($value['enabled']) && (bool)($value['enabled'] ?? false) ?
             ['navigateAfterInit' => (bool)($value['open'] ?? false)] :
             null;
@@ -591,6 +677,28 @@ class Product extends Model
                     break;
                 case PatchesCanvasType::HAT_FRONT:
                     $title = 'Hat';
+                    break;
+            }
+
+            $options['tools']['backgroundSelector'] = ['type' => 'custom', 'label' => __($title . ' Color')];
+        }
+    }
+
+    protected function setEmbroideryBackgroundConfig(array &$options) {
+        if ($this->embroidery_enable_background) {
+            $title = '';
+            switch ($this->embroidery_canvas_type) {
+                case EmbroideryCanvasType::HAT_FULL:
+                case EmbroideryCanvasType::HAT_FRONT_BACK:
+                case EmbroideryCanvasType::HAT_RIGHT_LEFT:
+                case EmbroideryCanvasType::HAT_RIGHT_LEFT_BACK:
+                case EmbroideryCanvasType::HAT_FRONT:
+                case EmbroideryCanvasType::HAT_LEFT:
+                case EmbroideryCanvasType::HAT_RIGHT:
+                    $title = 'Hat';
+                    break;
+                case EmbroideryCanvasType::WORK_SHIRT:
+                    $title = 'Work Shirt';
                     break;
             }
 

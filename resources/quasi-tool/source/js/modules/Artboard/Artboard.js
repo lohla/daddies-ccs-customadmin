@@ -76,22 +76,60 @@ export class Artboard extends Abstract {
         }
     }
 
-    setZoom (zoom) {
-        this.zoom = zoom;
-        [this.backStage, this.frontStage].forEach((obj) => {
-            if (!obj) return;
-            const newSize = BaseHelper.getRotatedScaledSize(this.stageSize, zoom, this.rotationAngle);
-            const newPos = {
-                x: obj.stage.x() / obj.stage.scaleX() * zoom,
-                y: obj.stage.y() / obj.stage.scaleY() * zoom
-            };
+    /**
+     * Change zoom and apply animation to the front (if flag is set)
+     * @param {Number} zoom
+     * @param {Boolean} useAnimation
+     */
+    setZoom (zoom, useAnimation = false) {
+        if (this.zoom === zoom)
+            return;
 
-            obj.stage.size(newSize);
-            obj.stage.scale({ x: zoom, y: zoom });
-            obj.stage.position(newPos);
-            obj.stage.batchDraw();
-        });
-        this.refreshArtboardView();
+        const _adjustZoom = () => {
+            [this.backStage, this.frontStage].forEach((obj) => {
+                if (!obj) return;
+                const newSize = BaseHelper.getRotatedScaledSize(this.stageSize, zoom, this.rotationAngle);
+                const newPos = {
+                    x: obj.stage.x() / obj.stage.scaleX() * zoom,
+                    y: obj.stage.y() / obj.stage.scaleY() * zoom
+                };
+
+                obj.stage.size(newSize);
+                obj.stage.scale({ x: zoom, y: zoom });
+                obj.stage.position(newPos);
+                obj.stage.batchDraw();
+            });
+
+            this.setParentSize();
+            this.setBackStageSize();
+            if (app.itemsCollection) {
+                app.itemsCollection.updateTransformers();
+            }
+        };
+
+        let animation = null;
+        let zoomIncreased = zoom > this.zoom;
+        if (useAnimation) {
+            const diff = zoomIncreased ? (zoom / this.zoom) : (this.zoom / zoom);
+            const duration = Math.round(Math.tan(BaseHelper.degreesToRadians(diff * 5)) * 400);  // see `tan` graphic (we use scaling diff as degrees value)
+
+            animation = {
+                duration: Math.min(Math.max(10, duration), 35),
+                iterations: 1,
+                easing: "linear"
+            };
+        }
+
+        this.zoom = zoom;
+        this.setFrontImgSize(animation);
+
+        if (animation && zoomIncreased) {
+            window.setTimeout(() => {
+                _adjustZoom();
+            }, animation.duration);
+        } else {
+            _adjustZoom();
+        }
     }
 
     setDirection (direction) {
@@ -111,8 +149,16 @@ export class Artboard extends Abstract {
         this.refreshArtboardView();
     }
 
-    getZoomToFitScreen (step) {
-        const dimensions = this.stageSize;
+    getZoomToFitScreen (step, fitWorkingArea = false) {
+        const stageSize = this.stageSize;
+        let dimensions = stageSize;
+        let additionalIncrease = this.minParentSizePercents;
+
+        if (fitWorkingArea && this.frontStage) {
+            dimensions = this.frontStage.getWorkingArea();
+            additionalIncrease = app.main.isMobile() ? { x: 1.05, y: 1.05 } : { x: 1.2, y: 1.2 };
+        }
+
         const isVertical = this.direction === app.enums.DIRECTION.VERTICAL;
         const getZoom = (fitSize, size) => {
             const ratio = fitSize / size;
@@ -128,11 +174,11 @@ export class Artboard extends Abstract {
         const screenW = this.mainElem.clientWidth;
         const screenH = this.mainElem.clientHeight - this.getTabsElementSize().height;
 
-        const size1 = dimensions.height * this.minParentSizePercents.y;
+        const size1 = dimensions.height * additionalIncrease.y;
         const fitSize1 = isVertical ? screenH : screenW;
         const zoom1 = getZoom(fitSize1, size1);
 
-        const size2 = dimensions.width * this.minParentSizePercents.x;
+        const size2 = dimensions.width * additionalIncrease.x;
         const fitSize2 = isVertical ? screenW : screenH;
         const zoom2 = getZoom(fitSize2, size2);
 
@@ -329,6 +375,10 @@ export class Artboard extends Abstract {
         if (newData && newData.items && (newData.items || []).length) {
             app.itemsCollection.restoreSavedData(newData.items);
         }
+
+        if (app.zoomView) {
+            app.zoomView.fitToScreen();
+        }
     }
 
     refreshArtboardView () {
@@ -389,6 +439,9 @@ export class Artboard extends Abstract {
             this.parentElem.style.width = minSize.width + 'px';
             this.parentElem.style.height = minSize.height + 'px';
             this.setScroll();
+            this.setOffcenterPosition(false);
+        } else {
+            this.setOffcenterPosition(true);
         }
     }
 
@@ -421,10 +474,34 @@ export class Artboard extends Abstract {
         main.batchDraw();
     }
 
-    setFrontImgSize () {
+    setFrontImgSize (animation = null) {
         const size = BaseHelper.getRotatedScaledSize(this.stageSize, this.zoom, 0);//this.getZoomedSize(this.boardStage.stage, this.zoom);
-        this.frontImgElem.style.width = Math.ceil(size.width) + 'px';
-        this.frontImgElem.style.height = Math.ceil(size.height) + 'px';
+        const frontImgSize = {
+            width: Math.ceil(size.width) + 'px',
+            height: Math.ceil(size.height) + 'px'
+        };
+        const _setSizeFunc = () => {
+            this.frontImgElem.style.width = frontImgSize.width;
+            this.frontImgElem.style.height = frontImgSize.height;
+        }
+
+        // cancel previous animations
+        this.frontImgElem.getAnimations().map((anim) => {
+            if (!anim.finished) {
+                anim.commitStyles();
+                anim.cancel();
+            }
+        });
+
+        // apply new size (via animation or immediately)
+        if (animation && this.frontImgElem.style.width && this.frontImgElem.style.height) {
+            animation.duration *= 2;  // increase duration for more 'smooth' effect
+            this.frontImgElem.animate(frontImgSize, animation).onfinish = () => {
+                _setSizeFunc();
+            };
+        } else {
+            _setSizeFunc();
+        }
     }
 
     setScroll () {
@@ -450,15 +527,104 @@ export class Artboard extends Abstract {
         }
     }
 
+    /**
+     * Calculate offset to make working area centered on zoom
+     */
+    setOffcenterPosition (skipOffset = false) {
+        const setChildrenOffset = (offset = false) => {
+            const offsetMargin = offset ?
+                ('' + offset.y + 'px 0 0 ' + offset.x + 'px') :
+                '0';
+            this.parentElem.querySelectorAll('div').forEach((child) => {
+                child.style.margin = offsetMargin;
+            });
+        };
+
+        // cancel offset for accurate calculation
+        setChildrenOffset(null);
+        if (skipOffset)
+            return;
+
+        const workingArea = this.frontStage.getWorkingArea();
+        const workingAreaRect = {
+            width: workingArea.width * this.zoom,
+            height: workingArea.height * this.zoom,
+            x: workingArea.x * this.zoom,
+            y: workingArea.y * this.zoom,
+            x2: (this.stageSize.width - workingArea.x - workingArea.width) * this.zoom,
+            y2: (this.stageSize.height - workingArea.y - workingArea.height) * this.zoom
+        };
+        const workingAreaCentered = {
+            x: Math.round(workingAreaRect.x) === Math.round(workingAreaRect.x2),
+            y: Math.round(workingAreaRect.y) === Math.round(workingAreaRect.y2)
+        }
+        // skip off-centering in case workingArea is centered
+        if (workingAreaCentered.x && workingAreaCentered.y)
+            return;
+
+        const additionalSpace = Math.min(
+            Math.round((workingAreaRect.x + workingAreaRect.x2) / 4),
+            Math.round((workingAreaRect.y + workingAreaRect.y2) / 4),
+        );
+        workingAreaRect.x -= additionalSpace;
+        workingAreaRect.x2 -= additionalSpace;
+        workingAreaRect.y -= additionalSpace;
+        workingAreaRect.y2 -= additionalSpace;
+
+        // Calculate offset - working area position relative to main screen
+        const parentPos = this.mainElem.getBoundingClientRect();
+        const childPos  = this.frontStage.el.getBoundingClientRect();
+        const relativePos = {
+            left: childPos.left - parentPos.left + workingAreaRect.x,
+            right: workingAreaRect.x2 - (childPos.right - parentPos.right),
+            top: childPos.top - parentPos.top + workingAreaRect.y,
+            bottom: workingAreaRect.y2 - (childPos.bottom - parentPos.bottom)
+        };
+
+        const offset = { x: 0, y: 0 };
+        if (!workingAreaCentered.x && (relativePos.left < 0 || relativePos.right < 0)) {
+            if (relativePos.left < 0) {
+                offset.x = Math.round(-1 * relativePos.left);
+                const newRight = relativePos.right - offset.x;
+                if (newRight < 0) {
+                    offset.x = Math.round(-1 * (relativePos.left - relativePos.right) / 2);
+                }
+            } else if (relativePos.right < 0) {
+                offset.x = Math.round(relativePos.right);
+                const newLeft = relativePos.left + offset.x;
+                if (newLeft < 0) {
+                    offset.x = Math.round(-1 * (relativePos.left - relativePos.right) / 2);
+                }
+            }
+        }
+        if (!workingAreaCentered.y && (relativePos.top < 0 || relativePos.bottom < 0)) {
+            if (relativePos.top < 0) {
+                offset.y = Math.round(-1 * relativePos.top);
+                const newBottom = relativePos.bottom - offset.y;
+                if (newBottom < 0) {
+                    offset.y = Math.round(-1 * (relativePos.top - relativePos.bottom) / 2);
+                }
+            } else if (relativePos.bottom < 0) {
+                offset.y = Math.round(relativePos.bottom);
+                const newTop = relativePos.bottom + offset.y;
+                if (newTop < 0) {
+                    offset.y = Math.round(-1 * (relativePos.top - relativePos.bottom) / 2);
+                }
+            }
+        }
+
+        setChildrenOffset(offset);
+    }
+
     destroyPinchInstance() {
-        if(this.pinchInstance) {
+        if (this.pinchInstance) {
             this.pinchInstance.destroy();
             this.pinchInstance = null;
         }
     }
 
     onActiveLayerReceive() {
-        if(this.activeLayer) {
+        if (this.activeLayer) {
             this.initPinch();
             this.bindPinchEvents();
         }

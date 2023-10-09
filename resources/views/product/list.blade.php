@@ -29,17 +29,18 @@
                     <td>{{ $p->created_at }}</td>
                     <td>{{ $p->updated_at }}</td>
                     <td class="text-right">
-                        <div class="dropdown">
-                            <a class="btn btn-sm btn-icon-only text-muted" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                <i class="fas fa-ellipsis-v"></i>
+                        <div class="dropdown float-right">
+                            <a class="btn btn-sm btn-icon-only border text-muted" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <i class="fa fa-cog"></i>
                             </a>
                             <div class="dropdown-menu dropdown-menu-right dropdown-menu-arrow">
-                                <a class="dropdown-item" href="{{ route('product.edit', ['id' => $p->id]) }}">{{ __('Edit') }}</a>
-                                <a class="dropdown-item" target="_blank" href="{{ route('product.config', ['sku' => $p->sku, 'topGraphic' => false]) }}">{{ __('Get Custom Tools Config') }}</a>
+                                <a class="dropdown-item" target="_blank" href="{{ route('product.config', ['sku' => $p->sku, 'topGraphic' => false]) }}">{{ __('Get Custom Tool Config') }}</a>
                                 <a class="dropdown-item" target="_blank" href="{{ route('product.config', ['sku' => $p->sku, 'topGraphic' => true]) }}">{{ __('Get Top Graphic Config') }}</a>
                                 <a class="dropdown-item" target="_blank" href="{{ route('product.config', ['sku' => $p->sku, 'patches' => true]) }}">{{ __('Get Patches Config') }}</a>
+                                <a class="dropdown-item" target="_blank" href="{{ route('product.config', ['sku' => $p->sku, 'embroidery' => true]) }}">{{ __('Get Embroidery Config') }}</a>
                             </div>
                         </div>
+                        <a class="float-right pt-1 mr-3" href="{{ route('product.edit', ['id' => $p->id]) }}">{{ __('Edit') }}</a>
                     </td>
                 </tr>
                 @endforeach

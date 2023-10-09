@@ -276,32 +276,33 @@
         cursor: pointer;
     }
 
+    .FaqContentView {
+        > .question {
+            margin: 0 0 1.5em 0;
+
+            &:last-child {
+                margin-bottom: 0;
+            }
+
+            h4 {
+                margin: 0 0 0.3em 0;
+                text-transform: unset;
+            }
+
+            p {
+                margin: 0;
+            }
+
+            img {
+                max-width: 100%;
+            }
+        }
+    }
+
     .faqPopup.bct_popup_wrap {
         .bct_popup_content {
             margin-bottom: 1em;
             text-align: left;
-        }
-        .faqExtend_col {
-            > .question {
-                margin: 0 0 1.5em 0;
-
-                &:last-child {
-                    margin-bottom: 0;
-                }
-
-                h4 {
-                    margin: 0 0 0.3em 0;
-                    text-transform: unset;
-                }
-
-                p {
-                    margin: 0;
-                }
-
-                img {
-                    max-width: 100%;
-                }
-            }
         }
     }
 
@@ -337,13 +338,6 @@
                     border-top: 2px solid $red;
                 }
             }
-        }
-
-        .guideline-icon {
-            margin: 0 -0.2em 0 0.2em;
-            font-size: 1.1em;
-            color: $aged-gray;
-            line-height: 1;
         }
     }
 
@@ -426,9 +420,23 @@
                         z-index: 2;
                     }
 
+                    // FAQ tool icon
+                    &.FaqView {
+                        display: none;
+                    }
+
                     // Guideline tool icon
                     &.GuidelineFaqView .bct_canvas_tool_icon {
                         font-size: 1em;
+                    }
+
+                    &.FaqView,
+                    &.GuidelineFaqView {
+                        &:not(.bct_dropdown_opened) {
+                            .bct_canvas_tool_icon {
+                                background: $white-smoke;
+                            }
+                        }
                     }
 
                     // active state
@@ -496,13 +504,10 @@
             }
         }
 
-        // Guideline
+        // Faq & Guideline
+        .FaqView,
         .GuidelineFaqView {
             &.bct_dropdown_opened {
-                .guideline-icon {
-                    color: $silver-gray;
-                }
-
                 .bct_dropdown_content {
                     max-height: calc(100% - #{$main-controls-height-mobile});
                     padding: 1.25em;
@@ -510,7 +515,14 @@
             }
         }
 
-        // Faq & Guideline
+        .FaqContentView {
+            & > .question {
+                h4 {
+                    font-size: 1em;
+                }
+            }
+        }
+
         .faqPopup.bct_popup_wrap {
             @include info-popup-slideBottom();
             max-height: 78%;
@@ -540,14 +552,6 @@
                     color: $white;
                 }
             }
-
-            .faqExtend_col {
-                & > .question {
-                    h4 {
-                        font-size: 1em;
-                    }
-                }
-            }
         }
     }
 }
@@ -560,25 +564,90 @@
             // Zoom | Direction | Layers
             &.bct_main_canvas_tools {
                 top: 0;
+                bottom: 0;
                 right: $sidebar-width;
-                margin: 1.2em 1.6em 0 0;
+                display: flex;
+                flex-direction: column;
+                align-items: stretch;
+                justify-content: stretch;
+                margin: 0 -1px 0 0;
+                padding: 0;
+                background: $light-gray-transparent;
+
+                .bct_main_canvas_tools_title {
+                    padding: 1em;
+                    border-bottom: 1px solid $dust-gray;
+                    text-align: center;
+
+                    span[class^='icon-'] {
+                        position: relative;
+                        display: block;
+                        font-size: 0.75em;
+
+                        &:before {
+                            position: absolute;
+                            top: -0.25em;
+                            left: 50%;
+                            margin: 0;
+                            transform: translateX(-50%) scaleY(0.75);
+                        }
+                    }
+                }
 
                 .bct_canvas_tool {
                     .bct_canvas_tool_icon {
-                        width: 3em;
-                        height: 3em;
-                        border-top: 1px solid #464646;
+                        position: relative;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        width: $main-controls-width-desktop;
+                        height: 3.5em;
+                        border-bottom: 1px solid $dust-gray;
                         text-align: center;
+                        cursor: pointer;
 
                         span[class^='icon-'] {
                             font-size: 1.8em;
-                            line-height: 1.7em;
+                            line-height: 1;
                         }
                     }
 
-                    &:first-child {
+                    &:last-child {
                         .bct_canvas_tool_icon {
-                            border-top: none;
+                            border-bottom: none;
+                        }
+                    }
+
+                    // Layers list
+                    &.LayersView {
+                        .bct_canvas_tool_icon {
+                            span[class^='icon-'] {
+                                &:after {
+                                    top: -3px;
+                                }
+                            }
+                        }
+                    }
+
+                    // Clear button
+                    &.ClearButton {
+                        .bct_canvas_tool_icon {
+                            span[class^='icon-'] {
+                                color: $red-deep;
+                                font-size: 1.7em;
+                            }
+                        }
+                    }
+
+                    // Faq
+                    &.FaqView {
+                        margin-top: auto;
+                        border-top: 1px solid $dust-gray;
+
+                        .bct_canvas_tool_icon {
+                            span[class^='icon-'] {
+                                font-size: 2.25em;
+                            }
                         }
                     }
 
@@ -598,49 +667,31 @@
 
                     // active state
                     &.bct_dropdown_opened {
-                        .bct_canvas_tool_icon {
-                            height: 3.1em;
-                            margin-bottom: -0.1em;
-                            border-radius: 0 10px 10px 0;
-                        }
                         .bct_dropdown_content {
                             top: 0;
                             left: inherit;
                             right: 100%;
                             width: 16.75em;
-                            min-height: 100%;
+                            height: 100%;
                             margin-right: -1px;
                             border: none;
                             border-radius: 10px 0 0 10px;
                         }
 
-                        & + .bct_canvas_tool {
-                            .bct_canvas_tool_icon {
-                                border-color: transparent;
-                            }
-                        }
-
                         &.LayersView {
                             .bct_dropdown_content {
                                 width: 24em;
+                                height: auto;
+                                min-height: 100%;
                                 border-radius: 10px 0 10px 10px;
+
+                                .bct_canvas_tool_title {
+                                    height: 3.5em;
+                                }
                             }
                         }
                     }
                 }
-            }
-
-            // Faq & Guideline
-            &.bct_faq_canvas_tools {
-                bottom: 0;
-                left: 0;
-                margin: 0 0 1em 1.6em;
-            }
-
-            // Clear button
-            &.bct_clearButton {
-                right: $sidebar-width;
-                margin: 0 1.6em 1em 0;
             }
         }
 
@@ -652,7 +703,7 @@
                 display: inline-block;
                 padding-left: 0.4em;
                 font-size: 1.8em;
-                line-height: 1.7em;
+                line-height: 2em;
             }
 
             .slider {
@@ -664,7 +715,7 @@
         // Artboard Direction
         .ArtboardDirectionOpts {
             .direction-option {
-                padding: 0.75em 0;
+                padding: 1em 0;
                 color: $aged-gray;
 
                 &.selected {
@@ -674,15 +725,7 @@
             }
         }
 
-        // Faq
-        .FaqView,
-        .GuidelineFaqView {
-            width: 5.5em;
-            height: 3em;
-            padding: 0.9em 1em;
-            border-radius: 1.5em;
-        }
-
+        // Faq & Guideline popups
         .faqPopup.bct_popup_wrap,
         .guidelinePopup.bct_popup_wrap {
             width: 42em;
@@ -692,27 +735,6 @@
                     max-width: 6em;
                 }
             }
-        }
-
-        .FaqView {
-            background-color: $steel-gray;
-            color: $white;
-
-            .faq-button {
-                font-size: 0.9em;
-                font-weight: bold;
-            }
-
-            .icon-faq-bubble {
-                margin: 0 0.1em 0 -0.1em;
-                font-size: 1.5em;
-                line-height: 1;
-            }
-        }
-
-        .GuidelineFaqView {
-            margin-top: 0.5em;
-            background: $white;
         }
     }
 }

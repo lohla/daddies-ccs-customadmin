@@ -1,48 +1,83 @@
 'use strict';
-import { TextControlsView } from '/{{%VERSION%}}/js/modules/AddText/TextControlsView.js';
+import { View } from '/{{%VERSION%}}/js/core/core.js';
+import { UiButtonsGroup } from '/{{%VERSION%}}/js/ui/ui-components.js';
 import template from '/{{%VERSION%}}/html/templates/Controls/Text/TextOrientationView.html';
 
-export class TextOrientationView extends TextControlsView {
-    initialize () {
+export class TextOrientationView extends View {
+    initialize (options) {
         this.className = 'textOrientationView bct_tool_wrap';
         this.importTemplate = template;
-        this.events = {
-            'click .weirdSubMenuDone' : 'done',
-            'click .weirdSubMenuCancel' : 'cancel',
-            'click .textOrientationLeftToRight' : 'onChange',
-            'click .textOrientationUpToDown' : 'onChange'
-        };
+
+        this.orientationOptions = [{
+            value: 'l-t-r',
+            label: 'Left to right',
+            icon: 'text-horizontal'
+        }, {
+            value: 'u-t-d',
+            label: 'Up to down',
+            icon: 'text-vertical'
+        }];
+        this.mobile = !!options.mobile;
+        this.initialOrientation = this.model.get('orientation') || this.orientationOptions[0].value;
+        this.buttonsGroup = null;
+
+        if (this.mobile) {
+            this.events = {
+                'click .weirdSubMenuDone': 'done',
+                'click .weirdSubMenuCancel': 'cancel'
+            };
+        }
+
         this.render();
-        this.cancelValue = this.model.get('orientation') || 'l-t-r';
         return this;
     }
+
     render () {
-        this.template('TextOrientationView', this.model.attributes, false).then((html) => {
+        const data = {
+            mobile: this.mobile,
+            options: this.orientationOptions
+        };
+        this.template('TextOrientationView', data, false).then((html) => {
             this.cleanAppendNodesToThisEl(this.parseHtmlString(html));
-            this.updateElement(this.cancelValue);
+            this.initSidebarControl();
         }, console.error.bind(console));
     }
-    changeOrientation (value) {
-        this.model.changeOrientationValue(value);
-        this.updateElement(value);
-    }
-    updateElement (value) {
-        this.el.querySelectorAll('.bct_tool_tile').forEach((item) => {
-            item.classList.toggle('active', item.getAttribute('data-value') === value);
+
+    initSidebarControl () {
+        const orientElem = this.el.querySelector('.TextOrientationWrapper');
+        this.buttonsGroup = new UiButtonsGroup(orientElem, {
+            buttons: '.orientation-option',
+            multiselect: false,
+            active: [this.initialOrientation],
+            onChanged: (btnData) => {
+                const orientation = btnData.button.dataset.value;
+                this.changeOrientation(orientation);
+            }
         });
     }
-    onChange (e) {
-        this.changeOrientation(e.target.closest('.bct_tool_tile').getAttribute('data-value'));
+
+    changeOrientation (orientation) {
+        this.model.trigger('set:orientation', orientation, this);
     }
+
     done (e) {
         e.preventDefault();
         e.stopPropagation();
-        this.model.trigger('done');
+        this.model.trigger('done:edit');
     }
     cancel (e) {
         e.preventDefault();
         e.stopPropagation();
-        this.changeOrientation(this.cancelValue);
-        this.model.trigger('cancel');
+        this.changeOrientation(this.initialOrientation);
+        this.model.trigger('cancel:edit');
+    }
+
+    remove () {
+        if (this.buttonsGroup) {
+            this.buttonsGroup.destroy();
+            this.buttonsGroup = null;
+        }
+
+        super.remove();
     }
 }

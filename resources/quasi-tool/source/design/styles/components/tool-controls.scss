@@ -19,6 +19,10 @@
                 line-height: 1;
             }
 
+            &[disabled="disabled"] {
+                color: #bbbbbb;
+            }
+
             &.bct_addImage_tool:before {
                 content: $icon-add-image;
                 font-size: 22px;
@@ -66,16 +70,20 @@
                 content: $icon-plus-squared;
             }
 
-            &.bct_customEmbroidery_tool:before {
-                content: $icon-embroidery;
-            }
-
             &.bct_patchesLibrary_tool:before {
                 content: $icon-premade;
             }
 
             &.bct_patchShape_tool:before {
                 content: $icon-shapes;
+            }
+
+            &.bct_embroideryText_tool:before {
+                content: $icon-add-text;
+            }
+
+            &.bct_embroideryIcon_tool:before {
+                content: $icon-embroidery-lib;
             }
         }
     }
@@ -104,6 +112,39 @@
 
                 &:last-child {
                     margin-bottom: 0;
+                }
+            }
+        }
+    }
+
+    // Color swatches styles
+    .colorSwatchesView {
+        .color-swatch-row {
+            display: flex;
+            align-items: flex-start;
+            justify-content: flex-start;
+        }
+
+        .color-swatch-item {
+            position: relative;
+            display: block;
+            border: 1px solid transparent;
+            border-radius: 50%;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            cursor: pointer;
+
+            &.selected {
+                outline: 2px solid $black;
+            }
+
+            &.swatch-item-white {
+                border-color: $rgba-light-dark;
+            }
+            &.swatch-item-black {
+                &.selected {
+                    outline: 2px solid $aged-gray;
                 }
             }
         }
@@ -621,7 +662,7 @@
                 }
             }
 
-            .FontSelectCollectionMobileView {
+            .fontFamilyView {
                 position: relative;
 
                 &:before,
@@ -641,7 +682,7 @@
                 }
 
                 .fontSelect {
-                    max-height: 13.3vh;
+                    max-height: calc(#{$sidebar-height} - 8.75em);
                     margin-top: -0.15em;
                     text-align: center;
                     overflow: auto;
@@ -656,6 +697,15 @@
                         &.current {
                             background-color: $bright-gray;
                         }
+                    }
+                }
+            }
+
+            .textEffectView {
+                .text-effect-option {
+                    img {
+                        display: block;
+                        max-width: 9em;
                     }
                 }
             }
@@ -676,6 +726,26 @@
 
             .color-picker-box {
                 flex-grow: 1;
+            }
+        }
+
+        // Color swatches styles
+        .colorSwatchesView {
+            .color-swatch-row {
+                flex-wrap: nowrap;
+                margin: 0 0 0.75em 0;
+
+                &:last-child {
+                    margin-bottom: 0;
+                }
+            }
+
+            .color-swatch-item {
+                width: 2em;
+                height: 2em;
+                min-width: 2.85em;
+                min-height: 2.85em;
+                margin: 0 0 0 1em;
             }
         }
 
@@ -1163,6 +1233,21 @@
                         margin-bottom: 0;
                     }
                 }
+
+                &[data-col-btns="2"] {
+                    display: flex;
+                    align-items: flex-start;
+                    justify-content: stretch;
+
+                    & > .bct_button {
+                        flex-basis: 100%;
+                        margin-right: 1em;
+
+                        &:last-child {
+                            margin-right: 0;
+                        }
+                    }
+                }
             }
 
             // Common settings styles */
@@ -1196,7 +1281,7 @@
             }
 
             // Text Tool styles
-            .FontSelectWrapper {
+            .FontFamilyWrapper {
                 .font-value {
                     position: absolute;
                     bottom: 40%;
@@ -1223,6 +1308,10 @@
                         transform: translateY(-50%);
                     }
                 }
+
+                .bct_dropdown_content {
+                    background: $bright-gray;
+                }
             }
 
             .TextStyleWrapper {
@@ -1243,6 +1332,61 @@
                 .orientation-option {
                     flex-basis: 50%;
                     font-size: 1.75em;
+                }
+            }
+
+            .TextEffectWrapper {
+                .text-effect-value {
+                    font-weight: bold;
+                }
+
+                &.bct_dropdown_opened {
+                    .bct_dropdown_content {
+                        display: flex;
+                        align-items: stretch;
+                        justify-content: stretch;
+
+                        .text-effect-option {
+                            flex-basis: 100%;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            padding: 1.5em 1.75em;
+                            background: $bright-gray;
+
+                            img {
+                                display: block;
+                                max-width: 100%;
+                            }
+
+                            &.selected {
+                                background: $black;
+
+                                img {
+                                    filter: invert(1);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        // Color swatches styles
+        .colorSwatchesView {
+            .color-swatch-row {
+                flex-wrap: wrap;
+                margin: 0.6em;
+            }
+
+            .color-swatch-item {
+                width: calc(100% / 6 - 1.2em);
+                margin: 0.6em;
+
+                &:after {
+                    content: '';
+                    display: block;
+                    padding-bottom: 100%;
                 }
             }
         }
@@ -1405,7 +1549,7 @@
             &.shadowBottom:after {
                 content: "";
                 position: absolute;
-                top: calc(100% - 5.65em);
+                top: calc(100% - 5.85em);
                 left: 2px;
                 right: 2px;
                 height: 1.5em;
@@ -1421,13 +1565,15 @@
             flex-wrap: wrap;
             max-height: calc(100vh - 8.65em);
             margin: 0 0 1em 0;
-            padding: 0 2px 2px 0;
+            padding: 0;
+            border: 2px solid $bright-gray;
             overflow: auto;
 
             .bct_tile {
-                margin: 0 -2px -2px 0;
-                border: 2px solid $bright-gray;
+                margin: 0;
+                border: none;
                 border-radius: 0;
+                outline: 2px solid $bright-gray;
 
                 .items_lib_image {
                     position: relative;
@@ -1808,7 +1954,7 @@
             }
         }
 
-        // Custom Patch, Embroidery
+        // Custom Patch
         .bct_custom_patch {
             display: flex;
             flex-direction: column;

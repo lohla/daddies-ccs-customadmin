@@ -1,0 +1,90 @@
+.font-type-timesnewroman-bold {
+    font-family: "Times New Roman", Times, serif;
+    padding-top: 0.05em;
+    font-weight: bold;
+}
+.font-type-arial-bold {
+    font-family: Arial, Helvetica, sans-serif;
+    padding-top: 0.05em;
+    font-weight: bold;
+}
+
+@font-face {
+    font-family: "Revue Regular";
+    font-style: normal;
+    font-weight: 400;
+    src: url("../../fonts/FontSelector/revue-regular.woff2") format("woff2"), url("../../fonts/FontSelector/revue-regular.woff") format("woff");
+}
+
+.font-type-revue-regular {
+    font-family: "Revue Regular";
+}
+
+@font-face {
+    font-family: "Canterbury";
+    font-style: normal;
+    font-weight: 400;
+    src: url("../../fonts/FontSelector/canterbury.woff2") format("woff2"), url("../../fonts/FontSelector/canterbury.woff") format("woff");
+}
+
+.font-type-canterbury {
+    font-family: "Canterbury";
+    font-size: 1.1em;
+}
+
+@font-face {
+    font-family: "BrushScriptOpti";
+    font-style: normal;
+    font-weight: 400;
+    src: url("../../fonts/FontSelector/brush-script-opti.woff2") format("woff2"), url("../../fonts/FontSelector/brush-script-opti.woff") format("woff");
+}
+
+.font-type-brush-script-opti {
+    font-family: "BrushScriptOpti";
+    font-size: 1.2em;
+}
+
+@font-face {
+    font-family: "Bauhaus Demi";
+    font-style: normal;
+    font-weight: 400;
+    src: url("../../fonts/FontSelector/bauhaus-demi.woff2") format("woff2"), url("../../fonts/FontSelector/bauhaus-demi.woff") format("woff");
+}
+
+.font-type-bauhaus-demi {
+    font-family: "Bauhaus Demi";
+    font-size: 1.2em;
+}
+
+@font-face {
+    font-family: "Souvenir B";
+    font-style: normal;
+    font-weight: 400;
+    src: url("../../fonts/FontSelector/souvenir-b.woff2") format("woff2"), url("../../fonts/FontSelector/souvenir-b.woff") format("woff");
+}
+
+.font-type-souvenir-b {
+    font-family: "Souvenir B";
+}
+
+@font-face {
+    font-family: "American Typewriter";
+    font-style: normal;
+    font-weight: 400;
+    src: url("../../fonts/FontSelector/american-typewriter.woff2") format("woff2"), url("../../fonts/FontSelector/american-typewriter.woff") format("woff");
+}
+
+.font-type-american-typewriter {
+    font-family: "American Typewriter";
+}
+
+@font-face {
+    font-family: "Tango BT";
+    font-style: normal;
+    font-weight: 400;
+    src: url("../../fonts/FontSelector/tango-bt.woff2") format("woff2"), url("../../fonts/FontSelector/tango-bt.woff") format("woff");
+}
+
+.font-type-tango-bt {
+    font-family: "Tango BT";
+}

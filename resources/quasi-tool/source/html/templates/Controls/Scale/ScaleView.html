@@ -1,6 +1,16 @@
+<% if (mobile) { %>
 <div class="scale_input bct_tool_content bct_tool_edit_view">
 </div>
 <div class="weirdSubMenuControls bct_tool_buttons">
     <div class="weirdSubMenuCancel bct_button btn_outline">Cancel</div>
     <div class="weirdSubMenuDone bct_button bct_primary">Done</div>
 </div>
+<% } else { %>
+<div class="ScaleControlView bct_tool_field bct_setting_gray">
+    <span class="bct_tool_field_lbl">Scale:</span>
+    <div class="bct_tool_field_opts scaleControl">
+        <div class="scale-icon scale-decrement">&ndash;</div>
+        <div class="scale-icon scale-increment">+</div>
+    </div>
+</div>
+<% } %>

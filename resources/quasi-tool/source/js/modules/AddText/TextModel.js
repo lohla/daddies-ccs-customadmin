@@ -1,52 +1,103 @@
 'use strict';
-import { ItemModel } from '/{{%VERSION%}}/js/modules/Base/ItemModel.js';
 import { app } from '/{{%VERSION%}}/js/app.js';
+import { ItemModel } from '/{{%VERSION%}}/js/modules/Base/ItemModel.js';
 import { Text } from 'konva';
 
 export class TextModel extends ItemModel {
     initialize (options) {
         super.initialize({
-            type: app.enums.TOOL_TYPE.TEXT
+            type: options.type || app.enums.TOOL_TYPE.TEXT,
+            draggable: options.hasOwnProperty('draggable') ? options.draggable : true,
+            transformer: options.transformer || {
+                enabled: true,
+                config: {
+                    rotateEnabled: true,
+                    resizeEnabled: true,
+                    removeEnabled: true
+                }
+            }
         });
-
         this.additionalConfig = options.additionalConfig || null;
 
         this.initialized = this.addTextToCanvas().then(() => {
-            if(this.additionalConfig) {
-                this.updateTextStylesFromJSON(this.additionalConfig);
-                this.updateFromJSON(this.additionalConfig);
-            } else {
-                this.centerElement();
-            }
+            this.afterInitialization();
 
             this.updateStageItems();
             this.collection.handleSort(); //FIXME double draw call - issue with z-Index not properly handling on the fly
             this.syncElements();
             this.redraw();
 
-            this.on('change:backStageItem', this.updateStageItems, this);
-            this.on('change:frontStageItem', this.updateStageItems, this);
-            this.on('change:orientation', () => {this.setText();}, this);
+            this.bindEvents();
+
+            return this;
         });
 
         return this;
     }
 
+    /**
+     * Initialize and add Text to the canvas
+     * @return {Promise<TextModel>}
+     */
     addTextToCanvas () {
-        const config = this.createInitialTextConfig();
-
         return new Promise( (resolve) => {
             if (!this.get('backStageItem')) {
-                const backStageText = new Text(config);
-
-                this.setNewItems(backStageText);
-
-                //this.centerElement();
-                //this.collection.handleSort(); //FIXME double draw call - issue with z-Index not properly handling on the fly
-                //this.collection.redrawCanvas();
+                const textConfig = this.getInitialTextConfig();
+                const textNode = new Text(textConfig);
+                this.setNewItems(textNode);
             }
-            resolve();
+            resolve(this);
         });
+    }
+
+    /**
+     * Callback fired after Text is initialized and added
+     */
+    afterInitialization () {
+        if (this.additionalConfig) {
+            this.updateTextStylesFromJSON(this.additionalConfig);
+            this.updateFromJSON(this.additionalConfig);
+        } else {
+            this.centerElement();
+        }
+    }
+
+    /**
+     * Bind model events
+     */
+    bindEvents () {
+        this.on('change:backStageItem', this.updateStageItems, this);
+        this.on('change:frontStageItem', this.updateStageItems, this);
+        this.on('set:text', this.setText, this);
+        this.on('set:fontFamily', this.setFont, this);
+        this.on('set:fontSize', this.setTextSize, this);
+        this.on('set:textColor', this.changeColor, this);
+        this.on('set:fontStyle:bold', this.toggleBold, this);
+        this.on('set:fontStyle:italic', this.toggleItalic, this);
+        this.on('set:fontStyle:underline', this.toggleUnderline, this);
+        this.on('set:textAlign', this.changeFontAlignment, this);
+        this.on('set:orientation', this.changeOrientationValue, this);
+        this.on('delete:textModel', this.deleteElement, this);
+    }
+
+    /**
+     * Get parameters for the Text node
+     * @return {Object}
+     */
+    getInitialTextConfig () {
+        const config = {
+            text: this.get('name'),
+            fontSize: this.get('fontSize')
+        };
+        if (this.additionalConfig) {
+            const textStyles = this.deleteEmptyPropertiesFromObject(this.additionalConfig.textStyles);
+            Object.assign(config, textStyles);
+            for (let attr in textStyles) {
+                this.set(attr, textStyles[attr])
+            }
+        }
+
+        return config;
     }
 
     /**
@@ -75,24 +126,97 @@ export class TextModel extends ItemModel {
 
              if (textStyle.orientation) {
                  this.changeOrientationValue(textStyle.orientation);
-                 this.setText();
              }
          }
 
         return this;
     }
 
+    /**
+     * Navigate to Edit Text screen
+     */
+    editElement () {
+        super.editElement(app.router.ROUTE_PATH.EDIT_TEXT);
+    }
+
+    /**
+     * Update frontStage, backStage node property
+     * @param {String} method
+     * @param {*} value
+     */
+    referenceUpdate(method, value) {
+        super.referenceUpdate(method, value);
+        if (this.get('isNew')) {
+            this.centerElement();
+        }
+    }
+
+    /**
+     * Set text (take into consideration 'orientation')
+     * @param {String} text
+     */
+    setText (text) {
+        this.set('name', text);
+        this.referenceUpdate('text', this.getTextWithOrientation(text));
+        this.redraw();
+    }
+
+    /**
+     * Convert text based vertical alignment
+     * @param {String} text
+     * @return {String}
+     */
+    getTextWithOrientation (text) {
+        const orientation = this.get('orientation');
+        text = text || this.get('name');
+        if (orientation === 'u-t-d') {
+            text = text.split('').reduce((memo, val) => {
+                memo += val + '\r\n';
+                return memo;
+            }, '');
+        }
+
+        return text;
+    }
+
+    /**
+     * Set font family
+     * @param {String} fontName
+     */
+    setFont (fontName) {
+        this.set('fontFamily', fontName);
+        this.referenceUpdate('fontFamily', fontName);
+        this.redraw();
+        this.collection.updateTransformers();
+    }
+
+    /**
+     * Set font size
+     * @param {String|Number} size
+     */
+    setTextSize (size) {
+        this.set('fontSize', size);
+        this.referenceUpdate('fontSize', size);
+        this.redraw();
+        this.collection.updateTransformers();
+    }
+
+    /**
+     * Set text color
+     * @param {String} color
+     */
     changeColor (color) {
         this.set('fill', color);
         this.referenceUpdate('fill', color);
         this.redraw();
     }
-    changeOrientationValue (orientation) {
-        this.set('orientation', orientation);
-    }
 
-    toggleBold (flag = false) {
-        const boldFlag = flag ? flag : !this.get('bold');
+    /**
+     * Set/unset "bold" text style
+     * @param {Boolean} flag
+     */
+    toggleBold (flag) {
+        const boldFlag = typeof(flag) !== 'undefined' ? flag : !this.get('bold');
         const boldCommand = boldFlag ? 'bold' : '';
         const italicCommand = this.get('italic') ? ' italic' : '';
         this.referenceUpdate('fontStyle', boldCommand + italicCommand);
@@ -101,8 +225,12 @@ export class TextModel extends ItemModel {
         this.collection.updateTransformers();
     }
 
-    toggleItalic (flag = false) {
-        const italicFlag = flag ? flag : !this.get('italic');
+    /**
+     * Set/unset "italic" text style
+     * @param {Boolean} flag
+     */
+    toggleItalic (flag) {
+        const italicFlag = typeof(flag) !== 'undefined' ? flag : !this.get('italic');
         const italicCommand = italicFlag ? ' italic' : '';
         const boldCommand = this.get('bold') ? ' bold' : '';
         this.referenceUpdate('fontStyle', boldCommand + italicCommand);
@@ -111,73 +239,52 @@ export class TextModel extends ItemModel {
         this.collection.updateTransformers();
     }
 
+    /**
+     * Set/unset "underline" text style
+     * @param {Boolean} flag
+     */
     toggleUnderline (flag) {
-        const decorationFlag = flag ? flag : !this.get('underline');
+        const decorationFlag = typeof(flag) !== 'undefined' ? flag : !this.get('underline');
         const decoration = decorationFlag ? 'underline' : '';
         this.referenceUpdate('textDecoration', decoration);
         this.set('underline', decorationFlag);
         this.redraw();
         this.collection.updateTransformers();
     }
+
     /**
-    * changes font alignment
-    * @param alignment {String} - left / center / right
+    * Set text alignment
+    * @param {String} alignment - left/center/right
     * */
     changeFontAlignment (alignment) {
         this.set('fontAlignment', alignment);
         this.referenceUpdate('align', alignment);
         this.redraw();
     }
-    setTextSize (size) {
-        this.set('fontSize', size);
-        this.referenceUpdate('fontSize', size);
-        this.redraw();
-        this.collection.updateTransformers();
-    }
-    setFont (fontName) {
-        this.set('fontFamily', fontName);
-        this.referenceUpdate('fontFamily', fontName);
-        this.redraw();
-        this.collection.updateTransformers();
-    }
-    setText (text) {
-        if(text) {
-            this.set('name', text);
-        }
-        text = this.getTextWithOrientation(text);
-        this.referenceUpdate('text', text);
-        this.redraw();
-    }
-    editElement () {
-        super.editElement(app.router.ROUTE_PATH.EDIT_TEXT);
-    }
-    getTextWithOrientation (text) {
-        const orientation = this.get('orientation');
-        text = text || this.get('name');
-        if(orientation === 'u-t-d') {
-            text = text.split('').reduce((memo, val) => {
-                memo += val + '\r\n';
-                return memo;
-            }, '');
-        }
-        return text;
+
+    /**
+     * Set text orientation
+     * @param {String} orientation - 'l-t-r'/'u-t-d'
+     */
+    changeOrientationValue (orientation) {
+        this.set('orientation', orientation);
+        this.setText(this.get('name'));
     }
 
-    createInitialTextConfig() {
-        const config = {
-            text : this.get('name'),
-            fontSize : this.get('fontSize')
-        };
-
-        if (this.additionalConfig) {
-            Object.assign(config, this.deleteEmptyPropertiesFromObject(this.additionalConfig.textStyles));
-        }
-
-        return config;
+    /**
+     * Callback on delete Text from the canvas
+     */
+    onDeleteElement () {
+        app.main.navigateHome();
     }
 
+    /**
+     * Converts Text item to JSON-object
+     * @return {Object}
+     */
     convertToJSON () {
         let res = super.convertToJSON();
+
         Object.assign(res, {
             name: this.get('name'),
             textStyles: {
@@ -192,6 +299,9 @@ export class TextModel extends ItemModel {
             }
         });
 
+        if (res.hasOwnProperty('isNew')) {
+            delete res.isNew;
+        }
         this.deleteEmptyPropertiesFromObject(res.textStyles);
         return res;
     }

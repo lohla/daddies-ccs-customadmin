@@ -1,9 +1,9 @@
 'use strict';
 import { app } from '/{{%VERSION%}}/js/app.js';
-import { ColorSelectorView } from "/{{%VERSION%}}/js/modules/Controls/ColorSelectorView";
+import { ColorPickerView } from "/{{%VERSION%}}/js/modules/Controls/ColorSelector/ColorPickerView";
 import template from '/{{%VERSION%}}/html/templates/BackgroundColor/BackgroundSelectorMobileView.html';
 
-export class BackgroundSelectorMobileView extends ColorSelectorView {
+export class BackgroundSelectorMobileView extends ColorPickerView {
     initialize (options) {
         super.initialize({
             defaultColor: options.defaultColor || '#FFFFFF',
@@ -29,6 +29,10 @@ export class BackgroundSelectorMobileView extends ColorSelectorView {
             this.cleanAppendNodesToThisEl(this.parseHtmlString(html));
             this.initColorPicker(this.el.querySelector('.color-picker-box'), null,true);
         }, console.error.bind(console));
+    }
+
+    changeBackgroundColor (color) {
+        app.artboard.setBackgroundColor(color);
     }
 
     cancel () {

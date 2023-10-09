@@ -29,7 +29,7 @@ export class ToolHandler {
                 }
                 break;
             case app.enums.TOOL_TYPE.TEXT:
-                result = this.parseText(collection, itemData.name, itemData);
+                result = this.parseText(collection, itemData);
                 break;
         }
 
@@ -69,15 +69,15 @@ export class ToolHandler {
     /**
      * Initialize Text tool model
      * @param {ItemsCollection} collection
-     * @param {String} text
      * @param {Object|null} additionalConfig
      * @return {Promise<TextModel>}
      */
-    parseText (collection, text, additionalConfig = null) {
+    parseText (collection, additionalConfig = null) {
         return new Promise((resolve) => {
             const attributes = {
                 type: app.enums.TOOL_TYPE.TEXT,
-                name: text,
+                name: (additionalConfig || {}).name || '',
+                isNew: !!(additionalConfig || {}).isNew,
                 backStageItem: null,
                 frontStageItem: null,
                 fontSize : 42

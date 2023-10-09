@@ -14,6 +14,7 @@
     min-width: map-get($grid-breakpoints, $min-width);
     height: 100%;
     padding: 0;
+    font-weight: normal;
     text-align: left;
     line-height: 1.35;
     overflow: auto;
@@ -49,6 +50,11 @@
                 left: 50%;
                 top: 50%;
                 transform: translate3d(-50%, -50%, 0);
+                transform-origin: center;
+
+                .konvajs-content {
+                    margin: 0 !important;
+                }
             }
 
             .bct_canvas_front {
@@ -61,7 +67,6 @@
 
             .bct_canvas_main {
                 z-index: 2;
-                transform-origin: top;
             }
 
             .bct_canvas_front_img {
@@ -148,25 +153,26 @@
                     flex-grow: 1;
                     display: flex;
                     align-items: center;
-                    justify-content: flex-start;
+                    justify-content: space-between;
                     padding: 15px 20px;
                     background: $white-smoke;
                     border: none;
                     cursor: pointer;
 
                     .tab-item-image {
-                        width: 45px;
-                        margin-right: 20px;
+                        flex-basis: 45%;
 
                         img {
                             display: block;
                             max-width: 100%;
                             max-height: 45px;
-                            margin: 0 auto;
+                            margin: 0;
                         }
                     }
 
                     .tab-item-info {
+                        flex-basis: 50%;
+
                         .tab-item-title {
                             font-weight: bold;
                             white-space: nowrap;
@@ -407,26 +413,30 @@
     .CustomizationTool {
         .bct_main {
             .bct_artboard_tabs_wrapper {
-                left: calc(5.5em + 1.6em + 1em);  // FAQ width + it's left pos + small space
-                right: calc(#{$sidebar-width} + 5.5em + 1.6em + 1em);  // FAQ width + it's left pos + sidebar + small space
+                left: calc(#{$main-controls-width-desktop} + 1em);  // Artboard controls + small space
+                right: calc(#{$sidebar-width} + #{$main-controls-width-desktop} + 1em);  // sidebar + Artboard controls + small space
                 bottom: 1em;
                 text-align: center;
                 overflow-x: auto;
 
                 .tab-items {
-                    max-width: 875px;
+                    display: flex;
                     height: $tabs-height-desktop;
                     margin: 0 auto;
 
                     .tab-item {
                         flex-basis: 100%;
+                        justify-content: space-between;
+                        max-width: 14.5em;
                         margin: 0 4px;
+                        background: $light-gray-transparent;
+                        border: 1px solid transparent;
                         border-radius: .5em;
                         line-height: 1;
 
                         .tab-item-info {
-                            min-width: 100px;
-                            text-align: left;
+                            text-align: right;
+                            white-space: nowrap;
 
                             .tab-item-title {
                                 margin: 0 0 5px;
@@ -439,6 +449,11 @@
                                     filter: grayscale(1);
                                 }
                             }
+                        }
+
+                        &.active {
+                            background: $white;
+                            border-color: $black;
                         }
                     }
                 }
