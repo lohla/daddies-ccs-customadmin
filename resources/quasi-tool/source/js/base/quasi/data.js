@@ -9,6 +9,7 @@ export const QuasiData = {
             CRUISER: 'CRUISER',
             GRIPTAPE: 'GRIPTAPE',
             DECK_MINI_7IN: 'DECK-MINI-7IN',
+            PINTAIL: 'PINTAIL',
             TOP_GRAPHIC: 'TOP_GRAPHIC',
             TSHIRT: 'T-SHIRT',
             TSHIRT_BACK: 'T-SHIRT-BACK',
@@ -54,6 +55,16 @@ export const QuasiData = {
                 SIZE_INIT: {
                     width: 148,
                     height: 4244 / (1132 / 148)
+                }
+            },
+            'PINTAIL': {
+                SIZE_ORIG: {
+                    width: 1518,
+                    height: 6007
+                },
+                SIZE_INIT: {
+                    width: 136,
+                    height: 6007 / (1518 / 136)
                 }
             },
             'GRIPTAPE': {
@@ -322,6 +333,17 @@ export const QuasiData = {
                     height: size.height,
                     clipFunc: (ctx, stage) => {
                         this._drawMiniDeck7InShape(ctx, stage);
+                    }
+                };
+                break;
+            case this.enums.TYPE.PINTAIL:
+                obj = {
+                    x: 0,
+                    y: 0,
+                    width: size.width,
+                    height: size.height,
+                    clipFunc: (ctx, stage) => {
+                        this._drawPintailShape(ctx, stage);
                     }
                 };
                 break;
@@ -682,6 +704,41 @@ export const QuasiData = {
         ctx.bezierCurveTo(772.105469 * _xScaling, 4215.421875 * _yScaling, 675.742188 * _xScaling, 4244 * _yScaling, 566.078125 * _xScaling, 4244 * _yScaling);
         ctx.bezierCurveTo(566.078125 * _xScaling, 4244 * _yScaling, 566.078125 * _xScaling, 4244 * _yScaling, 566.078125 * _xScaling, 4244 * _yScaling);
         ctx.moveTo(566.078125 * _xScaling, 4244 * _yScaling);
+
+        ctx.stroke();
+    },
+
+    /**
+     * Pintail clip function
+     * created using https://itchylabs.com/tools/path-to-bezier/
+     * @param {CanvasRenderingContext2D} ctx
+     * @param {BaseStageWrapper} stage
+     */
+    _drawPintailShape (ctx, stage) {
+        const width = Math.floor(stage.size.width);
+        const height = Math.floor(stage.size.height);
+        const _xScaling = width / this.enums.STAGE.PINTAIL.SIZE_ORIG.width;
+        const _yScaling = height / this.enums.STAGE.PINTAIL.SIZE_ORIG.height;
+
+        // Draw Pintail ellipse clip path (using https://itchylabs.com/tools/path-to-bezier/)
+        ctx.strokeStyle = 'rgba(0, 0, 0, 0)';
+        ctx.beginPath();
+
+        ctx.moveTo(215.640625 * _xScaling, 778.992188 * _yScaling);
+        ctx.bezierCurveTo(215.640625 * _xScaling, 778.992188 * _yScaling, 138.558594 * _xScaling, 778.992188 * _yScaling, 138.558594 * _xScaling, 778.992188 * _yScaling);
+        ctx.bezierCurveTo(132.671875 * _xScaling, 803.902344 * _yScaling, 126.980469 * _xScaling, 829.269531 * _yScaling, 121.515625 * _xScaling, 855.167969 * _yScaling);
+        ctx.bezierCurveTo(60.886719 * _xScaling, 1142.617188 * _yScaling, 25.894531 * _xScaling, 1421.058594 * _yScaling, 11.390625 * _xScaling, 1731.4375 * _yScaling);
+        ctx.bezierCurveTo(-4.960938 * _xScaling, 2081.414062 * _yScaling, 4.328125 * _xScaling, 2492.375 * _yScaling, 39.789062 * _xScaling, 2987.800781 * _yScaling);
+        ctx.bezierCurveTo(76.015625 * _xScaling, 3493.925781 * _yScaling, 118.257812 * _xScaling, 3890.996094 * _yScaling, 176.757812 * _xScaling, 4275.265625 * _yScaling);
+        ctx.bezierCurveTo(188.875 * _xScaling, 4354.863281 * _yScaling, 201.734375 * _xScaling, 4434.0625 * _yScaling, 215.34375 * _xScaling, 4513.570312 * _yScaling);
+        ctx.bezierCurveTo(215.34375 * _xScaling, 4513.570312 * _yScaling, 1302.238281 * _xScaling, 4513.570312 * _yScaling, 1302.238281 * _xScaling, 4513.570312 * _yScaling);
+        ctx.bezierCurveTo(1315.847656 * _xScaling, 4434.0625 * _yScaling, 1328.710938 * _xScaling, 4354.863281 * _yScaling, 1340.828125 * _xScaling, 4275.265625 * _yScaling);
+        ctx.bezierCurveTo(1399.324219 * _xScaling, 3890.996094 * _yScaling, 1441.566406 * _xScaling, 3493.925781 * _yScaling, 1477.792969 * _xScaling, 2987.800781 * _yScaling);
+        ctx.bezierCurveTo(1513.257812 * _xScaling, 2492.375 * _yScaling, 1522.546875 * _xScaling, 2081.414062 * _yScaling, 1506.191406 * _xScaling, 1731.4375 * _yScaling);
+        ctx.bezierCurveTo(1491.691406 * _xScaling, 1421.058594 * _yScaling, 1456.699219 * _xScaling, 1142.617188 * _yScaling, 1396.066406 * _xScaling, 855.167969 * _yScaling);
+        ctx.bezierCurveTo(1390.605469 * _xScaling, 829.269531 * _yScaling, 1384.910156 * _xScaling, 803.902344 * _yScaling, 1379.023438 * _xScaling, 778.992188 * _yScaling);
+        ctx.bezierCurveTo(1379.023438 * _xScaling, 778.992188 * _yScaling, 215.640625 * _xScaling, 778.992188 * _yScaling, 215.640625 * _xScaling, 778.992188 * _yScaling);
+        ctx.moveTo(215.640625 * _xScaling, 778.992188 * _yScaling);
 
         ctx.stroke();
     },
