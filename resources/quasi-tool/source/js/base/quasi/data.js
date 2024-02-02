@@ -8,6 +8,7 @@ export const QuasiData = {
             SKATEBOARD: 'SKATEBOARD',
             CRUISER: 'CRUISER',
             GRIPTAPE: 'GRIPTAPE',
+            DECK_MINI_7IN: 'DECK-MINI-7IN',
             TOP_GRAPHIC: 'TOP_GRAPHIC',
             TSHIRT: 'T-SHIRT',
             TSHIRT_BACK: 'T-SHIRT-BACK',
@@ -43,6 +44,16 @@ export const QuasiData = {
                 SIZE_INIT: {
                     width: 170,
                     height: 4194 / (1313 / 170)
+                }
+            },
+            'DECK-MINI-7IN': {
+                SIZE_ORIG: {
+                    width: 1132,
+                    height: 4244
+                },
+                SIZE_INIT: {
+                    width: 148,
+                    height: 4244 / (1132 / 148)
                 }
             },
             'GRIPTAPE': {
@@ -303,6 +314,17 @@ export const QuasiData = {
                     }
                 };
                 break;
+            case this.enums.TYPE.DECK_MINI_7IN:
+                obj = {
+                    x: 0,
+                    y: 0,
+                    width: size.width,
+                    height: size.height,
+                    clipFunc: (ctx, stage) => {
+                        this._drawMiniDeck7InShape(ctx, stage);
+                    }
+                };
+                break;
             case this.enums.TYPE.TSHIRT:
                 obj = {
                     x: size.width * 663/2326,
@@ -539,6 +561,7 @@ export const QuasiData = {
 
     /**
      * Skateboard clip function
+     * created using https://itchylabs.com/tools/path-to-bezier/
      * @param {CanvasRenderingContext2D} ctx
      * @param {BaseStageWrapper} stage
      */
@@ -570,6 +593,7 @@ export const QuasiData = {
 
     /**
      * Cruiser clip function
+     * created using https://itchylabs.com/tools/path-to-bezier/
      * @param {CanvasRenderingContext2D} ctx
      * @param {BaseStageWrapper} stage
      */
@@ -611,6 +635,53 @@ export const QuasiData = {
         ctx.bezierCurveTo(380.353 * _xScaling,135.81 * _yScaling,420.52 * _xScaling,97.3097 * _yScaling,465.5 * _xScaling,64 * _yScaling,);
         ctx.bezierCurveTo(514.819 * _xScaling,28.0088 * _yScaling,569.819 * _xScaling,6.50876 * _yScaling,630.5 * _xScaling,-0.5 * _yScaling,);
         ctx.bezierCurveTo(630.5 * _xScaling,-0.5 * _yScaling,630.5 * _xScaling,-0.5 * _yScaling,630.5 * _xScaling,-0.5 * _yScaling,);
+
+        ctx.stroke();
+    },
+
+    /**
+     * 7" Mini Deck clip function
+     * created using https://itchylabs.com/tools/path-to-bezier/
+     * @param {CanvasRenderingContext2D} ctx
+     * @param {BaseStageWrapper} stage
+     */
+    _drawMiniDeck7InShape (ctx, stage) {
+        const width = Math.floor(stage.size.width);
+        const height = Math.floor(stage.size.height);
+        const _xScaling = width / this.enums.STAGE['DECK-MINI-7IN'].SIZE_ORIG.width;
+        const _yScaling = height / this.enums.STAGE['DECK-MINI-7IN'].SIZE_ORIG.height;
+
+        // Draw cruiser ellipse clip path (using https://itchylabs.com/tools/path-to-bezier/)
+        ctx.strokeStyle = 'rgba(0, 0, 0, 0)';
+        ctx.beginPath();
+
+        ctx.moveTo(566.078125 * _xScaling, 4244 * _yScaling);
+        ctx.bezierCurveTo(456.417969 * _xScaling, 4244 * _yScaling, 360.050781 * _xScaling, 4215.421875 * _yScaling, 279.660156 * _xScaling, 4159.066406 * _yScaling);
+        ctx.bezierCurveTo(199.703125 * _xScaling, 4103.007812 * _yScaling, 137.128906 * _xScaling, 4020.496094 * _yScaling, 93.683594 * _xScaling, 3913.816406 * _yScaling);
+        ctx.bezierCurveTo(16.90625 * _xScaling, 3725.300781 * _yScaling, 14.03125 * _xScaling, 3474.269531 * _yScaling, 11.253906 * _xScaling, 3231.503906 * _yScaling);
+        ctx.bezierCurveTo(11.253906 * _xScaling, 3231.503906 * _yScaling, 11.195312 * _xScaling, 3226.378906 * _yScaling, 11.167969 * _xScaling, 3224.171875 * _yScaling);
+        ctx.bezierCurveTo(11.167969 * _xScaling, 3224.171875 * _yScaling, 10.578125 * _xScaling, 3188.851562 * _yScaling, 10.578125 * _xScaling, 3188.851562 * _yScaling);
+        ctx.bezierCurveTo(6.035156 * _xScaling, 2816.703125 * _yScaling, 3.53125 * _xScaling, 2458.660156 * _yScaling, 3.132812 * _xScaling, 2124.65625 * _yScaling);
+        ctx.bezierCurveTo(3.132812 * _xScaling, 2124.65625 * _yScaling, 3.128906 * _xScaling, 2122.8125 * _yScaling, 3.128906 * _xScaling, 2122.8125 * _yScaling);
+        ctx.bezierCurveTo(3.460938 * _xScaling, 1841.914062 * _yScaling, 5.285156 * _xScaling, 1543.367188 * _yScaling, 8.550781 * _xScaling, 1235.375 * _yScaling);
+        ctx.bezierCurveTo(8.550781 * _xScaling, 1235.375 * _yScaling, 8.550781 * _xScaling, 1217.261719 * _yScaling, 8.550781 * _xScaling, 1217.261719 * _yScaling);
+        ctx.bezierCurveTo(8.5 * _xScaling, 950.691406 * _yScaling, 8.425781 * _xScaling, 547.851562 * _yScaling, 88.542969 * _xScaling, 348.414062 * _yScaling);
+        ctx.bezierCurveTo(135.613281 * _xScaling, 231.230469 * _yScaling, 196.71875 * _xScaling, 146.574219 * _yScaling, 275.339844 * _xScaling, 89.609375 * _yScaling);
+        ctx.bezierCurveTo(354.691406 * _xScaling, 32.117188 * _yScaling, 449.765625 * _xScaling, 4.167969 * _yScaling, 566 * _xScaling, 4.167969 * _yScaling);
+        ctx.bezierCurveTo(682.234375 * _xScaling, 4.167969 * _yScaling, 777.308594 * _xScaling, 32.117188 * _yScaling, 856.660156 * _xScaling, 89.609375 * _yScaling);
+        ctx.bezierCurveTo(935.285156 * _xScaling, 146.574219 * _yScaling, 996.386719 * _xScaling, 231.230469 * _yScaling, 1043.460938 * _xScaling, 348.414062 * _yScaling);
+        ctx.bezierCurveTo(1123.574219 * _xScaling, 547.855469 * _yScaling, 1123.503906 * _xScaling, 950.6875 * _yScaling, 1123.453125 * _xScaling, 1217.25 * _yScaling);
+        ctx.bezierCurveTo(1123.453125 * _xScaling, 1217.25 * _yScaling, 1123.453125 * _xScaling, 1235.375 * _yScaling, 1123.453125 * _xScaling, 1235.375 * _yScaling);
+        ctx.bezierCurveTo(1126.714844 * _xScaling, 1543.847656 * _yScaling, 1128.539062 * _xScaling, 1842.375 * _yScaling, 1128.871094 * _xScaling, 2122.644531 * _yScaling);
+        ctx.bezierCurveTo(1128.871094 * _xScaling, 2122.644531 * _yScaling, 1128.871094 * _xScaling, 2123.625 * _yScaling, 1128.871094 * _xScaling, 2123.625 * _yScaling);
+        ctx.bezierCurveTo(1128.480469 * _xScaling, 2454.050781 * _yScaling, 1126.027344 * _xScaling, 2807.980469 * _yScaling, 1121.582031 * _xScaling, 3175.632812 * _yScaling);
+        ctx.bezierCurveTo(1121.335938 * _xScaling, 3194.039062 * _yScaling, 1121.121094 * _xScaling, 3212.507812 * _yScaling, 1120.910156 * _xScaling, 3231.097656 * _yScaling);
+        ctx.bezierCurveTo(1120.910156 * _xScaling, 3231.097656 * _yScaling, 1120.90625 * _xScaling, 3231.476562 * _yScaling, 1120.90625 * _xScaling, 3231.476562 * _yScaling);
+        ctx.bezierCurveTo(1118.128906 * _xScaling, 3474.25 * _yScaling, 1115.253906 * _xScaling, 3725.289062 * _yScaling, 1038.476562 * _xScaling, 3913.816406 * _yScaling);
+        ctx.bezierCurveTo(995.027344 * _xScaling, 4020.496094 * _yScaling, 932.457031 * _xScaling, 4103.007812 * _yScaling, 852.496094 * _xScaling, 4159.066406 * _yScaling);
+        ctx.bezierCurveTo(772.105469 * _xScaling, 4215.421875 * _yScaling, 675.742188 * _xScaling, 4244 * _yScaling, 566.078125 * _xScaling, 4244 * _yScaling);
+        ctx.bezierCurveTo(566.078125 * _xScaling, 4244 * _yScaling, 566.078125 * _xScaling, 4244 * _yScaling, 566.078125 * _xScaling, 4244 * _yScaling);
+        ctx.moveTo(566.078125 * _xScaling, 4244 * _yScaling);
 
         ctx.stroke();
     },
