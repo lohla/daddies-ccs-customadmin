@@ -10,6 +10,7 @@ export const QuasiData = {
             GRIPTAPE: 'GRIPTAPE',
             DECK_MINI_7IN: 'DECK-MINI-7IN',
             PINTAIL: 'PINTAIL',
+            DROP_THROUGH: 'DROP_THROUGH',
             TOP_GRAPHIC: 'TOP_GRAPHIC',
             TSHIRT: 'T-SHIRT',
             TSHIRT_BACK: 'T-SHIRT-BACK',
@@ -65,6 +66,16 @@ export const QuasiData = {
                 SIZE_INIT: {
                     width: 136,
                     height: 6007 / (1518 / 136)
+                }
+            },
+            'DROP_THROUGH': {
+                SIZE_ORIG: {
+                    width: 1575,
+                    height: 6156
+                },
+                SIZE_INIT: {
+                    width: 140,
+                    height: 6156 / (1575 / 140)
                 }
             },
             'GRIPTAPE': {
@@ -344,6 +355,17 @@ export const QuasiData = {
                     height: size.height,
                     clipFunc: (ctx, stage) => {
                         this._drawPintailShape(ctx, stage);
+                    }
+                };
+                break;
+            case this.enums.TYPE.DROP_THROUGH:
+                obj = {
+                    x: 0,
+                    y: 0,
+                    width: size.width,
+                    height: size.height,
+                    clipFunc: (ctx, stage) => {
+                        this._drawDropThroughShape(ctx, stage);
                     }
                 };
                 break;
@@ -739,6 +761,66 @@ export const QuasiData = {
         ctx.bezierCurveTo(1390.605469 * _xScaling, 829.269531 * _yScaling, 1384.910156 * _xScaling, 803.902344 * _yScaling, 1379.023438 * _xScaling, 778.992188 * _yScaling);
         ctx.bezierCurveTo(1379.023438 * _xScaling, 778.992188 * _yScaling, 215.640625 * _xScaling, 778.992188 * _yScaling, 215.640625 * _xScaling, 778.992188 * _yScaling);
         ctx.moveTo(215.640625 * _xScaling, 778.992188 * _yScaling);
+
+        ctx.stroke();
+    },
+
+    /**
+     * Drop Through clip function
+     * created using https://itchylabs.com/tools/path-to-bezier/
+     * @param {CanvasRenderingContext2D} ctx
+     * @param {BaseStageWrapper} stage
+     */
+    _drawDropThroughShape (ctx, stage) {
+        const width = Math.floor(stage.size.width);
+        const height = Math.floor(stage.size.height);
+        const _xScaling = width / this.enums.STAGE.DROP_THROUGH.SIZE_ORIG.width;
+        const _yScaling = height / this.enums.STAGE.DROP_THROUGH.SIZE_ORIG.height;
+
+        // Draw Drop Through ellipse clip path (using https://itchylabs.com/tools/path-to-bezier/)
+        ctx.strokeStyle = 'rgba(0, 0, 0, 0)';
+        ctx.beginPath();
+
+        ctx.moveTo(437.53125 * _xScaling, 929.953125 * _yScaling);
+        ctx.bezierCurveTo(437.53125 * _xScaling, 929.953125 * _yScaling, 359.359375 * _xScaling, 929.953125 * _yScaling, 359.359375 * _xScaling, 929.953125 * _yScaling);
+        ctx.bezierCurveTo(333.429688 * _xScaling, 1007.542969 * _yScaling, 285.699219 * _xScaling, 1055.371094 * _yScaling, 229.296875 * _xScaling, 1111.875 * _yScaling);
+        ctx.bezierCurveTo(186.675781 * _xScaling, 1154.574219 * _yScaling, 138.371094 * _xScaling, 1202.96875 * _yScaling, 98.707031 * _xScaling, 1267.925781 * _yScaling);
+        ctx.bezierCurveTo(53.355469 * _xScaling, 1342.203125 * _yScaling, 25.933594 * _xScaling, 1427.324219 * _yScaling, 14.871094 * _xScaling, 1528.148438 * _yScaling);
+        ctx.bezierCurveTo(0.90625 * _xScaling, 1655.484375 * _yScaling, 2.367188 * _xScaling, 2149.894531 * _yScaling, 10.011719 * _xScaling, 2583.398438 * _yScaling);
+        ctx.bezierCurveTo(20 * _xScaling, 3149.792969 * _yScaling, 39.835938 * _xScaling, 3654.292969 * _yScaling, 63.070312 * _xScaling, 3932.941406 * _yScaling);
+        ctx.bezierCurveTo(69.933594 * _xScaling, 4015.261719 * _yScaling, 77.65625 * _xScaling, 4123.554688 * _yScaling, 85.828125 * _xScaling, 4238.207031 * _yScaling);
+        ctx.bezierCurveTo(101.128906 * _xScaling, 4452.765625 * _yScaling, 116.949219 * _xScaling, 4674.632812 * _yScaling, 131.34375 * _xScaling, 4789.519531 * _yScaling);
+        ctx.bezierCurveTo(151.082031 * _xScaling, 4947.042969 * _yScaling, 200.703125 * _xScaling, 5030.21875 * _yScaling, 263.523438 * _xScaling, 5122.59375 * _yScaling);
+        ctx.bezierCurveTo(278.316406 * _xScaling, 5144.339844 * _yScaling, 293.894531 * _xScaling, 5164.003906 * _yScaling, 308.964844 * _xScaling, 5183.015625 * _yScaling);
+        ctx.bezierCurveTo(330.085938 * _xScaling, 5209.667969 * _yScaling, 349.910156 * _xScaling, 5234.710938 * _yScaling, 366.273438 * _xScaling, 5263.71875 * _yScaling);
+        ctx.bezierCurveTo(366.273438 * _xScaling, 5263.71875 * _yScaling, 1208.726562 * _xScaling, 5263.71875 * _yScaling, 1208.726562 * _xScaling, 5263.71875 * _yScaling);
+        ctx.bezierCurveTo(1225.089844 * _xScaling, 5234.710938 * _yScaling, 1244.917969 * _xScaling, 5209.667969 * _yScaling, 1266.039062 * _xScaling, 5183.015625 * _yScaling);
+        ctx.bezierCurveTo(1281.105469 * _xScaling, 5164.003906 * _yScaling, 1296.6875 * _xScaling, 5144.339844 * _yScaling, 1311.476562 * _xScaling, 5122.59375 * _yScaling);
+        ctx.bezierCurveTo(1374.296875 * _xScaling, 5030.214844 * _yScaling, 1423.917969 * _xScaling, 4947.035156 * _yScaling, 1443.65625 * _xScaling, 4789.519531 * _yScaling);
+        ctx.bezierCurveTo(1458.050781 * _xScaling, 4674.628906 * _yScaling, 1473.875 * _xScaling, 4452.742188 * _yScaling, 1489.171875 * _xScaling, 4238.167969 * _yScaling);
+        ctx.bezierCurveTo(1497.347656 * _xScaling, 4123.53125 * _yScaling, 1505.066406 * _xScaling, 4015.25 * _yScaling, 1511.929688 * _xScaling, 3932.941406 * _yScaling);
+        ctx.bezierCurveTo(1535.164062 * _xScaling, 3654.292969 * _yScaling, 1555 * _xScaling, 3149.792969 * _yScaling, 1564.988281 * _xScaling, 2583.398438 * _yScaling);
+        ctx.bezierCurveTo(1572.632812 * _xScaling, 2149.894531 * _yScaling, 1574.09375 * _xScaling, 1655.484375 * _yScaling, 1560.128906 * _xScaling, 1528.148438 * _yScaling);
+        ctx.bezierCurveTo(1549.066406 * _xScaling, 1427.324219 * _yScaling, 1521.644531 * _xScaling, 1342.203125 * _yScaling, 1476.292969 * _xScaling, 1267.925781 * _yScaling);
+        ctx.bezierCurveTo(1436.628906 * _xScaling, 1202.96875 * _yScaling, 1388.324219 * _xScaling, 1154.574219 * _yScaling, 1345.703125 * _xScaling, 1111.875 * _yScaling);
+        ctx.bezierCurveTo(1289.300781 * _xScaling, 1055.371094 * _yScaling, 1241.570312 * _xScaling, 1007.542969 * _yScaling, 1215.640625 * _xScaling, 929.953125 * _yScaling);
+        ctx.bezierCurveTo(1215.640625 * _xScaling, 929.953125 * _yScaling, 437.53125 * _xScaling, 929.953125 * _yScaling, 437.53125 * _xScaling, 929.953125 * _yScaling);
+        ctx.moveTo(437.53125 * _xScaling, 929.953125 * _yScaling);
+        /*ctx.moveTo(215.640625 * _xScaling, 778.992188 * _yScaling);
+        ctx.bezierCurveTo(215.640625 * _xScaling, 778.992188 * _yScaling, 138.558594 * _xScaling, 778.992188 * _yScaling, 138.558594 * _xScaling, 778.992188 * _yScaling);
+        ctx.bezierCurveTo(132.671875 * _xScaling, 803.902344 * _yScaling, 126.980469 * _xScaling, 829.269531 * _yScaling, 121.515625 * _xScaling, 855.167969 * _yScaling);
+        ctx.bezierCurveTo(60.886719 * _xScaling, 1142.617188 * _yScaling, 25.894531 * _xScaling, 1421.058594 * _yScaling, 11.390625 * _xScaling, 1731.4375 * _yScaling);
+        ctx.bezierCurveTo(-4.960938 * _xScaling, 2081.414062 * _yScaling, 4.328125 * _xScaling, 2492.375 * _yScaling, 39.789062 * _xScaling, 2987.800781 * _yScaling);
+        ctx.bezierCurveTo(76.015625 * _xScaling, 3493.925781 * _yScaling, 118.257812 * _xScaling, 3890.996094 * _yScaling, 176.757812 * _xScaling, 4275.265625 * _yScaling);
+        ctx.bezierCurveTo(188.875 * _xScaling, 4354.863281 * _yScaling, 201.734375 * _xScaling, 4434.0625 * _yScaling, 215.34375 * _xScaling, 4513.570312 * _yScaling);
+        ctx.bezierCurveTo(215.34375 * _xScaling, 4513.570312 * _yScaling, 1302.238281 * _xScaling, 4513.570312 * _yScaling, 1302.238281 * _xScaling, 4513.570312 * _yScaling);
+        ctx.bezierCurveTo(1315.847656 * _xScaling, 4434.0625 * _yScaling, 1328.710938 * _xScaling, 4354.863281 * _yScaling, 1340.828125 * _xScaling, 4275.265625 * _yScaling);
+        ctx.bezierCurveTo(1399.324219 * _xScaling, 3890.996094 * _yScaling, 1441.566406 * _xScaling, 3493.925781 * _yScaling, 1477.792969 * _xScaling, 2987.800781 * _yScaling);
+        ctx.bezierCurveTo(1513.257812 * _xScaling, 2492.375 * _yScaling, 1522.546875 * _xScaling, 2081.414062 * _yScaling, 1506.191406 * _xScaling, 1731.4375 * _yScaling);
+        ctx.bezierCurveTo(1491.691406 * _xScaling, 1421.058594 * _yScaling, 1456.699219 * _xScaling, 1142.617188 * _yScaling, 1396.066406 * _xScaling, 855.167969 * _yScaling);
+        ctx.bezierCurveTo(1390.605469 * _xScaling, 829.269531 * _yScaling, 1384.910156 * _xScaling, 803.902344 * _yScaling, 1379.023438 * _xScaling, 778.992188 * _yScaling);
+        ctx.bezierCurveTo(1379.023438 * _xScaling, 778.992188 * _yScaling, 215.640625 * _xScaling, 778.992188 * _yScaling, 215.640625 * _xScaling, 778.992188 * _yScaling);
+        ctx.moveTo(215.640625 * _xScaling, 778.992188 * _yScaling);*/
 
         ctx.stroke();
     },
