@@ -8,7 +8,7 @@ export const QuasiData = {
             SKATEBOARD: 'SKATEBOARD',
             CRUISER: 'CRUISER',
             GRIPTAPE: 'GRIPTAPE',
-            DECK_MINI_7IN: 'DECK-MINI-7IN',
+            MINIDECK: 'MINIDECK',
             PINTAIL: 'PINTAIL',
             DROP_THROUGH: 'DROP_THROUGH',
             TOP_GRAPHIC: 'TOP_GRAPHIC',
@@ -48,7 +48,7 @@ export const QuasiData = {
                     height: 4194 / (1313 / 170)
                 }
             },
-            'DECK-MINI-7IN': {
+            'MINIDECK': {
                 SIZE_ORIG: {
                     width: 1132,
                     height: 4244
@@ -348,14 +348,14 @@ export const QuasiData = {
                     }
                 };
                 break;
-            case this.enums.TYPE.DECK_MINI_7IN:
+            case this.enums.TYPE.MINIDECK:
                 obj = {
                     x: 0,
                     y: 0,
                     width: size.width,
                     height: size.height,
                     clipFunc: (ctx, stage) => {
-                        this._drawMiniDeck7InShape(ctx, stage);
+                        this._drawMiniDeckShape(ctx, stage);
                     }
                 };
                 break;
@@ -701,13 +701,13 @@ export const QuasiData = {
      * @param {CanvasRenderingContext2D} ctx
      * @param {BaseStageWrapper} stage
      */
-    _drawMiniDeck7InShape (ctx, stage) {
+    _drawMiniDeckShape (ctx, stage) {
         const width = Math.floor(stage.size.width);
         const height = Math.floor(stage.size.height);
-        const _xScaling = width / this.enums.STAGE['DECK-MINI-7IN'].SIZE_ORIG.width;
-        const _yScaling = height / this.enums.STAGE['DECK-MINI-7IN'].SIZE_ORIG.height;
+        const _xScaling = width / this.enums.STAGE.MINIDECK.SIZE_ORIG.width;
+        const _yScaling = height / this.enums.STAGE.MINIDECK.SIZE_ORIG.height;
 
-        // Draw cruiser ellipse clip path (using https://itchylabs.com/tools/path-to-bezier/)
+        // Draw 7" Mini Deck ellipse clip path (using https://itchylabs.com/tools/path-to-bezier/)
         ctx.strokeStyle = 'rgba(0, 0, 0, 0)';
         ctx.beginPath();
 
