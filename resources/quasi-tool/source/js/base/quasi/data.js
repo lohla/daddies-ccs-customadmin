@@ -56,6 +56,10 @@ export const QuasiData = {
                 SIZE_INIT: {
                     width: 148,
                     height: 4244 / (1132 / 148)
+                },
+                ZOOM: {
+                    min: 0.6,
+                    max: 8
                 }
             },
             'PINTAIL': {
@@ -66,6 +70,10 @@ export const QuasiData = {
                 SIZE_INIT: {
                     width: 136,
                     height: 6007 / (1518 / 136)
+                },
+                ZOOM: {
+                    min: 0.6,
+                    max: 11.5
                 }
             },
             'DROP_THROUGH': {
@@ -76,6 +84,10 @@ export const QuasiData = {
                 SIZE_INIT: {
                     width: 140,
                     height: 6156 / (1575 / 140)
+                },
+                ZOOM: {
+                    min: 0.6,
+                    max: 11.5
                 }
             },
             'GRIPTAPE': {
