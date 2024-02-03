@@ -262,6 +262,9 @@ export class UiResolver {
 
         if (app.config.type === app.enums.TYPE.SKATEBOARD
             || app.config.type === app.enums.TYPE.CRUISER
+            || app.config.type === app.enums.TYPE.MINIDECK
+            || app.config.type === app.enums.TYPE.PINTAIL
+            || app.config.type === app.enums.TYPE.DROP_THROUGH
             || app.config.type === app.enums.TYPE.GRIPTAPE) {
             const promises = [
                 import('/{{%VERSION%}}/js/modules/Controls/FaqGuideline/FaqGuidelineView')
