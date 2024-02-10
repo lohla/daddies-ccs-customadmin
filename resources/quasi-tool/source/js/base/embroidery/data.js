@@ -215,7 +215,8 @@ export const EmbroideryData = {
                 ZOOM: {
                     min: 0.25,
                     max: 5
-                }
+                },
+                CANVAS_TO_PRODUCT_IMAGE_SCALE: 2.66
             }
         },
         TOOL_TYPE: {
