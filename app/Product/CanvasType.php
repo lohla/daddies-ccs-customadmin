@@ -9,6 +9,9 @@ class CanvasType
 {
     const SKATEBOARD = 'SKATEBOARD';
     const CRUISER = 'CRUISER';
+    const MINIDECK = 'MINIDECK';
+    const DROP_THROUGH = 'DROP_THROUGH';
+    const PINTAIL = 'PINTAIL';
     const GRIPTAPE = 'GRIPTAPE';
     const TOP_GRAPHIC = 'TOP_GRAPHIC';
     const T_SHIRT = 'T-SHIRT';
@@ -31,6 +34,9 @@ class CanvasType
             '' => '',
             self::SKATEBOARD => __('Skateboard'),
             self::CRUISER => __('Cruiser'),
+            self::MINIDECK => __('7" Mini Deck'),
+            self::DROP_THROUGH => __('Drop through'),
+            self::PINTAIL => __('Pintail'),
             self::GRIPTAPE => __('Griptape'),
             self::T_SHIRT => __('T-Shirt - Front'),
             self::T_SHIRT_BACK => __('T-Shirt - Back'),
