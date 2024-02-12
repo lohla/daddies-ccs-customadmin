@@ -205,17 +205,18 @@ export const EmbroideryData = {
             },
             'WORK-SHIRT': {
                 SIZE_ORIG: {
-                    width: 3405,
-                    height: 2906
+                    width: 1280,
+                    height: 1046
                 },
                 SIZE_INIT: {
-                    width: 574,
-                    height: 490
+                    width: 575,
+                    height: 575 * 1046 / 1280
                 },
                 ZOOM: {
-                    min: 0.65,
-                    max: 10
-                }
+                    min: 0.25,
+                    max: 5
+                },
+                CANVAS_TO_PRODUCT_IMAGE_SCALE: 2.66
             }
         },
         TOOL_TYPE: {
@@ -262,13 +263,7 @@ export const EmbroideryData = {
                 { value: 220, label: '220px' }
             ],
             'WORK-SHIRT': [
-                { value: 8, label: '8px' },
-                { value: 10, label: '10px' },
-                { value: 12, label: '12px' },
-                { value: 14, label: '14px' },
-                { value: 16, label: '16px' },
-                { value: 18, label: '18px' },
-                { value: 20, label: '20px', default: true },
+                { value: 20, label: '20px' },
                 { value: 22, label: '22px' },
                 { value: 24, label: '24px' },
                 { value: 26, label: '26px' },
@@ -277,7 +272,15 @@ export const EmbroideryData = {
                 { value: 32, label: '32px' },
                 { value: 34, label: '34px' },
                 { value: 36, label: '36px' },
-                { value: 40, label: '40px' }
+                { value: 40, label: '40px' },
+                { value: 45, label: '45px' },
+                { value: 52, label: '52px', default: true },
+                { value: 60, label: '60px' },
+                { value: 68, label: '68px' },
+                { value: 76, label: '76px' },
+                { value: 85, label: '85px' },
+                { value: 95, label: '95px' },
+                { value: 106, label: '106px' }
             ]
         },
         TEXT_FONT_FAMILIES: {
@@ -451,10 +454,10 @@ export const EmbroideryData = {
                 break;
             case this.enums.TYPE.WORK_SHIRT:
                 obj = {
-                    x: 0.56775 * size.width,
-                    y: 0.3203 * size.height,
-                    width: 0.141 * size.width,
-                    height: 0.0496 * size.height
+                    x: 0.6275 * size.width,
+                    y: 0.0012 * size.height,
+                    width: 0.375 * size.width,
+                    height: 0.13767 * size.height
                 };
                 break;
         }

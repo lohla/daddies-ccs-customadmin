@@ -171,6 +171,17 @@ export class Artboard extends Abstract {
             return zoom;
         };
 
+        // In case canvas size is smaller then entire product image - adjust dimensions
+        if (!fitWorkingArea) {
+            const additionalScale = app.enums.STAGE[this.type].CANVAS_TO_PRODUCT_IMAGE_SCALE;
+            if (additionalScale) {
+                dimensions = {
+                    width: additionalScale * stageSize.width,
+                    height: additionalScale * stageSize.height
+                };
+            }
+        }
+
         const screenW = this.mainElem.clientWidth;
         const screenH = this.mainElem.clientHeight - this.getTabsElementSize().height;
 
