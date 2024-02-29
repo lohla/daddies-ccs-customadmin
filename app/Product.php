@@ -77,6 +77,9 @@ class Product extends Model
         switch ($options['type']) {
             case CanvasType::SKATEBOARD:
             case CanvasType::CRUISER:
+            case CanvasType::MINIDECK:
+            case CanvasType::DROP_THROUGH:
+            case CanvasType::PINTAIL:
                 $options['button_create_text'] = __('Customize Your Board');
                 $options['button_edit_text'] = __('Edit Graphic');
                 $options['required'] = true;

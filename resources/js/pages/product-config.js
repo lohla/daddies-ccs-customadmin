@@ -82,6 +82,9 @@ class ProductConfigPage extends adminQuasiTool {
             exportWithBg: true
         };
         map[this.quasiTool.BaseEnums.TYPE.CRUISER] = map[this.quasiTool.BaseEnums.TYPE.SKATEBOARD];
+        map[this.quasiTool.BaseEnums.TYPE.MINIDECK] = map[this.quasiTool.BaseEnums.TYPE.SKATEBOARD];
+        map[this.quasiTool.BaseEnums.TYPE.DROP_THROUGH] = map[this.quasiTool.BaseEnums.TYPE.SKATEBOARD];
+        map[this.quasiTool.BaseEnums.TYPE.PINTAIL] = map[this.quasiTool.BaseEnums.TYPE.SKATEBOARD];
         map[this.quasiTool.BaseEnums.TYPE.GRIPTAPE] = {
             direction: this.quasiTool.BaseEnums.DIRECTION.VERTICAL,
             bgColor: '#000000',

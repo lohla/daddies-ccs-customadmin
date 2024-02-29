@@ -26,10 +26,7 @@ class EmbroideryToolPopup extends CustomizationToolPopup {
                 },
                 tabs: [],	// list of tabs for switching between views
                 items: [],	// list of items that should be added to the canvas
-            },
-            completeEventName: "customEmbroideryTool:complete",
-            clearEventName: "customEmbroideryTool:clear",
-            errorEventName: "customEmbroideryTool:error"
+            }
         });
     }
 
