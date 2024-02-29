@@ -14,6 +14,7 @@ class EmbroideryToolPopup extends CustomizationToolPopup {
                 background: null,
                 exportWithBackground: false,
                 faqContentBaseUrl: 'https://customs.ccs.com/quasi-faq/embroidery',
+                colorPalette: null,
                 tools: {
                     artboardDirection: false,
                     layersList: false,
