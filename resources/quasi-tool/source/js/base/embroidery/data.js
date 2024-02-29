@@ -232,7 +232,7 @@ export const EmbroideryData = {
             fontStyle: false,
             color: {
                 simple: false,
-                palette: COLORS_PALETTE
+                palette: () => (app.config.colorPalette || app.enums.COLORS_PALETTE)
             },
             textAlign: false,
             textEffect: true,
@@ -556,5 +556,14 @@ export const EmbroideryData = {
      */
     getTextToolFontSizes: function (type) {
         return BaseData.getTextToolFontSizes.call(this, type);
+    },
+
+    /**
+     * Get "Add Text" tool Color Palette.
+     * @param {Object} controlsConfig
+     * @return {Array|null}
+     */
+    getTextToolColorPalette: function (controlsConfig) {
+        return BaseData.getTextToolColorPalette.call(this, controlsConfig);
     }
 }

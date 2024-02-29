@@ -56,9 +56,11 @@ export class EmbroideryToolHandler extends ToolHandler {
 
                 const fontFamilies = app.data.getTextToolFontFamilies(app.artboard.type);
                 const fontSizes = app.data.getTextToolFontSizes(app.artboard.type);
+                const fontColors = app.data.getTextToolColorPalette();
                 const defaultStyles = {
                     fontFamily: (fontFamilies.find((f) => { return !!f.default }) || fontFamilies[0]).fontFamily,
-                    fontSize: (fontSizes.find((f) => { return !!f.default }) || fontSizes[0]).value
+                    fontSize: (fontSizes.find((f) => { return !!f.default }) || fontSizes[0]).value,
+                    fill: (fontColors || []).length ? fontColors[0].hex : null
                 };
 
                 additionalConfig.textStyles = Object.assign(defaultStyles, additionalConfig.textStyles || {});
