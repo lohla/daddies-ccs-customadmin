@@ -97,12 +97,12 @@ export const EmbroideryData = {
                     height: 426
                 },
                 SIZE_INIT: {
-                    width: 1211,
-                    height: 568
+                    width: 908.25,
+                    height: 426
                 },
                 ZOOM: {
                     min: 0.3,
-                    max: 5
+                    max: 6.5
                 }
             },
             'HAT-FRONT-BACK': {
@@ -111,12 +111,12 @@ export const EmbroideryData = {
                     height: 426
                 },
                 SIZE_INIT: {
-                    width: 1211,
-                    height: 568
+                    width: 908.25,
+                    height: 426
                 },
                 ZOOM: {
-                    min: 0.4,
-                    max: 5
+                    min: 0.3,
+                    max: 6.5
                 }
             },
             'HAT-RIGHT-LEFT': {
@@ -125,12 +125,12 @@ export const EmbroideryData = {
                     height: 426
                 },
                 SIZE_INIT: {
-                    width: 1211,
-                    height: 568
+                    width: 908.25,
+                    height: 426
                 },
                 ZOOM: {
                     min: 0.3,
-                    max: 5
+                    max: 6.5
                 }
             },
             'HAT-RIGHT-LEFT-BACK': {
@@ -139,12 +139,12 @@ export const EmbroideryData = {
                     height: 426
                 },
                 SIZE_INIT: {
-                    width: 1211,
-                    height: 568
+                    width: 908.25,
+                    height: 426
                 },
                 ZOOM: {
                     min: 0.3,
-                    max: 5
+                    max: 6.5
                 }
             },
             'HAT-FRONT': {
@@ -153,12 +153,12 @@ export const EmbroideryData = {
                     height: 426
                 },
                 SIZE_INIT: {
-                    width: 1211,
-                    height: 568
+                    width: 908.25,
+                    height: 426
                 },
                 ZOOM: {
-                    min: 0.4,
-                    max: 5
+                    min: 0.3,
+                    max: 6.5
                 }
             },
             'HAT-BACK': {
@@ -167,12 +167,12 @@ export const EmbroideryData = {
                     height: 426
                 },
                 SIZE_INIT: {
-                    width: 1211,
-                    height: 568
+                    width: 908.25,
+                    height: 426
                 },
                 ZOOM: {
-                    min: 0.4,
-                    max: 5
+                    min: 0.3,
+                    max: 6.5
                 }
             },
             'HAT-LEFT': {
@@ -181,12 +181,12 @@ export const EmbroideryData = {
                     height: 426
                 },
                 SIZE_INIT: {
-                    width: 1211,
-                    height: 568
+                    width: 908.25,
+                    height: 426
                 },
                 ZOOM: {
                     min: 0.3,
-                    max: 5
+                    max: 6.5
                 }
             },
             'HAT-RIGHT': {
@@ -195,12 +195,12 @@ export const EmbroideryData = {
                     height: 426
                 },
                 SIZE_INIT: {
-                    width: 1211,
-                    height: 568
+                    width: 908.25,
+                    height: 426
                 },
                 ZOOM: {
                     min: 0.3,
-                    max: 5
+                    max: 6.5
                 }
             },
             'WORK-SHIRT': {
@@ -209,12 +209,12 @@ export const EmbroideryData = {
                     height: 784.5
                 },
                 SIZE_INIT: {
-                    width: 575,
-                    height: 575 * 784.5 / 960
+                    width: 960,
+                    height: 784.5
                 },
                 ZOOM: {
-                    min: 0.2,
-                    max: 6
+                    min: 0.1,
+                    max: 4
                 },
                 CANVAS_TO_PRODUCT_IMAGE_SCALE: 2.66
             }
@@ -242,45 +242,58 @@ export const EmbroideryData = {
         },
         TEXT_FONT_SIZES: {
             DEFAULT: [
-                { value: 50, label: '50px' },
-                { value: 60, label: '60px' },
-                { value: 68, label: '68px' },
-                { value: 76, label: '76px' },
-                { value: 85, label: '85px' },
-                { value: 95, label: '95px', default: true },
-                { value: 106, label: '106px' },
-                { value: 115, label: '115px' },
-                { value: 125, label: '125px' },
-                { value: 136, label: '136px' },
-                { value: 148, label: '148px' },
-                { value: 156, label: '156px' },
-                { value: 165, label: '165px' },
-                { value: 175, label: '175px' },
-                { value: 184, label: '184px' },
-                { value: 192, label: '192px' },
-                { value: 200, label: '200px' },
-                { value: 210, label: '210px' },
-                { value: 220, label: '220px' }
-            ],
-            'WORK-SHIRT': [
-                { value: 20, label: '20px' },
-                { value: 22, label: '22px' },
-                { value: 24, label: '24px' },
-                { value: 26, label: '26px' },
-                { value: 28, label: '28px' },
                 { value: 30, label: '30px' },
-                { value: 32, label: '32px' },
-                { value: 34, label: '34px' },
-                { value: 36, label: '36px' },
+                { value: 35, label: '35px' },
                 { value: 40, label: '40px' },
                 { value: 45, label: '45px' },
-                { value: 52, label: '52px', default: true },
-                { value: 60, label: '60px' },
-                { value: 68, label: '68px' },
-                { value: 76, label: '76px' },
+                { value: 50, label: '50px' },
+                { value: 52, label: '52px' },
+                { value: 58, label: '58px' },
+                { value: 62, label: '62px' },
+                { value: 65, label: '65px' },
+                { value: 70, label: '70px', default: true },
+                { value: 75, label: '75px' },
+                { value: 80, label: '80px' },
                 { value: 85, label: '85px' },
                 { value: 95, label: '95px' },
-                { value: 106, label: '106px' }
+                { value: 102, label: '102px' },
+                { value: 112, label: '112px' },
+                { value: 118, label: '118px' },
+                { value: 124, label: '124px' },
+                { value: 130, label: '130px' },
+                { value: 138, label: '138px' },
+                { value: 144, label: '144px' },
+                { value: 150, label: '150px' },
+                { value: 160, label: '160px' },
+                { value: 170, label: '170px' },
+                { value: 180, label: '180px' },
+                { value: 190, label: '190px' },
+                { value: 200, label: '200px' }
+            ],
+            'WORK-SHIRT': [
+                { value: 30, label: '30px' },
+                { value: 35, label: '35px' },
+                { value: 40, label: '40px' },
+                { value: 50, label: '50px' },
+                { value: 60, label: '60px' },
+                { value: 65, label: '65px' },
+                { value: 70, label: '70px' },
+                { value: 75, label: '75px', default: true },
+                { value: 80, label: '80px' },
+                { value: 85, label: '85px' },
+                { value: 90, label: '90px' },
+                { value: 95, label: '95px' },
+                { value: 100, label: '100px' },
+                { value: 105, label: '105px' },
+                { value: 110, label: '110px' },
+                { value: 115, label: '115px' },
+                { value: 120, label: '120px' },
+                { value: 125, label: '125px' },
+                { value: 130, label: '130px' },
+                { value: 135, label: '135px' },
+                { value: 140, label: '140px' },
+                { value: 145, label: '145px' },
+                { value: 150, label: '150px' }
             ]
         },
         TEXT_FONT_FAMILIES: {
