@@ -60,7 +60,7 @@ export class EmbroideryToolHandler extends ToolHandler {
                     fontFamily: (fontFamilies.find((f) => { return !!f.default }) || fontFamilies[0]).fontFamily,
                     fontSize: (fontSizes.find((f) => { return !!f.default }) || fontSizes[0]).value
                 };
-                
+
                 additionalConfig.textStyles = Object.assign(defaultStyles, additionalConfig.textStyles || {});
 
                 model = new EmbroideryTextModel(attributes, {
@@ -114,11 +114,13 @@ export class EmbroideryToolHandler extends ToolHandler {
      * @private
      */
     _normalizeInchValues (config) {
+        const ratio = app.artboard.getAbsolutePixelRatio();
+
         if (config && config.size) {
             if ((config.size.width || '').toString().indexOf('in') !== -1) {
                 config.size = {
-                    width: BaseHelper.inchesToPx(config.size.width),
-                    height: BaseHelper.inchesToPx(config.size.height)
+                    width: BaseHelper.inchesToPx(config.size.width) / ratio,
+                    height: BaseHelper.inchesToPx(config.size.height) / ratio
                 }
             }
         }
@@ -126,8 +128,8 @@ export class EmbroideryToolHandler extends ToolHandler {
         if (config && config.position) {
             if ((config.position.x || '').toString().indexOf('in') !== -1) {
                 config.position = {
-                    x: BaseHelper.inchesToPx(config.position.x),
-                    y: BaseHelper.inchesToPx(config.position.y)
+                    x: BaseHelper.inchesToPx(config.position.x) / ratio,
+                    y: BaseHelper.inchesToPx(config.position.y) / ratio
                 }
             }
         }
@@ -139,16 +141,18 @@ export class EmbroideryToolHandler extends ToolHandler {
      * @private
      */
     _denormalizePxValues (config) {
+        const ratio = app.artboard.getAbsolutePixelRatio();
+
         if (config && config.size) {
             config.size = {
-                width: BaseHelper.pxToInches(config.size.width, ' in'),
-                height: BaseHelper.pxToInches(config.size.height, ' in')
+                width: BaseHelper.pxToInches(config.size.width * ratio, ' in'),
+                height: BaseHelper.pxToInches(config.size.height * ratio, ' in')
             }
         }
         if (config && config.position) {
             config.position = {
-                x: BaseHelper.pxToInches(config.position.x, ' in'),
-                y: BaseHelper.pxToInches(config.position.y, ' in')
+                x: BaseHelper.pxToInches(config.position.x * ratio, ' in'),
+                y: BaseHelper.pxToInches(config.position.y * ratio, ' in')
             }
         }
     }
