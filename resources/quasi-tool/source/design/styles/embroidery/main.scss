@@ -11,6 +11,19 @@ $sidebar-height-compact: 180px;
 /*--- Common ---*/
 .CustomizationTool {
 
+    // General UI changes
+    & {
+        .bct_main {
+            .bct_canvas_wrapper {
+                .bct_canvas_front_img {
+                    &.bct_work-shirt_front_img {
+                        transform: translate3d(-55.55%, -50%, 0px) scale(2.77820267686);
+                    }
+                }
+            }
+        }
+    }
+
     // Embroidery Icon color filter
     .embroidery_icon {
         &[data-color="#ffffff"] {

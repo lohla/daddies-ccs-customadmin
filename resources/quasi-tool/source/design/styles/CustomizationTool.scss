@@ -86,6 +86,21 @@
                     z-index: 6;
                 }
 
+                &.bct_minideck_front_img {
+                    background-image: url("../images/stage-minideck-image.svg");
+                    z-index: 6;
+                }
+
+                &.bct_pintail_front_img {
+                    background-image: url("../images/stage-pintail-image.svg");
+                    z-index: 6;
+                }
+
+                &.bct_drop_through_front_img {
+                    background-image: url("../images/stage-drop-through-image.svg");
+                    z-index: 6;
+                }
+
                 &.bct_griptape_front_img {
                     background-image: url("../images/stage-board-image.png");
                     background-size: 90% 97%;
