@@ -93,8 +93,8 @@ export const EmbroideryData = {
         STAGE: {
             'HAT-FULL': {
                 SIZE_ORIG: {
-                    width: 1211,
-                    height: 568
+                    width: 908.25,
+                    height: 426
                 },
                 SIZE_INIT: {
                     width: 1211,
@@ -107,8 +107,8 @@ export const EmbroideryData = {
             },
             'HAT-FRONT-BACK': {
                 SIZE_ORIG: {
-                    width: 1211,
-                    height: 568
+                    width: 908.25,
+                    height: 426
                 },
                 SIZE_INIT: {
                     width: 1211,
@@ -121,8 +121,8 @@ export const EmbroideryData = {
             },
             'HAT-RIGHT-LEFT': {
                 SIZE_ORIG: {
-                    width: 1211,
-                    height: 568
+                    width: 908.25,
+                    height: 426
                 },
                 SIZE_INIT: {
                     width: 1211,
@@ -135,8 +135,8 @@ export const EmbroideryData = {
             },
             'HAT-RIGHT-LEFT-BACK': {
                 SIZE_ORIG: {
-                    width: 1211,
-                    height: 568
+                    width: 908.25,
+                    height: 426
                 },
                 SIZE_INIT: {
                     width: 1211,
@@ -149,8 +149,8 @@ export const EmbroideryData = {
             },
             'HAT-FRONT': {
                 SIZE_ORIG: {
-                    width: 1211,
-                    height: 568
+                    width: 908.25,
+                    height: 426
                 },
                 SIZE_INIT: {
                     width: 1211,
@@ -163,8 +163,8 @@ export const EmbroideryData = {
             },
             'HAT-BACK': {
                 SIZE_ORIG: {
-                    width: 1211,
-                    height: 568
+                    width: 908.25,
+                    height: 426
                 },
                 SIZE_INIT: {
                     width: 1211,
@@ -177,8 +177,8 @@ export const EmbroideryData = {
             },
             'HAT-LEFT': {
                 SIZE_ORIG: {
-                    width: 1211,
-                    height: 568
+                    width: 908.25,
+                    height: 426
                 },
                 SIZE_INIT: {
                     width: 1211,
@@ -191,8 +191,8 @@ export const EmbroideryData = {
             },
             'HAT-RIGHT': {
                 SIZE_ORIG: {
-                    width: 1211,
-                    height: 568
+                    width: 908.25,
+                    height: 426
                 },
                 SIZE_INIT: {
                     width: 1211,
