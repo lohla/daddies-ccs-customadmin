@@ -24,61 +24,7 @@ $sidebar-height-compact: 180px;
         }
     }
 
-    // Embroidery Icon color filter
-    .embroidery_icon {
-        &[data-color="#ffffff"] {
-            filter: invert(100%) sepia(0%) saturate(7500%) hue-rotate(18deg) brightness(107%) contrast(93%);
-        }
-        &[data-color="#c2c2c2"] {
-            filter: invert(89%) sepia(0%) saturate(0%) hue-rotate(248deg) brightness(93%) contrast(79%);
-        }
-        &[data-color="#555555"] {
-            filter: invert(40%) sepia(0%) saturate(895%) hue-rotate(183deg) brightness(80%) contrast(93%);
-        }
-        &[data-color="#ed1c24"] {
-            filter: invert(14%) sepia(78%) saturate(6605%) hue-rotate(352deg) brightness(97%) contrast(91%);
-        }
-        &[data-color="#ff8400"] {
-            filter: invert(60%) sepia(79%) saturate(3330%) hue-rotate(0deg) brightness(103%) contrast(102%);
-        }
-        &[data-color="#e4b617"] {
-            filter: invert(87%) sepia(12%) saturate(5241%) hue-rotate(351deg) brightness(94%) contrast(89%);
-        }
-        &[data-color="#fff200"] {
-            filter: invert(95%) sepia(54%) saturate(2435%) hue-rotate(347deg) brightness(93%) contrast(123%);
-        }
-        &[data-color="#94e364"] {
-            filter: invert(77%) sepia(41%) saturate(538%) hue-rotate(49deg) brightness(99%) contrast(91%);
-        }
-        &[data-color="#00a651"] {
-            filter: invert(39%) sepia(48%) saturate(6601%) hue-rotate(137deg) brightness(102%) contrast(103%);
-        }
-        &[data-color="#1c7c87"] {
-            filter: invert(37%) sepia(100%) saturate(378%) hue-rotate(138deg) brightness(88%) contrast(85%);
-        }
-        &[data-color="#00aeef"] {
-            filter: invert(61%) sepia(89%) saturate(3362%) hue-rotate(161deg) brightness(97%) contrast(101%);
-        }
-        &[data-color="#262646"] {
-            filter: invert(12%) sepia(15%) saturate(2421%) hue-rotate(201deg) brightness(94%) contrast(90%);
-        }
-        &[data-color="#2e3192"] {
-            filter: invert(21%) sepia(39%) saturate(3756%) hue-rotate(224deg) brightness(80%) contrast(92%);
-        }
-        &[data-color="#92278f"] {
-            filter: invert(18%) sepia(68%) saturate(2668%) hue-rotate(283deg) brightness(95%) contrast(91%);
-        }
-        &[data-color="#9f80c4"] {
-            filter: invert(81%) sepia(36%) saturate(5476%) hue-rotate(210deg) brightness(84%) contrast(79%);
-        }
-        &[data-color="#ec008c"] {
-            filter: invert(18%) sepia(64%) saturate(6339%) hue-rotate(313deg) brightness(89%) contrast(113%);
-        }
-        &[data-color="#e99ac9"] {
-            filter: invert(94%) sepia(34%) saturate(4183%) hue-rotate(279deg) brightness(97%) contrast(88%);
-        }
-    }
-
+    // Embroidery Color
     .EmbroideryColorWrapper {
         .color-input {
             position: absolute;

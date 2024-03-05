@@ -30,7 +30,8 @@ class Product extends Model
         'patches_library_tool' => 'array',
         'embroidery_export_with_bg' => 'boolean',
         'embroidery_text_tool' => 'array',
-        'embroidery_icons_tool' => 'array'
+        'embroidery_icons_tool' => 'array',
+        'embroidery_colors' => 'array'
     ];
 
     public function getToolOptions(): array
@@ -442,6 +443,7 @@ class Product extends Model
         $options['background'] = null;
         $options['exportWithBackground'] = $this->embroidery_export_with_bg;
         $options['faqContentBaseUrl'] = $this->getFaqContentBaseUrl($this->embroidery_canvas_type, 'embroidery');
+        $options['colorPalette'] = $this->getEmbroideryColorPalette();
 
         $options['tools'] = [
             'artboardDirection' => false,
@@ -720,5 +722,40 @@ class Product extends Model
         }
 
         return null;
+    }
+
+    public function getEmbroideryColorPalette() {
+        $colors = $this->embroidery_colors;
+        if (is_array($colors) && count($colors) > 0) {
+            usort($colors, function ($a, $b) {
+                $sortA = empty($a['order']) ? 0: (int)$a['order'];
+                $sortB = empty($b['order']) ? 0 : (int)$b['order'];
+
+                return $sortA - $sortB;
+            });
+
+            return $colors;
+        }
+
+        return [
+            [ 'hex' => '#000000', 'name' => 'Black' ],
+            [ 'hex' => '#ffffff', 'name' => 'White' ],
+            [ 'hex' => '#c2c2c2', 'name' => 'Light Gray' ],
+            [ 'hex' => '#555555', 'name' => 'Dark Gray' ],
+            [ 'hex' => '#ed1c24', 'name' => 'Red' ],
+            [ 'hex' => '#ff8400', 'name' => 'Orange' ],
+            [ 'hex' => '#e4b617', 'name' => 'Mustard' ],
+            [ 'hex' => '#fff200', 'name' => 'Yellow' ],
+            [ 'hex' => '#94e364', 'name' => 'Conifer' ],
+            [ 'hex' => '#00a651', 'name' => 'Green' ],
+            [ 'hex' => '#1c7c87', 'name' => 'Ocean' ],
+            [ 'hex' => '#00aeef', 'name' => 'Blue' ],
+            [ 'hex' => '#262646', 'name' => 'Steel Blue' ],
+            [ 'hex' => '#2e3192', 'name' => 'Blueberry' ],
+            [ 'hex' => '#92278f', 'name' => 'Purple' ],
+            [ 'hex' => '#9f80c4', 'name' => 'Lavender' ],
+            [ 'hex' => '#ec008c', 'name' => 'Pink' ],
+            [ 'hex' => '#e99ac9', 'name' => 'Pink Rose' ]
+        ];
     }
 }

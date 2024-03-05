@@ -297,7 +297,7 @@ export class ItemModel extends Model {
         const ratio = Math.min(size.width / rotatedSize.width, size.height / rotatedSize.height);
 
         if (ratio < 1) {
-            this._updateSizeBasedOnRatio(imgSize, ratio, centerAfter);
+            this._updateSizeBasedOnRatio(imgSize, ratio, Math.floor);
         }
 
         if (centerAfter) {
@@ -311,13 +311,18 @@ export class ItemModel extends Model {
         const rotatedSize = BaseHelper.getRotatedScaledSize(imgSize, 1, this.getRotation());
         const ratio = Math.max(frontSize.width / rotatedSize.width, frontSize.height / rotatedSize.height);
 
-        this._updateSizeBasedOnRatio(imgSize, ratio);
+        this._updateSizeBasedOnRatio(imgSize, ratio, Math.ceil);
         this.centerElement();
     }
 
-    _updateSizeBasedOnRatio (imgSize, ratio) {
-        const newWidth = imgSize.width * ratio;
-        const newHeight = imgSize.height * ratio;
+    _updateSizeBasedOnRatio (imgSize, ratio, roundFunc = null) {
+        let newWidth = imgSize.width * ratio;
+        let newHeight = imgSize.height * ratio;
+
+        if (roundFunc) {
+            newWidth = roundFunc(newWidth);
+            newHeight = roundFunc(newHeight);
+        }
 
         this.referenceUpdate('width', newWidth);
         this.referenceUpdate('height', newHeight);
