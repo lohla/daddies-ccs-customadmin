@@ -11,6 +11,8 @@ export const QuasiData = {
             MINIDECK: 'MINIDECK',
             PINTAIL: 'PINTAIL',
             DROP_THROUGH: 'DROP_THROUGH',
+            SHP1_SHAPE: 'SHP1_SHAPE',
+            EGG1_SHAPE: 'EGG1_SHAPE',
             TOP_GRAPHIC: 'TOP_GRAPHIC',
             TSHIRT: 'T-SHIRT',
             TSHIRT_BACK: 'T-SHIRT-BACK',
@@ -88,6 +90,34 @@ export const QuasiData = {
                 ZOOM: {
                     min: 0.6,
                     max: 11.5
+                }
+            },
+            'SHP1_SHAPE': {
+                SIZE_ORIG: {
+                    width: 1461,
+                    height: 4876
+                },
+                SIZE_INIT: {
+                    width: 148,
+                    height: 4876 / (1461 / 148)
+                },
+                ZOOM: {
+                    min: 0.7,
+                    max: 10
+                }
+            },
+            'EGG1_SHAPE': {
+                SIZE_ORIG: {
+                    width: 1426,
+                    height: 5003
+                },
+                SIZE_INIT: {
+                    width: 144,
+                    height: 5003 / (1426 / 144)
+                },
+                ZOOM: {
+                    min: 0.6,
+                    max: 10
                 }
             },
             'GRIPTAPE': {
@@ -378,6 +408,28 @@ export const QuasiData = {
                     height: size.height,
                     clipFunc: (ctx, stage) => {
                         this._drawDropThroughShape(ctx, stage, this.enums.STAGE[type].SIZE_ORIG);
+                    }
+                };
+                break;
+            case this.enums.TYPE.SHP1_SHAPE:
+                obj = {
+                    x: 0,
+                    y: 0,
+                    width: size.width,
+                    height: size.height,
+                    clipFunc: (ctx, stage) => {
+                        this._drawSHP1Shape(ctx, stage, this.enums.STAGE[type].SIZE_ORIG);
+                    }
+                };
+                break;
+            case this.enums.TYPE.EGG1_SHAPE:
+                obj = {
+                    x: 0,
+                    y: 0,
+                    width: size.width,
+                    height: size.height,
+                    clipFunc: (ctx, stage) => {
+                        this._drawEgg1Shape(ctx, stage, this.enums.STAGE[type].SIZE_ORIG);
                     }
                 };
                 break;
@@ -822,6 +874,69 @@ export const QuasiData = {
         ctx.bezierCurveTo(1289.300781 * zoom.x, 1055.371094 * zoom.y, 1241.570312 * zoom.x, 1007.542969 * zoom.y, 1215.640625 * zoom.x, 929.953125 * zoom.y);
         ctx.bezierCurveTo(1215.640625 * zoom.x, 929.953125 * zoom.y, 437.53125 * zoom.x, 929.953125 * zoom.y, 437.53125 * zoom.x, 929.953125 * zoom.y);
         ctx.moveTo(437.53125 * zoom.x, 929.953125 * zoom.y);
+
+        ctx.stroke();
+    },
+
+    /**
+     * SHP1 Shape clip function
+     * created using https://itchylabs.com/tools/path-to-bezier/
+     * @param {CanvasRenderingContext2D} ctx
+     * @param {BaseStageWrapper} stage
+     * @param {Object} sizeOrig
+     */
+    _drawSHP1Shape (ctx, stage, sizeOrig) {
+        const zoom = {
+            x: Math.floor(stage.size.width) / sizeOrig.width,
+            y: Math.floor(stage.size.height) / sizeOrig.height
+        }
+
+        // Draw SHP1 Shape ellipse clip path (using https://itchylabs.com/tools/path-to-bezier/)
+        ctx.strokeStyle = 'rgba(0, 0, 0, 0)';
+        ctx.beginPath();
+
+        ctx.moveTo(690.792 * zoom.x, 4.91 * zoom.y);
+        ctx.bezierCurveTo(621.501 * zoom.x, 10.181000000000001 * zoom.y, 564.263 * zoom.x, 25.857 * zoom.y, 504.045 * zoom.x, 56.056 * zoom.y);
+        ctx.bezierCurveTo(296.485 * zoom.x, 160.148 * zoom.y, 154.974 * zoom.x, 412.767 * zoom.y, 81.82400000000001 * zoom.x, 809.7850000000001 * zoom.y);
+        ctx.bezierCurveTo(46.923 * zoom.x, 999.209 * zoom.y, 16.165 * zoom.x, 1331.53 * zoom.y, 4.423 * zoom.x, 1646.06 * zoom.y);
+        ctx.bezierCurveTo(0.41 * zoom.x, 1753.549 * zoom.y, 0.398 * zoom.x, 2254.333 * zoom.y, 4.404 * zoom.x, 2419.173 * zoom.y);
+        ctx.bezierCurveTo(15.344 * zoom.x, 2869.2999999999997 * zoom.y, 29.041 * zoom.x, 3316.466 * zoom.y, 42.632000000000005 * zoom.x, 3667.1099999999997 * zoom.y);
+        ctx.bezierCurveTo(44.63 * zoom.x, 3718.671 * zoom.y, 47.906000000000006 * zoom.x, 3804.6879999999996 * zoom.y, 49.912000000000006 * zoom.x, 3858.258 * zoom.y);
+        ctx.bezierCurveTo(51.91700000000001 * zoom.x, 3911.8269999999998 * zoom.y, 54.690000000000005 * zoom.x, 3975.381 * zoom.y, 56.07300000000001 * zoom.x, 3999.488 * zoom.y);
+        ctx.bezierCurveTo(71.587 * zoom.x, 4269.851 * zoom.y, 107.89200000000001 * zoom.x, 4446.84 * zoom.y, 175.699 * zoom.x, 4582.67 * zoom.y);
+        ctx.bezierCurveTo(269.867 * zoom.x, 4771.304 * zoom.y, 386.906 * zoom.x, 4845.697 * zoom.y, 624.577 * zoom.x, 4867.987 * zoom.y);
+        ctx.bezierCurveTo(665.423 * zoom.x, 4871.817 * zoom.y, 795.577 * zoom.x, 4871.817 * zoom.y, 836.423 * zoom.x, 4867.987 * zoom.y);
+        ctx.bezierCurveTo(910.727 * zoom.x, 4861.018 * zoom.y, 963.28 * zoom.x, 4850.874 * zoom.y, 1015.957 * zoom.x, 4833.332 * zoom.y);
+        ctx.bezierCurveTo(1137.574 * zoom.x, 4792.8330000000005 * zoom.y, 1214.731 * zoom.x, 4721.827 * zoom.y, 1283.041 * zoom.x, 4587.54 * zoom.y);
+        ctx.bezierCurveTo(1360.6709999999998 * zoom.x, 4434.933 * zoom.y, 1396.838 * zoom.x, 4235.942 * zoom.y, 1409.836 * zoom.x, 3889.912 * zoom.y);
+        ctx.bezierCurveTo(1411.8445354691034 * zoom.x, 3836.747035210027 * zoom.y, 1413.878536169127 * zoom.x, 3783.583016323182 * zoom.y, 1415.938 * zoom.x, 3730.4199999999996 * zoom.y);
+        ctx.bezierCurveTo(1431.796 * zoom.x, 3321.1519999999996 * zoom.y, 1446.951 * zoom.x, 2831.0679999999998 * zoom.y, 1456.1870000000001 * zoom.x, 2428.9119999999994 * zoom.y);
+        ctx.bezierCurveTo(1462.717 * zoom.x, 2144.5579999999995 * zoom.y, 1461.5500000000002 * zoom.x, 1751.3659999999993 * zoom.y, 1453.6490000000001 * zoom.x, 1573.6219999999994 * zoom.y);
+        ctx.bezierCurveTo(1441.238 * zoom.x, 1294.4339999999993 * zoom.y, 1412.0120000000002 * zoom.x, 992.6779999999994 * zoom.y, 1380.3980000000001 * zoom.x, 817.3159999999993 * zoom.y);
+        ctx.bezierCurveTo(1332.382 * zoom.x, 550.9649999999993 * zoom.y, 1253.701 * zoom.x, 349.23199999999935 * zoom.y, 1144.152 * zoom.x, 211.59599999999932 * zoom.y);
+        ctx.bezierCurveTo(1050.605 * zoom.x, 94.065 * zoom.y, 929.452 * zoom.x, 23.02 * zoom.y, 796.245 * zoom.x, 7.583 * zoom.y);
+        ctx.bezierCurveTo(763.956 * zoom.x, 3.841 * zoom.y, 719.621 * zoom.x, 2.7170000000000005 * zoom.y, 690.792 * zoom.x, 4.91 * zoom.y);
+        ctx.moveTo(690.792 * zoom.x, 4.91 * zoom.y);
+
+        ctx.stroke();
+    },
+
+    /**
+     * EGG1 Shape clip function
+     * created using https://itchylabs.com/tools/path-to-bezier/
+     * @param {CanvasRenderingContext2D} ctx
+     * @param {BaseStageWrapper} stage
+     * @param {Object} sizeOrig
+     */
+    _drawEgg1Shape (ctx, stage, sizeOrig) {
+        const zoom = {
+            x: Math.floor(stage.size.width) / sizeOrig.width,
+            y: Math.floor(stage.size.height) / sizeOrig.height
+        }
+
+        // Draw EGG1 Shape ellipse clip path (using https://itchylabs.com/tools/path-to-bezier/)
+        ctx.strokeStyle = 'rgba(0, 0, 0, 0)';
+        ctx.beginPath();
 
         ctx.stroke();
     },
