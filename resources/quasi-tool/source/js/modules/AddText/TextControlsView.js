@@ -1,5 +1,6 @@
 'use strict';
-import { SharedControlsView } from "/{{%VERSION%}}/js/modules/Controls/SharedContolsView.js";
+import { app } from '/{{%VERSION%}}/js/app';
+import { SharedControlsView } from '/{{%VERSION%}}/js/modules/Controls/SharedContolsView.js';
 import { EditTextView, FontFamilyView, FontSizeView, TextColorView, TextStyleView, TextAlignView, TextOrientationView, TextEffectView } from '/{{%VERSION%}}/js/modules/Controls/Text/_mixin.js';
 
 export class TextControlsView extends SharedControlsView {
@@ -49,7 +50,7 @@ export class TextControlsView extends SharedControlsView {
 
         const textColorView = new TextColorView({
             mobile: this.mobile,
-            palette: config.simple ? null : (config.palette || null),
+            palette: app.data.getTextToolColorPalette({ color: config }),
             model: this.model
         });
         this._renderControl(textColorView, element);

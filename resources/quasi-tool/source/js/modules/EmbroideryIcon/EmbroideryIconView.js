@@ -1,5 +1,6 @@
 'use strict';
 import { app } from '/{{%VERSION%}}/js/app';
+import { ColorHelper } from '/{{%VERSION%}}/js/Helpers/Color';
 import { ItemsLibraryView } from '/{{%VERSION%}}/js/modules/ItemsLibrary/ItemsLibraryView';
 import { EmbroideryColorView } from '/{{%VERSION%}}/js/modules/EmbroideryIcon/EmbroideryColorView';
 
@@ -60,9 +61,11 @@ export class EmbroideryIconView extends ItemsLibraryView {
      * @param {String} color
      */
     applyIconsColor (color) {
+        const cssFilter = ColorHelper.convertToCssFilter(color);
+
         this._getSidebarIconsElements().forEach(imgElem => {
             imgElem.classList.add('embroidery_icon');
-            imgElem.setAttribute('data-color', color);
+            imgElem.setAttribute('style', cssFilter ?? '');
         });
 
         if (this.model && this.model.get('color') && this.model.get('color') !== color) {
