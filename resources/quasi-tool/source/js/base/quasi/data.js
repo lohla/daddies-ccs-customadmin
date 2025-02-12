@@ -116,7 +116,7 @@ export const QuasiData = {
                     height: 5003 / (1426 / 144)
                 },
                 ZOOM: {
-                    min: 0.6,
+                    min: 0.65,
                     max: 10
                 }
             },
@@ -937,6 +937,27 @@ export const QuasiData = {
         // Draw EGG1 Shape ellipse clip path (using https://itchylabs.com/tools/path-to-bezier/)
         ctx.strokeStyle = 'rgba(0, 0, 0, 0)';
         ctx.beginPath();
+
+        ctx.moveTo(677.35 * zoom.x, 2.697 * zoom.y);
+        ctx.bezierCurveTo(584.288 * zoom.x, 7.073 * zoom.y, 489.389 * zoom.x, 37.42 * zoom.y, 412.352 * zoom.x, 87.439 * zoom.y);
+        ctx.bezierCurveTo(349.847 * zoom.x, 128.021 * zoom.y, 287.396 * zoom.x, 190.98 * zoom.y, 240.668 * zoom.x, 260.517 * zoom.y);
+        ctx.bezierCurveTo(145.75 * zoom.x, 401.767 * zoom.y, 83.531 * zoom.x, 601.039 * zoom.y, 55.975 * zoom.x, 852.035 * zoom.y);
+        ctx.bezierCurveTo(17.006 * zoom.x, 1207.003 * zoom.y, -7.885 * zoom.x, 2140.665 * zoom.y, 2.372 * zoom.x, 2862.695 * zoom.y);
+        ctx.bezierCurveTo(11.564 * zoom.x, 3509.763 * zoom.y, 33.87 * zoom.x, 3998.108 * zoom.y, 64.412 * zoom.x, 4220.96 * zoom.y);
+        ctx.bezierCurveTo(95.773 * zoom.x, 4449.795 * zoom.y, 152.188 * zoom.x, 4623.6 * zoom.y, 236.442 * zoom.x, 4750.957 * zoom.y);
+        ctx.bezierCurveTo(262.51 * zoom.x, 4790.362 * zoom.y, 283.004 * zoom.x, 4815.581 * zoom.y, 314.772 * zoom.x, 4847.347 * zoom.y);
+        ctx.bezierCurveTo(356.822 * zoom.x, 4889.395 * zoom.y, 397.369 * zoom.x, 4918.851 * zoom.y, 448.002 * zoom.x, 4944.133 * zoom.y);
+        ctx.bezierCurveTo(603.401 * zoom.x, 5021.728 * zoom.y, 822.599 * zoom.x, 5021.728 * zoom.y, 977.998 * zoom.x, 4944.133 * zoom.y);
+        ctx.bezierCurveTo(1007.3 * zoom.x, 4929.502 * zoom.y, 1042.724 * zoom.x, 4907.024 * zoom.y, 1068.05 * zoom.x, 4886.992 * zoom.y);
+        ctx.bezierCurveTo(1089.474 * zoom.x, 4870.046 * zoom.y, 1133.091 * zoom.x, 4826.451 * zoom.y, 1151.841 * zoom.x, 4803.243 * zoom.y);
+        ctx.bezierCurveTo(1255.416 * zoom.x, 4675.041 * zoom.y, 1324.518 * zoom.x, 4484.646 * zoom.y, 1360.531 * zoom.x, 4228.24 * zoom.y);
+        ctx.bezierCurveTo(1389.168 * zoom.x, 4024.351 * zoom.y, 1408.239 * zoom.x, 3643.652 * zoom.y, 1421.732 * zoom.x, 3006.483 * zoom.y);
+        ctx.bezierCurveTo(1425.603 * zoom.x, 2823.699 * zoom.y, 1425.604 * zoom.x, 2179.259 * zoom.y, 1421.734 * zoom.x, 1996.4 * zoom.y);
+        ctx.bezierCurveTo(1407.621 * zoom.x, 1329.611 * zoom.y, 1388.212 * zoom.x, 957.393 * zoom.y, 1356.937 * zoom.x, 753.768 * zoom.y);
+        ctx.bezierCurveTo(1332.982 * zoom.x, 597.798 * zoom.y, 1292.425 * zoom.x, 459.929 * zoom.y, 1239.31 * zoom.x, 353.908 * zoom.y);
+        ctx.bezierCurveTo(1136.92 * zoom.x, 149.528 * zoom.y, 984.004 * zoom.x, 31.439 * zoom.y, 789.053 * zoom.x, 6.198 * zoom.y);
+        ctx.bezierCurveTo(755.428 * zoom.x, 1.845 * zoom.y, 719.456 * zoom.x, 0.717 * zoom.y, 677.35 * zoom.x, 2.697 * zoom.y);
+        ctx.moveTo(677.35 * zoom.x, 2.697 * zoom.y);
 
         ctx.stroke();
     },
