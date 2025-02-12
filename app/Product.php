@@ -79,6 +79,8 @@ class Product extends Model
             case CanvasType::MINIDECK:
             case CanvasType::DROP_THROUGH:
             case CanvasType::PINTAIL:
+            case CanvasType::EGG1_SHAPE:
+            case CanvasType::SHP1_SHAPE:
                 $options['button_create_text'] = __('Customize Your Board');
                 $options['button_edit_text'] = __('Edit Graphic');
                 $options['required'] = true;
