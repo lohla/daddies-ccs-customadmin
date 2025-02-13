@@ -12,6 +12,8 @@ class CanvasType
     const MINIDECK = 'MINIDECK';
     const DROP_THROUGH = 'DROP_THROUGH';
     const PINTAIL = 'PINTAIL';
+    const EGG1_SHAPE = 'EGG1_SHAPE';
+    const SHP1_SHAPE = 'SHP1_SHAPE';
     const GRIPTAPE = 'GRIPTAPE';
     const TOP_GRAPHIC = 'TOP_GRAPHIC';
     const T_SHIRT = 'T-SHIRT';
@@ -37,6 +39,8 @@ class CanvasType
             self::MINIDECK => __('7" Mini Deck'),
             self::DROP_THROUGH => __('Drop through'),
             self::PINTAIL => __('Pintail'),
+            self::EGG1_SHAPE => __('EGG1 Shape'),
+            self::SHP1_SHAPE => __('SHP1 Shape'),
             self::GRIPTAPE => __('Griptape'),
             self::T_SHIRT => __('T-Shirt - Front'),
             self::T_SHIRT_BACK => __('T-Shirt - Back'),
