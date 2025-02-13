@@ -282,5 +282,25 @@ export const BaseData = {
         return this.enums.TEXT_FONT_SIZES.hasOwnProperty(type) ?
             this.enums.TEXT_FONT_SIZES[type] :
             this.enums.TEXT_FONT_SIZES.DEFAULT;
+    },
+
+    /**
+     * Get "Add Text" tool Color Palette.
+     * @param {Object} controlsConfig
+     * @return {Array|null}
+     */
+    getTextToolColorPalette: function (controlsConfig) {
+        if (!controlsConfig) {
+            controlsConfig = this.enums.TEXT_CONTROLS;
+        }
+
+        let colorPalette = null;
+        if (controlsConfig?.constructor && !controlsConfig.color.simple && controlsConfig.color.palette) {
+            colorPalette = typeof (controlsConfig.color.palette) === 'function' ?
+                controlsConfig.color.palette() :
+                controlsConfig?.color.palette;
+        }
+
+        return colorPalette;
     }
 }

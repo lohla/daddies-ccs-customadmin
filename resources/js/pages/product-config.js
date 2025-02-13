@@ -1,4 +1,5 @@
 const adminQuasiTool = require('../components/admin-quasi-tool.js');
+require('../components/admin-data-table.js');
 
 /**
  * Init "Product Configuration" page controls
@@ -43,7 +44,8 @@ class ProductConfigPage extends adminQuasiTool {
             embroideryCanvasType: $('#embroidery_canvas_type', form),
             embroideryBgTool: $('#embroidery_enable_background', form),
             embroideryTextTool: $('#embroidery_text_tool', form),
-            embroideryIconsTool: $('#embroidery_icons_tool', form)
+            embroideryIconsTool: $('#embroidery_icons_tool', form),
+            embroideryColorsTable: $('#embroidery-colors-table', form),
         };
         this.toolsConfig = toolsConfig;
         this.previewRequest = previewRequest;
@@ -61,6 +63,8 @@ class ProductConfigPage extends adminQuasiTool {
         this.initSimpleToolWithConfig(this.formFields.patchesLibTool);
         this.initSimpleToolWithConfig(this.formFields.embroideryTextTool);
         this.initSimpleToolWithConfig(this.formFields.embroideryIconsTool);
+
+        this.initColorsTable(this.formFields.embroideryColorsTable);
     }
 
     /*----- Basic Custom Fields -----*/
@@ -650,6 +654,24 @@ class ProductConfigPage extends adminQuasiTool {
 
         toolCallback();
         this.closeCustomizationPopup();
+    }
+
+    /*----- Colors Table -----*/
+    initColorsTable(tableElem) {
+        if (tableElem.length) {
+            tableElem.dynamicRows({
+                minRows: 0,
+                row: 'tr:not(.new-color-row)',
+                copyRow: 'tr.new-color-row',
+                beforeAdd: this._beforeAddNewColor
+            });
+        }
+    }
+    _beforeAddNewColor($newRow) {
+        $newRow.removeClass('new-color-row d-none')
+            .find(':input[disabled]')
+            .attr('disabled', null);
+        return true;
     }
 }
 

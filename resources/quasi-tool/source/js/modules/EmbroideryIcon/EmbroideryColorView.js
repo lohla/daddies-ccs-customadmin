@@ -12,7 +12,7 @@ export class EmbroideryColorView extends View {
 
         this.parentView = options.parentView;
         this.mobile = !!options.mobile;
-        this.palette = options.palette || app.enums.COLORS_PALETTE;
+        this.palette = options.palette || app.config.colorPalette || app.enums.COLORS_PALETTE;
         this.defaultColor = options.defaultColor || this.palette[0].hex;
         this.initialColor = options.initialColor || this.defaultColor;
         this.colorSelectorView = null;

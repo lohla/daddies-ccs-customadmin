@@ -592,7 +592,7 @@
                     <fieldset class="form-row">
                         <legend class="fieldset-legend mb-3">{{ __('Embroidery Tool') }}</legend>
 
-                        <div class="form-group col-12 col-lg-6">
+                        <div class="form-group col-12 col-lg-6 pr-lg-5">
                             <div class="embroidery_enabled">
                                 <label class="form-control-label h6 mb-1" for="embroidery_enabled">{{ __('Enable Embroidery Tool') }}</label>
                                 <select name="embroidery_enabled" id="embroidery_enabled"
@@ -691,9 +691,70 @@
                                 <div class="invalid-feedback" role="alert">{{ $errors->first('embroidery_icons_tool') }}</div>
                             </div>
                         </div>
+                        <div class="form-group col-12 col-lg-6">
+                            <div class="embroidery_colors">
+                                <label class="form-control-label h6">{{ __('Color Palette') }}</label>
+                                <table id="embroidery-colors-table" class="table{{ $errors->has('embroidery_colors') ? ' is-invalid' : '' }}">
+                                    <thead class="thead-light">
+                                    <tr>
+                                        <th scope="col">{{ __('Title') }}</th>
+                                        <th scope="col" width="25%">{{ __('Color Code') }}</th>
+                                        <th scope="col" width="15%">{{ __('Sort Order') }}</th>
+                                        <th scope="col" class="py-0 text-center align-middle" width="60" class="text-center align-middle py-0">
+                                            <a href="#" data-add title="{{ __('Add Color') }}"><i class="fa fa-plus-circle fa-2x text-muted"></i></a>
+                                        </th>
+                                    </tr>
+                                    </thead>
+                                    <tbody class="table-sm border-bottom">
+                                    <tr class="new-color-row d-none">
+                                        <td>
+                                            <input type="text" name="embroidery_colors[0][name]" value="" class="form-control form-control-sm" required disabled />
+                                        </td>
+                                        <td>
+                                            <input type="text" name="embroidery_colors[0][hex]" value="" class="form-control form-control-sm" maxlength="7" required disabled />
+                                        </td>
+                                        <td>
+                                            <input type="text" name="embroidery_colors[0][order]" value="" class="form-control form-control-sm" maxlength="7" required disabled />
+                                        </td>
+                                        <td class="action text-center align-middle">
+                                            <a href="#" data-remove title="{{ __('Remove') }}"><i class="fas fa-times fa-lg text-muted"></i></a>
+                                        </td>
+                                    </tr>
+                                    @foreach ((!empty($product) ? $product->getEmbroideryColorPalette() : \App\Product\ColorPalette::DEFAULT_COLORS) as $color)
+                                        <tr>
+                                            <td>
+                                                <input type="text" name="embroidery_colors[{{$loop->index}}][name]" value="{{$color['name']}}" class="form-control form-control-sm" required />
+                                            </td>
+                                            <td>
+                                                <input type="text" name="embroidery_colors[{{$loop->index}}][hex]" value="{{$color['hex']}}" class="form-control form-control-sm" maxlength="7" required />
+                                            </td>
+                                            <td>
+                                                <input type="number" name="embroidery_colors[{{$loop->index}}][order]" value="{{($color['order'] ?? ($loop->index + 1) * 10)}}" class="form-control form-control-sm" />
+                                            </td>
+                                            <td class="action text-center align-middle">
+                                                <a href="#" data-remove title="{{ __('Remove') }}"><i class="fas fa-times fa-lg text-muted"></i></a>
+                                            </td>
+                                        </tr>
+                                    @endforeach
+                                    </tbody>
+                                    <tfoot class="bg-light border-bottom">
+                                    <tr>
+                                        <th colspan="4" class="py-2 text-right">
+                                            <a href="#" data-remove-all class="btn btn-secondary text-muted mr-2">
+                                                <i class="fas fa-times fa-sm mr-1"></i> {{ __('Remove All') }}
+                                            </a>
+                                            <a href="#" data-add class="btn btn-outline-dark text-nowrap">
+                                                {{ __('Add Color') }}
+                                            </a>
+                                        </th>
+                                    </tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+                        </div>
                     </fieldset>
                 </div>
-                
+
             </div>
         </div>
         <div class="card-footer border-0 text-center">

@@ -10,7 +10,7 @@ export class TextColorView extends View {
 
         this.mobile = !!options.mobile;
         this.palette = options.palette || null;
-        this.defaultColor = options.defaultColor || '#000000';
+        this.defaultColor = options.defaultColor || (this.palette ? this.palette[0].hex : '#000000');
         this.initialColor = options.initialColor || this.model.get('fill') || this.defaultColor;
         this.colorSelectorView = null;
 

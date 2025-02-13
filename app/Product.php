@@ -10,6 +10,7 @@ use App\Product\CanvasType;
 use App\Product\Direction;
 use App\Product\PatchesCanvasType;
 use App\Product\EmbroideryCanvasType;
+use App\Product\ColorPalette;
 use Illuminate\Support\Facades\Storage;
 
 class Product extends Model
@@ -30,7 +31,8 @@ class Product extends Model
         'patches_library_tool' => 'array',
         'embroidery_export_with_bg' => 'boolean',
         'embroidery_text_tool' => 'array',
-        'embroidery_icons_tool' => 'array'
+        'embroidery_icons_tool' => 'array',
+        'embroidery_colors' => 'array'
     ];
 
     public function getToolOptions(): array
@@ -444,6 +446,7 @@ class Product extends Model
         $options['background'] = null;
         $options['exportWithBackground'] = $this->embroidery_export_with_bg;
         $options['faqContentBaseUrl'] = $this->getFaqContentBaseUrl($this->embroidery_canvas_type, 'embroidery');
+        $options['colorPalette'] = $this->getEmbroideryColorPalette();
 
         $options['tools'] = [
             'artboardDirection' => false,
@@ -722,5 +725,21 @@ class Product extends Model
         }
 
         return null;
+    }
+
+    public function getEmbroideryColorPalette() {
+        $colors = $this->embroidery_colors;
+        if (is_array($colors) && count($colors) > 0) {
+            usort($colors, function ($a, $b) {
+                $sortA = empty($a['order']) ? 0: (int)$a['order'];
+                $sortB = empty($b['order']) ? 0 : (int)$b['order'];
+
+                return $sortA - $sortB;
+            });
+
+            return $colors;
+        }
+
+        return ColorPalette::DEFAULT_COLORS;
     }
 }

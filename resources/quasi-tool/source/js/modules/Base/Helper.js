@@ -170,7 +170,7 @@ export const BaseHelper = {
      * @param {String} prefix
      * @return {Number|String}
      */
-    pxToInches: (value, prefix = null) => {
+    pxToInches: (value, prefix = null, ppi = 72, roundTo = 3) => {
         if (typeof (value) === 'string') {
             if (value.indexOf('px') !== -1) {
                 value = value.replace('px', '').trim();
@@ -178,7 +178,10 @@ export const BaseHelper = {
             value = parseFloat(value);
         }
 
-        const inVal = value / 96;
+        let inVal = value / ppi;
+        if (roundTo !== null) {
+            inVal = parseFloat(inVal.toFixed(roundTo));
+        }
         return prefix ? (inVal + prefix) : inVal;
     },
 
@@ -188,7 +191,7 @@ export const BaseHelper = {
      * @param {String} prefix
      * @return {Number|String}
      */
-    inchesToPx: (value, prefix = null) => {
+    inchesToPx: (value, prefix = null, ppi = 72) => {
         if (typeof (value) === 'string') {
             if (value.indexOf('in') !== -1) {
                 value = value.replace('in', '').trim();
@@ -196,7 +199,7 @@ export const BaseHelper = {
             value = parseFloat(value);
         }
 
-        const pxVal = value * 96;
+        const pxVal = value * ppi;
         return prefix ? (pxVal + prefix) : pxVal;
     }
 };
