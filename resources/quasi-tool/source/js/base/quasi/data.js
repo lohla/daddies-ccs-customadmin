@@ -11,6 +11,8 @@ export const QuasiData = {
             MINIDECK: 'MINIDECK',
             PINTAIL: 'PINTAIL',
             DROP_THROUGH: 'DROP_THROUGH',
+            SHP1_SHAPE: 'SHP1_SHAPE',
+            EGG1_SHAPE: 'EGG1_SHAPE',
             TOP_GRAPHIC: 'TOP_GRAPHIC',
             TSHIRT: 'T-SHIRT',
             TSHIRT_BACK: 'T-SHIRT-BACK',
@@ -88,6 +90,34 @@ export const QuasiData = {
                 ZOOM: {
                     min: 0.6,
                     max: 11.5
+                }
+            },
+            'SHP1_SHAPE': {
+                SIZE_ORIG: {
+                    width: 1461,
+                    height: 4876
+                },
+                SIZE_INIT: {
+                    width: 148,
+                    height: 4876 / (1461 / 148)
+                },
+                ZOOM: {
+                    min: 0.7,
+                    max: 10
+                }
+            },
+            'EGG1_SHAPE': {
+                SIZE_ORIG: {
+                    width: 1426,
+                    height: 5003
+                },
+                SIZE_INIT: {
+                    width: 144,
+                    height: 5003 / (1426 / 144)
+                },
+                ZOOM: {
+                    min: 0.65,
+                    max: 10
                 }
             },
             'GRIPTAPE': {
@@ -378,6 +408,28 @@ export const QuasiData = {
                     height: size.height,
                     clipFunc: (ctx, stage) => {
                         this._drawDropThroughShape(ctx, stage, this.enums.STAGE[type].SIZE_ORIG);
+                    }
+                };
+                break;
+            case this.enums.TYPE.SHP1_SHAPE:
+                obj = {
+                    x: 0,
+                    y: 0,
+                    width: size.width,
+                    height: size.height,
+                    clipFunc: (ctx, stage) => {
+                        this._drawSHP1Shape(ctx, stage, this.enums.STAGE[type].SIZE_ORIG);
+                    }
+                };
+                break;
+            case this.enums.TYPE.EGG1_SHAPE:
+                obj = {
+                    x: 0,
+                    y: 0,
+                    width: size.width,
+                    height: size.height,
+                    clipFunc: (ctx, stage) => {
+                        this._drawEgg1Shape(ctx, stage, this.enums.STAGE[type].SIZE_ORIG);
                     }
                 };
                 break;
@@ -827,6 +879,90 @@ export const QuasiData = {
     },
 
     /**
+     * SHP1 Shape clip function
+     * created using https://itchylabs.com/tools/path-to-bezier/
+     * @param {CanvasRenderingContext2D} ctx
+     * @param {BaseStageWrapper} stage
+     * @param {Object} sizeOrig
+     */
+    _drawSHP1Shape (ctx, stage, sizeOrig) {
+        const zoom = {
+            x: Math.floor(stage.size.width) / sizeOrig.width,
+            y: Math.floor(stage.size.height) / sizeOrig.height
+        }
+
+        // Draw SHP1 Shape ellipse clip path (using https://itchylabs.com/tools/path-to-bezier/)
+        ctx.strokeStyle = 'rgba(0, 0, 0, 0)';
+        ctx.beginPath();
+
+        ctx.moveTo(690.792 * zoom.x, 4.91 * zoom.y);
+        ctx.bezierCurveTo(621.501 * zoom.x, 10.181000000000001 * zoom.y, 564.263 * zoom.x, 25.857 * zoom.y, 504.045 * zoom.x, 56.056 * zoom.y);
+        ctx.bezierCurveTo(296.485 * zoom.x, 160.148 * zoom.y, 154.974 * zoom.x, 412.767 * zoom.y, 81.82400000000001 * zoom.x, 809.7850000000001 * zoom.y);
+        ctx.bezierCurveTo(46.923 * zoom.x, 999.209 * zoom.y, 16.165 * zoom.x, 1331.53 * zoom.y, 4.423 * zoom.x, 1646.06 * zoom.y);
+        ctx.bezierCurveTo(0.41 * zoom.x, 1753.549 * zoom.y, 0.398 * zoom.x, 2254.333 * zoom.y, 4.404 * zoom.x, 2419.173 * zoom.y);
+        ctx.bezierCurveTo(15.344 * zoom.x, 2869.2999999999997 * zoom.y, 29.041 * zoom.x, 3316.466 * zoom.y, 42.632000000000005 * zoom.x, 3667.1099999999997 * zoom.y);
+        ctx.bezierCurveTo(44.63 * zoom.x, 3718.671 * zoom.y, 47.906000000000006 * zoom.x, 3804.6879999999996 * zoom.y, 49.912000000000006 * zoom.x, 3858.258 * zoom.y);
+        ctx.bezierCurveTo(51.91700000000001 * zoom.x, 3911.8269999999998 * zoom.y, 54.690000000000005 * zoom.x, 3975.381 * zoom.y, 56.07300000000001 * zoom.x, 3999.488 * zoom.y);
+        ctx.bezierCurveTo(71.587 * zoom.x, 4269.851 * zoom.y, 107.89200000000001 * zoom.x, 4446.84 * zoom.y, 175.699 * zoom.x, 4582.67 * zoom.y);
+        ctx.bezierCurveTo(269.867 * zoom.x, 4771.304 * zoom.y, 386.906 * zoom.x, 4845.697 * zoom.y, 624.577 * zoom.x, 4867.987 * zoom.y);
+        ctx.bezierCurveTo(665.423 * zoom.x, 4871.817 * zoom.y, 795.577 * zoom.x, 4871.817 * zoom.y, 836.423 * zoom.x, 4867.987 * zoom.y);
+        ctx.bezierCurveTo(910.727 * zoom.x, 4861.018 * zoom.y, 963.28 * zoom.x, 4850.874 * zoom.y, 1015.957 * zoom.x, 4833.332 * zoom.y);
+        ctx.bezierCurveTo(1137.574 * zoom.x, 4792.8330000000005 * zoom.y, 1214.731 * zoom.x, 4721.827 * zoom.y, 1283.041 * zoom.x, 4587.54 * zoom.y);
+        ctx.bezierCurveTo(1360.6709999999998 * zoom.x, 4434.933 * zoom.y, 1396.838 * zoom.x, 4235.942 * zoom.y, 1409.836 * zoom.x, 3889.912 * zoom.y);
+        ctx.bezierCurveTo(1411.8445354691034 * zoom.x, 3836.747035210027 * zoom.y, 1413.878536169127 * zoom.x, 3783.583016323182 * zoom.y, 1415.938 * zoom.x, 3730.4199999999996 * zoom.y);
+        ctx.bezierCurveTo(1431.796 * zoom.x, 3321.1519999999996 * zoom.y, 1446.951 * zoom.x, 2831.0679999999998 * zoom.y, 1456.1870000000001 * zoom.x, 2428.9119999999994 * zoom.y);
+        ctx.bezierCurveTo(1462.717 * zoom.x, 2144.5579999999995 * zoom.y, 1461.5500000000002 * zoom.x, 1751.3659999999993 * zoom.y, 1453.6490000000001 * zoom.x, 1573.6219999999994 * zoom.y);
+        ctx.bezierCurveTo(1441.238 * zoom.x, 1294.4339999999993 * zoom.y, 1412.0120000000002 * zoom.x, 992.6779999999994 * zoom.y, 1380.3980000000001 * zoom.x, 817.3159999999993 * zoom.y);
+        ctx.bezierCurveTo(1332.382 * zoom.x, 550.9649999999993 * zoom.y, 1253.701 * zoom.x, 349.23199999999935 * zoom.y, 1144.152 * zoom.x, 211.59599999999932 * zoom.y);
+        ctx.bezierCurveTo(1050.605 * zoom.x, 94.065 * zoom.y, 929.452 * zoom.x, 23.02 * zoom.y, 796.245 * zoom.x, 7.583 * zoom.y);
+        ctx.bezierCurveTo(763.956 * zoom.x, 3.841 * zoom.y, 719.621 * zoom.x, 2.7170000000000005 * zoom.y, 690.792 * zoom.x, 4.91 * zoom.y);
+        ctx.moveTo(690.792 * zoom.x, 4.91 * zoom.y);
+
+        ctx.stroke();
+    },
+
+    /**
+     * EGG1 Shape clip function
+     * created using https://itchylabs.com/tools/path-to-bezier/
+     * @param {CanvasRenderingContext2D} ctx
+     * @param {BaseStageWrapper} stage
+     * @param {Object} sizeOrig
+     */
+    _drawEgg1Shape (ctx, stage, sizeOrig) {
+        const zoom = {
+            x: Math.floor(stage.size.width) / sizeOrig.width,
+            y: Math.floor(stage.size.height) / sizeOrig.height
+        }
+
+        // Draw EGG1 Shape ellipse clip path (using https://itchylabs.com/tools/path-to-bezier/)
+        ctx.strokeStyle = 'rgba(0, 0, 0, 0)';
+        ctx.beginPath();
+
+        ctx.moveTo(677.35 * zoom.x, 2.697 * zoom.y);
+        ctx.bezierCurveTo(584.288 * zoom.x, 7.073 * zoom.y, 489.389 * zoom.x, 37.42 * zoom.y, 412.352 * zoom.x, 87.439 * zoom.y);
+        ctx.bezierCurveTo(349.847 * zoom.x, 128.021 * zoom.y, 287.396 * zoom.x, 190.98 * zoom.y, 240.668 * zoom.x, 260.517 * zoom.y);
+        ctx.bezierCurveTo(145.75 * zoom.x, 401.767 * zoom.y, 83.531 * zoom.x, 601.039 * zoom.y, 55.975 * zoom.x, 852.035 * zoom.y);
+        ctx.bezierCurveTo(17.006 * zoom.x, 1207.003 * zoom.y, -7.885 * zoom.x, 2140.665 * zoom.y, 2.372 * zoom.x, 2862.695 * zoom.y);
+        ctx.bezierCurveTo(11.564 * zoom.x, 3509.763 * zoom.y, 33.87 * zoom.x, 3998.108 * zoom.y, 64.412 * zoom.x, 4220.96 * zoom.y);
+        ctx.bezierCurveTo(95.773 * zoom.x, 4449.795 * zoom.y, 152.188 * zoom.x, 4623.6 * zoom.y, 236.442 * zoom.x, 4750.957 * zoom.y);
+        ctx.bezierCurveTo(262.51 * zoom.x, 4790.362 * zoom.y, 283.004 * zoom.x, 4815.581 * zoom.y, 314.772 * zoom.x, 4847.347 * zoom.y);
+        ctx.bezierCurveTo(356.822 * zoom.x, 4889.395 * zoom.y, 397.369 * zoom.x, 4918.851 * zoom.y, 448.002 * zoom.x, 4944.133 * zoom.y);
+        ctx.bezierCurveTo(603.401 * zoom.x, 5021.728 * zoom.y, 822.599 * zoom.x, 5021.728 * zoom.y, 977.998 * zoom.x, 4944.133 * zoom.y);
+        ctx.bezierCurveTo(1007.3 * zoom.x, 4929.502 * zoom.y, 1042.724 * zoom.x, 4907.024 * zoom.y, 1068.05 * zoom.x, 4886.992 * zoom.y);
+        ctx.bezierCurveTo(1089.474 * zoom.x, 4870.046 * zoom.y, 1133.091 * zoom.x, 4826.451 * zoom.y, 1151.841 * zoom.x, 4803.243 * zoom.y);
+        ctx.bezierCurveTo(1255.416 * zoom.x, 4675.041 * zoom.y, 1324.518 * zoom.x, 4484.646 * zoom.y, 1360.531 * zoom.x, 4228.24 * zoom.y);
+        ctx.bezierCurveTo(1389.168 * zoom.x, 4024.351 * zoom.y, 1408.239 * zoom.x, 3643.652 * zoom.y, 1421.732 * zoom.x, 3006.483 * zoom.y);
+        ctx.bezierCurveTo(1425.603 * zoom.x, 2823.699 * zoom.y, 1425.604 * zoom.x, 2179.259 * zoom.y, 1421.734 * zoom.x, 1996.4 * zoom.y);
+        ctx.bezierCurveTo(1407.621 * zoom.x, 1329.611 * zoom.y, 1388.212 * zoom.x, 957.393 * zoom.y, 1356.937 * zoom.x, 753.768 * zoom.y);
+        ctx.bezierCurveTo(1332.982 * zoom.x, 597.798 * zoom.y, 1292.425 * zoom.x, 459.929 * zoom.y, 1239.31 * zoom.x, 353.908 * zoom.y);
+        ctx.bezierCurveTo(1136.92 * zoom.x, 149.528 * zoom.y, 984.004 * zoom.x, 31.439 * zoom.y, 789.053 * zoom.x, 6.198 * zoom.y);
+        ctx.bezierCurveTo(755.428 * zoom.x, 1.845 * zoom.y, 719.456 * zoom.x, 0.717 * zoom.y, 677.35 * zoom.x, 2.697 * zoom.y);
+        ctx.moveTo(677.35 * zoom.x, 2.697 * zoom.y);
+
+        ctx.stroke();
+    },
+
+    /**
      * Retrieve min and max zoom level based on product type.
      * @param {String} type
      * @return {{min: number, max: number}}
@@ -852,5 +988,14 @@ export const QuasiData = {
      */
     getTextToolFontSizes: function (type) {
         return BaseData.getTextToolFontSizes.call(this, type);
+    },
+    
+    /**
+     * Get "Add Text" tool Color Palette.
+     * @param {Object} controlsConfig
+     * @return {Array|null}
+     */
+    getTextToolColorPalette: function (controlsConfig) {
+        return BaseData.getTextToolColorPalette.call(this, controlsConfig);
     }
 }
