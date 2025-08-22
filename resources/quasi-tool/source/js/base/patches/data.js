@@ -715,5 +715,14 @@ export const PatchesData = {
      */
     getTextToolFontSizes: function (type) {
         return BaseData.getTextToolFontSizes.call(this, type);
+    },
+
+    /**
+     * Get "Add Text" tool Color Palette.
+     * @param {Object} controlsConfig
+     * @return {Array|null}
+     */
+    getTextToolColorPalette: function (controlsConfig) {
+        return BaseData.getTextToolColorPalette.call(this, controlsConfig);
     }
 }
