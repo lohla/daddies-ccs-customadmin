@@ -720,7 +720,7 @@
                                             <a href="#" data-remove title="{{ __('Remove') }}"><i class="fas fa-times fa-lg text-muted"></i></a>
                                         </td>
                                     </tr>
-                                    @foreach ($product->getEmbroideryColorPalette() as $color)
+                                    @foreach ((!empty($product) ? $product->getEmbroideryColorPalette() : \App\Product\ColorPalette::DEFAULT_COLORS) as $color)
                                         <tr>
                                             <td>
                                                 <input type="text" name="embroidery_colors[{{$loop->index}}][name]" value="{{$color['name']}}" class="form-control form-control-sm" required />
